@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ChevronDown, ArrowRight, ShieldCheck, Users, Repeat, Calendar } from 'lucide-react'
+import { ParticleSwarm } from '@/components/ui/ParticleSwarm'
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -22,6 +23,9 @@ export function Hero() {
 
   return (
     <section id="home" className="relative min-h-svh overflow-hidden bg-navy-deep text-white">
+      {/* Interactive Particle Swarm */}
+      <ParticleSwarm particleCount={40} />
+
       {/* Grid field */}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
 

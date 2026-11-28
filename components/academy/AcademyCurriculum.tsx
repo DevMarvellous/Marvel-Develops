@@ -152,7 +152,6 @@ export function AcademyCurriculum() {
           </p>
 
           {/* Download curriculum PDF */}
-          {/* TODO: Replace /academy/curriculum.pdf with the real curriculum PDF when ready */}
           <div className="mt-8">
             <a
               href="/academy/curriculum.pdf"

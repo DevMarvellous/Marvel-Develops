@@ -18,7 +18,7 @@ export function ArticleCTA({ variant = 'banner' }: ArticleCTAProps) {
           <span>Have a system bottleneck in your business?</span>
         </div>
         <p className="mt-2 font-sans text-sm text-text-dark">
-          We engineer tailored web systems, management platforms, and AI workflows that eliminate manual friction.
+          We build custom web systems, management portals, and workflow automations that eliminate manual work.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
@@ -28,7 +28,7 @@ export function ArticleCTA({ variant = 'banner' }: ArticleCTAProps) {
             className="inline-flex items-center gap-1.5 rounded-full bg-royal-blue px-4 py-2 font-sans text-xs font-semibold text-white transition-colors hover:bg-royal-blue-dark"
           >
             <Calendar className="h-3.5 w-3.5" />
-            Book 30-Min Strategy Call
+            Book Free Consultation
           </Link>
           <Link
             href="/plan"
@@ -47,15 +47,15 @@ export function ArticleCTA({ variant = 'banner' }: ArticleCTAProps) {
       <div className="max-w-2xl">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-gold">
           <Sparkles className="h-3.5 w-3.5" />
-          Engineering & Strategy
+          Software &amp; Automations
         </span>
 
         <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white md:text-3xl lg:text-4xl">
-          Ready to turn operational bottlenecks into custom software?
+          Ready to replace manual work with custom software?
         </h3>
 
         <p className="mt-4 font-sans text-sm leading-relaxed text-text-white-muted md:text-base">
-          Whether you need a full-scale operations suite like Fraogo, an automated customer platform, or a fast-shipped SaaS MVP, we engineer end-to-end solutions that scale with your revenue.
+          Whether you need an order tracking portal, automated customer invoicing, or a fast-shipped SaaS MVP, we build clean software that saves your team time and helps your business scale.
         </p>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">

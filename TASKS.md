@@ -1,40 +1,52 @@
-# Marvel Develops — Setup Checklist
+# Marvel Develops — Setup & Progress Checklist
 
-## ✅ Completed Tasks
-- [x] **Domain & Live Hosting**: Purchased `marveldevelops.com` and connected via Cloudflare & Vercel.
-- [x] **Google Search Console**: Verified property and successfully submitted `sitemap.xml`.
-- [x] **SEO & Schema.org**: Fully implemented `ProfessionalService` JSON-LD schema, dynamic portfolio sitemaps (`sitemap.ts`), crawler rules (`robots.ts`), canonical links, and page meta tags across all pages.
-- [x] **Footer Social Links**: Updated Facebook (`facebook.com/marveldevelops`), Instagram (`@marvel_develops`), and X (`@marvel_14_code`).
-- [x] **Brand Logos & Assets**: Transparent marks, colored navbars, and favicons/apple-touch-icons are generated and implemented.
-- [x] **Social Media Preview Banner**: Generated `og-image.png` using the dark brand lockup logo.
-- [x] **Curriculum PDF**: 8-week bootcamp curriculum PDF generated and placed in `public/academy/curriculum.pdf`.
-- [x] **Site Upgrades & Rebranding**: Renamed "Work" to "Case Studies" across the site, upgraded CTAs to "Free Consultation & Technical Audit".
-- [x] **Video Walkthrough Architecture**: Built conditional Loom / YouTube video embed player for case study pages (`videoUrl` in `lib/portfolio.ts`).
-- [x] **Case Studies Ready**: RAEL and n8n case studies are written in `lib/portfolio.ts` (drafted with `published: false` until screenshots are added).
+Last Updated: November 2026
+
+## ✅ Completed Updates (Latest Session)
+
+### 1. About Page Clean-up (`/about`)
+- [x] **Single Founder Spotlight**: Removed Ebunoluwa's profile, bio, and image. Page now purely highlights Marvellous Adepoju as Lead Architect & Founder.
+- [x] **Schema.org JSON-LD `sameAs`**: Updated social handles across all profiles.
+
+### 2. Evergreen Academy Portal (`/academy`)
+- [x] **Date Constraints Removed**: Removed hardcoded past dates (August 17, 2026 / September 2026 early bird).
+- [x] **Evergreen Cohort Messaging**: Updated badge to *"8 Weeks | Online | Rolling Admissions"* and *"Now Enrolling — Limited Spots"*.
+- [x] **Cleaned Configuration**: Disabled outdated early-bird deadline in `lib/academy-config.ts` without breaking pricing calculations.
+
+### 3. Unified Social Media Profiles
+- [x] **Instagram**: Updated to `https://instagram.com/marveldevelops_`
+- [x] **X (Twitter)**: Updated to `https://x.com/marveldevelops_`
+- [x] **LinkedIn**: Confirmed `https://linkedin.com/in/marveldevelops`
+- [x] **YouTube**: Added `https://youtube.com/@marveldevelops`
+- [x] **TikTok**: Added `https://tiktok.com/@marveldevelops`
+- [x] **Facebook**: Updated to `https://facebook.com/marveldevelops`
+- [x] Integrated across Footer icons, mobile drawers, and JSON-LD structured data.
+
+### 4. Blog Engine Unlock (`/blog`)
+- [x] **Instant Publication**: Enabled `"publishAllAtOnce": true` in `data/blog-schedule.json`. All 60 SEO-engineered articles are now live and indexable.
+
+### 5. Interactive Particle Swarm Background
+- [x] **Canvas Animation Component**: Built `components/ui/ParticleSwarm.tsx` featuring interactive mouse reaction, subtle velocity drifting, and glowing constellation lines.
+- [x] **Hero Integration**: Embedded in `components/sections/Hero.tsx` with responsive scaling for 60fps on both desktop and mobile.
 
 ---
 
-## 📌 Pending Manual Tasks (Action Required)
+## 🔑 Required Links & Environment Variables (For You to Provide/Set)
 
-### 1. New Portfolio Assets
-- [ ] **n8n Project Screenshot**: Add an image at `public/work/n8n-automation.png` for the new automation case study.
-- [ ] **Video Walkthroughs**: Record 1–2 min Loom walkthroughs for projects and add `videoUrl: 'https://www.loom.com/embed/...'` in `lib/portfolio.ts`.
+Keep this checklist handy to finalize production configs on Vercel:
 
-### 2. Academy Launch: Update Placeholder Copy
-- [ ] **Testimonials**: Replace the placeholder names, companies, and quotes in `components/academy/AcademyTestimonials.tsx`.
-- [ ] **Instructor Bio**: Update your personal backstory and achievements in `components/academy/AcademyInstructor.tsx` (it currently has placeholder text).
+### 1. External URLs to Provide
+- [ ] **NEXT_PUBLIC_CALENDLY_URL**: Your specific Calendly booking link (currently defaults to `https://calendly.com/marvellousadepoju79/30min`).
+- [ ] **ACADEMY_SELAR_URL**: Direct Selar product payment URL for the Academy cohort in `lib/academy-config.ts` (currently `https://selar.co`).
+- [ ] **ACADEMY_WHATSAPP_GROUP_URL**: WhatsApp cohort community invite link.
 
-### 3. Academy Launch: Email Verification & Testing
-- [ ] **Brevo Sender Auth**: Log into your Brevo dashboard and verify that `marveldevelops@gmail.com` is an authenticated sender. (The free tier requires this for the `FROM` address to work).
-- [ ] **Test Registration**: Submit a dummy registration on `/academy` locally or on Vercel to confirm that BOTH the admin notification email and the registrant confirmation email arrive successfully.
-
-### 4. Google Business Profile & Local SEO
-- [ ] Go to [google.com/business](https://google.com/business) and click "Manage Now".
-- [ ] Register business name as **"Marvel Develops"** and type as "Service business / Software Development".
-- [ ] Add website URL: `https://marveldevelops.com`.
-- [ ] Complete phone verification to put your business on Google Maps & Local Search.
-
-### 5. Future / Optional Improvements
-- [ ] **Newsletter System**: Add newsletter subscriber capture (using Brevo Contacts, Resend Audiences, or Beehiiv) to the blog & homepage.
-- [ ] **Resend Email Setup**: Verify `marveldevelops.com` domain on Resend and swap Nodemailer/Brevo SMTP to Resend API.
-- [ ] **TikTok Link**: Provide real profile URL or request removal from footer if not in use.
+### 2. Vercel Production Environment Variables
+| Variable Name | Purpose | Status |
+| :--- | :--- | :--- |
+| `ADMIN_PASSWORD` | Passcode for `/admin` management dashboard | Required |
+| `GEMINI_API_KEY` | Powers AI Assistant Chatbot & `/plan` Project Planner | Required |
+| `RESEND_API_KEY` | Recommended replacement for Brevo (3,000 free emails/mo) | Recommended |
+| `BREVO_SMTP_USER` | Current email transport user (if maintaining Brevo) | In use |
+| `BREVO_SMTP_KEY` | Current email transport key (if maintaining Brevo) | In use |
+| `ADMIN_NOTIFICATION_EMAIL` | Destination email for leads (`marveldevelops@gmail.com`) | In use |
+| `NEXT_PUBLIC_CALENDLY_URL` | Custom Calendly URL | Optional |

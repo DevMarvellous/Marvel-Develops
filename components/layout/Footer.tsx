@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Instagram, Facebook, Linkedin } from 'lucide-react'
+import { Instagram, Facebook, Linkedin, Youtube } from 'lucide-react'
 
 const solutions = [
   'High-Converting Web Systems',
@@ -15,7 +15,8 @@ const companyLinks = [
   { label: 'Services', href: '/#services' },
   { label: 'Case Studies', href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'Insights', href: '/blog' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Tech News', href: '/news' },
   { label: '10 Free Softwares', href: '/special' },
   { label: 'Academy', href: '/academy' },
   { label: 'Plan My Project', href: '/plan' },
@@ -23,16 +24,26 @@ const companyLinks = [
   { label: 'Privacy Policy', href: '/privacy' },
 ]
 
-// TODO: replace the bare social URLs with real Marvel Develops profiles as they go live.
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/marveldevelops', icon: Linkedin },
-  { label: 'X', href: 'https://x.com/marvel_14_code', icon: ({ className }: { className?: string }) => (
+  { label: 'X', href: 'https://x.com/marveldevelops_', icon: ({ className }: { className?: string }) => (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
     </svg>
   )},
-  { label: 'Instagram', href: 'https://instagram.com/marvel_develops', icon: Instagram },
+  { label: 'Instagram', href: 'https://instagram.com/marvel.develops', icon: Instagram },
+  { label: 'Substack', href: 'https://marveldevelops.substack.com', icon: ({ className }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+    </svg>
+  )},
   { label: 'Facebook', href: 'https://facebook.com/marveldevelops', icon: Facebook },
+  { label: 'YouTube', href: 'https://youtube.com/@marveldevelops', icon: Youtube },
+  { label: 'TikTok', href: 'https://tiktok.com/@marveldevelops', icon: ({ className }: { className?: string }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.8a8.18 8.18 0 0 0 3.76.97V6.69z"/>
+    </svg>
+  )},
 ]
 
 export function Footer() {

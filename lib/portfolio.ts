@@ -194,11 +194,12 @@ export const projects: Project[] = [
       'Zero-code handoff — clients get visual workflow maps they can understand and monitor',
     ],
     stack: ['n8n', 'Webhooks', 'REST APIs', 'Google Sheets', 'WhatsApp API', 'Slack', 'Notion', 'Stripe'],
-    image: '/work/n8n-automation.png',
+    image: '/blog/cover-n8n-automation.jpg',
     featured: true,
-    published: false,
+    published: true,
   },
 ]
+
 
 export const publishedProjects = projects.filter((p) => p.published !== false)
 export const featuredProjects = publishedProjects.filter((p) => p.featured)

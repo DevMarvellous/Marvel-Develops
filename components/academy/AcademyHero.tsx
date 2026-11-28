@@ -60,7 +60,7 @@ export function AcademyHero() {
           className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-gold/30 bg-gold/10 px-5 py-2 font-mono text-[12px] uppercase tracking-[0.14em] text-gold backdrop-blur"
         >
           <CalendarDays className="h-3.5 w-3.5" />
-          8 Weeks&nbsp;&nbsp;|&nbsp;&nbsp;Starts Monday, August 17, 2026
+          8 Weeks&nbsp;&nbsp;|&nbsp;&nbsp;Online&nbsp;&nbsp;|&nbsp;&nbsp;Rolling Admissions
         </motion.div>
 
         {/* Headline */}

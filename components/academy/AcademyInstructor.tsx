@@ -63,11 +63,6 @@ export function AcademyInstructor() {
             Full-Stack Developer &amp; Architect &middot; Founder, Marvel Develops
           </motion.p>
 
-          {/*
-            TODO: Refine the instructor bio copy below with Marvellous's specific
-            teaching credentials, experience, and personal approach to training.
-            Current text is a working placeholder based on the About page content.
-          */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -75,13 +70,13 @@ export function AcademyInstructor() {
             className="mb-8 space-y-4 font-sans text-[15px] leading-relaxed text-white/65"
           >
             <p>
-              Marvellous Adepoju is a Software Engineer with over 2 years of experience developing custom software solutions and automations for businesses.
+              Marvellous Adepoju is a Software Architect, System Engineer, and the founder of Marvel Develops. Combining deep engineering rigor with formal business administration principles, he designs production software and workflow automations that solve real operational bottlenecks.
             </p>
             <p>
-              He is a member of the International Association of Project Managers (IAPM) Nigeria and an official Realtor at Lifepage International.
+              He is certified with the International Association of Project Managers (IAPM) and specializes in building high-performance Next.js architectures, custom enterprise systems, and AI-driven automated workflows.
             </p>
             <p>
-              He builds clean, reliable tools that solve actual business problems without unnecessary jargon, and is currently pursuing his degree in Computer Engineering at Redeemer&apos;s University.
+              In the Academy, Marvellous mentors developers and founders through practical, production-ready engineering — skipping theoretical fluff to build and ship real products from week one.
             </p>
           </motion.div>
 

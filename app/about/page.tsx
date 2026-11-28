@@ -23,14 +23,9 @@ export const metadata: Metadata = {
 }
 
 const bio = [
-  "I'm Marvellous Adepoju — software developer, lead architect, and founder of Marvel Develops.",
-  "I build custom web applications, mobile apps, business management systems, and automated workflows for growing businesses.",
-  "I'm also actively sharing my engineering journey, software tutorials, and behind-the-scenes build logs across social media. Whether you need custom software built from scratch or guidance on automating your operations, I'm directly involved in every step of the project."
-]
-
-const ebunoluwaBio = [
-  "Ebunoluwa Adepoju is the Marketing and Media Lead at Marvel Develops and a Mass Communication student.",
-  "A natural leader and spoken word artist, she leverages AI-generated video and emerging tech to ensure our software solutions are communicated clearly and connect genuinely with their intended audiences.",
+  "I'm Marvellous Adepoju — software architect, founder of Marvel Develops, and dual-trained in Computer Engineering and Business Administration.",
+  "Most software projects fail not because of bad code, but because of a disconnect between technology and actual business operations. My background bridges both worlds: designing high-throughput web applications, internal business management platforms, and automated operations that directly protect margins and scale revenue.",
+  "At Marvel Develops, I don't build bloated software or push unnecessary monthly database bills. I personally engineer, oversee, and deploy bespoke systems tailored to how your business actually runs — delivering speed, security, and measurable ROI from day one."
 ]
 
 const focusAreas = [
@@ -70,9 +65,12 @@ export default function AboutPage() {
     sameAs: [
       'https://github.com/DevMarvellous',
       'https://www.linkedin.com/in/marveldevelops',
-      'https://x.com/marvel_14_code',
-      'https://instagram.com/marvel_develops',
+      'https://x.com/marveldevelops_',
+      'https://instagram.com/marvel.develops',
+      'https://marveldevelops.substack.com',
       'https://facebook.com/marveldevelops',
+      'https://youtube.com/@marveldevelops',
+      'https://tiktok.com/@marveldevelops',
     ],
   }
 
@@ -119,34 +117,6 @@ export default function AboutPage() {
                     </a>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Ebunoluwa Profile */}
-        <section className="px-[var(--container-pad-mobile)] pb-20 lg:px-[var(--container-pad-desktop)] lg:pb-28">
-          <div className="mx-auto max-w-[var(--container-max)]">
-            <div className="grid gap-12 lg:grid-cols-[280px_1fr] lg:gap-20">
-              <div className="relative">
-                <div className="relative aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-[24px] bg-gray-white border border-border">
-                  <Image
-                    src="/ebunoluwa.jpg"
-                    alt="Ebunoluwa Adepoju - Marketing and Media Lead"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 280px"
-                  />
-                </div>
-                <div className="mt-6">
-                  <h3 className="font-display text-2xl font-bold text-text-dark">Ebunoluwa Adepoju</h3>
-                  <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-royal-blue uppercase">Marketing & Media Lead</p>
-                </div>
-              </div>
-              <div className="space-y-5 font-sans text-lg leading-relaxed text-text-mid lg:pt-8">
-                {ebunoluwaBio.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
               </div>
             </div>
           </div>

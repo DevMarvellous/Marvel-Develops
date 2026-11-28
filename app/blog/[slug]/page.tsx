@@ -28,6 +28,7 @@ import { ShareBar } from '@/components/blog/ShareBar'
 import { TableOfContents } from '@/components/blog/TableOfContents'
 import { ArticleCTA } from '@/components/blog/ArticleCTA'
 import { BlogCard } from '@/components/blog/BlogCard'
+import { BlogLeadMagnet } from '@/components/blog/BlogLeadMagnet'
 
 export function generateStaticParams() {
   const posts = getAllPosts()
@@ -54,20 +55,46 @@ export async function generateMetadata({
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} | Marvel Develops Insights`,
+      title: `${post.title} | Marvel Develops Blog`,
       description: post.metaDescription || post.excerpt,
       url,
       type: 'article',
       publishedTime: post.publishedAt,
       authors: [post.author.name],
       tags: post.tags,
+      images: post.coverImage
+        ? [
+            {
+              url: `https://marveldevelops.com${post.coverImage}`,
+              width: 1200,
+              height: 675,
+              alt: post.title,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | Marvel Develops`,
       description: post.metaDescription || post.excerpt,
+      images: post.coverImage ? [`https://marveldevelops.com${post.coverImage}`] : undefined,
     },
   }
+}
+
+function formatInlineText(text: string): React.ReactNode {
+  if (!text) return text
+  const parts = text.split(/(\*\*.*?\*\*)/g)
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
+      return (
+        <strong key={index} className="font-semibold text-navy-deep">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    return part
+  })
 }
 
 export default async function BlogPostPage({
@@ -132,13 +159,13 @@ export default async function BlogPostPage({
       <main className="min-h-screen bg-[#F8FAFC] pb-24 pt-32 lg:pt-40">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad-mobile)] lg:px-[var(--container-pad-desktop)]">
           {/* Top Breadcrumb & Back button */}
-          <div className="mb-8 flex items-center justify-between">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-royal-blue transition-colors hover:text-royal-blue-dark"
             >
               <ArrowLeft className="h-4 w-4" />
-              All Insights &amp; Breakdowns
+              Back to Blog
             </Link>
 
             <span className="rounded-full bg-royal-blue/10 px-3 py-1 font-mono text-xs font-semibold text-royal-blue">
@@ -213,6 +240,20 @@ export default async function BlogPostPage({
             </div>
           )}
 
+          {/* Featured Article Cover Image */}
+          {post.coverImage && (
+            <div className="relative mx-auto mt-10 aspect-[16/9] max-w-4xl overflow-hidden rounded-3xl border border-border shadow-md">
+              <Image
+                src={post.coverImage}
+                alt={post.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover"
+              />
+            </div>
+          )}
+
           {/* Main Content Layout with Sticky Sidebar */}
           <div className="mx-auto mt-12 grid max-w-6xl gap-12 lg:grid-cols-12">
             {/* Left Sticky Column: Table of Contents & Sharing (Large Screens) */}
@@ -244,7 +285,7 @@ export default async function BlogPostPage({
 
                     <div className="mt-4 space-y-4 font-sans text-base leading-relaxed text-text-dark/90 md:text-[17px]">
                       {section.paragraphs.map((para, i) => (
-                        <p key={i}>{para}</p>
+                        <p key={i}>{formatInlineText(para)}</p>
                       ))}
                     </div>
 
@@ -312,7 +353,7 @@ export default async function BlogPostPage({
                               {section.callout.title}
                             </p>
                             <p className="mt-1 font-sans text-sm leading-relaxed opacity-90">
-                              {section.callout.text}
+                              {formatInlineText(section.callout.text)}
                             </p>
                           </div>
                         </div>
@@ -325,7 +366,7 @@ export default async function BlogPostPage({
                         {section.bulletPoints.map((point, idx) => (
                           <li key={idx} className="flex items-start gap-3">
                             <CheckCircle2 className="mt-1 h-4 w-4 text-royal-blue flex-shrink-0" />
-                            <span>{point}</span>
+                            <span>{formatInlineText(point)}</span>
                           </li>
                         ))}
                       </ul>
@@ -339,8 +380,13 @@ export default async function BlogPostPage({
                 <ShareBar title={post.title} slug={post.slug} />
               </div>
 
+              {/* Free Resource Lead Magnet */}
+              <div className="mt-10">
+                <BlogLeadMagnet variant="inline" />
+              </div>
+
               {/* Author Bio Box */}
-              <div className="mt-12 rounded-2xl border border-border bg-[#F8FAFC] p-6 sm:p-8">
+              <div className="mt-10 rounded-2xl border border-border bg-[#F8FAFC] p-6 sm:p-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                   <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-royal-blue flex-shrink-0">
                     <Image

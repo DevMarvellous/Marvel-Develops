@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { sendAdminNotification, scheduleCustomerFollowUp } from '@/lib/server/email'
-import { getClientIp, isRateLimited } from '@/lib/server/rate-limit'
+import { getClientIp, isRateLimited, sanitizeText } from '@/lib/server/rate-limit'
 
 const plannerSubmitSchema = z.object({
   fullName: z.string().min(1).max(200),
@@ -17,7 +17,13 @@ const plannerSubmitSchema = z.object({
 
 export async function POST(request: Request) {
   const ip = getClientIp(request)
-  if (isRateLimited(ip)) {
+  if (
+    isRateLimited(ip, {
+      bucket: 'planner-submit-guard',
+      maxRequests: 5,
+      windowMs: 10 * 60 * 1000,
+    })
+  ) {
     return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429 })
   }
 
@@ -36,14 +42,15 @@ export async function POST(request: Request) {
   try {
     const emailData = {
       source: 'ai_planner' as const,
-      fullName: data.fullName,
-      businessName: data.businessName,
-      email: data.email,
-      whatsapp: data.whatsapp,
-      industry: data.industry,
-      service: data.service,
-      message: data.summary,
+      fullName: sanitizeText(data.fullName),
+      businessName: data.businessName ? sanitizeText(data.businessName) : undefined,
+      email: data.email.toLowerCase().trim(),
+      whatsapp: sanitizeText(data.whatsapp),
+      industry: data.industry ? sanitizeText(data.industry) : undefined,
+      service: data.service ? sanitizeText(data.service) : undefined,
+      message: sanitizeText(data.summary),
     }
+
 
     await Promise.all([
       sendAdminNotification(emailData),

@@ -29,14 +29,14 @@ export function AcademyFinalCTA() {
           transition={{ duration: 0.8, ease }}
         >
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-5 py-2 font-mono text-[12px] uppercase tracking-[0.14em] text-gold">
-            First Cohort — Enrolling Now
+            Now Enrolling — Limited Spots
           </p>
 
           <h2 className="mb-5 font-display text-[clamp(28px,4.5vw,52px)] font-bold leading-[1.1] tracking-tight">
             Ready to start building?
           </h2>
           <p className="mb-10 mx-auto max-w-lg font-sans text-lg leading-relaxed text-white/65">
-            This is our first cohort, and classes start Monday, August 17, 2026. Reserve your spot now so you don't miss the first two weeks of foundations.
+            Our next cohort is forming now. Reserve your spot today and get started with the foundations before seats fill up.
           </p>
 
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -50,7 +50,7 @@ export function AcademyFinalCTA() {
             </button>
 
             <a
-              href="https://wa.me/2349030891731?text=Hi%2C%20I%27m%20interested%20in%20Marvel%20Develops%20Academy%20(August%202026)"
+              href="https://wa.me/2349030891731?text=Hi%2C%20I%27m%20interested%20in%20Marvel%20Develops%20Academy"
               target="_blank"
               rel="noopener noreferrer"
               id="academy-final-whatsapp"

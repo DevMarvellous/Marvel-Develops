@@ -5,16 +5,24 @@ export const ACADEMY_PRICING = {
     { label: "Week 4", amount: 45000 },
   ],
   currency: "₦",
-  // Optional early-bird promo — currently OFF.
+  // Optional early-bird promo — currently OFF. Set enabled: true and update deadline to activate.
   earlyBird: {
     enabled: false,
     price: 85000,
-    deadline: "2026-09-05",
+    deadline: "",
   },
 }
 
 export const ACADEMY_WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/BWOseG8UqurKaBJRZUQatU?s=em&p=a&mlu=4&amv=2'
 
+// Selar checkout link — update with the exact product checkout URL from selar.co
+export const ACADEMY_SELAR_URL = 'https://selar.co'
+
+// Direct Course Consultant WhatsApp line with pre-filled message
+export const ACADEMY_CONSULTANT_WHATSAPP_URL =
+  'https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%20have%20a%20few%20questions%20about%20the%20Marvel%20Develops%20Academy%20before%20enrolling.'
+
 export function formatNaira(amount: number): string {
   return `${ACADEMY_PRICING.currency}${amount.toLocaleString('en-NG')}`
 }
+

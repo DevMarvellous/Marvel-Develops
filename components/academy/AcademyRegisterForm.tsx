@@ -118,7 +118,7 @@ export function AcademyRegisterForm() {
           <SectionHeader
             label="Reserve Your Spot"
             headline={<>Secure your spot.</>}
-            subtext="This is our first cohort. Fill in your details and join our WhatsApp group for updates."
+            subtext="Fill in your details and join our WhatsApp group for updates."
             centered
           />
         </motion.div>

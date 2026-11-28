@@ -1,160 +1,133 @@
-# Marvel Develops — Project Context
+# Marvel Develops — Project Context & Session Handover
 
-This file gives Claude Code instant context on this project so any new session can pick up without confusion.
-
----
-
-## What This Is
-
-**Marvel Develops** is the personal portfolio and agency website for Marvellous Adepoju, a full-stack developer based in Nigeria who builds custom web applications for businesses.
-
-- Live URL: https://marveldevelops.vercel.app
-- GitHub: DevMarvellous
-- Admin email: marveldevelops@gmail.com
-- Instagram: @marvel_develops
-- Domain (not yet purchased): marveldevelops.com
+This file gives any AI agent or developer instant, complete context on this project so any new session can pick up without confusion or loss of state.
 
 ---
 
-## Tech Stack
+## 🚀 Live Production Details
+
+- **Official Live Domain:** https://marveldevelops.com (connected via Cloudflare DNS + Vercel)
+- **Vercel Mirror:** https://marveldevelops.vercel.app
+- **Admin Email:** marveldevelops@gmail.com
+- **WhatsApp Direct Line:** +2349030891731
+- **GitHub Repository:** DevMarvellous/Marvel-Develops
+- **Primary Founder & Author:** Marvellous Adepoju
+
+---
+
+## 🛠️ Tech Stack & Zero-Database Architecture
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
-- **Styling:** Tailwind CSS v4
-- **AI:** Google Gemini (`@google/genai`) — powers the AI assistant chatbot ("Ask AI") and the AI Project Planner
-- **Email:** Nodemailer + Gmail SMTP (temporary — switching to Resend once marveldevelops.com is purchased and verified)
-- **Auth:** Cookie-based (`admin-session` cookie checked against `ADMIN_PASSWORD` env var) — no auth library, no database
-- **Database:** None. All form submissions go straight to email.
-- **Deployment:** Vercel
+- **Styling:** Tailwind CSS v4 (with Clash Display for headings, Inter for body)
+- **Zero-Database Rationale:** Supabase was completely removed. There is NO external SQL database.
+  - Sub-second performance for global crawlers and SEO.
+  - Zero database downtime, zero connection pooling limits, zero monthly database bills.
+- **Data Persistence Strategy:**
+  - **Blog Stack Queue:** `data/blog-schedule.json` + `lib/blog-scheduler.ts` (manages automated daily drip & admin overrides).
+  - **Custom Newsroom Articles:** `data/custom-news.json` + `lib/server/news-store.ts` (manages breaking/trending stories published via `/admin`).
+  - **Media Uploads:** `/public/blog/`, `/public/news/`, `/public/work/` via `app/api/admin/upload-image/route.ts`.
+- **AI Integrations:** Google Gemini (`@google/genai`) powers:
+  - Global Assistant Chatbot (`/api/chat` + `components/chatbot/AssistantChat.tsx`)
+  - AI Project Planner (`/api/planner` + `components/planner/ProjectPlanner.tsx`)
+- **Email Delivery:** Nodemailer via Brevo SMTP (`smtp-relay.brevo.com:587`) for contact leads, AI planner summaries, and lead magnet captures.
 
 ---
 
-## Key Architectural Decisions
+## 🛡️ Cybersecurity Posture (Fully Hardened)
 
-### No database
-Supabase was removed entirely. Contact form and planner submissions are emailed directly to marveldevelops@gmail.com. Admin panel shows an info message — no data tables.
-
-Currently using Nodemailer with Gmail App Password (`GMAIL_USER` + `GMAIL_APP_PASSWORD`). Both the admin notification and customer follow-up send immediately (no scheduling delay).
-
-**When marveldevelops.com is purchased:**
-1. Verify the domain on Resend
-2. Swap `lib/server/email.ts` back to the Resend client (check git history for the original)
-3. Update env vars: remove `GMAIL_APP_PASSWORD`, add `RESEND_API_KEY` + `RESEND_FROM_EMAIL`
-4. Restore the 10-minute `scheduledAt` delay on the customer follow-up email
-
-### Admin panel
-Protected by a single password at `/admin`. No user accounts, no sessions table.
-- Login: `/admin/login` → `app/admin/login/actions.ts` → sets `admin-session` cookie
-- Guard: `app/admin/(dashboard)/layout.tsx` checks cookie against `ADMIN_PASSWORD` env var
-- Dashboard: `app/admin/(dashboard)/page.tsx` — just an info page, no DB query
+1. **Admin Authentication & Sessions:**
+   - Handled in `lib/server/admin-auth.ts`.
+   - Uses `crypto.timingSafeEqual` constant-time verification to prevent timing attack enumeration.
+   - Generates cryptographic HMAC-SHA256 session signatures (`generateAdminSessionToken`) stored in `admin-session` cookies with `httpOnly: true`, `secure: true`, `sameSite: 'strict'`, `maxAge: 7 days`.
+   - Password is NEVER stored in cookies.
+   - `requireAdminAuth()` fails closed on all server actions and protected API endpoints.
+2. **Anti-Brute Force Protection:**
+   - 5 attempts per 15 minutes IP-based rate limiting on `/admin/login` (`app/admin/login/actions.ts`).
+3. **Admin Media Uploader Defense:**
+   - `app/api/admin/upload-image/route.ts` enforces HMAC auth, 10MB size limit, MIME/extension whitelisting (`.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`), target folder whitelisting (`blog`, `news`, `work`), and path traversal neutralization with `path.basename` + regex character stripping.
+4. **Denial-of-Wallet & Token Drain Defense:**
+   - `/api/chat` and `/api/planner` protected by Zod character caps (1500–2000 chars), max history length limits (25–30 items), and dedicated rate-limiting buckets (20–25 requests per 2 mins).
+5. **Universal Form Sanitization & Anti-Spam:**
+   - `sanitizeText` exported from `lib/server/rate-limit.ts` strips HTML tags and brackets across all form submissions (`/contact`, `/lead-magnet`, `/planner/submit`, `/academy-register`).
+   - Isolated rate-limit buckets (5 submissions / 10–15 min per IP) + bot honeypot fields.
+6. **Enterprise HTTP Security Headers:**
+   - Enforced in `next.config.mjs` for all routes:
+     - `X-Frame-Options: DENY` (anti-clickjacking)
+     - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+     - `X-Content-Type-Options: nosniff`
+     - `Referrer-Policy: strict-origin-when-cross-origin`
+     - `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
+     - `X-XSS-Protection: 1; mode=block`
+     - `X-DNS-Prefetch-Control: on`
 
 ---
 
-## Environment Variables
+## 📚 Core Modules & Features
 
-| Variable | Purpose |
+### 1. Academy (`/academy`)
+- Testimonials removed completely from UI.
+- Direct checkout mounted with **"Enroll & Pay via Selar"** and **"Chat with Course Consultant"** on WhatsApp.
+- Configured in `lib/academy-config.ts` (`ACADEMY_SELAR_URL` and `ACADEMY_CONSULTANT_WHATSAPP_URL`).
+- Legacy registration form preserved in `components/academy/AcademyRegisterForm.tsx`.
+
+### 2. Blog Engine & Dynamic Queue (`/blog` & `/blog/[slug]`)
+- **60 full-length SEO articles** stored in flat catalogs:
+  - `lib/blog.ts` (Articles #1–#5)
+  - `lib/blog-articles-catalog.ts` (Articles #6–#15)
+  - `lib/blog-catalog-batch2.ts` (Articles #16–#30)
+  - `lib/blog-catalog-batch3.ts` (Articles #31–#45)
+  - `lib/blog-catalog-batch4.ts` (Articles #46–#60)
+- **Dynamic Stack Queue Engine (`lib/blog-scheduler.ts`):**
+  - Releases 1 article/day automatically starting from anchor date (`2026-11-01`).
+  - **"Publish All 60 Articles at Once"** toggle switch in `/admin`.
+  - Manual per-article live/draft overrides and search filter in `/admin`.
+- In-article lead magnet CTA + dedicated lead checklist page (`/special`).
+
+### 3. Dedicated Newsroom Portal (`/news` & `/news/[slug]`)
+- Breaking tech & regulatory news portal covering Nigerian and African tech ecosystems.
+- Pulsing red live breaking news ticker (`components/news/BreakingNewsTicker.tsx`).
+- Category tabs: All News, Fintech & Banking, Startups & Funding, AI & Innovation, Policy & Telecom, Big Tech.
+- High-converting AdSense & sponsor banner slots (`components/news/NewsAdSlot.tsx`).
+- Google News Schema.org `NewsArticle` JSON-LD on all story pages.
+- Persistent custom news storage in `data/custom-news.json` via `lib/server/news-store.ts`.
+
+### 4. Admin Dashboard (`/admin`)
+- Accessible with `ADMIN_PASSWORD`.
+- **Media & Cover Image Uploader:** Drag-and-drop cover uploader for `/public/blog`, `/public/news`, and `/public/work`.
+- **Newsroom Editorial Desk:** Interactive form to publish breaking news live to `/news` in 3 clicks with zero code.
+- **Blog Queue Manager:** Interactive status table, live search, 1-click "Publish All", and per-article overrides.
+
+### 5. Portfolio & Case Studies (`/work` & `/work/[slug]`)
+- Defined in `lib/portfolio.ts`.
+- **Active Projects:**
+  - `fraogo-operations-platform` (`/work/fraogo.png`)
+  - `brandsor-brand-identity-platform` (`/work/brandsor.png`)
+  - `faadey-couture-fashion-platform` (`/work/faadey.png`)
+  - `harvester-church-website` (`/work/harvester.png`)
+  - `automated-business-workflows-n8n` (`/blog/cover-n8n-automation.jpg` — published and live)
+  - `rael-real-estate-tech` (`published: false` — hidden until client ships)
+
+---
+
+## 🔑 Required Production Environment Variables
+
+Add these to Vercel (Settings → Environment Variables):
+
+| Variable | Description |
 |---|---|
-| `GEMINI_API_KEY` | Google Gemini for AI features |
-| `GMAIL_USER` | `marveldevelops@gmail.com` |
-| `GMAIL_APP_PASSWORD` | 16-char Gmail App Password (not the account password) |
-| `ADMIN_NOTIFICATION_EMAIL` | Where contact/planner leads land (same Gmail) |
-
-All vars must be added in Vercel → Settings → Environment Variables.
-
----
-
-## Portfolio Projects (`lib/portfolio.ts`)
-
-| Slug | Title | Status |
-|---|---|---|
-| `fraogo-operations-platform` | Fraogo — Operations Platform | Published, featured |
-| `brandsor-brand-identity-platform` | Brandsor — Brand Identity Platform | Published, featured |
-| `faadey-couture-fashion-platform` | Faadey — Luxury Bespoke Fashion Platform | Published, featured |
-| `harvester-church-website` | The Harvester — RCCG Church Website | Published, featured |
-| `rael-real-estate-tech` | RAEL — Real Estate Tech Platform | `published: false` — hidden until project ships |
-
-Project screenshots go in `public/work/` as `.png` files.
-
-**The Harvester** stub still needs: live URL, full stack used, any notable features.
-**RAEL** — flip `published: false` to `published: true` and flesh out the case study when the project ships.
+| `ADMIN_PASSWORD` | Private password to log in at `/admin/login` |
+| `ADMIN_AUTH_SECRET` | HMAC salt for session encryption |
+| `GEMINI_API_KEY` | Google Gemini API key for chatbot & planner |
+| `BREVO_SMTP_USER` | Brevo SMTP account user / email |
+| `BREVO_SMTP_KEY` | Brevo SMTP API master key |
+| `ADMIN_NOTIFICATION_EMAIL` | Lead notifications destination (`marveldevelops@gmail.com`) |
+| `NEXT_PUBLIC_CALENDLY_URL` | Booking consultation link |
+| `NEXT_PUBLIC_GA_ID` | Optional Google Analytics tag |
 
 ---
 
-## Key Files
+## ⚠️ Core Agent Guidelines (Safety Rules)
 
-```
-app/
-  layout.tsx                        — root layout, metadata, fonts
-  globals.css                       — Tailwind base + CSS variables (brand colors etc.)
-  about/page.tsx                    — About / founder page
-  work/page.tsx                     — Portfolio grid
-  work/[slug]/page.tsx              — Case study pages
-  plan/page.tsx                     — AI Project Planner
-  admin/
-    login/page.tsx                  — Password login form
-    login/actions.ts                — login() and logout() server actions
-    (dashboard)/layout.tsx          — Auth guard (cookie check)
-    (dashboard)/page.tsx            — Admin dashboard
-
-components/
-  layout/Navbar.tsx                 — Top navigation
-  layout/Footer.tsx                 — Footer (social links, email, nav links)
-  sections/Hero.tsx                 — Homepage hero
-  sections/Contact.tsx              — Contact form section
-  chatbot/AssistantChat.tsx         — "Ask AI" chatbot
-  planner/ProjectPlanner.tsx        — AI Project Planner multi-step form
-  about/FounderIntro.tsx            — About page founder section
-
-lib/
-  portfolio.ts                      — All project data (source of truth for /work pages)
-  server/email.ts                   — Email sender (currently Nodemailer/Gmail SMTP)
-  server/email-templates.ts         — HTML email templates + SubmissionSource type
-  server/gemini.ts                  — Gemini AI client (system prompt + chat handler)
-  server/planner-prompt.ts          — Gemini prompt for AI Project Planner
-  server/rate-limit.ts              — Simple in-memory rate limiter for API routes
-
-public/
-  brand-logo.svg                    — M-shaped bar-chart logo (5 bars, indigo + gold)
-  founder.jpg                       — Marvellous's photo used on /about page
-  work/
-    fraogo.png                      — Fraogo project screenshot
-    brandsor.png                    — Brandsor project screenshot
-    harvester.png                   — The Harvester project screenshot
-    rael.png                        — RAEL project screenshot (hidden — published: false)
-```
-
----
-
-## Pending User Actions
-
-1. **Vercel env vars** — add `GEMINI_API_KEY`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_NOTIFICATION_EMAIL`, `ADMIN_PASSWORD` in Vercel → Settings → Environment Variables
-2. **Gmail App Password** — create at myaccount.google.com/apppasswords (needs 2FA on)
-3. **Social links** — TikTok and Facebook links in Footer are placeholders; provide real links or ask to remove
-4. **The Harvester** case study — stub; needs live URL, stack, and features to flesh out
-5. **RAEL** — hidden; publish and write case study when the project ships
-6. **Buy marveldevelops.com** — then verify on Resend and migrate email back (see Email section above)
-
----
-
-## Brand
-
-- Primary: Royal Blue `#2563EB` (CSS var `--royal-blue`)
-- Accent: Gold/Amber `#F59E0B`
-- Dark bg: Navy Deep `#0A0F1E` (CSS var `--navy-deep`)
-- Font display: Clash Display (headings)
-- Font sans: Inter (body)
-
----
-
-## What Has Been Done (history for new sessions)
-
-- Full rebrand from "Outends" to "Marvel Develops" across all files
-- About page built (`app/about/`, `components/about/FounderIntro.tsx`)
-- Supabase fully removed — no DB, no Supabase SDK
-- Admin auth replaced with cookie + env var password
-- Portfolio updated: 3 real projects (Fraogo, Brandsor, The Harvester) + RAEL (hidden)
-- Email switched from Resend to Gmail SMTP (Nodemailer) — Resend requires verified domain
-- Real Resend API key accidentally committed to `.env.example` — was redacted (invalidate it at resend.com if needed)
-
-## Core Agent Rules
 - **CRITICAL:** NEVER install new npm packages (e.g. via `npm install` or `npx`) without explicitly asking the user for permission first.
 - **CRITICAL:** NEVER commit or push to git (`git commit` or `git push`) without explicitly telling the user first and getting their permission.
+- Maintain documentation integrity and preserve all non-conflicting code comments.

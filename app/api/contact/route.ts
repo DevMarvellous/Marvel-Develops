@@ -3,6 +3,15 @@ import { z } from 'zod'
 import { sendAdminNotification, scheduleCustomerFollowUp } from '@/lib/server/email'
 import { getClientIp, isRateLimited } from '@/lib/server/rate-limit'
 
+// Sanitize inputs by stripping dangerous HTML tags to prevent HTML injection into email templates
+function sanitizeText(input: string | undefined): string {
+  if (!input) return ''
+  return input
+    .replace(/<[^>]*>/g, '') // remove HTML tags
+    .replace(/[<>]/g, '') // strip dangling brackets
+    .trim()
+}
+
 const contactSchema = z.object({
   fullName: z.string().min(1).max(200),
   businessName: z.string().max(200).optional(),
@@ -16,18 +25,30 @@ const contactSchema = z.object({
 
 export async function POST(request: Request) {
   const ip = getClientIp(request)
-  if (isRateLimited(ip)) {
-    return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429 })
+
+  // Anti-Spam Rate Limiter: Max 5 form submissions per 10 minutes per IP
+  if (
+    isRateLimited(ip, {
+      windowMs: 10 * 60 * 1000,
+      maxRequests: 5,
+      bucket: 'contact-form-rate-limit',
+    })
+  ) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many messages sent. Please wait a few minutes before trying again.' },
+      { status: 429 }
+    )
   }
 
   const body = await request.json().catch(() => null)
   const parsed = contactSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: 'Invalid submission' }, { status: 400 })
+    return NextResponse.json({ ok: false, error: 'Invalid submission data' }, { status: 400 })
   }
 
   const data = parsed.data
 
+  // Honeypot — silently drop automated bot spam
   if (data.honeypot) {
     return NextResponse.json({ ok: true })
   }
@@ -35,13 +56,13 @@ export async function POST(request: Request) {
   try {
     const emailData = {
       source: 'contact_form' as const,
-      fullName: data.fullName,
-      businessName: data.businessName,
-      email: data.email,
-      whatsapp: data.whatsapp,
-      industry: data.industry,
-      service: data.service,
-      message: data.message,
+      fullName: sanitizeText(data.fullName),
+      businessName: sanitizeText(data.businessName),
+      email: data.email.toLowerCase().trim(),
+      whatsapp: sanitizeText(data.whatsapp),
+      industry: sanitizeText(data.industry),
+      service: sanitizeText(data.service),
+      message: sanitizeText(data.message),
     }
 
     await Promise.all([
@@ -52,6 +73,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true })
   } catch (error) {
     console.error('Contact route error:', error)
-    return NextResponse.json({ ok: false, error: 'Something went wrong' }, { status: 500 })
+    return NextResponse.json({ ok: false, error: 'Failed to send message. Please reach out directly on WhatsApp.' }, { status: 500 })
   }
 }

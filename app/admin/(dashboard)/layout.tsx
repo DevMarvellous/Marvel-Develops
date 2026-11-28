@@ -2,12 +2,14 @@ import type { ReactNode } from 'react'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { logout } from '../login/actions'
+import { verifyAdminSession } from '@/lib/server/admin-auth'
 
 export default async function AdminDashboardLayout({ children }: { children: ReactNode }) {
   const cookieStore = await cookies()
   const session = cookieStore.get('admin-session')
 
-  if (!session || session.value !== process.env.ADMIN_PASSWORD) {
+  // Securely verify HMAC signature — fails closed if missing, invalid, or tampered
+  if (!session || !verifyAdminSession(session.value)) {
     redirect('/admin/login')
   }
 

@@ -103,9 +103,12 @@ export default function RootLayout({
     sameAs: [
       'https://github.com/DevMarvellous',
       'https://www.linkedin.com/in/marveldevelops',
-      'https://x.com/marvel_14_code',
-      'https://instagram.com/marvel_develops',
-      'https://facebook.com/marveldevelops'
+      'https://x.com/marveldevelops_',
+      'https://instagram.com/marvel.develops',
+      'https://marveldevelops.substack.com',
+      'https://facebook.com/marveldevelops',
+      'https://youtube.com/@marveldevelops',
+      'https://tiktok.com/@marveldevelops',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

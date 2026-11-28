@@ -1,6 +1,6 @@
 import { ACADEMY_PRICING, ACADEMY_WHATSAPP_GROUP_URL, formatNaira } from '@/lib/academy-config'
 
-export type SubmissionSource = 'contact_form' | 'ai_planner' | 'academy_register'
+export type SubmissionSource = 'contact_form' | 'ai_planner' | 'academy_register' | 'lead_magnet'
 
 export interface EmailSubmissionData {
   source: SubmissionSource
@@ -27,6 +27,8 @@ const sourceLabel = (source: SubmissionSource) =>
     ? 'AI Project Planner'
     : source === 'academy_register'
     ? 'Academy Registration'
+    : source === 'lead_magnet'
+    ? 'Lead Magnet (2026 Audit Checklist)'
     : 'Contact Form'
 
 export function adminNotificationEmail(data: EmailSubmissionData): { subject: string; html: string } {
@@ -209,6 +211,52 @@ export function academyConfirmationEmail(
           <p style="margin:24px 0 0;font-size:13px;color:#9CA3AF;">— The Marvel Develops team<br />marveldevelops.com/academy</p>
         </div>
 
+      </div>
+    `,
+  }
+}
+
+// ============================================================================
+// Lead Magnet Delivery Email
+// ============================================================================
+
+export function leadMagnetDeliveryEmail(data: { fullName: string; email: string }): {
+  subject: string
+  html: string
+} {
+  const firstName = data.fullName.split(' ')[0] || 'there'
+  return {
+    subject: `Your 2026 Business Systems & Automation Checklist — Marvel Develops`,
+    html: `
+      <div style="font-family:sans-serif;max-width:580px;margin:0 auto;color:#0F172A;line-height:1.6;">
+        <div style="background:#0A0F1E;padding:24px;border-radius:12px;margin-bottom:24px;text-align:center;">
+          <h1 style="color:#ffffff;font-size:22px;margin:0;font-weight:800;letter-spacing:-0.5px;">Marvel Develops</h1>
+          <p style="color:#F59E0B;font-size:12px;margin:6px 0 0 0;font-family:monospace;text-transform:uppercase;letter-spacing:1px;">Business Systems &amp; Automation Audit</p>
+        </div>
+
+        <p>Hi ${escapeHtml(firstName)},</p>
+        <p>Thank you for requesting <strong>The 2026 Business Systems &amp; Automation Audit Checklist</strong> (including the 6-Week Software MVP Scope Blueprint).</p>
+
+        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:24px;margin:24px 0;text-align:center;">
+          <h3 style="margin:0 0 8px 0;font-size:18px;color:#0F172A;">Your Automation Checklist is Ready</h3>
+          <p style="margin:0 0 16px 0;color:#64748B;font-size:14px;">Instant access to our step-by-step audit, scope guide, and automation blueprints.</p>
+          <a href="https://marveldevelops.com/special" style="display:inline-block;background:#2563EB;color:#ffffff;padding:12px 28px;border-radius:9999px;font-weight:700;text-decoration:none;font-size:14px;">
+            Access Checklist &amp; Resources &rarr;
+          </a>
+        </div>
+
+        <h4 style="margin:20px 0 8px;color:#0F172A;font-size:15px;">What to do with this checklist:</h4>
+        <ol style="padding-left:20px;margin:0 0 20px;color:#334155;font-size:14px;">
+          <li style="margin-bottom:6px;"><strong>Identify bottlenecks</strong>: Highlight the 2–3 daily tasks where your staff spends more than 1 hour (e.g. status inquiries, manual invoicing, copy-pasting data).</li>
+          <li style="margin-bottom:6px;"><strong>Run the ROI calculation</strong>: Calculate how many payroll hours or lost leads can be saved every month.</li>
+          <li style="margin-bottom:6px;"><strong>Automate the first task</strong>: Connect the easiest workflow first with webhooks or a simple portal.</li>
+        </ol>
+
+        <p style="font-size:14px;color:#475569;background:#EFF6FF;border-left:4px solid #2563EB;padding:12px 16px;border-radius:6px;">
+          <strong>Need an expert second opinion?</strong> If you want Marvellous to personally review your current workflow and advise on what to automate first, reply directly to this email or chat on WhatsApp (<a href="https://wa.me/2349030891731" style="color:#2563EB;font-weight:600;">+234 903 089 1731</a>).
+        </p>
+
+        <p style="color:#64748B;font-size:13px;margin-top:24px;">— Marvellous Adepoju<br />Lead Architect, Marvel Develops<br />marveldevelops.com</p>
       </div>
     `,
   }

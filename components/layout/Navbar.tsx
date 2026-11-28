@@ -11,7 +11,8 @@ const navLinks = [
   { href: '/#services', label: 'Services' },
   { href: '/work', label: 'Case Studies' },
   { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Insights' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/news', label: 'News' },
   { href: '/academy', label: 'Academy' },
   { href: '/plan', label: '✨ AI Planner' },
 ]
