@@ -43,8 +43,25 @@ export function FAQ() {
   const sectionRef = useRef<HTMLElement>(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.15 })
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  }
+
   return (
     <section id="faq" ref={sectionRef} className="bg-gray-white py-[var(--section-py-mobile)] lg:py-[var(--section-py-desktop)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="mx-auto grid max-w-[var(--container-max)] gap-12 px-[var(--container-pad-mobile)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-[var(--container-pad-desktop)]">
         <motion.div
           initial={{ opacity: 0, y: 40, filter: 'blur(4px)' }}

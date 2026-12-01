@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { trackConversion } from '@/lib/analytics'
 import { ChevronDown, ArrowRight, ShieldCheck, Users, Repeat, Calendar } from 'lucide-react'
 import { ParticleSwarm } from '@/components/ui/ParticleSwarm'
 
@@ -118,6 +119,7 @@ export function Hero() {
             href={process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/marvellousadepoju79/30min"}
             target={process.env.NEXT_PUBLIC_CALENDLY_URL ? "_blank" : undefined}
             rel={process.env.NEXT_PUBLIC_CALENDLY_URL ? "noopener noreferrer" : undefined}
+            onClick={() => trackConversion('Schedule', { source: 'hero_cta' })}
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 font-sans text-base font-semibold text-navy-deep transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[var(--shadow-hover)] active:scale-[0.97] sm:w-auto"
           >
             <Calendar className="h-4 w-4 text-royal-blue" />

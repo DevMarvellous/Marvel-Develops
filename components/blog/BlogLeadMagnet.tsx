@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Sparkles, ArrowRight, CheckCircle2, Loader2, Download, ShieldCheck, FileText } from 'lucide-react'
+import { trackConversion } from '@/lib/analytics'
 
 interface BlogLeadMagnetProps {
   variant?: 'inline' | 'card'
@@ -34,6 +35,7 @@ export function BlogLeadMagnet({ variant = 'card' }: BlogLeadMagnetProps) {
 
       const json = await res.json()
       if (res.ok && json.ok) {
+        trackConversion('Lead', { source: 'blog_audit_checklist' })
         setStatus('success')
       } else {
         setStatus('error')

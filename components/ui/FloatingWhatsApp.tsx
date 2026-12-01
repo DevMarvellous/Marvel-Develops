@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { trackConversion } from '@/lib/analytics'
 
 export function FloatingWhatsApp() {
   return (
@@ -8,6 +9,7 @@ export function FloatingWhatsApp() {
       href="https://wa.me/2349030891731?text=Hi%2C%20I%20have%20a%20question%20about%20a%20software%20project%20with%20Marvel%20Develops"
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackConversion('Contact', { source: 'floating_whatsapp' })}
       initial={{ opacity: 0, scale: 0.8, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 1 }}

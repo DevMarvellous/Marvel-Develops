@@ -1,0 +1,52 @@
+# Marvel Develops — Marvellous Adepoju
+
+> Personal software engineering & business automation brand of **Marvellous Adepoju** (based in Nigeria, serving business owners globally across Nigeria, the UK, the US, and Europe). I build custom web applications, client portals, workflow automations (n8n), and conversion-focused business websites that eliminate manual work and scale revenue.
+
+## Who This Is For
+- Business owners drowning in manual WhatsApp order tracking, scattered spreadsheets, and hand-typed invoices.
+- Service brands, logistics firms, real estate teams, and bespoke luxury retailers needing a fast, high-trust digital storefront or client portal.
+- Startup founders who want to scope and launch a clean Software MVP in 4–6 weeks without agency bloat or per-seat SaaS fees.
+
+## Core Services
+- **Custom Web Applications & Client Portals**: Self-service order tracking, branded client onboarding portals, admin dashboards, and automated PDF invoicing (built with Next.js, React, TypeScript, and modern cloud databases).
+- **Business Workflow Automations (n8n & AI)**: Automated WhatsApp/email notifications, instant lead-to-CRM syncing, automated invoice & polite payment reminders, and 24/7 AI customer assistants.
+- **Lean SaaS MVPs (6-Week Launch)**: Fixed-scope product builds focused on the top 3 features needed to onboard paying customers fast — with 100% code ownership handed over.
+- **SEO, AI Search (GEO) & Conversion Websites**: Fast, mobile-first Next.js websites built with technical SEO, Bing IndexNow, Schema.org markup, and Meta Pixel conversion tracking.
+
+## Key Pages
+- [Homepage](https://marveldevelops.com/): Overview of services, build process, FAQs, and consultation booking.
+- [About Marvellous Adepoju](https://marveldevelops.com/about): Background, engineering + business administration training, and direct founder approach.
+- [Case Studies & Portfolio](https://marveldevelops.com/work): Real client platforms built and shipped into production.
+- [AI Project Planner](https://marveldevelops.com/plan): Interactive AI-guided tool to scope software requirements and get an instant project summary.
+- [2026 Business Systems & Automation Audit Checklist](https://marveldevelops.com/checklist): Free 15-point interactive operations audit with live score and printable PDF.
+- [Marvel Develops Academy](https://marveldevelops.com/academy): 8-week online hands-on training teaching beginners and founders to build real apps with AI.
+
+## Featured Case Studies
+- [Fraogo Operations Platform](https://marveldevelops.com/work/fraogo-operations-platform): Custom logistics portal with live self-serve customer tracking and one-click PDF invoicing — saved 15+ hours/week and cut status inquiry calls by 85%.
+- [Faadey Couture Digital Storefront](https://marveldevelops.com/work/faadey-couture-fashion-platform): Mobile-first luxury bespoke fashion lookbook with 1-tap WhatsApp order builder and 10-second smartphone admin publishing for UK & US diaspora clients.
+- [Rael Real Estate Tech](https://marveldevelops.com/work/rael-real-estate-tech): Property platform and automated inspection booking & WhatsApp confirmation system that cut inspection no-shows by 70%.
+- [Brandsor Brand Identity Platform](https://marveldevelops.com/work/brandsor-brand-identity-platform): Modern web platform for brand strategy and creative positioning.
+- [Automated Business Workflows (n8n)](https://marveldevelops.com/work/automated-business-workflows-n8n): Zero-per-task-fee workflow automations linking website forms, WhatsApp, Google Sheets, Stripe/Paystack, and automated invoicing.
+
+## Flagship Business Guides (/blog)
+- [How a Custom Web Portal Cut 15+ Hours of Weekly Manual Work for a Logistics Firm](https://marveldevelops.com/blog/how-we-engineered-11-area-operations-platform-logistics)
+- [How Much Does Custom Software Actually Cost in 2026? An Honest Breakdown](https://marveldevelops.com/blog/how-much-does-custom-software-cost)
+- [How Luxury Bespoke Fashion Brands Sell to UK & US Clients Online](https://marveldevelops.com/blog/bespoke-fashion-brands-digital-storefront-case)
+- [5 Boring Business Tasks You Should Automate This Month (Without Writing Code)](https://marveldevelops.com/blog/5-manual-business-tasks-to-automate-with-n8n)
+- [How a Real Estate Firm Cut Inspection No-Shows by 70% with Automated Reminders](https://marveldevelops.com/blog/real-estate-inspection-booking-automation-case)
+- [Custom Software vs Expensive Subscriptions: When Should a Business Build Their Own?](https://marveldevelops.com/blog/custom-software-vs-off-the-shelf-saas)
+- [How to Automate Invoices & Polite Payment Reminders (Without Chasing Clients Manually)](https://marveldevelops.com/blog/automate-client-invoicing-payment-reminders-n8n)
+- [Why Running Your Entire Business on WhatsApp Breaks Down As You Grow](https://marveldevelops.com/blog/why-businesses-lose-customers-on-whatsapp)
+- [How to Launch a Software MVP in 6 Weeks: A Practical Guide for Founders](https://marveldevelops.com/blog/how-to-scope-and-ship-saas-mvp-in-6-weeks)
+- [Why High-Ticket Clients Hesitate When You Send Them a Google Form](https://marveldevelops.com/blog/google-forms-vs-custom-portal-growth-transition)
+
+## Direct Contact & Verified Profiles
+- Website: https://marveldevelops.com
+- Book a Free 15-Min Consultation: https://calendly.com/marvellousadepoju79/30min
+- Email: marveldevelops@gmail.com
+- WhatsApp: +234 903 089 1731 (https://wa.me/2349030891731)
+- LinkedIn: https://www.linkedin.com/in/marveldevelops
+- X (Twitter): https://x.com/marveldevelops_
+- Instagram: https://instagram.com/marvel.develops
+- Substack Newsletter: https://marveldevelops.substack.com
+- GitHub: https://github.com/DevMarvellous

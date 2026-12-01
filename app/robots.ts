@@ -1,22 +1,39 @@
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
+  const disallowed = ['/admin/', '/api/', '/start']
+
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: disallowed,
       },
       {
         userAgent: 'Bingbot',
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: disallowed,
       },
       {
         userAgent: 'OAI-SearchBot',
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: disallowed,
+      },
+      {
+        userAgent: 'GPTBot',
+        allow: '/',
+        disallow: disallowed,
+      },
+      {
+        userAgent: 'PerplexityBot',
+        allow: '/',
+        disallow: disallowed,
+      },
+      {
+        userAgent: 'ClaudeBot',
+        allow: '/',
+        disallow: disallowed,
       },
     ],
     sitemap: 'https://marveldevelops.com/sitemap.xml',

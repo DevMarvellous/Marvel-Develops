@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import type { ContactFormData } from '@/lib/types'
+import { trackConversion } from '@/lib/analytics'
 import { Check, Loader2, MessageCircle, Phone, Mail } from 'lucide-react'
 
 const industries = [
@@ -62,6 +63,7 @@ export function Contact() {
         body: JSON.stringify(formData),
       })
       if (!res.ok) throw new Error('Request failed')
+      trackConversion('Lead', { source: 'contact_form', service: formData.service || 'general' })
       setFormState('success')
     } catch {
       setFormState('error')
