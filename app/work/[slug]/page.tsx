@@ -20,15 +20,18 @@ export async function generateMetadata({
   const project = getProject(slug)
   if (!project) return { title: 'Case Study — Marvel Develops' }
   const canonicalUrl = `https://marveldevelops.com/work/${project.slug}`
+  const rawDesc = project.summary || project.overview || ''
+  const metaDesc =
+    rawDesc.length > 155 ? `${rawDesc.slice(0, 152).replace(/\s+\S*$/, '')}...` : rawDesc
   return {
     title: `${project.title} — Marvel Develops`,
-    description: project.overview || project.summary,
+    description: metaDesc,
     alternates: {
       canonical: `/work/${project.slug}`,
     },
     openGraph: {
       title: `${project.title} Case Study | Marvel Develops`,
-      description: project.overview || project.summary,
+      description: metaDesc,
       url: canonicalUrl,
       images: [
         {
@@ -40,7 +43,7 @@ export async function generateMetadata({
     twitter: {
       card: 'summary_large_image',
       title: `${project.title} Case Study | Marvel Develops`,
-      description: project.overview || project.summary,
+      description: metaDesc,
       images: [project.image],
     },
   }

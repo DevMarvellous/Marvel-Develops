@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export const metadata = {
   title: 'Privacy Policy — Marvel Develops',
-  description: 'Privacy policy for Marvel Develops',
+  description: 'Read the Marvel Develops privacy policy to learn how Marvellous Adepoju collects, uses, and protects your contact and project details.',
 }
 
 export default function PrivacyPage() {

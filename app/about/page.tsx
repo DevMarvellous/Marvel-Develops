@@ -9,15 +9,15 @@ import { FounderIntro } from '@/components/about/FounderIntro'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 
 export const metadata: Metadata = {
-  title: 'About — Marvel Develops',
-  description: 'Marvellous Adepoju (Marvel Develops) — Software Developer & System Architect building custom web applications, mobile apps, dashboards, and management systems for businesses.',
+  title: 'About — Marvellous Adepoju | Marvel Develops',
+  description: 'Marvellous Adepoju (Marvel Develops) — Software Developer & Architect building custom web apps, client portals, and automations for businesses.',
   keywords: 'Marvellous Adepoju, DevMarvellous, Marvel Develops founder, full stack software developer, system architect, custom web application development, n8n automation expert, Nigeria',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     title: 'Marvellous Adepoju — Marvel Develops',
-    description: 'Marvellous Adepoju (Marvel Develops) — Software Developer & System Architect building custom web applications, mobile apps, dashboards, and management systems for businesses.',
+    description: 'Marvellous Adepoju (Marvel Develops) — Software Developer & Architect building custom web apps, client portals, and automations for businesses.',
     url: 'https://marveldevelops.com/about',
   },
 }

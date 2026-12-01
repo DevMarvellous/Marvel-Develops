@@ -7,13 +7,13 @@ import { Toaster } from '@/components/ui/sonner'
 export const metadata: Metadata = {
   title: 'Marvel Develops Academy — 8-Week AI & Coding Bootcamp',
   description:
-    'Learn to build real apps and websites using AI in 8 weeks — no experience needed. Marvel Develops Academy: hands-on training starting August 17, 2026.',
+    'Learn to build real web apps and websites using AI in 8 weeks with Marvel Develops Academy. Beginner-friendly online training with rolling admissions.',
   keywords:
     'coding bootcamp Nigeria, AI coding course, learn to code online, Marvel Develops Academy, web development training, Claude Code, beginner coding',
   openGraph: {
     title: 'Marvel Develops Academy — 8-Week AI & Coding Bootcamp',
     description:
-      'Learn to build real apps and websites using AI in 8 weeks. No experience needed. Starts August 17, 2026.',
+      'Learn to build real web apps and websites using AI in 8 weeks with Marvel Develops Academy. Beginner-friendly online training with rolling admissions.',
     url: 'https://marveldevelops.com/academy',
     siteName: 'Marvel Develops',
     type: 'website',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Marvel Develops Academy — 8-Week AI & Coding Bootcamp',
     description:
-      'Learn to build real apps and websites using AI in 8 weeks. No experience needed. Starts August 17, 2026.',
+      'Learn to build real web apps and websites using AI in 8 weeks with Marvel Develops Academy. Beginner-friendly online training with rolling admissions.',
     images: ['/og-image.png'],
   },
   alternates: {
