@@ -16,6 +16,7 @@ const companyLinks = [
   { label: 'Case Studies', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Events & Webinars', href: '/events' },
   { label: '10 Free Softwares', href: '/special' },
   { label: 'Academy', href: '/academy' },
   { label: 'Plan My Project', href: '/plan' },

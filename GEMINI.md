@@ -63,6 +63,7 @@ This file gives Gemini (and any developer) instant, accurate context on **Marvel
 ### 3. Meta Ads Readiness & Dedicated Ad Landing Page (`/start`)
 - **Zero-Overhead Meta Pixel (`components/analytics/MetaPixel.tsx` + `lib/analytics.ts`):** Loads 0 KB until `NEXT_PUBLIC_META_PIXEL_ID` is added in Vercel. Fires `PageView`, `Contact`, `Schedule`, and `Lead` events across WhatsApp, Consultation, Contact, Checklist, and `/start` (also synced to GA4 today).
 - **Dedicated Ad Landing Page (`/start`):** Distraction-free mobile-first page (`noindex`, disallowed in `robots.txt`) on `marveldevelops.com/start` for cold Instagram/Facebook ad campaigns.
+- **Live Events & Webinars Hub (`/events`):** Config-driven page (`lib/events-config.ts`) that switches seamlessly between `'waitlist'` and `'upcoming'` live workshop mode with Brevo lead delivery, WhatsApp VIP reminder, and Meta/GA4 `Lead` tracking.
 
 ### 4. Academy (`/academy`) & Portfolio (`/work`)
 - **Academy:** Rolling admissions, direct Selar checkout + WhatsApp Course Consultant (`lib/academy-config.ts`).

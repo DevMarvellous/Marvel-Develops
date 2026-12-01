@@ -28,6 +28,7 @@ export function getAllIndexableUrls(): string[] {
     `${SITE_ORIGIN}/plan`,
     `${SITE_ORIGIN}/special`,
     `${SITE_ORIGIN}/checklist`,
+    `${SITE_ORIGIN}/events`,
   ]
 
   const projectUrls = publishedProjects.map((p) => `${SITE_ORIGIN}/work/${p.slug}`)

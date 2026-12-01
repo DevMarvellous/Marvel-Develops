@@ -19,6 +19,7 @@
 - [Case Studies & Portfolio](https://marveldevelops.com/work): Real client platforms built and shipped into production.
 - [AI Project Planner](https://marveldevelops.com/plan): Interactive AI-guided tool to scope software requirements and get an instant project summary.
 - [2026 Business Systems & Automation Audit Checklist](https://marveldevelops.com/checklist): Free 15-point interactive operations audit with live score and printable PDF.
+- [Live Workshops & Webinars](https://marveldevelops.com/events): Free live workshops, AI & WhatsApp automation demos, and open Q&A sessions hosted by Marvellous Adepoju.
 - [Marvel Develops Academy](https://marveldevelops.com/academy): 8-week online hands-on training teaching beginners and founders to build real apps with AI.
 
 ## Featured Case Studies
