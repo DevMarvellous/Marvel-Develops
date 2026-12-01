@@ -1,10 +1,8 @@
 import { MetadataRoute } from 'next'
 import { publishedProjects } from '@/lib/portfolio'
 import { getAllPosts } from '@/lib/blog'
-import { getAllNewsStories } from '@/lib/server/news-store'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-
   const baseUrl = 'https://marveldevelops.com'
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -30,12 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/blog`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/news`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
       priority: 0.9,
     },
     {
@@ -78,14 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  const newsRoutes: MetadataRoute.Sitemap = getAllNewsStories().map((article) => ({
-    url: `${baseUrl}/news/${article.slug}`,
-    lastModified: new Date(article.publishedAt),
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }))
-
-
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes, ...newsRoutes]
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes]
 }
 

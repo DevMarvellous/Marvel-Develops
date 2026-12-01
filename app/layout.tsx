@@ -60,6 +60,12 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon.png?v=2' }
     ],
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   metadataBase: new URL('https://marveldevelops.com'),
 }
 

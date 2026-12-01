@@ -3,7 +3,7 @@ import { getAllPosts } from '@/lib/blog'
 
 export const SITE_HOST = 'marveldevelops.com'
 export const SITE_ORIGIN = `https://${SITE_HOST}`
-export const DEFAULT_INDEXNOW_KEY = '8f4c9a2e7b1d6035a9e4c8f2b7105d3a'
+export const DEFAULT_INDEXNOW_KEY = 'aa4d1693aeb1428e92adb404d1b9113f'
 
 export function getIndexNowKey(): string {
   return (process.env.INDEXNOW_KEY || DEFAULT_INDEXNOW_KEY).trim()

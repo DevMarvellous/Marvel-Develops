@@ -1,9 +1,7 @@
 import { getBlogScheduleConfig } from '@/lib/blog-scheduler'
 import { getAllPostsForAdmin } from '@/lib/blog'
-import { getAllNewsStories, getCustomNews } from '@/lib/server/news-store'
 import { getAllIndexableUrls, getIndexNowKeyLocation } from '@/lib/server/indexnow'
 import { AdminBlogQueueManager } from '@/components/admin/AdminBlogQueueManager'
-import { AdminNewsManager } from '@/components/admin/AdminNewsManager'
 import { AdminMediaUploader } from '@/components/admin/AdminMediaUploader'
 import { AdminIndexNowCard } from '@/components/admin/AdminIndexNowCard'
 import { Mail, Sparkles } from 'lucide-react'
@@ -13,8 +11,6 @@ export const dynamic = 'force-dynamic'
 export default async function AdminDashboardPage() {
   const config = getBlogScheduleConfig()
   const posts = getAllPostsForAdmin()
-  const allNews = getAllNewsStories()
-  const customNews = getCustomNews()
   const indexableUrls = getAllIndexableUrls()
   const keyLocation = getIndexNowKeyLocation()
 
@@ -52,9 +48,6 @@ export default async function AdminDashboardPage() {
 
       {/* Media & Cover Image Uploader */}
       <AdminMediaUploader />
-
-      {/* Breaking Newsroom Desk */}
-      <AdminNewsManager allArticles={allNews} customArticles={customNews} />
 
       {/* Main Blog Queue & Publishing Manager */}
       <AdminBlogQueueManager initialConfig={config} posts={posts} />

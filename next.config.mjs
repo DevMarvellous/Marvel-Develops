@@ -5,16 +5,22 @@ const nextConfig = {
   },
   images: {
     dangerouslyAllowSVG: true,
+    contentDispositionType: 'inline',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  images: {
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-  },
-  images: {
-    dangerouslyAllowSVG: true,
-    contentDispositionType: 'attachment',
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  async redirects() {
+    return [
+      {
+        source: '/news',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/news/:slug*',
+        destination: '/blog',
+        permanent: true,
+      },
+    ]
   },
   async headers() {
     return [
@@ -56,4 +62,3 @@ const nextConfig = {
 }
 
 export default nextConfig
-
