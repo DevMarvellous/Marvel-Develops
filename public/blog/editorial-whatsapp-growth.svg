@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09131F"/>
+      <stop offset="100%" stop-color="#0E2A38"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="25%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <rect x="72" y="64" width="218" height="36" rx="18" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="181" y="87" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">GROWTH STRATEGY</text>
+
+  <text x="72" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Why Running Your</text>
+  <text x="72" y="240" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Business on WhatsApp</text>
+  <text x="72" y="298" fill="#34D399" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Breaks As You Grow</text>
+  <text x="72" y="352" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">How to keep WhatsApp for sales while</text>
+  <text x="72" y="384" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">moving orders into a clean portal.</text>
+
+  <!-- Right Chat Chaos -> Clean System Card -->
+  <rect x="650" y="96" width="478" height="476" rx="26" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Chaos messages -->
+  <text x="684" y="142" fill="#F87171" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">BEFORE: BURIED CHATS (47 UNREAD)</text>
+  <rect x="684" y="160" width="320" height="44" rx="14" fill="#1E293B"/>
+  <text x="704" y="187" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">"Hi, did you receive my transfer receipt?"</text>
+  <rect x="752" y="216" width="342" height="44" rx="14" fill="#1E293B"/>
+  <text x="772" y="243" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">"Hello?? Where is my dispatch rider?"</text>
+  <rect x="684" y="272" width="290" height="44" rx="14" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-opacity="0.35"/>
+  <text x="704" y="299" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Missed lead · Slow reply = lost sale</text>
+
+  <line x1="684" y1="346" x2="1094" y2="346" stroke="#334155"/>
+
+  <!-- After: Clean Portal -->
+  <text x="684" y="384" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">AFTER: SELF-SERVE ORDER PORTAL</text>
+  <rect x="684" y="404" width="410" height="132" rx="16" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="710" y="442" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Order #MD-2048 · Out for Delivery</text>
+  <rect x="710" y="464" width="358" height="10" rx="5" fill="#1E293B"/>
+  <rect x="710" y="464" width="275" height="10" rx="5" fill="#10B981"/>
+  <text x="710" y="508" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="13">✓ Auto-Receipt Sent · ✓ Live Status Link</text>
+
+  <circle cx="88" cy="596" r="14" fill="#2563EB"/>
+  <text x="88" y="601" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">M</text>
+  <text x="114" y="601" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Marvel Develops</text>
+  <text x="262" y="601" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">marveldevelops.com</text>
+</svg>

@@ -35,17 +35,17 @@ export function BlogFilter({ posts }: BlogFilterProps) {
   return (
     <div className="space-y-12">
       {/* Search and Category Filter Bar */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        {/* Category Pills — single clean scrollable row on mobile, wraps cleanly on tablet+ */}
+        <div className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {blogCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`rounded-full px-4 py-2 font-mono text-xs font-semibold transition-all duration-200 ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-mono text-xs font-semibold transition-all duration-200 ${
                 selectedCategory === cat
                   ? 'bg-royal-blue text-white shadow-sm'
-                  : 'bg-white text-text-muted hover:bg-gray-100 hover:text-text-dark border border-border'
+                  : 'border border-border bg-white text-text-muted hover:bg-gray-100 hover:text-text-dark'
               }`}
             >
               {cat}
@@ -54,13 +54,13 @@ export function BlogFilter({ posts }: BlogFilterProps) {
         </div>
 
         {/* Search Bar */}
-        <div className="relative w-full max-w-sm">
+        <div className="relative w-full lg:max-w-sm">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search breakdowns, keywords..."
+            placeholder="Search guides, topics..."
             className="w-full rounded-full border border-border bg-white py-2.5 pl-10 pr-4 font-sans text-sm text-navy-deep placeholder:text-text-muted/60 focus:border-royal-blue focus:outline-none focus:ring-2 focus:ring-royal-blue/20"
           />
         </div>

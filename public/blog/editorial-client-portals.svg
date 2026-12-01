@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0F1E"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="28%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <rect x="72" y="64" width="218" height="36" rx="18" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.42"/>
+  <text x="181" y="87" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">BRAND AUTHORITY</text>
+
+  <text x="72" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">Why High-Ticket</text>
+  <text x="72" y="238" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">Clients Hesitate at</text>
+  <text x="72" y="294" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="44" font-weight="800">a Google Form</text>
+  <text x="72" y="350" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">How a branded client intake portal builds</text>
+  <text x="72" y="382" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">instant corporate trust from click one.</text>
+
+  <!-- Browser Window: Branded Portal -->
+  <rect x="640" y="96" width="488" height="476" rx="22" fill="#0F172A" stroke="#3B82F6" stroke-width="1.8"/>
+  <!-- Browser top bar -->
+  <rect x="640" y="96" width="488" height="48" rx="22" fill="#1E293B"/>
+  <circle cx="670" cy="120" r="6" fill="#EF4444"/>
+  <circle cx="690" cy="120" r="6" fill="#F59E0B"/>
+  <circle cx="710" cy="120" r="6" fill="#10B981"/>
+  <rect x="742" y="108" width="286" height="24" rx="12" fill="#0F172A"/>
+  <text x="885" y="124" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="12">https://yourcompany.com/portal</text>
+
+  <!-- Portal Body -->
+  <text x="678" y="192" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">SECURE CLIENT ONBOARDING</text>
+  <text x="678" y="226" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Welcome, Enterprise Client</text>
+
+  <rect x="678" y="254" width="412" height="58" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="700" y="288" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">✓ Branded domain &amp; custom UI</text>
+
+  <rect x="678" y="326" width="412" height="58" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="700" y="360" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">✓ Secure document &amp; file uploads</text>
+
+  <rect x="678" y="398" width="412" height="58" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="700" y="432" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">✓ Instant branded email confirmation</text>
+
+  <rect x="678" y="482" width="412" height="54" rx="27" fill="#2563EB"/>
+  <text x="884" y="515" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Submit Project Brief Securely →</text>
+
+  <circle cx="88" cy="596" r="14" fill="#2563EB"/>
+  <text x="88" y="601" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">M</text>
+  <text x="114" y="601" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Marvel Develops</text>
+  <text x="262" y="601" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">marveldevelops.com</text>
+</svg>

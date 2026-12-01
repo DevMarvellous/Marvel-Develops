@@ -1,10 +1,12 @@
 import { getBlogScheduleConfig } from '@/lib/blog-scheduler'
 import { getAllPostsForAdmin } from '@/lib/blog'
 import { getAllNewsStories, getCustomNews } from '@/lib/server/news-store'
+import { getAllIndexableUrls, getIndexNowKeyLocation } from '@/lib/server/indexnow'
 import { AdminBlogQueueManager } from '@/components/admin/AdminBlogQueueManager'
 import { AdminNewsManager } from '@/components/admin/AdminNewsManager'
 import { AdminMediaUploader } from '@/components/admin/AdminMediaUploader'
-import { Mail, ShieldCheck, Sparkles, BookOpen } from 'lucide-react'
+import { AdminIndexNowCard } from '@/components/admin/AdminIndexNowCard'
+import { Mail, Sparkles } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,6 +15,8 @@ export default async function AdminDashboardPage() {
   const posts = getAllPostsForAdmin()
   const allNews = getAllNewsStories()
   const customNews = getCustomNews()
+  const indexableUrls = getAllIndexableUrls()
+  const keyLocation = getIndexNowKeyLocation()
 
   return (
     <div className="mx-auto max-w-7xl space-y-8">
@@ -42,6 +46,9 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Bing / IndexNow Instant Search Engine Trigger */}
+      <AdminIndexNowCard keyLocation={keyLocation} urlCount={indexableUrls.length} />
 
       {/* Media & Cover Image Uploader */}
       <AdminMediaUploader />

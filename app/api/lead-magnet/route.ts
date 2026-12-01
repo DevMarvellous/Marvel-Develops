@@ -57,7 +57,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      downloadUrl: '/special',
+      downloadUrl: '/checklist',
     })
   } catch (error) {
     console.error('Lead magnet route error:', error)

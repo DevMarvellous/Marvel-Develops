@@ -47,6 +47,11 @@ export async function generateMetadata({
   }
 
   const url = `https://marveldevelops.com/blog/${post.slug}`
+  // Social platforms (WhatsApp, LinkedIn, X) require raster PNG/JPG for OG previews
+  const socialImageUrl =
+    post.coverImage && !post.coverImage.endsWith('.svg')
+      ? `https://marveldevelops.com${post.coverImage}`
+      : 'https://marveldevelops.com/og-image.png'
 
   return {
     title: `${post.title} — Marvel Develops`,
@@ -62,35 +67,50 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
       authors: [post.author.name],
       tags: post.tags,
-      images: post.coverImage
-        ? [
-            {
-              url: `https://marveldevelops.com${post.coverImage}`,
-              width: 1200,
-              height: 675,
-              alt: post.title,
-            },
-          ]
-        : undefined,
+      images: [
+        {
+          url: socialImageUrl,
+          width: 1200,
+          height: 675,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | Marvel Develops`,
       description: post.metaDescription || post.excerpt,
-      images: post.coverImage ? [`https://marveldevelops.com${post.coverImage}`] : undefined,
+      images: [socialImageUrl],
     },
   }
 }
 
 function formatInlineText(text: string): React.ReactNode {
   if (!text) return text
-  const parts = text.split(/(\*\*.*?\*\*)/g)
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g)
   return parts.map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
       return (
         <strong key={index} className="font-semibold text-navy-deep">
           {part.slice(2, -2)}
         </strong>
+      )
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length >= 3) {
+      return (
+        <em key={index} className="italic text-navy-deep/90">
+          {part.slice(1, -1)}
+        </em>
+      )
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length >= 3) {
+      return (
+        <code
+          key={index}
+          className="rounded bg-royal-blue/10 px-1.5 py-0.5 font-mono text-[0.88em] font-semibold text-royal-blue"
+        >
+          {part.slice(1, -1)}
+        </code>
       )
     }
     return part

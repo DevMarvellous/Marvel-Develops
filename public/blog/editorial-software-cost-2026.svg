@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0F1E"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <rect x="72" y="64" width="224" height="36" rx="18" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="184" y="87" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">2026 PRICING GUIDE</text>
+
+  <text x="72" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="46" font-weight="800">How Much Does</text>
+  <text x="72" y="240" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="46" font-weight="800">Custom Software</text>
+  <text x="72" y="298" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="46" font-weight="800">Actually Cost?</text>
+  <text x="72" y="352" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">An honest, plain-English breakdown of</text>
+  <text x="72" y="384" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">pricing tiers, timelines &amp; real ROI.</text>
+
+  <!-- Right 3-Tier Visual Pricing Chart -->
+  <rect x="632" y="96" width="496" height="476" rx="24" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="668" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">3 CUSTOM SOFTWARE TIERS</text>
+
+  <!-- Tier 1 -->
+  <rect x="668" y="172" width="424" height="104" rx="16" fill="#1E293B"/>
+  <text x="692" y="206" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TIER 1 · 2–3 WEEKS</text>
+  <text x="692" y="236" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Tools &amp; Automations</text>
+  <text x="1066" y="236" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="20" font-weight="800">$800–$2.5k</text>
+  <rect x="692" y="254" width="130" height="7" rx="3.5" fill="#3B82F6"/>
+
+  <!-- Tier 2 -->
+  <rect x="668" y="294" width="424" height="114" rx="16" fill="#1E3A8A" fill-opacity="0.5" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="692" y="328" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TIER 2 · MOST POPULAR · 4–6 WEEKS</text>
+  <text x="692" y="360" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="21" font-weight="800">Client Portal / SaaS MVP</text>
+  <text x="1066" y="360" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="20" font-weight="800">$3k–$8k</text>
+  <rect x="692" y="380" width="245" height="8" rx="4" fill="#10B981"/>
+
+  <!-- Tier 3 -->
+  <rect x="668" y="426" width="424" height="104" rx="16" fill="#1E293B"/>
+  <text x="692" y="460" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TIER 3 · 8+ WEEKS</text>
+  <text x="692" y="490" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Enterprise Operations Suite</text>
+  <text x="1066" y="490" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="20" font-weight="800">$15k+</text>
+  <rect x="692" y="508" width="368" height="7" rx="3.5" fill="#F59E0B"/>
+
+  <circle cx="88" cy="596" r="14" fill="#2563EB"/>
+  <text x="88" y="601" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">M</text>
+  <text x="114" y="601" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Marvel Develops</text>
+  <text x="262" y="601" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">marveldevelops.com</text>
+</svg>

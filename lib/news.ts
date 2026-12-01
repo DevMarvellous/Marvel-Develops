@@ -54,7 +54,7 @@ export const newsArticles: NewsArticle[] = [
     readTime: '3 min read',
     breaking: true,
     trending: true,
-    coverImage: '/blog/cover-payment-gateways.jpg',
+    coverImage: '/blog/editorial-automated-invoicing.svg',
     tags: ['Moniepoint', 'Fintech', 'Unicorn', 'Venture Capital', 'African Tech'],
     author: defaultNewsAuthor,
     keyTakeaways: [
@@ -78,7 +78,7 @@ export const newsArticles: NewsArticle[] = [
     readTime: '4 min read',
     breaking: false,
     trending: true,
-    coverImage: '/blog/cover-starlink-nigeria.jpg',
+    coverImage: '/blog/editorial-client-portals.svg',
     tags: ['Starlink', 'SpaceX', 'Satellite Internet', 'Remote Work', 'Nigeria Telecom'],
     author: defaultNewsAuthor,
     keyTakeaways: [
@@ -102,7 +102,7 @@ export const newsArticles: NewsArticle[] = [
     readTime: '3 min read',
     breaking: false,
     trending: false,
-    coverImage: '/blog/cover-payment-gateways.jpg',
+    coverImage: '/blog/editorial-automated-invoicing.svg',
     tags: ['CBN', 'Fintech Compliance', 'POS Terminals', 'Identity Verification', 'Banking Regulations'],
     author: defaultNewsAuthor,
     keyTakeaways: [
@@ -126,7 +126,7 @@ export const newsArticles: NewsArticle[] = [
     readTime: '3 min read',
     breaking: false,
     trending: true,
-    coverImage: '/blog/cover-payment-gateways.jpg',
+    coverImage: '/blog/editorial-automated-invoicing.svg',
     tags: ['Paystack', 'APIs', 'Virtual Accounts', 'Webhooks', 'eCommerce'],
     author: defaultNewsAuthor,
     keyTakeaways: [
@@ -150,7 +150,7 @@ export const newsArticles: NewsArticle[] = [
     readTime: '4 min read',
     breaking: false,
     trending: true,
-    coverImage: '/blog/cover-ai-chatbots.jpg',
+    coverImage: '/blog/editorial-5-automations.svg',
     tags: ['AI Models', 'Indigenous Languages', 'NLP', 'Machine Learning', 'African AI'],
     author: defaultNewsAuthor,
     keyTakeaways: [

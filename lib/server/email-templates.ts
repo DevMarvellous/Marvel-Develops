@@ -240,8 +240,8 @@ export function leadMagnetDeliveryEmail(data: { fullName: string; email: string 
         <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:24px;margin:24px 0;text-align:center;">
           <h3 style="margin:0 0 8px 0;font-size:18px;color:#0F172A;">Your Automation Checklist is Ready</h3>
           <p style="margin:0 0 16px 0;color:#64748B;font-size:14px;">Instant access to our step-by-step audit, scope guide, and automation blueprints.</p>
-          <a href="https://marveldevelops.com/special" style="display:inline-block;background:#2563EB;color:#ffffff;padding:12px 28px;border-radius:9999px;font-weight:700;text-decoration:none;font-size:14px;">
-            Access Checklist &amp; Resources &rarr;
+          <a href="https://marveldevelops.com/checklist" style="display:inline-block;background:#2563EB;color:#ffffff;padding:12px 28px;border-radius:9999px;font-weight:700;text-decoration:none;font-size:14px;">
+            Open Interactive Checklist &amp; PDF &rarr;
           </a>
         </div>
 

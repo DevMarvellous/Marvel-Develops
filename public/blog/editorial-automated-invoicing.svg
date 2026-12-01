@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A0F1E"/>
+      <stop offset="100%" stop-color="#14233F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <rect x="72" y="64" width="212" height="36" rx="18" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="178" y="87" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">CASHFLOW SYSTEMS</text>
+
+  <text x="72" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Automate Invoices</text>
+  <text x="72" y="240" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="45" font-weight="800">&amp; Polite Payment</text>
+  <text x="72" y="298" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Reminders</text>
+  <text x="72" y="352" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">Get paid faster without awkward follow-up</text>
+  <text x="72" y="384" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">messages or manual Word invoices.</text>
+
+  <!-- Invoice UI Mockup -->
+  <rect x="646" y="90" width="482" height="488" rx="24" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="678" y="122" width="418" height="226" rx="18" fill="#FFFFFF"/>
+  <text x="706" y="160" fill="#0A0F1E" font-family="system-ui, sans-serif" font-size="20" font-weight="800">INVOICE #1042</text>
+  <rect x="976" y="138" width="94" height="30" rx="15" fill="#10B981" fill-opacity="0.18"/>
+  <text x="1023" y="158" text-anchor="middle" fill="#059669" font-family="ui-monospace, monospace" font-size="12" font-weight="800">PAID ✓</text>
+  <line x1="706" y1="184" x2="1068" y2="184" stroke="#E2E8F0"/>
+  <rect x="706" y="206" width="210" height="12" rx="6" fill="#CBD5E1"/>
+  <rect x="972" y="206" width="96" height="12" rx="6" fill="#94A3B8"/>
+  <rect x="706" y="236" width="164" height="12" rx="6" fill="#E2E8F0"/>
+  <rect x="972" y="236" width="96" height="12" rx="6" fill="#CBD5E1"/>
+  <rect x="706" y="276" width="362" height="48" rx="12" fill="#EFF6FF"/>
+  <text x="726" y="306" fill="#1D4ED8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Auto-generated PDF + Instant Pay Link</text>
+
+  <!-- Automated timeline pills -->
+  <rect x="678" y="372" width="418" height="54" rx="14" fill="#1E293B"/>
+  <text x="702" y="405" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13" font-weight="700">DAY 0</text>
+  <text x="786" y="405" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Branded PDF sent automatically</text>
+
+  <rect x="678" y="438" width="418" height="54" rx="14" fill="#1E293B"/>
+  <text x="702" y="471" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13" font-weight="700">-48 HRS</text>
+  <text x="786" y="471" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Polite email &amp; WhatsApp nudge</text>
+
+  <rect x="678" y="504" width="418" height="50" rx="14" fill="#10B981" fill-opacity="0.18"/>
+  <text x="887" y="535" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="14" font-weight="700">+65% ON-TIME CLIENT SETTLEMENT</text>
+
+  <circle cx="88" cy="596" r="14" fill="#2563EB"/>
+  <text x="88" y="601" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">M</text>
+  <text x="114" y="601" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Marvel Develops</text>
+  <text x="262" y="601" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">marveldevelops.com</text>
+</svg>

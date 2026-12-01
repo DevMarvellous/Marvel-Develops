@@ -80,11 +80,19 @@ export function BlogLeadMagnet({ variant = 'card' }: BlogLeadMagnetProps) {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
-                href="/special"
+                href="/checklist"
                 className="inline-flex items-center gap-2 rounded-full bg-royal-blue px-6 py-3 font-sans text-sm font-semibold text-white transition-all hover:bg-royal-blue-dark shadow-md"
               >
-                <span>Access Resources &amp; Free Software Build</span>
+                <span>Open &amp; Print Your Audit Checklist</span>
                 <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="https://marveldevelops.substack.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-sans text-sm font-semibold text-white transition-all hover:bg-white/20"
+              >
+                <span>Join Us on Substack</span>
               </a>
             </div>
           </div>
@@ -191,8 +199,19 @@ export function BlogLeadMagnet({ variant = 'card' }: BlogLeadMagnetProps) {
 
                   <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-text-white-muted">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>100% Free. No spam. Unsubscribe anytime.</span>
+                    <span>100% Free. Instant checklist access.</span>
                   </div>
+                  <p className="pt-1 text-center font-sans text-xs text-text-white-muted">
+                    Prefer weekly essays?{' '}
+                    <a
+                      href="https://marveldevelops.substack.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-gold underline-offset-2 hover:underline"
+                    >
+                      Read on Substack &rarr;
+                    </a>
+                  </p>
                 </form>
               </div>
             </div>

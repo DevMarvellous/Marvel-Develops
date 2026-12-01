@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1124"/>
+      <stop offset="100%" stop-color="#172A4D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+  <rect x="72" y="64" width="218" height="36" rx="18" fill="#2563EB" fill-opacity="0.24" stroke="#60A5FA" stroke-opacity="0.45"/>
+  <text x="181" y="87" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">CASE BREAKDOWN</text>
+
+  <text x="72" y="182" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Cutting Property</text>
+  <text x="72" y="240" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="45" font-weight="800">Inspection No-Shows</text>
+  <text x="72" y="298" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="45" font-weight="800">by 70% Automatically</text>
+  <text x="72" y="352" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">Pre-qualification, calendar invites, and</text>
+  <text x="72" y="384" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="21">2-hour WhatsApp confirmation checks.</text>
+
+  <!-- Inspection Funnel Card -->
+  <rect x="640" y="96" width="488" height="476" rx="24" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="676" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="1.4">INSPECTION BOOKING PIPELINE</text>
+
+  <rect x="676" y="172" width="416" height="84" rx="16" fill="#1E293B"/>
+  <text x="700" y="206" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="12" font-weight="700">STEP 1 · WEBSITE FORM</text>
+  <text x="700" y="236" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">3-Question Buyer Qualification</text>
+
+  <rect x="676" y="274" width="416" height="84" rx="16" fill="#1E293B"/>
+  <text x="700" y="308" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">STEP 2 · AUTO CALENDAR SYNC</text>
+  <text x="700" y="338" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Google Maps Pin + Agent Slot</text>
+
+  <rect x="676" y="376" width="416" height="156" rx="16" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="700" y="414" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">STEP 3 · 2 HOURS BEFORE VISIT</text>
+  <text x="700" y="448" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="800">1-Tap WhatsApp Confirmation</text>
+  <rect x="700" y="472" width="168" height="36" rx="18" fill="#10B981"/>
+  <text x="784" y="495" text-anchor="middle" fill="#06281E" font-family="system-ui, sans-serif" font-size="14" font-weight="800">-70% No-Shows</text>
+  <rect x="882" y="472" width="186" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="975" y="495" text-anchor="middle" fill="#D1FAE5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">10+ hrs/wk Saved</text>
+
+  <circle cx="88" cy="596" r="14" fill="#2563EB"/>
+  <text x="88" y="601" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">M</text>
+  <text x="114" y="601" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Marvel Develops</text>
+  <text x="262" y="601" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">marveldevelops.com</text>
+</svg>

@@ -81,11 +81,11 @@ const baseBlogPosts: BlogPost[] = [
     excerpt:
       'How we replaced messy WhatsApp order updates and manual paper invoices with a custom operations portal — cutting customer inquiry calls by 85% and automating tracking in real time.',
     category: 'Case Breakdown',
-    publishedAt: '2026-08-10',
+    publishedAt: '2026-11-24',
     readTime: '5 min read',
     featured: true,
     published: true,
-    coverImage: '/blog/cover-operations-platform.jpg',
+    coverImage: '/work/fraogo.png',
     tags: ['Case Study', 'Business Automation', 'Logistics', 'Web App', 'Operations'],
     author: defaultAuthor,
     metaDescription:
@@ -162,11 +162,11 @@ const baseBlogPosts: BlogPost[] = [
     excerpt:
       'Why paying monthly for 5 different software tools can drain your business budget, and when it makes sense to build your own custom system that you own forever.',
     category: 'Strategy',
-    publishedAt: '2026-08-04',
+    publishedAt: '2026-11-04',
     readTime: '5 min read',
     featured: false,
     published: true,
-    coverImage: '/blog/cover-custom-vs-saas.jpg',
+    coverImage: '/blog/editorial-custom-vs-saas.svg',
     tags: ['Cost Savings', 'Business Growth', 'Custom Software', 'ROI'],
     author: defaultAuthor,
     metaDescription:
@@ -236,11 +236,11 @@ const baseBlogPosts: BlogPost[] = [
     excerpt:
       'How business owners and startup founders can build and launch a simple, high-quality version of their software idea in 6 weeks to start getting paying users fast.',
     category: 'Tech for Business',
-    publishedAt: '2026-07-28',
+    publishedAt: '2026-10-20',
     readTime: '6 min read',
     featured: false,
     published: true,
-    coverImage: '/blog/cover-saas-mvp-6-weeks.jpg',
+    coverImage: '/blog/editorial-mvp-6-weeks.svg',
     tags: ['SaaS', 'MVP', 'Startup', 'Web App', 'Product Launch'],
     author: defaultAuthor,
     metaDescription:
@@ -312,11 +312,11 @@ const baseBlogPosts: BlogPost[] = [
     excerpt:
       'How connecting simple forms, spreadsheets, customer WhatsApp alerts, and invoice generators saves business teams 10+ hours every week.',
     category: 'AI & Automation',
-    publishedAt: '2026-08-22',
+    publishedAt: '2026-11-14',
     readTime: '5 min read',
     featured: false,
     published: true,
-    coverImage: '/blog/cover-n8n-automation.jpg',
+    coverImage: '/blog/editorial-5-automations.svg',
     tags: ['Automation', 'n8n', 'Productivity', 'Small Business', 'Workflows'],
     author: defaultAuthor,
     metaDescription:
@@ -395,11 +395,11 @@ const baseBlogPosts: BlogPost[] = [
     excerpt:
       'WhatsApp is great for quick chats, but terrible for tracking orders, payments, and client records. Here is why high-growth businesses switch to simple customer portals.',
     category: 'Strategy',
-    publishedAt: '2026-08-18',
+    publishedAt: '2026-10-25',
     readTime: '6 min read',
     featured: false,
     published: true,
-    coverImage: '/blog/cover-whatsapp-bottlenecks.jpg',
+    coverImage: '/blog/editorial-whatsapp-growth.svg',
     tags: ['Client Experience', 'Portals', 'Business Growth', 'WhatsApp', 'Operations'],
     author: defaultAuthor,
     metaDescription:
@@ -476,11 +476,11 @@ const baseBlogPosts: BlogPost[] = [
     excerpt:
       'A straightforward guide for non-technical business owners on what custom web apps and portals really cost, how developers price projects, and how to avoid overpaying.',
     category: 'Tech for Business',
-    publishedAt: '2026-08-15',
+    publishedAt: '2026-11-20',
     readTime: '7 min read',
     featured: false,
     published: true,
-    coverImage: '/blog/cover-software-costs-2026.jpg',
+    coverImage: '/blog/editorial-software-cost-2026.svg',
     tags: ['Software Cost', 'Pricing', 'ROI', 'Founders', 'Web App'],
     author: defaultAuthor,
     metaDescription:
@@ -548,18 +548,12 @@ const baseBlogPosts: BlogPost[] = [
   },
 ]
 
-import { additionalBlogArticles } from './blog-articles-catalog'
-import { blogCatalogBatch2 } from './blog-catalog-batch2'
-import { blogCatalogBatch3 } from './blog-catalog-batch3'
-import { blogCatalogBatch4 } from './blog-catalog-batch4'
+import { flagshipExtraPosts } from './blog-flagship-extra'
 import { getBlogScheduleConfig, evaluatePostQueueStatus } from './blog-scheduler'
 
 export const allStoredBlogPosts: BlogPost[] = [
   ...baseBlogPosts,
-  ...additionalBlogArticles,
-  ...blogCatalogBatch2,
-  ...blogCatalogBatch3,
-  ...blogCatalogBatch4,
+  ...flagshipExtraPosts,
 ]
 
 export const blogPosts = allStoredBlogPosts
@@ -577,6 +571,7 @@ export interface QueuePostMeta extends BlogPost {
 /**
  * Returns all articles currently live on the public site according to
  * the queue schedule and admin publish-all settings.
+ * Preserves each article's real editorial publish date (never generates future dates).
  */
 export function getAllPosts(): BlogPost[] {
   const config = getBlogScheduleConfig()
@@ -587,7 +582,6 @@ export function getAllPosts(): BlogPost[] {
       return {
         ...post,
         published: status.isLive,
-        publishedAt: status.scheduledDate,
       }
     })
     .filter((post) => post.published)
