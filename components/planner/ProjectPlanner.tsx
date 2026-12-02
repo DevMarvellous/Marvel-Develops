@@ -125,7 +125,7 @@ export function ProjectPlanner() {
           <Check className="h-8 w-8 text-green-500" />
         </div>
         <h3 className="mb-2 font-display text-2xl font-bold text-text-dark">Project Brief Received!</h3>
-        <p className="mb-1 font-sans text-text-mid">Founder Marvellous Adepoju will review your plan and respond within 24 hours.</p>
+        <p className="mb-1 font-sans text-text-mid">Marvellous Adepoju will review your plan and respond within 24 hours.</p>
         <p className="mb-8 font-sans text-sm text-text-muted">A copy of your brief has been emailed to our system.</p>
         
         <div className="flex flex-col items-center gap-3 sm:flex-row">
@@ -310,7 +310,7 @@ export function ProjectPlanner() {
           {/* 3 High-Converting Handoff Actions */}
           <div className="px-6 py-6">
             <p className="mb-2 font-display text-lg font-bold text-text-dark">Ready to bring this plan to life?</p>
-            <p className="mb-5 font-sans text-sm text-text-muted">Choose how you&apos;d like to connect with founder Marvellous Adepoju:</p>
+            <p className="mb-5 font-sans text-sm text-text-muted">Choose how you&apos;d like to connect with Marvellous Adepoju:</p>
 
             {/* Instant Handoff Buttons */}
             <div className="mb-6 grid gap-3 sm:grid-cols-2">

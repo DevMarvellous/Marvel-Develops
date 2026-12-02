@@ -30,7 +30,7 @@ export function ShareBar({ title, slug }: ShareBarProps) {
   }
 
   const shareOnX = () => {
-    const text = `Check out this breakdown from @marvel_14_code: "${title}"`
+    const text = `Check out this guide from @marveldevelops_: "${title}"`
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
       text
     )}&url=${encodeURIComponent(fullUrl)}`

@@ -5,10 +5,10 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, ExternalLink, Check } from 'lucide-react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { projects, getProject } from '@/lib/portfolio'
+import { publishedProjects, getProject } from '@/lib/portfolio'
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
+  return publishedProjects.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({

@@ -139,7 +139,7 @@ export function EventRegistrationClient() {
                   Hosted live by Marvellous Adepoju
                 </p>
                 <p className="font-sans text-xs text-white/65">
-                  Software Developer, System Architect &amp; Founder · Marvel Develops
+                  Software Developer &amp; System Architect · Marvel Develops
                 </p>
               </div>
             </div>

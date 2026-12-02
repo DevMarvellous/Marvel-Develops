@@ -29,8 +29,8 @@ export default function PrivacyPage() {
                 Who We Are
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
-                Marvel Develops is a software agency based in Ede, Osun State, Nigeria.
-                We design and build custom software — web, mobile, and SaaS — for businesses.
+                Marvel Develops is the personal software development and automation brand of Marvellous Adepoju, based in Nigeria.
+                I design and build custom software — web apps, client portals, and workflow automations — for businesses worldwide.
               </p>
               <p className="mt-4 font-sans leading-relaxed text-text-mid">
                 <strong className="text-text-dark">Contact:</strong> marveldevelops@gmail.com

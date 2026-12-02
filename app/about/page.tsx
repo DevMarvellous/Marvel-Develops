@@ -11,7 +11,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 export const metadata: Metadata = {
   title: 'About — Marvellous Adepoju | Marvel Develops',
   description: 'Marvellous Adepoju (Marvel Develops) — Software Developer & Architect building custom web apps, client portals, and automations for businesses.',
-  keywords: 'Marvellous Adepoju, DevMarvellous, Marvel Develops founder, full stack software developer, system architect, custom web application development, n8n automation expert, Nigeria',
+  keywords: 'Marvellous Adepoju, DevMarvellous, Marvel Develops, full stack software developer, system architect, custom web application development, n8n automation expert, Nigeria',
   alternates: {
     canonical: '/about',
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 const bio = [
-  "I'm Marvellous Adepoju — software architect, founder of Marvel Develops, and dual-trained in Computer Engineering and Business Administration.",
+  "I'm Marvellous Adepoju — software developer, system architect behind Marvel Develops, and dual-trained in Computer Engineering and Business Administration.",
   "Most software projects fail not because of bad code, but because of a disconnect between technology and actual business operations. My background bridges both worlds: designing high-throughput web applications, internal business management platforms, and automated operations that directly protect margins and scale revenue.",
   "At Marvel Develops, I don't build bloated software or push unnecessary monthly database bills. I personally engineer, oversee, and deploy bespoke systems tailored to how your business actually runs — delivering speed, security, and measurable ROI from day one."
 ]
@@ -42,7 +42,7 @@ export default function AboutPage() {
     '@id': 'https://marveldevelops.com/#marvellous',
     name: 'Marvellous Adepoju',
     alternateName: ['Marvel Develops', 'DevMarvellous'],
-    jobTitle: 'Full-Stack Software Engineer & Founder',
+    jobTitle: 'Full-Stack Software Developer & System Architect',
     worksFor: {
       '@type': 'Organization',
       name: 'Marvel Develops',
@@ -51,7 +51,7 @@ export default function AboutPage() {
     url: 'https://marveldevelops.com/about',
     image: 'https://marveldevelops.com/founder.jpg',
     description:
-      'Marvellous Adepoju is a full-stack software engineer, system architect, and founder of Marvel Develops building custom web applications, SaaS platforms, and automated workflows for businesses worldwide.',
+      'Marvellous Adepoju (Marvel Develops) is a full-stack software developer and system architect building custom web apps, portals, and automations for businesses worldwide.',
     knowsAbout: [
       'Full-Stack Web Development',
       'Next.js & React Applications',

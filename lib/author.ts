@@ -8,7 +8,7 @@ export interface Author {
 
 export const defaultAuthor: Author = {
   name: 'Marvellous Adepoju',
-  role: 'Founder & Lead Architect at Marvel Develops',
+  role: 'Software Developer & System Architect · Marvel Develops',
   avatar: '/founder.jpg',
   linkedin: 'https://www.linkedin.com/in/marveldevelops',
   x: 'https://x.com/marveldevelops_',

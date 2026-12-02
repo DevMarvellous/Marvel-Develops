@@ -108,7 +108,7 @@ const baseBlogPosts: BlogPost[] = [
         quote: {
           text: 'If your staff spends hours every day answering "Where is my order?", you don’t need more staff — you need a system that updates customers automatically.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
         callout: {
           title: 'The Hidden Cost of Manual Work',
@@ -188,7 +188,7 @@ const baseBlogPosts: BlogPost[] = [
         quote: {
           text: 'Off-the-shelf software forces your business to change how it works. Custom software is built around how your business already makes money.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {
@@ -262,7 +262,7 @@ const baseBlogPosts: BlogPost[] = [
         quote: {
           text: 'An MVP is not an unfinished product. It is the simplest working version that solves one real problem for paying customers.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {
@@ -339,7 +339,7 @@ const baseBlogPosts: BlogPost[] = [
         quote: {
           text: 'If a task follows the exact same pattern every time, your human team should not be doing it. Computers do not get tired, and they do not make typos.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
         callout: {
           title: 'The Real Cost of "Cheap" Manual Labor',
@@ -422,7 +422,7 @@ const baseBlogPosts: BlogPost[] = [
         quote: {
           text: 'A messaging app is built for conversations, not for business operations. When customer history lives in chat bubbles, your business is only one lost phone away from chaos.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {
@@ -502,7 +502,7 @@ const baseBlogPosts: BlogPost[] = [
         quote: {
           text: 'Software is not priced by lines of code. It is priced by complexity, reliability, and how much financial risk the system handles for your business.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {

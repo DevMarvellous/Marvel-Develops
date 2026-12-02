@@ -67,7 +67,7 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
           </span>
-          Software agency &middot; Building since 2026
+          Marvellous Adepoju &middot; Software &amp; Automations
         </motion.div>
 
         {/* Headline */}

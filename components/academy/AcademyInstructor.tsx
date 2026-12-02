@@ -60,7 +60,7 @@ export function AcademyInstructor() {
             transition={{ duration: 0.7, ease, delay: 0.3 }}
             className="mb-2 font-sans text-base text-white/60"
           >
-            Full-Stack Developer &amp; Architect &middot; Founder, Marvel Develops
+            Full-Stack Developer &amp; Architect &middot; Marvel Develops
           </motion.p>
 
           <motion.div
@@ -70,7 +70,7 @@ export function AcademyInstructor() {
             className="mb-8 space-y-4 font-sans text-[15px] leading-relaxed text-white/65"
           >
             <p>
-              Marvellous Adepoju is a Software Architect, System Engineer, and the founder of Marvel Develops. Combining deep engineering rigor with formal business administration principles, he designs production software and workflow automations that solve real operational bottlenecks.
+              Marvellous Adepoju is the Software Developer &amp; System Architect behind Marvel Develops. Combining deep engineering rigor with formal business administration principles, he designs production software and workflow automations that solve real operational bottlenecks.
             </p>
             <p>
               He is certified with the International Association of Project Managers (IAPM) and specializes in building high-performance Next.js architectures, custom enterprise systems, and AI-driven automated workflows.

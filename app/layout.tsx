@@ -25,8 +25,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Marvel Develops — Software, end to end',
-  description: 'Marvel Develops is a full-stack software agency building custom web applications, mobile apps, SaaS products, and AI solutions for businesses worldwide.',
-  keywords: 'software agency, custom software development, web app development, SaaS, mobile app development, Marvellous Adepoju, DevMarvellous, Next.js developer, full-stack engineer Nigeria, n8n workflow automation, custom business management software, diaspora software agency, AI integration, React, TypeScript',
+  description: 'Marvellous Adepoju (Marvel Develops) builds custom web applications, client portals, mobile apps, and AI automations for businesses worldwide.',
+  keywords: 'custom software development, web app development, SaaS, mobile app development, Marvellous Adepoju, DevMarvellous, Marvel Develops, Next.js developer, full-stack developer Nigeria, n8n workflow automation, custom business management software, AI integration, React, TypeScript',
   authors: [{ name: 'Marvellous Adepoju', url: 'https://marveldevelops.com/about' }],
   creator: 'Marvellous Adepoju',
   alternates: {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Marvel Develops — Software, end to end',
-    description: 'Marvel Develops is a full-stack software agency building custom web applications, mobile apps, SaaS products, and AI solutions for businesses worldwide.',
+    description: 'Marvellous Adepoju (Marvel Develops) builds custom web applications, client portals, mobile apps, and AI automations for businesses worldwide.',
     url: 'https://marveldevelops.com',
     siteName: 'Marvel Develops',
     locale: 'en_US',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Marvel Develops — Software, end to end',
-    description: 'Marvel Develops is a full-stack software agency building custom web applications, mobile apps, SaaS products, and AI solutions for businesses worldwide.',
+    description: 'Marvellous Adepoju (Marvel Develops) builds custom web applications, client portals, mobile apps, and AI automations for businesses worldwide.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -86,7 +86,7 @@ export default function RootLayout({
     '@type': 'ProfessionalService',
     name: 'Marvel Develops',
     image: 'https://marveldevelops.com/brand-logo.svg',
-    description: 'Marvel Develops is a software agency that builds custom software — web, mobile, and SaaS — for businesses.',
+    description: 'Marvel Develops is the software & automation brand of Marvellous Adepoju — building custom web apps, client portals, and business workflows.',
     '@id': 'https://marveldevelops.com',
     url: 'https://marveldevelops.com',
     telephone: '+2349030891731',

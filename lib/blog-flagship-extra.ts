@@ -40,7 +40,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         quote: {
           text: 'International clients judge the quality of your tailoring by the quality of your website within the first five seconds.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {
@@ -98,7 +98,6 @@ export const flagshipExtraPosts: BlogPost[] = [
     author: defaultAuthor,
     metaDescription:
       'Discover how automated booking reminders, calendar sync, and short pre-qualification forms eliminate real estate inspection no-shows.',
-    relatedCaseStudySlug: 'rael-real-estate-tech',
     toc: [
       { id: 'the-no-show-epidemic', title: 'The Real Estate Inspection No-Show Problem' },
       { id: 'the-automation-system', title: 'The 3-Step Automated Inspection Funnel' },
@@ -116,7 +115,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         quote: {
           text: 'Serious buyers respect structured systems. When an inspection requires a quick confirmation, casual time-wasters filter themselves out before your agents ever leave the office.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {
@@ -192,7 +191,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         quote: {
           text: 'Automation takes emotion out of billing. When a polite reminder comes from your billing system, clients treat it as routine business — never as a personal nag.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {
@@ -267,7 +266,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         quote: {
           text: 'Clients assume you will treat their business with the exact same level of care that you put into your own onboarding experience.',
           author: 'Marvellous Adepoju',
-          role: 'Founder, Marvel Develops',
+          role: 'Marvel Develops',
         },
       },
       {

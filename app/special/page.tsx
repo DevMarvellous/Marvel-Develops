@@ -75,7 +75,7 @@ export default function SpecialPage() {
             </h1>
 
             <p className="mx-auto mb-10 max-w-2xl font-sans text-lg text-white/70 leading-relaxed">
-              To expand our agency&apos;s featured case studies and portfolio proof, Marvel Develops is sponsoring full custom software development for 10 selected businesses in exchange for a video testimonial.
+              To expand my featured case studies and portfolio proof, I&apos;m sponsoring full custom software development for 10 selected businesses in exchange for an honest video testimonial.
             </p>
 
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
@@ -109,7 +109,7 @@ export default function SpecialPage() {
                   headline="Why are we giving away free custom software?"
                 />
                 <p className="mb-6 font-sans text-lg leading-relaxed text-text-mid">
-                  As an ambitious software agency, real-world case studies and video reviews from active business owners are worth more than traditional advertising.
+                  As an independent software builder growing the Marvel Develops brand, real-world case studies and video reviews from active business owners are worth more than traditional advertising.
                 </p>
                 <p className="mb-8 font-sans text-lg leading-relaxed text-text-mid">
                   We are taking 10 selected businesses through a full software engineering sprint. We design, build, and deploy your web app, booking system, or automation workflow without charging any dev fee. In return, all we ask is an honest video review and permission to feature your case study on our website &amp; social channels.

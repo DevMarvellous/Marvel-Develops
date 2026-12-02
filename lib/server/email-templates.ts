@@ -148,7 +148,7 @@ export function academyConfirmationEmail(
   const firstName = escapeHtml(data.fullName.split(' ')[0])
 
   return {
-    subject: `You're registered! Marvel Develops Academy — August 2026`,
+    subject: `You're registered! Marvel Develops Academy`,
     html: `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0F172A;">
 
@@ -156,13 +156,13 @@ export function academyConfirmationEmail(
         <div style="background:#0F172A;border-radius:16px 16px 0 0;padding:32px 32px 24px;text-align:center;">
           <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F59E0B;font-weight:600;">Marvel Develops</p>
           <h1 style="margin:0;font-size:26px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">Academy</h1>
-          <p style="margin:12px 0 0;font-size:13px;color:rgba(255,255,255,0.55);">August 17, 2026 &nbsp;&middot;&nbsp; Online &nbsp;&middot;&nbsp; 8 Weeks</p>
+          <p style="margin:12px 0 0;font-size:13px;color:rgba(255,255,255,0.55);">Rolling Admissions &nbsp;&middot;&nbsp; Online &nbsp;&middot;&nbsp; 8 Weeks</p>
         </div>
 
         <!-- Body -->
         <div style="border:1px solid #E5E7EB;border-top:none;border-radius:0 0 16px 16px;padding:32px;">
           <p style="margin:0 0 16px;">Hi ${firstName},</p>
-          <p style="margin:0 0 16px;line-height:1.6;">You're in — we've received your registration for <strong>Marvel Develops Academy (August 2026 cohort)</strong>. We'll be in touch shortly with everything you need to know before the programme starts.</p>
+          <p style="margin:0 0 16px;line-height:1.6;">You're in — we've received your registration for <strong>Marvel Develops Academy</strong>. We'll be in touch shortly with everything you need to know before your cohort starts.</p>
 
           <!-- What you signed up for -->
           <div style="background:#F4F4F6;border-radius:12px;padding:20px;margin:20px 0;">
@@ -181,8 +181,8 @@ export function academyConfirmationEmail(
                 <td style="padding:4px 0;font-size:14px;color:#0F172A;font-weight:500;">${escapeHtml(data.registeringFor)}</td>
               </tr>
               <tr>
-                <td style="padding:4px 0;font-size:13px;color:#64748B;">Start date</td>
-                <td style="padding:4px 0;font-size:14px;color:#0F172A;font-weight:500;">Monday, August 17, 2026</td>
+                <td style="padding:4px 0;font-size:13px;color:#64748B;">Cohort</td>
+                <td style="padding:4px 0;font-size:14px;color:#0F172A;font-weight:500;">Rolling Admissions (Next Upcoming Cohort)</td>
               </tr>
               <tr>
                 <td style="padding:4px 0;font-size:13px;color:#64748B;">Format</td>
