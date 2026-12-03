@@ -23,6 +23,7 @@ export interface CarouselSlide {
   body?: string
   bullets?: string[]
   stat?: { value: string; label: string }
+  actionTag?: string
   visual?: SlideVisual
   accent?: 'blue' | 'gold' | 'emerald'
 }
@@ -96,14 +97,13 @@ export const contentBank: ContentPost[] = [
         eyebrow: 'MISTAKE 02',
         headline: 'Too Many Competing Buttons',
         highlight: 'Competing Buttons',
-        body: 'When visitors see 6 navbar links and 3 buttons above the fold, they hesitate and exit.',
+        body: '6 navbar links and 3 hero buttons force hesitation — stick to 1 clear CTA.',
         visual: {
           type: 'browser',
           url: 'yourcompany.com',
           mode: 'leaky',
           caption: 'Every top-bar link competes against your primary CTA',
         },
-        stat: { value: '1 Primary CTA', label: 'Every section should point toward one clear next step' },
         accent: 'gold',
       },
       {
@@ -126,7 +126,7 @@ export const contentBank: ContentPost[] = [
         eyebrow: 'MISTAKE 04',
         headline: 'Slow Mobile Load Times',
         highlight: 'Mobile Load Times',
-        body: 'Over 65% of B2B discovery happens on a phone from LinkedIn, Instagram, or X.',
+        body: 'Target under 1.5 seconds on cellular — over 65% of B2B traffic is mobile.',
         visual: {
           type: 'bars',
           title: 'MOBILE VISITOR DROP-OFF BY LOAD SPEED',
@@ -136,7 +136,6 @@ export const contentBank: ContentPost[] = [
             { label: '5.0s+ (Heavy Template)', value: 88, display: '53%+ Lost', tone: 'danger' },
           ],
         },
-        stat: { value: '< 1.5 Sec', label: 'Target mobile load speed to prevent bounce drop-offs' },
         accent: 'blue',
       },
       {
@@ -260,7 +259,7 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         eyebrow: 'STEP 02 · BING INDEXNOW',
         headline: 'Wire Up Bing IndexNow',
         highlight: 'Bing IndexNow',
-        body: 'ChatGPT Search leans heavily on Bing — notify Bing instantly when you publish.',
+        body: 'Notify Bing in seconds instead of waiting weeks for crawl bots.',
         visual: {
           type: 'flow',
           title: 'INSTANT AI SEARCH PIPELINE',
@@ -271,7 +270,6 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
             { label: 'AI Citations', sub: 'Eligible' },
           ],
         },
-        stat: { value: 'Minutes vs Weeks', label: 'IndexNow notifies Bing instantly when you publish or edit' },
         accent: 'gold',
       },
       {
@@ -308,25 +306,22 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         eyebrow: 'STEP 05 · ENTITY CONSISTENCY',
         headline: 'Match Your Positioning Everywhere',
         highlight: 'Positioning Everywhere',
-        body: 'AI engines cross-check your domain against your LinkedIn, X, GitHub, and directories.',
+        body: 'AI engines verify your domain against every public profile you own.',
         visual: {
           type: 'radar',
           centerLabel: 'YOUR DOMAIN',
           nodes: ['LinkedIn', 'X Profile', 'Bing Places', 'GitHub', 'Substack', '/llms.txt'],
         },
-        bullets: [
-          'Use the exact same brand name, domain, and service offer everywhere.',
-          'Trim thin 1-paragraph filler blog posts that dilute domain authority.',
-        ],
         accent: 'gold',
       },
       {
         kind: 'cta',
         theme: 'dark',
         eyebrow: 'AI SEARCH READY',
-        headline: 'Want Your Site Optimized for Google, Bing & AI Search?',
-        body: 'Bookmark this 5-step checklist — or book a quick 15-min call to audit your site.',
-        stat: { value: 'marveldevelops.com/start', label: 'Save this post · Send to your developer' },
+        headline: 'Check Your Site for Google, Bing & AI Search.',
+        highlight: 'Bing & AI Search',
+        body: 'Save this 5-step blueprint and send it to whoever maintains your site.',
+        actionTag: 'SAVE FOR YOUR NEXT SITE AUDIT',
         accent: 'emerald',
       },
     ],
@@ -343,7 +338,7 @@ Here is the exact 5-step AI Search (GEO) checklist I ship on modern sites:
 
 Save this and send it to whoever manages your website.
 
-Want to see a live example? Visit marveldevelops.com/llms.txt.
+Have you started tracking traffic coming from ChatGPT or Perplexity yet?
 
 #seo #aiseo #chatgptsearch #webdevelopment #digitalmarketing`,
     linkedinPost: `90% of businesses still optimize ONLY for Google — and completely ignore how ChatGPT Search, Copilot, and Perplexity pick who to recommend.
@@ -359,7 +354,7 @@ Here is the exact 5-step blueprint (swipe the slides to save it):
 5. Keep entity details consistent across LinkedIn, Google Business Profile, and your site
 
 Are you already tracking traffic coming from ChatGPT and Perplexity in your analytics?`,
-    linkedinFirstComment: `You can inspect a live working /llms.txt right here: https://marveldevelops.com/llms.txt — and grab the full 15-point website & automation audit at https://marveldevelops.com/checklist`,
+    linkedinFirstComment: `Here is a real example of Step 3 (/llms.txt) live in production if you want to inspect the Markdown structure: https://marveldevelops.com/llms.txt`,
     xPost: `90% of websites only optimize for Google and stay invisible on ChatGPT Search & Perplexity.
 
 5 technical fixes that make AI engines cite your business:
@@ -433,7 +428,7 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
         eyebrow: '50,000 TASKS / MONTH MATH',
         headline: 'Zapier vs. Make vs. Self-Hosted n8n',
         highlight: 'Self-Hosted n8n',
-        body: 'Exact monthly bill once CRM updates, Slack pings, PDF invoices, and emails scale up:',
+        body: 'Switching to self-hosted n8n keeps $3,400+/yr inside your business.',
         visual: {
           type: 'bars',
           title: 'MONTHLY BILL AT 50,000 TASKS',
@@ -443,7 +438,6 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
             { label: 'Self-Hosted n8n (Own VPS)', value: 12, display: '$5–$10/mo', tone: 'success' },
           ],
         },
-        stat: { value: '$3,400+ Saved / Yr', label: 'Kept inside your business with unlimited executions' },
         accent: 'emerald',
       },
       {
@@ -477,8 +471,9 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
         theme: 'dark',
         eyebrow: 'OWN YOUR AUTOMATIONS',
         headline: 'Stop Paying a Per-Task Tax on Growth.',
-        body: 'Take the free 15-Point Automation Audit to see which manual tasks to automate first.',
-        stat: { value: 'marveldevelops.com/checklist', label: 'Save this math · Share with an ops lead' },
+        highlight: 'Per-Task Tax',
+        body: 'Compare your monthly workflow volume before your next renewal.',
+        actionTag: 'SAVE THIS MATH · SHARE WITH OPS',
         accent: 'gold',
       },
     ],
@@ -494,7 +489,7 @@ Running self-hosted n8n on a basic $5–$10/month cloud server gives you:
 
 Swipe Slide 3 for the exact side-by-side math.
 
-Want to score how automated your business is right now? Take the free 2-min audit at marveldevelops.com/checklist.
+Which automation tool runs your workflows right now — Zapier, Make, or n8n?
 
 #n8n #workflowautomation #zapier #saasfounder #smallbusinessautomation`,
     linkedinPost: `Per-task automation billing quietly taxes your margins every time sales grow.
@@ -510,7 +505,7 @@ That is $3,400+/year kept inside your business instead of paying a toll on every
 To be fair: if you run under 500 simple tasks/month, Zapier is completely fine. The second your workflow volume scales, owning your automation stack pays for itself in weeks.
 
 Which tool is running your core business workflows right now — Zapier, Make, n8n, or custom code?`,
-    linkedinFirstComment: `Score your business operations across 15 automation checkpoints here (free, takes 2 mins): https://marveldevelops.com/checklist`,
+    linkedinFirstComment: `If you run under 500 tasks/month Zapier is fine — once you cross 10,000+ monthly executions, Make or self-hosted n8n usually pays for the migration in week one.`,
     xPost: `Paying $300/month for Zapier at 50,000 tasks is an avoidable growth tax.
 
 Same 50,000 monthly tasks:
@@ -531,7 +526,7 @@ Zapier starts at $29 a month, which feels cheap. Then your business grows. Every
 Here is the exact alternative modern teams use: self-hosted n8n. You put it on a simple $5 to $10 a month cloud server. You get a clean visual drag-and-drop workflow builder, unlimited executions, zero per-task fees, and your customer data stays on your own server. That saves over $3,000 a year while giving you stronger logic and error handling.
 
 [45–60s CTA]
-Not sure which tasks to automate first? Score your business in 2 minutes at marveldevelops.com/checklist.`,
+Save this breakdown before upgrading your Zapier plan — and let me know in the comments which tool you currently use.`,
   },
   {
     id: 'ad-traffic-to-homepage-mistake',
@@ -593,14 +588,13 @@ Not sure which tasks to automate first? Score your business in 2 minutes at marv
         eyebrow: 'THE FIX · DEDICATED /start PAGE',
         headline: '1 Ad → 1 Distraction-Free Page',
         highlight: 'Distraction-Free Page',
-        body: 'Host a focused conversion page on your own domain with zero navbar clutter.',
+        body: 'Zero navbar clutter. One goal: convert the exact ad click.',
         visual: {
           type: 'browser',
           url: 'yourcompany.com/start',
           mode: 'focused',
           caption: 'Exact ad message match lifts cold conversion fast',
         },
-        stat: { value: '1 Goal Only', label: 'Book a call, submit a brief, or claim one offer' },
         accent: 'emerald',
       },
       {
@@ -633,9 +627,10 @@ Not sure which tasks to automate first? Score your business in 2 minutes at marv
         kind: 'cta',
         theme: 'dark',
         eyebrow: 'STOP LEAKING AD SPEND',
-        headline: 'Fix the Landing Page Before Scaling Your Ad Budget.',
-        body: 'Need a fast conversion page wired with Meta Pixel, SEO & instant lead alerts?',
-        stat: { value: 'marveldevelops.com/start', label: 'Save this before your next campaign' },
+        headline: 'Fix the Landing Page Before Scaling Budget.',
+        highlight: 'Fix the Landing Page',
+        body: 'Match your ad promise word-for-word and cut exit links before raising spend.',
+        actionTag: 'SAVE BEFORE YOUR NEXT AD CAMPAIGN',
         accent: 'emerald',
       },
     ],
@@ -666,7 +661,7 @@ Instead, build a single distraction-free landing page right on your own domain (
 • Meta Pixel firing real Lead & Schedule conversion events (marked noindex so it never cannibalizes organic SEO)
 
 Swipe through the 6-slide breakdown to check your funnel before spending another dollar on ads.`,
-    linkedinFirstComment: `Want to see a clean live example of a distraction-free /start conversion page? Check out https://marveldevelops.com/start`,
+    linkedinFirstComment: `Bookmark Slide 4 before launching your next campaign — exact message-match + zero navbar clutter cuts wasted ad spend immediately.`,
     xPost: `Sending paid Meta or Google Ads traffic to your homepage leaks half your budget through navbar links.
 
 Fix it in 1 afternoon:
@@ -687,7 +682,7 @@ Think about what happens when someone taps your ad. They land on your homepage a
 Here is what top performance marketers do instead: create one clean landing page on your own domain, like yoursite.com/start. Remove the entire navigation menu. Match the headline word-for-word to the ad they clicked. Show two real results right underneath. And wire your Meta Pixel to fire a real Lead or Schedule event so the ad algorithm hunts for actual buyers, not random clickers.
 
 [45–60s CTA]
-Save this before your next ad campaign — and check out marveldevelops.com/start to see this exact structure live.`,
+Save this before your next ad campaign, and share it with anyone currently running paid ads.`,
   },
   {
     id: '6-technical-seo-fixes-devs-forget',
@@ -753,6 +748,7 @@ Save this before your next ad campaign — and check out marveldevelops.com/star
         eyebrow: 'CHECK 06',
         headline: 'Structured JSON-LD + Server Rendering',
         highlight: 'JSON-LD + Server Rendering',
+        body: 'Render marketing pages on the server, ship valid JSON-LD, and ping Bing IndexNow.',
         visual: {
           type: 'scorecard',
           title: 'PRODUCTION DEPLOY HEALTH TARGETS',
@@ -762,19 +758,16 @@ Save this before your next ad campaign — and check out marveldevelops.com/star
             { label: 'Schema & IndexNow', score: 96, display: 'Ready' },
           ],
         },
-        bullets: [
-          'Keep marketing pages as Server Components + ship valid JSON-LD.',
-          'Ping Bing IndexNow right after launch.',
-        ],
         accent: 'blue',
       },
       {
         kind: 'cta',
         theme: 'dark',
         eyebrow: 'BOOKMARK FOR LAUNCH DAY',
-        headline: 'Run These 6 Checks Before Every Production Deploy.',
-        body: 'Clean technical SEO compounds every single month for free.',
-        stat: { value: 'marveldevelops.com/blog', label: 'Save this checklist · Share with a dev' },
+        headline: 'Run These 6 Checks Before Every Deploy.',
+        highlight: '6 Checks',
+        body: 'Clean technical SEO compounds organically every single month.',
+        actionTag: 'SAVE · SHARE WITH A DEVELOPER',
         accent: 'gold',
       },
     ],
@@ -803,7 +796,7 @@ Even on a fast, modern build, the exact same 6 technical SEO bugs show up almost
 6. Entire marketing pages marked 'use client' instead of streaming clean server HTML
 
 Swipe through the 6-slide checklist and bookmark it for your next production launch.`,
-    linkedinFirstComment: `Read more plain-English website & automation breakdowns here: https://marveldevelops.com/blog`,
+    linkedinFirstComment: `Which of these 6 technical SEO checks catches your team off guard most often right before launch?`,
     xPost: `6 technical SEO bugs most Next.js devs forget before pushing to Vercel:
 
 1. Meta descriptions >160 chars (Bing flags them)
@@ -884,7 +877,7 @@ Save this checklist for your next deploy, and follow for more practical web and 
         eyebrow: 'THE UPGRADE',
         headline: 'What a Branded Intake Portal Does',
         highlight: 'Branded Intake Portal',
-        body: 'Sending prospects to yourcompany.com/start upgrades the entire buyer experience:',
+        body: 'Zero forced logins — automatic confirmation, calendar sync & CRM alert.',
         visual: {
           type: 'flow',
           title: 'MODERN CLIENT INTAKE PIPELINE',
@@ -895,10 +888,6 @@ Save this checklist for your next deploy, and follow for more practical web and 
             { label: 'CRM Alert', sub: 'Under 60s' },
           ],
         },
-        bullets: [
-          'Zero forced Gmail logins + instant branded confirmation email.',
-          'Automatic Slack/CRM notification so your team replies fast.',
-        ],
         accent: 'emerald',
       },
       {
@@ -914,9 +903,10 @@ Save this checklist for your next deploy, and follow for more practical web and 
         kind: 'cta',
         theme: 'dark',
         eyebrow: 'UPGRADE YOUR FIRST IMPRESSION',
-        headline: 'Ready to Replace Clunky Forms With a Branded Portal?',
-        body: 'Try my interactive AI Project Planner to see how modern client onboarding feels.',
-        stat: { value: 'marveldevelops.com/plan', label: 'Save this · Share with a service business owner' },
+        headline: 'Your Intake Process Is Your First Proof of Quality.',
+        highlight: 'First Proof of Quality',
+        body: 'Replace generic links with a clean branded onboarding flow before your next $5k pitch.',
+        actionTag: 'SAVE · HOW DO YOU ONBOARD CLIENTS?',
         accent: 'gold',
       },
     ],
@@ -929,9 +919,9 @@ Generic forms create 3 silent leaks:
 2. Zero brand trust or context
 3. Dead-end confirmation screens with no instant follow-up email
 
-Moving prospects to a guided intake page on your own domain (yoursite.com/start) lifts completion rates and lets you command premium pricing with confidence.
+Moving prospects to a guided intake page on your own domain lifts completion rates and lets you command premium pricing with confidence.
 
-Want to see an interactive intake experience live? Test mine at marveldevelops.com/plan.
+What tool currently handles your client onboarding?
 
 #b2bsales #clientexperience #webdesign #businesssystems #saasfounders`,
     linkedinPost: `Unpopular opinion for agencies, consultants, and service firms:
@@ -950,7 +940,7 @@ Compare that to sending a prospect to yourcompany.com/start — branded, mobile-
 If winning just ONE extra client pays for a custom intake portal 5x over, "free" forms are quietly costing you money.
 
 What does your client onboarding flow look like right now?`,
-    linkedinFirstComment: `You can test an interactive AI-guided intake flow live here: https://marveldevelops.com/plan`,
+    linkedinFirstComment: `What are you using for client intake right now — custom portal, Typeform, Tally, or Google Forms?`,
     xPost: `Sending a Google Form to a $5,000+ B2B client quietly costs you deals.
 
 3 leaks in generic forms:
@@ -971,7 +961,7 @@ Google Forms is fine for a quick survey. When a corporate buyer is deciding whet
 Replace it with a clean branded intake page on your own domain — like yourcompany.com/start. Give them short guided steps, no forced login, an automatic branded confirmation email with your calendar link, and an instant Slack or CRM ping to your team so you reply within five minutes.
 
 [45–60s CTA]
-Want to see how an interactive intake flow feels? Try my AI Project Planner live at marveldevelops.com/plan.`,
+Save this before sending out your next proposal, and share it with an agency owner who still sends Google Forms.`,
   },
   {
     id: 'charging-500-vs-5000-clients',
@@ -1014,6 +1004,7 @@ Want to see how an interactive intake flow feels? Try my AI Project Planner live
         eyebrow: 'THE $5,000 BUYER DIFFERENCE',
         headline: 'Serious Buyers Pay For Speed & Certainty',
         highlight: 'Speed & Certainty',
+        body: 'One great $5,000 client matches ten $500 jobs with 90% less admin.',
         visual: {
           type: 'split',
           left: {
@@ -1037,7 +1028,6 @@ Want to see how an interactive intake flow feels? Try my AI Project Planner live
             tone: 'success',
           },
         },
-        stat: { value: '10× Less Admin', label: 'Same monthly revenue with 1 great client instead of 10' },
         accent: 'emerald',
       },
       {
@@ -1064,10 +1054,11 @@ Want to see how an interactive intake flow feels? Try my AI Project Planner live
       {
         kind: 'cta',
         theme: 'dark',
-        eyebrow: 'BUILD HIGH-LEVERAGE SYSTEMS',
-        headline: 'Ready to Build Systems Worth $5,000+ To Your Business?',
-        body: 'Map your custom portal, website, or automation scope in 2 minutes.',
-        stat: { value: 'marveldevelops.com/plan', label: 'Save this post · Share with a builder or founder' },
+        eyebrow: 'PRICING PRINCIPLE',
+        headline: 'Sell Solved Bottlenecks. Not Cheap Hours.',
+        highlight: 'Solved Bottlenecks',
+        body: 'Fixed scope, clear ROI math, and fast delivery earn premium fees honestly.',
+        actionTag: 'SAVE · AGREE OR DISAGREE?',
         accent: 'gold',
       },
     ],
@@ -1102,7 +1093,7 @@ To command $5,000+ without chasing leads:
 Make your systems obviously worth 3× what they cost.
 
 Have you noticed cheaper clients are always harder to work with too?`,
-    linkedinFirstComment: `You can test how I scope custom software & automation builds interactively here: https://marveldevelops.com/plan`,
+    linkedinFirstComment: `Do you notice the exact same pattern in your industry — cheaper clients asking for 5× more revisions?`,
     xPost: `Unpopular business truth:
 
 $500 clients ask for 12 revisions, text at midnight, and blame you for low sales.
@@ -1122,7 +1113,7 @@ When a buyer picks you only because you're the cheapest option, they micromanage
 One $5,000 client makes the exact same revenue as ten $500 clients — with ninety percent less admin stress. To earn $5,000 deals honestly, stop selling "pages" or "hours." Sell a clear business fix: faster lead capture, automated invoicing, or a custom client portal that saves a team 15 hours every week. Lock a fixed scope, show real ROI math, and deliver fast.
 
 [45–60s CTA]
-Want to scope a real software system in two minutes? Try my AI Project Planner at marveldevelops.com/plan.`,
+Save this reminder for your next proposal — have you noticed cheaper clients are always the hardest too?`,
   },
   {
     id: 'busy-is-not-a-business-model',
@@ -1186,7 +1177,7 @@ Want to scope a real software system in two minutes? Try my AI Project Planner a
         eyebrow: 'WHAT HAPPENS AFTER',
         headline: 'Same Team. Double the Order Capacity.',
         highlight: 'Double the Order Capacity',
-        body: 'Software works 24/7 with zero missed follow-ups and zero extra admin payroll.',
+        body: 'Reclaim 15+ hours every week without adding extra admin payroll.',
         visual: {
           type: 'curve',
           title: 'WEEKLY ORDER CAPACITY OVER TIME',
@@ -1195,7 +1186,6 @@ Want to scope a real software system in two minutes? Try my AI Project Planner a
           seriesA: { label: 'Manual Ops', points: [25, 38, 42, 43, 44], tone: 'muted' },
           seriesB: { label: 'Automated Stack', points: [25, 52, 86, 128, 170], tone: 'success' },
         },
-        stat: { value: '15+ Hrs / Wk Back', label: 'Reclaimed without hiring another admin employee' },
         accent: 'emerald',
       },
       {
