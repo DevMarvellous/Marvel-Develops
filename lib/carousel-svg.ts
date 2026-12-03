@@ -1158,8 +1158,8 @@ export function renderCarouselSlideSvg(
     }
 
     // Full Authority & Follow Card filling remaining lower half cleanly (no void!)
-    const cardY = clamp(Math.max(topY, 680), 620, 810)
-    const cardH = clamp(FLOOR_CEILING - cardY - 12, 360, 480)
+    const cardH = 386
+    const cardY = clamp(Math.max(topY + 10, FLOOR_CEILING - cardH - 10), 600, 830)
     const padX = 40
     const innerW = 936 - padX * 2
 
@@ -1171,13 +1171,13 @@ export function renderCarouselSlideSvg(
         const px = round1(72 + padX + pi * (pillW + 16))
         return `
           <rect x="${px}" y="${pillsY}" width="${pillW}" height="58" rx="16" fill="${theme.cardBgInner}" stroke="${theme.cardBorder}" stroke-width="1.8"/>
-          <text x="${round1(px + pillW / 2)}" y="${pillsY + 37}" text-anchor="middle" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">${pName}</text>
+          <text x="${round1(px + pillW / 2)}" y="${pillsY + 37}" text-anchor="middle" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">${escapeXml(pName)}</text>
         `
       })
       .join('')
 
     let actionFooterSvg = ''
-    const actionY = cardY + cardH - 134
+    const actionY = cardY + 148 + 58 + 38
     if (slide.stat) {
       actionFooterSvg = `
         <rect x="${72 + padX}" y="${actionY}" width="${innerW}" height="102" rx="22" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.24' : '0.12'}" stroke="${theme.accentMain}" stroke-opacity="0.6" stroke-width="2.2"/>
@@ -1487,6 +1487,6 @@ export function renderCarouselSlideSvg(
   <!-- Minimal Domain-Only Footer Signature -->
   <rect x="72" y="1272" width="16" height="16" rx="4" fill="${theme.accentMain}"/>
   <text x="102" y="1288" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="24" font-weight="700" letter-spacing="0.5">${escapeXml(footerDomain)}</text>
-  <text x="1008" y="1288" text-anchor="end" fill="${swipeHintColor}" font-family="ui-monospace, monospace" font-size="24" font-weight="800" letter-spacing="1.2">${swipeHintText}</text>
+  <text x="1008" y="1288" text-anchor="end" fill="${swipeHintColor}" font-family="ui-monospace, monospace" font-size="24" font-weight="800" letter-spacing="1.2">${escapeXml(swipeHintText)}</text>
 </svg>`
 }
