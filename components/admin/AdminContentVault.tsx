@@ -86,12 +86,10 @@ function PostVaultCard({
   post,
   isPosted,
   onTogglePosted,
-  avatarDataUri,
 }: {
   post: ContentPost
   isPosted: boolean
   onTogglePosted: (id: string) => void
-  avatarDataUri: string | null
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
   const [template, setTemplate] = useState<CarouselTemplate>(post.defaultTemplate || 'editorial')
@@ -101,11 +99,8 @@ function PostVaultCard({
 
   const totalSlides = post.slides.length
   const currentSvg = useMemo(
-    () =>
-      renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template, {
-        avatarDataUri,
-      }),
-    [post.slides, slideIdx, totalSlides, template, avatarDataUri]
+    () => renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template),
+    [post.slides, slideIdx, totalSlides, template]
   )
 
   const svgDataUri = useMemo(
@@ -161,9 +156,7 @@ function PostVaultCard({
       const blobs: { blob: Blob; filename: string }[] = []
 
       for (let i = 0; i < totalSlides; i++) {
-        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template, {
-          avatarDataUri,
-        })
+        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template)
         const blob = await svgToPngBlob(svg)
         const filename = `${post.id}-slide-${String(i + 1).padStart(2, '0')}.png`
         blobs.push({ blob, filename })
@@ -197,9 +190,7 @@ function PostVaultCard({
 
     const pagesHtml = post.slides
       .map((slide, idx) => {
-        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template, {
-          avatarDataUri,
-        })
+        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template)
         return `<div class="slide-page">${svg}</div>`
       })
       .join('')
@@ -509,7 +500,6 @@ export function AdminContentVault() {
   const [selectedPillar, setSelectedPillar] = useState<'All' | ContentPillar>('All')
   const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
   const [postedIds, setPostedIds] = useState<Record<string, boolean>>({})
-  const [founderDataUri, setFounderDataUri] = useState<string | null>(null)
 
   useEffect(() => {
     try {
@@ -517,27 +507,6 @@ export function AdminContentVault() {
       if (saved) setPostedIds(JSON.parse(saved))
     } catch {
       // Ignore storage read errors
-    }
-
-    let cancelled = false
-    fetch('/founder.jpg')
-      .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => {
-        if (!blob || cancelled) return
-        const reader = new FileReader()
-        reader.onloadend = () => {
-          if (!cancelled && typeof reader.result === 'string') {
-            setFounderDataUri(reader.result)
-          }
-        }
-        reader.readAsDataURL(blob)
-      })
-      .catch(() => {
-        // Fallback monogram renders gracefully if avatar fetch fails
-      })
-
-    return () => {
-      cancelled = true
     }
   }, [])
 
@@ -654,7 +623,6 @@ export function AdminContentVault() {
               post={post}
               isPosted={Boolean(postedIds[post.id])}
               onTogglePosted={togglePosted}
-              avatarDataUri={founderDataUri}
             />
           ))}
         </div>
