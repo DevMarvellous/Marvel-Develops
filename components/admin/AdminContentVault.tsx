@@ -22,7 +22,7 @@ import {
   type ContentPillar,
   type ContentPost,
 } from '@/lib/content-bank'
-import { renderCarouselSlideSvg } from '@/lib/carousel-svg'
+import { renderCarouselSlideSvg, type CarouselTemplate } from '@/lib/carousel-svg'
 
 const STORAGE_KEY = 'marvel_content_vault_posted_v1'
 const CANVA_FOLDER_URL = 'https://www.canva.com/folder/FAHcqPaq6ds'
@@ -92,14 +92,15 @@ function PostVaultCard({
   onTogglePosted: (id: string) => void
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
+  const [template, setTemplate] = useState<CarouselTemplate>(post.defaultTemplate || 'authority')
   const [activeTab, setActiveTab] = useState<CopyTab>('instagram')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const [exporting, setExporting] = useState<'idle' | 'single' | 'all'>('idle')
 
   const totalSlides = post.slides.length
   const currentSvg = useMemo(
-    () => renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides),
-    [post.slides, slideIdx, totalSlides]
+    () => renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template),
+    [post.slides, slideIdx, totalSlides, template]
   )
 
   const svgDataUri = useMemo(
@@ -155,7 +156,7 @@ function PostVaultCard({
       const blobs: { blob: Blob; filename: string }[] = []
 
       for (let i = 0; i < totalSlides; i++) {
-        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides)
+        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template)
         const blob = await svgToPngBlob(svg)
         const filename = `${post.id}-slide-${String(i + 1).padStart(2, '0')}.png`
         blobs.push({ blob, filename })
@@ -189,7 +190,7 @@ function PostVaultCard({
 
     const pagesHtml = post.slides
       .map((slide, idx) => {
-        const svg = renderCarouselSlideSvg(slide, idx, totalSlides)
+        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template)
         return `<div class="slide-page">${svg}</div>`
       })
       .join('')
@@ -304,6 +305,30 @@ function PostVaultCard({
                   i === slideIdx ? 'w-6 bg-royal-blue' : 'w-2 bg-slate-300 hover:bg-slate-400'
                 }`}
               />
+            ))}
+          </div>
+
+          {/* 1-Tap Template Style Switcher */}
+          <div className="mx-auto flex max-w-[360px] items-center justify-center gap-1.5 rounded-full border border-border bg-[#F8FAFC] p-1">
+            {(
+              [
+                { id: 'authority', label: 'Authority' },
+                { id: 'hormozi', label: 'Hormozi Bold' },
+                { id: 'blueprint', label: 'Blueprint' },
+              ] as const
+            ).map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => setTemplate(tpl.id)}
+                className={`flex-1 rounded-full px-3 py-1.5 font-sans text-xs font-bold transition-colors ${
+                  template === tpl.id
+                    ? 'bg-navy-deep text-white shadow-xs'
+                    : 'text-text-mid hover:text-navy-deep'
+                }`}
+              >
+                {tpl.label}
+              </button>
             ))}
           </div>
 

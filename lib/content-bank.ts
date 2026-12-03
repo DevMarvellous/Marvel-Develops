@@ -1,15 +1,18 @@
-// ============================================================================
+ // ============================================================================
 // MARVEL DEVELOPS — AUTHORITY CONTENT BANK
 //
 // Structured international B2B content bank for Instagram, LinkedIn, X, TikTok,
 // and short-form video. Powers /admin/content (Mobile Content Vault).
 // ============================================================================
 
+import type { CarouselTemplate } from './carousel-svg'
+
 export type ContentPillar =
   | 'Websites & CRO'
   | 'SEO & AI Search'
   | 'Automation'
   | 'Digital Marketing'
+  | 'Business Leverage'
 
 export interface CarouselSlide {
   kind: 'cover' | 'point' | 'comparison' | 'checklist' | 'cta'
@@ -28,6 +31,7 @@ export interface ContentPost {
   pillar: ContentPillar
   title: string
   hookType: string
+  defaultTemplate?: CarouselTemplate
   canvaEditUrl?: string
   slides: CarouselSlide[]
   instagramCaption: string
@@ -43,6 +47,7 @@ export const contentPillars: ('All' | ContentPillar)[] = [
   'SEO & AI Search',
   'Automation',
   'Digital Marketing',
+  'Business Leverage',
 ]
 
 export const contentBank: ContentPost[] = [
@@ -52,6 +57,7 @@ export const contentBank: ContentPost[] = [
     pillar: 'Websites & CRO',
     title: 'Why Pretty Websites Lose Paying Clients in 5 Seconds',
     hookType: 'Contrarian / CRO',
+    defaultTemplate: 'authority',
     canvaEditUrl: 'https://canva.link/2i5oknnh5hfzler',
     slides: [
       {
@@ -191,6 +197,7 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
     pillar: 'SEO & AI Search',
     title: 'How to Make ChatGPT & Perplexity Recommend Your Business',
     hookType: 'Teardown / 2026 Shift',
+    defaultTemplate: 'blueprint',
     slides: [
       {
         kind: 'cover',
@@ -335,6 +342,7 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
     pillar: 'Automation',
     title: 'Why Small Businesses Pay $300/Mo for Zapier When $10/Mo Runs Unlimited Tasks',
     hookType: 'Hard Math Comparison',
+    defaultTemplate: 'hormozi',
     slides: [
       {
         kind: 'cover',
@@ -463,6 +471,7 @@ Not sure which tasks to automate first? Score your business in 2 minutes at marv
     pillar: 'Digital Marketing',
     title: 'Sending Paid Ad Traffic to Your Homepage Wastes Half Your Budget',
     hookType: 'Cost-Aversion / Meta Ads',
+    defaultTemplate: 'hormozi',
     slides: [
       {
         kind: 'cover',
@@ -586,6 +595,7 @@ Save this before your next ad campaign — and check out marveldevelops.com/star
     pillar: 'SEO & AI Search',
     title: '6 Technical SEO Fixes Most Developers Forget to Ship',
     hookType: 'Checklist / Tech + Business Authority',
+    defaultTemplate: 'blueprint',
     slides: [
       {
         kind: 'cover',
@@ -713,6 +723,7 @@ Save this checklist for your next deploy, and follow for more practical web and 
     pillar: 'Websites & CRO',
     title: 'Stop Sending Google Forms to $5,000+ Clients',
     hookType: 'Authority / B2B Psychology',
+    defaultTemplate: 'authority',
     slides: [
       {
         kind: 'cover',
@@ -830,5 +841,260 @@ Replace it with a clean branded intake page on your own domain — like yourcomp
 
 [45–60s CTA]
 Want to see how an interactive intake flow feels? Try my AI Project Planner live at marveldevelops.com/plan.`,
+  },
+  {
+    id: 'charging-500-vs-5000-clients',
+    batch: 'Batch 01',
+    pillar: 'Business Leverage',
+    title: 'Why Charging $500 Attracts Nightmare Clients (And $5,000 Attracts Great Ones)',
+    hookType: 'Hormozi Pricing Truth',
+    defaultTemplate: 'hormozi',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'PRICING & LEVERAGE',
+        headline: 'Why Charging $500 Attracts Nightmare Clients.',
+        body: 'Low prices do not lower client expectations — they attract buyers with the highest stress per dollar.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'THE $500 CLIENT TRAP',
+        headline: 'Every Dollar Feels Like Their Last Dollar',
+        body: 'When a buyer stretches for a $500 fix, anxiety drives every interaction:',
+        bullets: [
+          'They ask for 12 unbudgeted revisions at 11 PM.',
+          'They stall for 3 weeks over a single missing paragraph.',
+          'You spend 30 hours on one $500 job ($16/hour).',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'comparison',
+        theme: 'dark',
+        eyebrow: 'THE $5,000 BUYER DIFFERENCE',
+        headline: 'Serious Buyers Pay For Speed & Certainty',
+        bullets: [
+          '$500 Buyer: Buys hours and micromanages every pixel.',
+          '$5,000 Buyer: Buys a solved business bottleneck.',
+          'One $5,000 client equals TEN $500 clients at 10% of the admin stress.',
+        ],
+        stat: { value: '10× Less Admin', label: 'Same monthly revenue with 1 great client instead of 10' },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'HOW TO EARN $5,000+ PROJECTS',
+        headline: 'Stop Selling "Pages." Sell Business Outcomes.',
+        bullets: [
+          'Do not sell "a 5-page website." Sell faster lead capture & higher ad conversion.',
+          'Tie your system to hours saved ($1,500+/mo) or leaked sales recovered.',
+          'Show a clean intake portal + fixed scope + 30-day post-launch support.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'THE PROOF REQUIREMENT',
+        headline: 'Charge More Only When You Remove Risk',
+        body: 'High prices without strong execution is a scam. High prices backed by fixed milestones and clear ROI is a bargain for the buyer.',
+        stat: { value: 'Value > Price', label: 'A $5,000 portal that saves $1,500/mo pays back in 90 days' },
+        accent: 'gold',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'BUILD HIGH-LEVERAGE SYSTEMS',
+        headline: 'Ready to Build Systems Worth $5,000+ To Your Business?',
+        body: 'Map your custom portal, website, or automation scope in 2 minutes.',
+        stat: { value: 'marveldevelops.com/plan', label: 'Save this post · Share with a builder or founder' },
+        accent: 'gold',
+      },
+    ],
+    instagramCaption: `The hardest clients I have ever dealt with in software were never the $5,000+ buyers. They were the $300–$500 bargain hunters.
+
+Why?
+When someone spends $500 they barely want to part with, they micromanage every button, ask for free extra pages, and burn 30 hours of your week.
+
+When a real business owner invests $5,000 in a custom portal or automation that saves their team 15 hours a week, they send the brief on time, trust your judgment, and stay out of your way.
+
+Raise your value first:
+- Stop selling "pages" — sell solved operational bottlenecks
+- Lock a clear fixed scope upfront
+- Back every build with fast communication and 30 days of launch support
+
+One great $5,000 project beats ten chaotic $500 jobs every single month.
+
+#businessleverage #pricingstrategy #freelancing #webdevelopment #entrepreneurship`,
+    linkedinPost: `Counterintuitive truth every builder and consultant learns the hard way:
+
+$500 clients demand 5× more hand-holding than $5,000 clients.
+
+When someone is stretching to buy the cheapest possible website or automation, every revision feels emotional. You end up spending 30 hours answering "quick tweaks" for $16/hour.
+
+A business owner investing $5,000+ into a custom portal, conversion site, or workflow automation is buying back 15 hours a week of payroll time. They want speed, clarity, and an expert who owns the outcome.
+
+To command $5,000+ without chasing leads:
+1. Stop pitching deliverables ("5 Next.js pages") — pitch measurable fixes ("cut status inquiries and convert paid ad clicks").
+2. Give a fixed scope and timeline upfront.
+3. Replace messy Google Forms with a crisp branded intake experience.
+
+Make your systems obviously worth 3× what they cost.
+
+Have you noticed cheaper clients are always harder to work with too?`,
+    linkedinFirstComment: `You can test how I scope custom software & automation builds interactively here: https://marveldevelops.com/plan`,
+    xPost: `Unpopular business truth:
+
+$500 clients ask for 12 revisions, text at midnight, and blame you for low sales.
+
+$5,000 clients send the brief, approve milestones fast, and refer 3 friends.
+
+One $5,000 deal = ten $500 deals with 90% less stress.
+
+Sell solved business bottlenecks, not cheap hours.`,
+    videoScript: `[0–3s HOOK]
+Why do $500 clients give you ten times more headaches than $5,000 clients?
+
+[3–15s PROBLEM]
+When a buyer picks you only because you're the cheapest option, they micromanage every pixel, keep adding "just one small change," and eat up 30 hours of your week for pennies.
+
+[15–45s BREAKDOWN]
+One $5,000 client makes the exact same revenue as ten $500 clients — with ninety percent less admin stress. To earn $5,000 deals honestly, stop selling "pages" or "hours." Sell a clear business fix: faster lead capture, automated invoicing, or a custom client portal that saves a team 15 hours every week. Lock a fixed scope, show real ROI math, and deliver fast.
+
+[45–60s CTA]
+Want to scope a real software system in two minutes? Try my AI Project Planner at marveldevelops.com/plan.`,
+  },
+  {
+    id: 'busy-is-not-a-business-model',
+    batch: 'Batch 01',
+    pillar: 'Business Leverage',
+    title: 'Busy Is Not a Business Model: 4 Systems That Buy Back 15 Hours a Week',
+    hookType: 'Hormozi Operational Leverage',
+    defaultTemplate: 'hormozi',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'OPERATIONAL LEVERAGE',
+        headline: 'Busy Is Not a Business Model.',
+        body: 'Working 12 hours a day answering routine messages does not scale — systems do.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'THE REAL COST MATH',
+        headline: '15 Hours/Week = 60 Hours/Month Lost',
+        body: 'If you or your manager spend just 3 hours a day on manual admin, you lose 780 hours every year:',
+        bullets: [
+          'At $25/hour, that is $19,500/year burned on copy-paste work.',
+          'Zero extra capacity left for closing bigger deals.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'SYSTEM 01 & 02',
+        headline: 'Fix Lead Speed & Self-Serve Status',
+        bullets: [
+          'Instant Lead Routing: Web form → CRM + Slack/email alert in <30 seconds (no manual data entry).',
+          'Self-Serve Client Tracking: Clients check order or project progress on your domain instead of emailing "any update?"',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'SYSTEM 03 & 04',
+        headline: 'Automate Invoices & Pre-Call Filtering',
+        bullets: [
+          '1-Click Billing & Reminders: Branded PDF invoice sent on deal close + polite 48-hr due reminder automatically.',
+          'Branded Intake Qualifier: Prospects answer 3 scope questions and pick a Calendly slot before you ever get on Zoom.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'comparison',
+        theme: 'dark',
+        eyebrow: 'WHAT HAPPENS AFTER',
+        headline: 'Same Team. Double the Order Capacity.',
+        stat: { value: '15+ Hrs / Wk Back', label: 'Reclaimed without hiring another admin employee' },
+        body: 'Software never calls in sick, never forgets a follow-up, and costs less than one part-time hire.',
+        accent: 'emerald',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'FIND YOUR BIGGEST TIME LEAK',
+        headline: 'See Which System to Build First in 2 Minutes.',
+        body: 'Score your business across 15 practical checkpoints — instant score + PDF.',
+        stat: { value: 'marveldevelops.com/checklist', label: 'Save this post · Run the audit today' },
+        accent: 'gold',
+      },
+    ],
+    instagramCaption: `Being exhausted from answering emails and chasing invoices all day is not a badge of honor — it is a systems problem.
+
+Do the simple math:
+3 hours a day spent copying form leads, writing manual invoices, and replying to "any update?" emails = 15 hours a week = 780 hours a year.
+
+At $25/hour, that is $19,500/year wasted on work software can run automatically.
+
+Install these 4 systems before hiring another admin assistant:
+1. Instant web form → CRM + Slack alert (<30 sec)
+2. Self-serve client status portal (cuts 80%+ update messages)
+3. Automated PDF invoices + polite 48-hour payment nudges
+4. Guided intake form + automatic Calendly booking
+
+Want to see which of these 4 is leaking the most hours in your business? Score your operations in 2 minutes at marveldevelops.com/checklist.
+
+#businesssystems #productivity #entrepreneurship #automation #operations`,
+    linkedinPost: `Working 12 hours a day replying to status emails, copying leads into spreadsheets, and writing manual invoices is not a growth strategy.
+
+Here is the math most service business owners miss:
+
+3 hours a day of manual admin = 15 hours a week = 780 hours every year.
+Even valued at $25/hour, that is $19,500/year burned on repetitive tasks a computer handles in milliseconds.
+
+Before hiring extra admin staff, install these 4 high-leverage systems:
+1. Instant Lead Sync: Form submission → CRM + Slack alert in under 30 seconds
+2. Self-Serve Status Page: Clients check order or project milestones on your domain
+3. Automated Billing & Nudges: Branded PDF invoice on confirmation + polite 48-hr reminder
+4. Pre-Call Qualifier: Prospects submit scope details and pick a Calendly slot automatically
+
+Your team gets 15+ hours back every week, and your business handles 2× the clients with zero extra payroll.
+
+Which manual task currently steals the most hours from your week?`,
+    linkedinFirstComment: `Take the free 15-Point Business Systems & Automation Audit (live score + printable PDF) here: https://marveldevelops.com/checklist`,
+    xPost: `Busy is not a business model.
+
+3 hours/day on manual admin = 780 hours/year = $19,500+ burned on copy-paste work.
+
+Install these 4 systems before hiring more admin staff:
+1. Form → CRM + instant alert (<30s)
+2. Self-serve client status portal
+3. Auto PDF invoices + 48h reminders
+4. Pre-call intake + Calendly sync
+
+Software works 24/7 with zero payroll.`,
+    videoScript: `[0–3s HOOK]
+Being busy for 12 hours a day doesn't mean your business is growing — it usually means you're missing four simple systems.
+
+[3–15s PROBLEM]
+Do the math: if you or your staff spend just three hours a day replying to "any update?" emails, typing invoices manually, and copying leads into spreadsheets, that's 780 hours lost every year.
+
+[15–45s BREAKDOWN]
+Install these four systems before hiring another admin person:
+One: Route every web inquiry into your CRM and Slack automatically in under 30 seconds.
+Two: Give customers a clean link to check their own order or project status.
+Three: Send branded PDF invoices and polite 48-hour payment reminders on autopilot.
+Four: Put a 3-question qualifier ahead of your calendar link so every call is worth your time.
+
+[45–60s CTA]
+Want to spot which system your business is missing first? Take my 2-minute interactive audit at marveldevelops.com/checklist.`,
   },
 ]
