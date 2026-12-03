@@ -1,19 +1,10 @@
 // ============================================================================
-// 1080x1350 (4:5 PORTRAIT) ART-DIRECTED CAROUSEL STUDIO
+// 1080x1350 (4:5 PORTRAIT) FULL-BLEED GRAPHIC CAROUSEL STUDIO
 //
-// Varied editorial typography, asymmetrical alignments, and balanced vertical
-// rhythms across every slide — zero text < 22px, zero personal name/handle
-// duplication, and clean minimal `marveldevelops.com` footer signature.
-//
-// Slide Compositions:
-//   A. Bottom-Weighted Luxury Cover -> Full-bleed math art top, hero type lower
-//   B. Centered Minimal Close       -> Geometric emblem + centered headline + tag
-//   C. Centered Hero Metric         -> 132px metric-led focal statement
-//   D. 3 Alternating Text Systems   -> Asymmetric 2-col / Right-aligned / Centered
-//   E. Alternating Diagram Layouts  -> Flipped Visual-Top (odd) vs Headline-Top (even)
-//
-// 5 Generative Mathematical Styles:
-//   'editorial' | 'swiss' | 'blueprint' | 'kinetic' | 'prism'
+// Built around bold poster typography (70-100px headlines), 5 dramatically
+// distinct template color worlds, 12 high-visibility mathematical vector
+// graphic patterns & edge-bleeding elements, varied alignments, and a
+// substantial "Follow for more" closing card with zero dead whitespace.
 // ============================================================================
 
 import type { CarouselSlide } from './content-bank'
@@ -86,12 +77,12 @@ interface ThemeColors {
   cardBgInner: string
   cardBorder: string
   divider: string
-  gridStroke: string
+  patternStroke: string
+  patternSecondary: string
   accentMain: string
   accentSoft: string
   accentLightText: string
   highlightColor: string
-  accentBgAlpha: string
   pillTextColor: string
   danger: string
   dangerSoft: string
@@ -140,12 +131,12 @@ interface HighlightToken {
   hl: boolean
 }
 
-function wrapHighlightedHeadline(
-  headline: string,
+function wrapHighlightedText(
+  text: string,
   highlight: string | undefined,
   maxCharsPerLine: number
 ): HighlightToken[][] {
-  const clean = headline.trim()
+  const clean = text.trim()
   const tokens: HighlightToken[] = []
 
   let matchStart = -1
@@ -186,8 +177,8 @@ function wrapHighlightedHeadline(
   return lines
 }
 
-function renderHeadlineSvg(
-  headline: string,
+function renderRichTextLines(
+  text: string,
   highlight: string | undefined,
   options: {
     x: number
@@ -195,13 +186,16 @@ function renderHeadlineSvg(
     fontSize: number
     maxChars: number
     fontWeight: number
-    theme: ThemeColors
+    baseColor: string
+    highlightColor: string
     align?: 'left' | 'center' | 'right'
     lineScale?: number
+    fontFamily?: string
+    letterSpacing?: string
   }
 ): { svg: string; bottomY: number; bottomEdge: number; lineCount: number } {
   const lineHeight = Math.round(options.fontSize * (options.lineScale ?? 1.12))
-  const tokenLines = wrapHighlightedHeadline(headline, highlight, options.maxChars)
+  const tokenLines = wrapHighlightedText(text, highlight, options.maxChars)
   const firstBaseline = options.topY + Math.round(options.fontSize * 0.85)
   const anchorAttr =
     options.align === 'center'
@@ -209,6 +203,10 @@ function renderHeadlineSvg(
       : options.align === 'right'
       ? ' text-anchor="end"'
       : ''
+  const ff =
+    options.fontFamily ||
+    "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+  const ls = options.letterSpacing ?? '-1.8'
 
   const svg = tokenLines
     .map((lineTokens, li) => {
@@ -228,11 +226,11 @@ function renderHeadlineSvg(
       const tspans = runs
         .map(
           (r) =>
-            `<tspan fill="${r.hl ? options.theme.highlightColor : options.theme.textPrimary}">${escapeXml(r.text)}</tspan>`
+            `<tspan fill="${r.hl ? options.highlightColor : options.baseColor}">${escapeXml(r.text)}</tspan>`
         )
         .join('')
 
-      return `<text x="${options.x}" y="${y}"${anchorAttr} xml:space="preserve" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="${options.fontSize}" font-weight="${options.fontWeight}" letter-spacing="-1.6">${tspans}</text>`
+      return `<text x="${options.x}" y="${y}"${anchorAttr} xml:space="preserve" font-family="${ff}" font-size="${options.fontSize}" font-weight="${options.fontWeight}" letter-spacing="${ls}">${tspans}</text>`
     })
     .join('\n')
 
@@ -245,235 +243,333 @@ function renderHeadlineSvg(
   }
 }
 
-const ACCENT_PALETTES: Record<
-  CarouselTemplate,
-  Record<
+// ============================================================================
+// 5 Distinct Template Color Worlds (Dramatically Differentiated Palettes)
+// ============================================================================
+
+interface TemplateWorld {
+  darkBg: [string, string]
+  lightBg: [string, string]
+  darkCard: string
+  lightCard: string
+  darkBorder: string
+  lightBorder: string
+  accents: Record<
     'blue' | 'gold' | 'emerald',
-    { main: string; soft: string; lightText: string; darkHighlight: string; lightHighlight: string; bgAlpha: string }
+    { main: string; soft: string; lightText: string; darkHighlight: string; lightHighlight: string; pattern: string }
   >
-> = {
+}
+
+const TEMPLATE_WORLDS: Record<CarouselTemplate, TemplateWorld> = {
+  // 1. Midnight Cobalt & Electric Gold (Exact Signature Reference World)
   editorial: {
-    blue: {
-      main: '#2563EB',
-      soft: '#60A5FA',
-      lightText: '#93C5FD',
-      darkHighlight: '#60A5FA',
-      lightHighlight: '#1D4ED8',
-      bgAlpha: '0.18',
-    },
-    gold: {
-      main: '#F59E0B',
-      soft: '#FBBF24',
-      lightText: '#FCD34D',
-      darkHighlight: '#FBBF24',
-      lightHighlight: '#B45309',
-      bgAlpha: '0.16',
-    },
-    emerald: {
-      main: '#10B981',
-      soft: '#34D399',
-      lightText: '#6EE7B7',
-      darkHighlight: '#34D399',
-      lightHighlight: '#047857',
-      bgAlpha: '0.16',
+    darkBg: ['#060D1E', '#0B1733'],
+    lightBg: ['#F7F6F2', '#FFFFFF'],
+    darkCard: 'rgba(255,255,255,0.06)',
+    lightCard: '#FFFFFF',
+    darkBorder: 'rgba(255,255,255,0.16)',
+    lightBorder: '#D6D3CB',
+    accents: {
+      blue: { main: '#2563EB', soft: '#60A5FA', lightText: '#93C5FD', darkHighlight: '#FACC15', lightHighlight: '#1D4ED8', pattern: '#2563EB' },
+      gold: { main: '#FACC15', soft: '#FDE047', lightText: '#FEF08A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#2563EB' },
+      emerald: { main: '#10B981', soft: '#34D399', lightText: '#6EE7B7', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#2563EB' },
     },
   },
+  // 2. Stark Jet Black / Pure White + Signal Neon Accent
   swiss: {
-    blue: {
-      main: '#2563EB',
-      soft: '#3B82F6',
-      lightText: '#93C5FD',
-      darkHighlight: '#60A5FA',
-      lightHighlight: '#1D4ED8',
-      bgAlpha: '0.24',
-    },
-    gold: {
-      main: '#FACC15',
-      soft: '#FDE047',
-      lightText: '#FEF08A',
-      darkHighlight: '#FDE047',
-      lightHighlight: '#B45309',
-      bgAlpha: '0.20',
-    },
-    emerald: {
-      main: '#10B981',
-      soft: '#34D399',
-      lightText: '#6EE7B7',
-      darkHighlight: '#34D399',
-      lightHighlight: '#047857',
-      bgAlpha: '0.20',
+    darkBg: ['#050507', '#0A0A0F'],
+    lightBg: ['#FFFFFF', '#F4F4F6'],
+    darkCard: '#141418',
+    lightCard: '#F4F4F5',
+    darkBorder: '#27272A',
+    lightBorder: '#E4E4E7',
+    accents: {
+      blue: { main: '#2563EB', soft: '#60A5FA', lightText: '#93C5FD', darkHighlight: '#60A5FA', lightHighlight: '#1D4ED8', pattern: '#3B82F6' },
+      gold: { main: '#F97316', soft: '#FB923C', lightText: '#FDBA74', darkHighlight: '#FACC15', lightHighlight: '#C2410C', pattern: '#F97316' },
+      emerald: { main: '#10B981', soft: '#34D399', lightText: '#6EE7B7', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#10B981' },
     },
   },
+  // 3. Architectural Cobalt Blueprint (Rich CAD Blue / Ice Paper + Cyan)
   blueprint: {
-    blue: {
-      main: '#38BDF8',
-      soft: '#7DD3FC',
-      lightText: '#BAE6FD',
-      darkHighlight: '#7DD3FC',
-      lightHighlight: '#0369A1',
-      bgAlpha: '0.16',
-    },
-    gold: {
-      main: '#F59E0B',
-      soft: '#FBBF24',
-      lightText: '#FDE68A',
-      darkHighlight: '#FBBF24',
-      lightHighlight: '#B45309',
-      bgAlpha: '0.16',
-    },
-    emerald: {
-      main: '#10B981',
-      soft: '#34D399',
-      lightText: '#6EE7B7',
-      darkHighlight: '#34D399',
-      lightHighlight: '#047857',
-      bgAlpha: '0.16',
+    darkBg: ['#0B214D', '#071636'],
+    lightBg: ['#EAF2FF', '#F8FBFF'],
+    darkCard: 'rgba(14, 165, 233, 0.08)',
+    lightCard: '#FFFFFF',
+    darkBorder: 'rgba(56, 189, 248, 0.28)',
+    lightBorder: '#BFDBFE',
+    accents: {
+      blue: { main: '#38BDF8', soft: '#7DD3FC', lightText: '#BAE6FD', darkHighlight: '#38BDF8', lightHighlight: '#0369A1', pattern: '#38BDF8' },
+      gold: { main: '#F59E0B', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#38BDF8' },
+      emerald: { main: '#10B981', soft: '#34D399', lightText: '#A7F3D0', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#38BDF8' },
     },
   },
+  // 4. Deep Emerald Forest / Mint Paper + Kinetic Neon
   kinetic: {
-    blue: {
-      main: '#4F46E5',
-      soft: '#818CF8',
-      lightText: '#C7D2FE',
-      darkHighlight: '#818CF8',
-      lightHighlight: '#4338CA',
-      bgAlpha: '0.20',
-    },
-    gold: {
-      main: '#F59E0B',
-      soft: '#FBBF24',
-      lightText: '#FDE68A',
-      darkHighlight: '#FBBF24',
-      lightHighlight: '#B45309',
-      bgAlpha: '0.18',
-    },
-    emerald: {
-      main: '#06B6D4',
-      soft: '#22D3EE',
-      lightText: '#A5F3FC',
-      darkHighlight: '#22D3EE',
-      lightHighlight: '#0E7490',
-      bgAlpha: '0.18',
+    darkBg: ['#041A15', '#072920'],
+    lightBg: ['#ECFDF7', '#FFFFFF'],
+    darkCard: 'rgba(16, 185, 129, 0.09)',
+    lightCard: '#FFFFFF',
+    darkBorder: 'rgba(52, 211, 153, 0.26)',
+    lightBorder: '#A7F3D0',
+    accents: {
+      blue: { main: '#06B6D4', soft: '#22D3EE', lightText: '#A5F3FC', darkHighlight: '#22D3EE', lightHighlight: '#0E7490', pattern: '#10B981' },
+      gold: { main: '#FACC15', soft: '#FDE047', lightText: '#FEF08A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#10B981' },
+      emerald: { main: '#10B981', soft: '#34D399', lightText: '#A7F3D0', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#34D399' },
     },
   },
+  // 5. Warm Luxury Espresso / Editorial Cream + Vermilion & Indigo
   prism: {
-    blue: {
-      main: '#3B82F6',
-      soft: '#60A5FA',
-      lightText: '#BFDBFE',
-      darkHighlight: '#60A5FA',
-      lightHighlight: '#1D4ED8',
-      bgAlpha: '0.18',
-    },
-    gold: {
-      main: '#F59E0B',
-      soft: '#FBBF24',
-      lightText: '#FDE68A',
-      darkHighlight: '#FBBF24',
-      lightHighlight: '#B45309',
-      bgAlpha: '0.18',
-    },
-    emerald: {
-      main: '#10B981',
-      soft: '#34D399',
-      lightText: '#A7F3D0',
-      darkHighlight: '#34D399',
-      lightHighlight: '#047857',
-      bgAlpha: '0.18',
+    darkBg: ['#16121E', '#1F1829'],
+    lightBg: ['#F6F0E6', '#FBF8F3'],
+    darkCard: 'rgba(255,255,255,0.06)',
+    lightCard: '#FFFFFF',
+    darkBorder: 'rgba(255,255,255,0.16)',
+    lightBorder: '#E5DDD0',
+    accents: {
+      blue: { main: '#6366F1', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#A5B4FC', lightHighlight: '#4338CA', pattern: '#6366F1' },
+      gold: { main: '#EA580C', soft: '#FB923C', lightText: '#FDBA74', darkHighlight: '#FB923C', lightHighlight: '#C2410C', pattern: '#EA580C' },
+      emerald: { main: '#14B8A6', soft: '#2DD4BF', lightText: '#99F6E4', darkHighlight: '#2DD4BF', lightHighlight: '#0F766E', pattern: '#14B8A6' },
     },
   },
 }
 
-// ----------------------------------------------------------------------------
-// Generative Mathematical Backgrounds (Upper-Anchored on Covers)
-// ----------------------------------------------------------------------------
+// ============================================================================
+// 12 High-Visibility Mathematical Graphic Patterns & Edge-Bleeding Elements
+// ============================================================================
 
-function buildHarmonicRibbonSvg(color: string, isDark: boolean, isCover: boolean): string {
-  const strands = isCover ? 12 : 8
-  const paths: string[] = []
-  const baseStart = isCover ? 220 : 280
-  for (let s = 0; s < strands; s++) {
-    const offsetY = (s - strands / 2) * 15
-    const phase = s * 0.24
-    const amp = isCover ? 105 + s * 6 : 82 + s * 6
-    const pts: string[] = []
-    const steps = 12
-    for (let i = 0; i <= steps; i++) {
-      const x = round1((i / steps) * 1180 - 50)
-      const y = round1(
-        baseStart +
-          i * (isCover ? 16 : 34) +
-          Math.sin((i / steps) * Math.PI * 2.1 + phase) * amp +
-          offsetY
-      )
-      pts.push(i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+function renderGraphicBackdrop(
+  patternIdx: number,
+  slideNum: number,
+  theme: ThemeColors,
+  isDark: boolean,
+  isCover: boolean
+): string {
+  const stroke = theme.patternStroke
+  const sec = theme.patternSecondary
+  const strokeOp = isDark ? 0.42 : 0.28
+  const gridOp = isDark ? 0.22 : 0.14
+  const fillOp = isDark ? 0.1 : 0.07
+
+  const p = ((patternIdx % 12) + 12) % 12
+
+  // 0. Giant Hollow Slide Numeral bleeding off right edge + localized corner grids
+  if (p === 0) {
+    const cornerGrid = (gx: number, gy: number, cols: number, rows: number) => {
+      const cells: string[] = []
+      const size = 64
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const fade = round1(Math.max(0.06, gridOp - c * 0.03))
+          cells.push(
+            `<rect x="${gx + c * size}" y="${gy + r * size}" width="${size}" height="${size}" fill="none" stroke="${stroke}" stroke-opacity="${fade}" stroke-width="1.5"/>`
+          )
+        }
+      }
+      return cells.join('')
     }
-    const opacity = round1((isDark ? 0.18 : 0.11) - Math.abs(s - 5) * 0.012)
-    paths.push(
-      `<path d="${pts.join(' ')}" fill="none" stroke="${color}" stroke-opacity="${Math.max(0.04, opacity)}" stroke-width="${s === 5 ? 2.8 : 1.5}"/>`
-    )
-  }
-  return `<g>${paths.join('')}</g>`
-}
 
-function buildOrbitalGeometrySvg(color: string, isDark: boolean, isCover: boolean): string {
-  const cx = isCover ? 860 : 940
-  const cy = isCover ? 260 : 210
-  const radii = isCover ? [140, 230, 330, 440] : [115, 185, 265, 340]
-  const rings = radii
-    .map((r, idx) => {
-      const dash = idx % 2 === 1 ? 'stroke-dasharray="9 11"' : ''
-      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-opacity="${isDark ? 0.18 : 0.11}" stroke-width="1.8" ${dash}/>`
+    return `
+      <g>
+        ${cornerGrid(0, 0, 5, 3)}
+        ${cornerGrid(0, 1080, 6, 4)}
+        <text x="1088" y="${isCover ? 1120 : 1070}" text-anchor="end" fill="${stroke}" fill-opacity="0.03" stroke="${stroke}" stroke-opacity="${isDark ? 0.52 : 0.34}" stroke-width="3.5" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="1080" font-weight="900" letter-spacing="-40">${slideNum}</text>
+      </g>
+    `
+  }
+
+  // 1. Bauhaus Oversized Overlapping Arcs & Geometric Target Blocks
+  if (p === 1) {
+    return `
+      <g>
+        <circle cx="1060" cy="140" r="390" fill="${stroke}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="2.5"/>
+        <circle cx="1060" cy="140" r="240" fill="none" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2.5" stroke-dasharray="14 14"/>
+        <circle cx="880" cy="1200" r="310" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.85}" stroke-width="3"/>
+        <rect x="-40" y="960" width="180" height="180" rx="24" transform="rotate(18 50 1050)" fill="${sec}" fill-opacity="${fillOp}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2"/>
+      </g>
+    `
+  }
+
+  // 2. Warped Polar Topographic Contours
+  if (p === 2) {
+    const cx = 920
+    const cy = 1040
+    const loops = [160, 240, 320, 410, 510, 620, 740].map((R, li) => {
+      const pts: string[] = []
+      const segs = 36
+      for (let i = 0; i <= segs; i++) {
+        const theta = (i / segs) * Math.PI * 2
+        const mod = 1 + 0.14 * Math.cos(3 * theta + li * 0.4) + 0.08 * Math.sin(5 * theta - li * 0.3)
+        const x = round1(cx + R * mod * Math.cos(theta))
+        const y = round1(cy + R * mod * Math.sin(theta))
+        pts.push(i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+      }
+      return `<path d="${pts.join(' ')} Z" fill="none" stroke="${stroke}" stroke-opacity="${round1(strokeOp - li * 0.035)}" stroke-width="2.2"/>`
     })
-    .join('')
+    return `<g>${loops.join('')}</g>`
+  }
 
-  const dots = [0.65, 1.45, 2.35, 3.1].map((angle, i) => {
-    const r = radii[i % radii.length]
-    const x = round1(cx + r * Math.cos(angle))
-    const y = round1(cy + r * Math.sin(angle))
-    return `<circle cx="${x}" cy="${y}" r="7" fill="${color}" fill-opacity="${isDark ? 0.55 : 0.35}"/>`
-  })
+  // 3. Modulated Mathematical Halftone Wave
+  if (p === 3) {
+    const dots: string[] = []
+    for (let x = 60; x <= 1050; x += 56) {
+      for (let y = 140; y <= 1220; y += 56) {
+        const diag = Math.abs(x * 0.7 - y * 0.55 + 180)
+        if (diag < 380) {
+          const wave = 0.5 + 0.5 * Math.sin(x * 0.011 + y * 0.008)
+          const r = round1(2.2 + wave * 9.5)
+          const op = round1((1 - diag / 420) * (isDark ? 0.34 : 0.22))
+          dots.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${stroke}" fill-opacity="${op}"/>`)
+        }
+      }
+    }
+    return `<g>${dots.join('')}</g>`
+  }
 
-  return `<g>${rings}${dots.join('')}</g>`
-}
+  // 4. Giant Forward Chevron Stream (Pulls eye toward Swipe ->)
+  if (p === 4) {
+    const chevrons = [0, 1, 2, 3].map((i) => {
+      const ox = 720 + i * 110
+      const op = round1(strokeOp * (0.55 + i * 0.15))
+      return `<polyline points="${ox},180 ${ox + 220},675 ${ox},1170" fill="none" stroke="${i === 2 ? sec : stroke}" stroke-opacity="${op}" stroke-width="${i === 2 ? 4 : 2.5}" stroke-linejoin="round"/>`
+    })
+    return `<g>${chevrons.join('')}</g>`
+  }
 
-function buildPrismFacetsSvg(color: string, isDark: boolean, isCover: boolean): string {
-  const op = isDark ? (isCover ? 0.14 : 0.08) : 0.065
-  const scale = isCover ? 1.2 : 1
-  return `
-    <g>
-      <polygon points="${round1(760 - (scale - 1) * 140)},60 1100,140 940,${round1(390 * scale)}" fill="${color}" fill-opacity="${op}" stroke="${color}" stroke-opacity="${op * 2}" stroke-width="1.6"/>
-      <polygon points="940,${round1(390 * scale)} 1100,140 1100,${round1(500 * scale)}" fill="${color}" fill-opacity="${op * 0.7}" stroke="${color}" stroke-opacity="${op * 1.6}" stroke-width="1.4"/>
-      <polygon points="650,210 940,${round1(390 * scale)} 770,${round1(490 * scale)}" fill="${color}" fill-opacity="${op * 0.5}" stroke="${color}" stroke-opacity="${op * 1.4}" stroke-width="1.3"/>
-    </g>
-  `
-}
+  // 5. Floating 3D Isometric Cube Wireframe Cluster
+  if (p === 5) {
+    const drawCube = (cx: number, cy: number, s: number, fillTop: string) => `
+      <polygon points="${cx},${cy - s} ${cx + s * 0.87},${cy - s * 0.5} ${cx},${cy} ${cx - s * 0.87},${cy - s * 0.5}" fill="${fillTop}" fill-opacity="${fillOp * 1.4}" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="2"/>
+      <polygon points="${cx - s * 0.87},${cy - s * 0.5} ${cx},${cy} ${cx},${cy + s} ${cx - s * 0.87},${cy + s * 0.5}" fill="${stroke}" fill-opacity="${fillOp * 0.6}" stroke="${stroke}" stroke-opacity="${strokeOp * 0.8}" stroke-width="1.8"/>
+      <polygon points="${cx},${cy} ${cx + s * 0.87},${cy - s * 0.5} ${cx + s * 0.87},${cy + s * 0.5} ${cx},${cy + s}" fill="${sec}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-opacity="${strokeOp * 0.8}" stroke-width="1.8"/>
+    `
+    return `
+      <g>
+        ${drawCube(940, 260, 130, stroke)}
+        ${drawCube(820, 460, 90, sec)}
+        ${drawCube(980, 1020, 145, sec)}
+        ${drawCube(110, 1080, 75, stroke)}
+      </g>
+    `
+  }
 
-function buildBlueprintBracketsSvg(color: string, isDark: boolean): string {
-  const strokeOp = isDark ? 0.45 : 0.35
-  const tickMarks: string[] = []
-  for (let x = 84; x <= 996; x += 76) {
-    tickMarks.push(
-      `<line x1="${x}" y1="36" x2="${x}" y2="48" stroke="${color}" stroke-opacity="${strokeOp}" stroke-width="1.5"/>`
-    )
-    tickMarks.push(
-      `<line x1="${x}" y1="1302" x2="${x}" y2="1314" stroke="${color}" stroke-opacity="${strokeOp}" stroke-width="1.5"/>`
-    )
+  // 6. High-Visibility Harmonic Sine Wave Ribbons
+  if (p === 6) {
+    const strands = 12
+    const paths: string[] = []
+    for (let s = 0; s < strands; s++) {
+      const offsetY = (s - strands / 2) * 18
+      const phase = s * 0.25
+      const amp = 110 + s * 7
+      const pts: string[] = []
+      for (let i = 0; i <= 14; i++) {
+        const x = round1((i / 14) * 1180 - 50)
+        const y = round1(640 + Math.sin((i / 14) * Math.PI * 2.2 + phase) * amp + offsetY + i * 16)
+        pts.push(i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+      }
+      const op = round1((isDark ? 0.34 : 0.22) - Math.abs(s - 5) * 0.02)
+      paths.push(`<path d="${pts.join(' ')}" fill="none" stroke="${s % 4 === 0 ? sec : stroke}" stroke-opacity="${Math.max(0.08, op)}" stroke-width="${s === 5 ? 3.2 : 1.8}"/>`)
+    }
+    return `<g>${paths.join('')}</g>`
+  }
+
+  // 7. 3D Vanishing-Point Architectural Perspective Grid
+  if (p === 7) {
+    const vx = 540
+    const vy = 420
+    const rays = [-420, -240, -80, 80, 240, 420, 620, 860, 1140, 1440].map((tx) => {
+      return `<line x1="${vx}" y1="${vy}" x2="${tx}" y2="1350" stroke="${stroke}" stroke-opacity="${strokeOp * 0.6}" stroke-width="1.6"/>`
+    })
+    const horizontals = [0.18, 0.28, 0.42, 0.58, 0.76, 0.94].map((t) => {
+      const y = round1(vy + t * t * (1350 - vy))
+      return `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="${stroke}" stroke-opacity="${strokeOp * 0.65}" stroke-width="1.6"/>`
+    })
+    return `
+      <g>
+        <line x1="0" y1="${vy}" x2="1080" y2="${vy}" stroke="${sec}" stroke-opacity="${strokeOp * 0.7}" stroke-width="2" stroke-dasharray="10 10"/>
+        ${rays.join('')}
+        ${horizontals.join('')}
+      </g>
+    `
+  }
+
+  // 8. Geometric 45-Degree Circuit Traces & Nodes
+  if (p === 8) {
+    const traces = [
+      'M 1080 180 L 900 180 L 820 260 L 640 260',
+      'M 1080 230 L 930 230 L 850 310 L 720 310',
+      'M 0 1050 L 180 1050 L 260 970 L 420 970',
+      'M 1080 960 L 890 960 L 810 1040 L 660 1040',
+    ]
+    const nodes = [
+      [640, 260],
+      [720, 310],
+      [420, 970],
+      [660, 1040],
+    ]
+    return `
+      <g>
+        ${traces.map((d, i) => `<path d="${d}" fill="none" stroke="${i % 2 === 0 ? stroke : sec}" stroke-opacity="${strokeOp}" stroke-width="2.6"/>`).join('')}
+        ${nodes.map(([nx, ny], i) => `<circle cx="${nx}" cy="${ny}" r="10" fill="none" stroke="${i % 2 === 0 ? stroke : sec}" stroke-opacity="${strokeOp + 0.15}" stroke-width="2.5"/><circle cx="${nx}" cy="${ny}" r="4" fill="${i % 2 === 0 ? stroke : sec}"/>`).join('')}
+      </g>
+    `
+  }
+
+  // 9. Polar Compass / Radar Ring Ticks on Right Edge
+  if (p === 9) {
+    const cx = 1010
+    const cy = 675
+    const ticks: string[] = []
+    for (let deg = 90; deg <= 270; deg += 10) {
+      const rad = (deg * Math.PI) / 180
+      const r1 = 380
+      const r2 = deg % 30 === 0 ? 440 : 410
+      ticks.push(
+        `<line x1="${round1(cx + r1 * Math.cos(rad))}" y1="${round1(cy + r1 * Math.sin(rad))}" x2="${round1(cx + r2 * Math.cos(rad))}" y2="${round1(cy + r2 * Math.sin(rad))}" stroke="${deg % 30 === 0 ? sec : stroke}" stroke-opacity="${strokeOp}" stroke-width="${deg % 30 === 0 ? 3 : 1.8}"/>`
+      )
+    }
+    return `
+      <g>
+        <circle cx="${cx}" cy="${cy}" r="380" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.75}" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="270" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.55}" stroke-width="2" stroke-dasharray="10 12"/>
+        <circle cx="${cx}" cy="${cy}" r="520" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.4}" stroke-width="1.8"/>
+        ${ticks.join('')}
+      </g>
+    `
+  }
+
+  // 10. Diagonal Architectural Speed Bars
+  if (p === 10) {
+    const bars = [0, 1, 2, 3, 4].map((i) => {
+      const x1 = 760 + i * 74
+      return `<line x1="${x1}" y1="-40" x2="${x1 - 360}" y2="480" stroke="${i === 2 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.7)}" stroke-width="${i === 2 ? 18 : 8}" stroke-linecap="round"/>`
+    })
+    const bottomBars = [0, 1, 2].map((i) => {
+      const x1 = 920 + i * 74
+      return `<line x1="${x1}" y1="900" x2="${x1 - 240}" y2="1380" stroke="${stroke}" stroke-opacity="${round1(strokeOp * 0.65)}" stroke-width="12" stroke-linecap="round"/>`
+    })
+    return `<g>${bars.join('')}${bottomBars.join('')}</g>`
+  }
+
+  // 11. Geometric Sunburst Rays + Layered Focal Arc
+  const cx = 960
+  const cy = 1140
+  const rays: string[] = []
+  for (let i = 0; i < 18; i++) {
+    const angle = Math.PI + (i / 17) * (Math.PI * 0.75)
+    const x2 = round1(cx + 980 * Math.cos(angle))
+    const y2 = round1(cy + 980 * Math.sin(angle))
+    rays.push(`<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${i % 3 === 0 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.55)}" stroke-width="${i % 3 === 0 ? 2.5 : 1.5}"/>`)
   }
   return `
     <g>
-      <rect x="36" y="36" width="1008" height="1278" rx="26" fill="none" stroke="${color}" stroke-opacity="0.24" stroke-width="1.8"/>
-      <path d="M 36 88 L 36 36 L 88 36" fill="none" stroke="${color}" stroke-opacity="${strokeOp}" stroke-width="3"/>
-      <path d="M 992 36 L 1044 36 L 1044 88" fill="none" stroke="${color}" stroke-opacity="${strokeOp}" stroke-width="3"/>
-      <path d="M 36 1262 L 36 1314 L 88 1314" fill="none" stroke="${color}" stroke-opacity="${strokeOp}" stroke-width="3"/>
-      <path d="M 992 1314 L 1044 1314 L 1044 1262" fill="none" stroke="${color}" stroke-opacity="${strokeOp}" stroke-width="3"/>
-      ${tickMarks.join('')}
+      ${rays.join('')}
+      <circle cx="${cx}" cy="${cy}" r="220" fill="${stroke}" fill-opacity="${fillOp}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2.5"/>
     </g>
   `
 }
 
 // ----------------------------------------------------------------------------
-// Eyebrow Tag Helper (Left / Center / Right / Custom X)
+// Eyebrow Helper
 // ----------------------------------------------------------------------------
 
 function renderEyebrow(
@@ -489,7 +585,7 @@ function renderEyebrow(
       <rect x="492" y="${topY}" width="96" height="5" rx="2.5" fill="${theme.accentMain}"/>
       <text x="540" y="${topY + 40}" text-anchor="middle" fill="${theme.pillTextColor}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="800" letter-spacing="2.4">${escapeXml(txt)}</text>
     `
-    return { svg, nextY: topY + 68 }
+    return { svg, nextY: topY + 66 }
   }
 
   if (align === 'right') {
@@ -497,7 +593,7 @@ function renderEyebrow(
       <rect x="972" y="${topY + 11}" width="36" height="5" rx="2.5" fill="${theme.accentMain}"/>
       <text x="956" y="${topY + 23}" text-anchor="end" fill="${theme.pillTextColor}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="800" letter-spacing="2.2">${escapeXml(txt)}</text>
     `
-    return { svg, nextY: topY + 54 }
+    return { svg, nextY: topY + 52 }
   }
 
   const baseX = customX ?? 72
@@ -505,12 +601,12 @@ function renderEyebrow(
     <rect x="${baseX}" y="${topY + 11}" width="36" height="5" rx="2.5" fill="${theme.accentMain}"/>
     <text x="${baseX + 52}" y="${topY + 23}" fill="${theme.pillTextColor}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="800" letter-spacing="2.2">${escapeXml(txt)}</text>
   `
-  return { svg, nextY: topY + 54 }
+  return { svg, nextY: topY + 52 }
 }
 
-// ----------------------------------------------------------------------------
-// High-Legibility Modular Visual Diagram Renderers (ALL text >= 22px!)
-// ----------------------------------------------------------------------------
+// ============================================================================
+// Modular Visual Diagram Renderers (ALL text >= 22px!)
+// ============================================================================
 
 function toneColor(tone: VisualTone | undefined, theme: ThemeColors, isDark: boolean): string {
   if (tone === 'danger') return theme.danger
@@ -531,7 +627,6 @@ function renderVisualBlock(
   const w = 936
   const radius = template === 'blueprint' ? 16 : 26
 
-  // 1. Open High-Contrast Bar Chart
   if (visual.type === 'bars') {
     const items = visual.items.slice(0, 4)
     const maxVal = Math.max(1, ...items.map((i) => Math.max(0.01, i.value)))
@@ -551,15 +646,15 @@ function renderVisualBlock(
         const ratio = clamp(item.value / maxVal, 0.08, 1)
         const barW = round1(w * ratio)
         const barY = ry + Math.round(rowH * 0.44)
-        const barH = clamp(Math.round(rowH * 0.36), 28, 42)
+        const barH = clamp(Math.round(rowH * 0.36), 30, 44)
         const divider =
           idx < items.length - 1
             ? `<line x1="${x}" y1="${round1(ry + rowH - 12)}" x2="${x + w}" y2="${round1(ry + rowH - 12)}" stroke="${theme.divider}" stroke-width="1.5"/>`
             : ''
 
         return `
-          <text x="${x}" y="${ry + 32}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="800">${escapeXml(item.label)}</text>
-          <text x="${x + w}" y="${ry + 32}" text-anchor="end" fill="${fill}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="32" font-weight="900">${escapeXml(item.display)}</text>
+          <text x="${x}" y="${ry + 32}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="29" font-weight="800">${escapeXml(item.label)}</text>
+          <text x="${x + w}" y="${ry + 32}" text-anchor="end" fill="${fill}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="33" font-weight="900">${escapeXml(item.display)}</text>
           <rect x="${x}" y="${barY}" width="${w}" height="${barH}" rx="${Math.round(barH / 2)}" fill="${isDark ? 'rgba(255,255,255,0.09)' : '#E2E8F0'}"/>
           <rect x="${x}" y="${barY}" width="${barW}" height="${barH}" rx="${Math.round(barH / 2)}" fill="${fill}"/>
           ${divider}
@@ -567,13 +662,9 @@ function renderVisualBlock(
       })
       .join('')
 
-    return `
-      ${titleMarkup}
-      ${rows}
-    `
+    return `${titleMarkup}${rows}`
   }
 
-  // 2. Spacious 2x2 Workflow Node Grid
   if (visual.type === 'flow') {
     const steps = visual.steps.slice(0, 4)
     const titleMarkup = visual.title
@@ -597,7 +688,7 @@ function renderVisualBlock(
         const stroke = active ? theme.accentMain : theme.cardBorder
         const fill = active
           ? isDark
-            ? 'rgba(37,99,235,0.22)'
+            ? 'rgba(37,99,235,0.24)'
             : 'rgba(37,99,235,0.08)'
           : theme.cardBg
 
@@ -641,27 +732,13 @@ function renderVisualBlock(
     const connectors = `
       <line x1="${arrowX1 + 4}" y1="${row1Y}" x2="${arrowX2 - 6}" y2="${row1Y}" stroke="${theme.accentSoft}" stroke-width="3"/>
       <polyline points="${arrowX2 - 14},${row1Y - 8} ${arrowX2 - 4},${row1Y} ${arrowX2 - 14},${row1Y + 8}" fill="none" stroke="${theme.accentSoft}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      ${
-        steps.length >= 3
-          ? `<line x1="${midCol2X}" y1="${midY1 + 4}" x2="${midCol1X}" y2="${midY2 - 6}" stroke="${theme.accentSoft}" stroke-width="2.5" stroke-dasharray="6 6"/>`
-          : ''
-      }
-      ${
-        steps.length >= 4
-          ? `<line x1="${arrowX1 + 4}" y1="${row2Y}" x2="${arrowX2 - 6}" y2="${row2Y}" stroke="${theme.accentSoft}" stroke-width="3"/>
-             <polyline points="${arrowX2 - 14},${row2Y - 8} ${arrowX2 - 4},${row2Y} ${arrowX2 - 14},${row2Y + 8}" fill="none" stroke="${theme.accentSoft}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
-          : ''
-      }
+      ${steps.length >= 3 ? `<line x1="${midCol2X}" y1="${midY1 + 4}" x2="${midCol1X}" y2="${midY2 - 6}" stroke="${theme.accentSoft}" stroke-width="2.5" stroke-dasharray="6 6"/>` : ''}
+      ${steps.length >= 4 ? `<line x1="${arrowX1 + 4}" y1="${row2Y}" x2="${arrowX2 - 6}" y2="${row2Y}" stroke="${theme.accentSoft}" stroke-width="3"/><polyline points="${arrowX2 - 14},${row2Y - 8} ${arrowX2 - 4},${row2Y} ${arrowX2 - 14},${row2Y + 8}" fill="none" stroke="${theme.accentSoft}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
     `
 
-    return `
-      ${titleMarkup}
-      ${connectors}
-      ${cards}
-    `
+    return `${titleMarkup}${connectors}${cards}`
   }
 
-  // 3. Large Browser Conversion Wireframe
   if (visual.type === 'browser') {
     const innerH = vH - (visual.caption ? 50 : 0)
     const innerY = vY
@@ -715,7 +792,6 @@ function renderVisualBlock(
     `
   }
 
-  // 4. Side-by-Side Split Comparison
   if (visual.type === 'split') {
     const colW = 452
     const leftX = x
@@ -738,10 +814,7 @@ function renderVisualBlock(
       let cy = vY + 104
 
       const titleSvg = titleLines
-        .map((line, i) => {
-          const ty = cy + i * 40
-          return `<text x="${colX + 30}" y="${ty}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="33" font-weight="900">${escapeXml(line)}</text>`
-        })
+        .map((line, i) => `<text x="${colX + 30}" y="${cy + i * 40}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="33" font-weight="900">${escapeXml(line)}</text>`)
         .join('')
 
       cy += titleLines.length * 40 + 26
@@ -754,15 +827,9 @@ function renderVisualBlock(
           const mark = isGood ? '✓' : '×'
           const markColor = isGood ? theme.success : theme.danger
           const textLines = pLines
-            .map(
-              (pl, li) =>
-                `<text x="${colX + 66}" y="${rowStart + li * 32}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="500">${escapeXml(pl)}</text>`
-            )
+            .map((pl, li) => `<text x="${colX + 66}" y="${rowStart + li * 32}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="500">${escapeXml(pl)}</text>`)
             .join('')
-          return `
-            <text x="${colX + 30}" y="${rowStart}" fill="${markColor}" font-family="ui-monospace, monospace" font-size="28" font-weight="900">${mark}</text>
-            ${textLines}
-          `
+          return `<text x="${colX + 30}" y="${rowStart}" fill="${markColor}" font-family="ui-monospace, monospace" font-size="28" font-weight="900">${mark}</text>${textLines}`
         })
         .join('')
 
@@ -778,7 +845,6 @@ function renderVisualBlock(
     return `${renderCol(leftX, visual.left, false)}${renderCol(rightX, visual.right, true)}`
   }
 
-  // 5. Large Circular Scorecard Gauges
   if (visual.type === 'scorecard') {
     const metrics = visual.metrics.slice(0, 3)
     const titleMarkup = visual.title
@@ -797,10 +863,7 @@ function renderVisualBlock(
         const dashOffset = round1(circ * (1 - pct / 100))
         const labelLines = wrapText(m.label, 14).slice(0, 2)
         const labelSvg = labelLines
-          .map(
-            (l, li) =>
-              `<text x="${cx}" y="${cy + r + 42 + li * 30}" text-anchor="middle" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">${escapeXml(l)}</text>`
-          )
+          .map((l, li) => `<text x="${cx}" y="${cy + r + 42 + li * 30}" text-anchor="middle" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">${escapeXml(l)}</text>`)
           .join('')
 
         return `
@@ -812,13 +875,9 @@ function renderVisualBlock(
       })
       .join('')
 
-    return `
-      ${titleMarkup}
-      ${gauges}
-    `
+    return `${titleMarkup}${gauges}`
   }
 
-  // 6. Open Polar Entity Radar Hub
   if (visual.type === 'radar') {
     const nodes = visual.nodes.slice(0, 6)
     const cx = x + w / 2
@@ -827,10 +886,7 @@ function renderVisualBlock(
     const ry = clamp(vH * 0.35, 110, 165)
 
     const rings = [0.46, 0.78, 1.04]
-      .map(
-        (scale) =>
-          `<ellipse cx="${cx}" cy="${cy}" rx="${round1(rx * scale)}" ry="${round1(ry * scale)}" fill="none" stroke="${theme.divider}" stroke-width="1.8" stroke-dasharray="7 8"/>`
-      )
+      .map((scale) => `<ellipse cx="${cx}" cy="${cy}" rx="${round1(rx * scale)}" ry="${round1(ry * scale)}" fill="none" stroke="${theme.divider}" stroke-width="1.8" stroke-dasharray="7 8"/>`)
       .join('')
 
     const spokes = nodes
@@ -859,17 +915,15 @@ function renderVisualBlock(
     `
   }
 
-  // 7. Bold Cubic-Bezier Growth / Cost Curve
   if (visual.type === 'curve') {
     const plotX = x + 10
     const plotW = w - 20
     const plotY = vY + 74
     const plotH = Math.max(180, vH - 122)
-
     const allVals = [...visual.seriesA.points, ...visual.seriesB.points, 1]
     const maxP = Math.max(...allVals)
 
-    const buildBezier = (pts: number[]): { d: string; area: string; lastX: number; lastY: number } => {
+    const buildBezier = (pts: number[]) => {
       const safe = pts.length >= 2 ? pts : [0, 1]
       const coords = safe.map((v, i) => ({
         px: round1(plotX + (i / (safe.length - 1)) * plotW),
@@ -883,19 +937,16 @@ function renderVisualBlock(
         d += ` C ${mx} ${p0.py}, ${mx} ${p1.py}, ${p1.px} ${p1.py}`
       }
       const last = coords[coords.length - 1]
-      const area = `${d} L ${last.px} ${plotY + plotH} L ${coords[0].px} ${plotY + plotH} Z`
-      return { d, area, lastX: last.px, lastY: last.py }
+      return { d, area: `${d} L ${last.px} ${plotY + plotH} L ${coords[0].px} ${plotY + plotH} Z`, lastX: last.px, lastY: last.py }
     }
 
     const colA = visual.seriesA.tone === 'danger' ? theme.danger : isDark ? '#94A3B8' : '#64748B'
     const colB = visual.seriesB.tone === 'success' ? theme.success : theme.accentMain
     const curveA = buildBezier(visual.seriesA.points)
     const curveB = buildBezier(visual.seriesB.points)
-
     const titleMarkup = visual.title
       ? `<text x="${plotX}" y="${vY + 24}" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="1.4">${escapeXml(visual.title.toUpperCase())}</text>`
       : ''
-
     const hGrid = [0, 0.33, 0.66, 1]
       .map((f) => {
         const gy = round1(plotY + f * plotH)
@@ -923,9 +974,9 @@ function renderVisualBlock(
   return ''
 }
 
-// ----------------------------------------------------------------------------
-// Main SVG Renderer
-// ----------------------------------------------------------------------------
+// ============================================================================
+// Main Carousel SVG Renderer
+// ============================================================================
 
 export function renderCarouselSlideSvg(
   slide: CarouselSlide,
@@ -936,86 +987,21 @@ export function renderCarouselSlideSvg(
 ): string {
   const isDark = slide.theme !== 'light'
   const accentKey = slide.accent || 'blue'
-  const pal = ACCENT_PALETTES[template][accentKey]
+  const world = TEMPLATE_WORLDS[template]
+  const pal = world.accents[accentKey]
 
-  const bgStart =
-    template === 'swiss'
-      ? isDark
-        ? '#09090B'
-        : '#FFFFFF'
-      : template === 'blueprint'
-      ? isDark
-        ? '#0B1324'
-        : '#F1F5F9'
-      : template === 'kinetic'
-      ? isDark
-        ? '#070B1A'
-        : '#FAFAF9'
-      : template === 'prism'
-      ? isDark
-        ? '#0E1117'
-        : '#F9FAFB'
-      : isDark
-      ? '#0A0F1E'
-      : '#F8FAFC'
-
-  const bgEnd =
-    template === 'swiss'
-      ? isDark
-        ? '#09090B'
-        : '#FFFFFF'
-      : template === 'blueprint'
-      ? isDark
-        ? '#0F1B33'
-        : '#FFFFFF'
-      : template === 'kinetic'
-      ? isDark
-        ? '#0E142D'
-        : '#FFFFFF'
-      : template === 'prism'
-      ? isDark
-        ? '#141B29'
-        : '#FFFFFF'
-      : isDark
-      ? '#111C38'
-      : '#FFFFFF'
-
+  const bgStart = isDark ? world.darkBg[0] : world.lightBg[0]
+  const bgEnd = isDark ? world.darkBg[1] : world.lightBg[1]
   const textPrimary = isDark ? '#FFFFFF' : '#09090B'
   const textMuted = isDark ? '#CBD5E1' : '#475569'
-  const cardBg =
-    template === 'swiss'
-      ? isDark
-        ? '#18181B'
-        : '#F4F4F5'
-      : isDark
-      ? 'rgba(255,255,255,0.06)'
-      : '#FFFFFF'
-  const cardBgInner =
-    template === 'swiss'
-      ? isDark
-        ? '#111114'
-        : '#FFFFFF'
-      : isDark
-      ? 'rgba(10,15,30,0.82)'
-      : '#F8FAFC'
-  const cardBorder =
-    template === 'swiss'
-      ? isDark
-        ? '#27272A'
-        : '#E4E4E7'
-      : isDark
-      ? 'rgba(255,255,255,0.16)'
-      : '#CBD5E1'
-  const divider = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.12)'
-  const gridStroke = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(15,23,42,0.05)'
+  const cardBg = isDark ? world.darkCard : world.lightCard
+  const cardBgInner = isDark ? 'rgba(8,12,24,0.85)' : '#F8FAFC'
+  const cardBorder = isDark ? world.darkBorder : world.lightBorder
+  const divider = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)'
 
   const pillTextColor = isDark
     ? pal.lightText
-    : template === 'swiss' && accentKey === 'gold'
-    ? '#92400E'
-    : template === 'blueprint' && accentKey === 'blue'
-    ? '#0369A1'
-    : pal.main
+    : pal.lightHighlight
 
   const theme: ThemeColors = {
     bgStart,
@@ -1026,12 +1012,12 @@ export function renderCarouselSlideSvg(
     cardBgInner,
     cardBorder,
     divider,
-    gridStroke,
+    patternStroke: pal.pattern,
+    patternSecondary: isDark ? pal.darkHighlight : pal.lightHighlight,
     accentMain: pal.main,
     accentSoft: pal.soft,
     accentLightText: pal.lightText,
     highlightColor: isDark ? pal.darkHighlight : pal.lightHighlight,
-    accentBgAlpha: isDark ? pal.bgAlpha : '0.14',
     pillTextColor,
     danger: '#EF4444',
     dangerSoft: isDark ? '#FCA5A5' : '#DC2626',
@@ -1040,205 +1026,247 @@ export function renderCarouselSlideSvg(
   }
 
   const safeTotal = Math.max(1, total)
-  const progressWidth = Math.round(((index + 1) / safeTotal) * 936)
+  const progressWidth = Math.round(((index + 1) / safeTotal) * 1080)
   const slideCounter = `${String(index + 1).padStart(2, '0')} / ${String(safeTotal).padStart(2, '0')}`
   const topRightLabel =
     template === 'blueprint' ? `BLUEPRINT · ${slideCounter}` : slideCounter
 
-  const FLOOR_CEILING = 1188
+  const FLOOR_CEILING = 1220
   const isCover = slide.kind === 'cover'
   const isCta = slide.kind === 'cta'
+
+  // Choose pattern deterministically across templates & slide positions
+  const templateOffset =
+    template === 'editorial'
+      ? 0
+      : template === 'blueprint'
+      ? 0
+      : template === 'swiss'
+      ? 4
+      : template === 'kinetic'
+      ? 2
+      : 5
+  const patternIdx = isCover && (template === 'editorial' || template === 'blueprint')
+    ? 0
+    : isCta
+    ? template === 'prism'
+      ? 11
+      : 4
+    : (index * 3 + templateOffset) % 12
+
+  const backdropMarkup = renderGraphicBackdrop(patternIdx, index + 1, theme, isDark, isCover)
+
   let mainContentMarkup = ''
 
   // ==========================================================================
-  // COMPOSITION A — BOTTOM-WEIGHTED LUXURY COVER
-  // Full-bleed math geometry occupies open top half; bold type anchors bottom.
+  // A. GIANT POSTER COVER (Matches Reference Screenshot Scale + Bold Accent Rule)
   // ==========================================================================
   if (isCover) {
-    const coverSize = slide.headline.length > 56 ? 70 : slide.headline.length > 42 ? 78 : 88
-    const coverWrap = coverSize >= 88 ? 16 : coverSize >= 78 ? 18 : 21
-    const coverLineH = Math.round(coverSize * 1.1)
-    const tokenLines = wrapHighlightedHeadline(slide.headline, slide.highlight, coverWrap)
-    const bLines = slide.body ? wrapText(slide.body, 32).slice(0, 3) : []
+    const coverSize = slide.headline.length > 56 ? 78 : slide.headline.length > 42 ? 86 : 96
+    const coverWrap = coverSize >= 96 ? 14 : coverSize >= 86 ? 16 : 18
+    const coverLineH = Math.round(coverSize * 1.06)
+    const tokenLines = wrapHighlightedText(slide.headline, slide.highlight, coverWrap)
 
-    const eyebrowH = slide.eyebrow ? 78 : 0
-    const headlineH = tokenLines.length * coverLineH
-    const bodyH = bLines.length > 0 ? 38 + bLines.length * 46 : 0
-    const totalBlockH = eyebrowH + headlineH + bodyH
+    const bodyText = slide.body ? `${slide.body.trim()} Swipe →` : 'Swipe →'
+    const bLines = wrapHighlightedText(bodyText, 'Swipe →', 30).slice(0, 4)
 
-    // Anchor bottom of cover block around y = 1110 so open top breathes dramatically!
-    let topY = clamp(1110 - totalBlockH, 220, 620)
+    const totalH =
+      tokenLines.length * coverLineH +
+      58 + // accent bar + gap
+      bLines.length * 52
 
-    const topAccentEmblem = `
-      <rect x="72" y="196" width="54" height="54" rx="14" fill="${theme.accentMain}" fill-opacity="0.18" stroke="${theme.accentMain}" stroke-opacity="0.55" stroke-width="2"/>
-      <polygon points="99,211 111,223 99,235 87,223" fill="${theme.accentMain}"/>
-    `
+    let topY = clamp(Math.round((FLOOR_CEILING + 130 - totalH) / 2), 180, 380)
 
-    let eyebrowSvg = ''
-    if (slide.eyebrow) {
-      const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
-      eyebrowSvg = res.svg
-      topY = res.nextY + 24
-    }
-
-    const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
+    const hRes = renderRichTextLines(slide.headline, slide.highlight, {
       x: 72,
       topY,
       fontSize: coverSize,
       maxChars: coverWrap,
       fontWeight: 900,
-      theme,
-      lineScale: 1.1,
+      baseColor: theme.textPrimary,
+      highlightColor: theme.highlightColor,
+      lineScale: 1.06,
+      letterSpacing: '-2.6',
     })
 
-    const swissRule =
-      template === 'swiss'
-        ? `<rect x="44" y="${topY + 4}" width="11" height="${Math.max(60, hRes.bottomEdge - topY - 4)}" rx="5.5" fill="${theme.accentMain}"/>`
-        : ''
+    const barY = hRes.bottomEdge + 26
+    const barSvg = `<rect x="72" y="${barY}" width="440" height="7" rx="3.5" fill="${theme.highlightColor}"/>`
 
-    topY = hRes.bottomY + 46
-    const bodySvg = bLines
-      .map(
-        (l, li) =>
-          `<text x="72" y="${topY + 24 + li * 46}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="35" font-weight="400">${escapeXml(l)}</text>`
-      )
-      .join('\n')
+    const subTop = barY + 42
+    const bRes = renderRichTextLines(bodyText, 'Swipe →', {
+      x: 72,
+      topY: subTop,
+      fontSize: 40,
+      maxChars: 30,
+      fontWeight: 600,
+      baseColor: theme.textMuted,
+      highlightColor: theme.highlightColor,
+      lineScale: 1.3,
+      fontFamily: 'Inter, system-ui, sans-serif',
+      letterSpacing: '-0.4',
+    })
 
     mainContentMarkup = `
-      ${topAccentEmblem}
-      ${eyebrowSvg}
-      ${swissRule}
       ${hRes.svg}
-      ${bodySvg}
+      ${barSvg}
+      ${bRes.svg}
     `
   }
 
   // ==========================================================================
-  // COMPOSITION B — CENTERED MINIMAL CLOSE (Zero Face/Name Clutter)
+  // B. RICH "FOLLOW FOR MORE" CLOSING SLIDE (Zero Empty Space!)
   // ==========================================================================
   else if (isCta) {
-    const emblemSvg = `
-      <rect x="498" y="254" width="84" height="84" rx="22" fill="${theme.accentMain}" fill-opacity="0.16" stroke="${theme.accentMain}" stroke-opacity="0.55" stroke-width="2.5"/>
-      <polygon points="540,276 560,296 540,316 520,296" fill="${theme.accentMain}"/>
-    `
-
-    let topY = 390
+    let topY = 178
     let eyebrowSvg = ''
     if (slide.eyebrow) {
-      const res = renderEyebrow(slide.eyebrow, topY, theme, 'center')
+      const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
       eyebrowSvg = res.svg
-      topY = res.nextY + 28
+      topY = res.nextY + 20
     }
 
-    const ctaSize = slide.headline.length > 48 ? 56 : 64
-    const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
-      x: 540,
+    const ctaSize = slide.headline.length > 48 ? 62 : 70
+    const hRes = renderRichTextLines(slide.headline, slide.highlight, {
+      x: 72,
       topY,
       fontSize: ctaSize,
-      maxChars: ctaSize >= 64 ? 21 : 25,
+      maxChars: ctaSize >= 70 ? 19 : 22,
       fontWeight: 900,
-      theme,
-      align: 'center',
+      baseColor: theme.textPrimary,
+      highlightColor: theme.highlightColor,
+      lineScale: 1.08,
+      letterSpacing: '-2.0',
     })
 
-    topY = hRes.bottomY + 42
+    topY = hRes.bottomY + 34
     let bodySvg = ''
     if (slide.body) {
-      const bLines = wrapText(slide.body, 34).slice(0, 3)
-      const firstB = topY + 26
-      bodySvg = bLines
-        .map(
-          (l, li) =>
-            `<text x="540" y="${firstB + li * 46}" text-anchor="middle" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="33" font-weight="400">${escapeXml(l)}</text>`
-        )
-        .join('\n')
+      const bRes = renderRichTextLines(slide.body, undefined, {
+        x: 72,
+        topY,
+        fontSize: 36,
+        maxChars: 34,
+        fontWeight: 500,
+        baseColor: theme.textMuted,
+        highlightColor: theme.highlightColor,
+        lineScale: 1.3,
+        fontFamily: 'Inter, system-ui, sans-serif',
+        letterSpacing: '-0.3',
+      })
+      bodySvg = bRes.svg
+      topY = bRes.bottomEdge + 40
     }
 
-    let bottomActionSvg = ''
+    // Full Authority & Follow Card filling remaining lower half cleanly (no void!)
+    const cardY = clamp(Math.max(topY, 680), 620, 810)
+    const cardH = clamp(FLOOR_CEILING - cardY - 12, 360, 480)
+    const padX = 40
+    const innerW = 936 - padX * 2
+
+    const pillars = ['Websites & CRO', 'AI & Automation', 'Custom Systems']
+    const pillW = round1((innerW - 32) / 3)
+    const pillsY = cardY + 148
+    const pillsSvg = pillars
+      .map((pName, pi) => {
+        const px = round1(72 + padX + pi * (pillW + 16))
+        return `
+          <rect x="${px}" y="${pillsY}" width="${pillW}" height="58" rx="16" fill="${theme.cardBgInner}" stroke="${theme.cardBorder}" stroke-width="1.8"/>
+          <text x="${round1(px + pillW / 2)}" y="${pillsY + 37}" text-anchor="middle" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">${pName}</text>
+        `
+      })
+      .join('')
+
+    let actionFooterSvg = ''
+    const actionY = cardY + cardH - 134
     if (slide.stat) {
-      bottomActionSvg = `
-        <rect x="110" y="956" width="860" height="162" rx="28" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.20' : '0.11'}" stroke="${theme.accentMain}" stroke-opacity="0.6" stroke-width="2.5"/>
-        <text x="540" y="1024" text-anchor="middle" fill="${theme.pillTextColor}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="40" font-weight="900">${escapeXml(slide.stat.value)}</text>
-        <text x="540" y="1078" text-anchor="middle" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600">${escapeXml(slide.stat.label)}</text>
+      actionFooterSvg = `
+        <rect x="${72 + padX}" y="${actionY}" width="${innerW}" height="102" rx="22" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.24' : '0.12'}" stroke="${theme.accentMain}" stroke-opacity="0.6" stroke-width="2.2"/>
+        <text x="540" y="${actionY + 48}" text-anchor="middle" fill="${theme.pillTextColor}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="900">${escapeXml(slide.stat.value)}</text>
+        <text x="540" y="${actionY + 84}" text-anchor="middle" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="23" font-weight="600">${escapeXml(slide.stat.label)}</text>
       `
     } else {
-      const actionLabel = slide.actionTag || 'SAVE THIS POST · SHARE WITH A FOUNDER'
-      bottomActionSvg = `
-        <rect x="110" y="990" width="860" height="92" rx="46" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.18' : '0.11'}" stroke="${theme.accentMain}" stroke-opacity="0.55" stroke-width="2.2"/>
-        <text x="540" y="1045" text-anchor="middle" fill="${theme.pillTextColor}" font-family="ui-monospace, monospace" font-size="24" font-weight="800" letter-spacing="1.2">${escapeXml(actionLabel.toUpperCase())}</text>
+      const actionText = slide.actionTag || 'SAVE THIS GUIDE · SHARE WITH A FOUNDER'
+      actionFooterSvg = `
+        <rect x="${72 + padX}" y="${actionY}" width="${innerW}" height="96" rx="22" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.22' : '0.12'}" stroke="${theme.accentMain}" stroke-opacity="0.6" stroke-width="2.2"/>
+        <text x="540" y="${actionY + 42}" text-anchor="middle" fill="${theme.pillTextColor}" font-family="ui-monospace, monospace" font-size="24" font-weight="800" letter-spacing="1.1">${escapeXml(actionText.toUpperCase())}</text>
+        <text x="540" y="${actionY + 76}" text-anchor="middle" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600">★ Save for later   ·   ↗ Share   ·   + Follow for more</text>
       `
     }
 
+    const followCardSvg = `
+      <rect x="72" y="${cardY}" width="936" height="${cardH}" rx="28" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="2.2"/>
+      <text x="${72 + padX}" y="${cardY + 54}" fill="${theme.highlightColor}" font-family="ui-monospace, monospace" font-size="22" font-weight="800" letter-spacing="2">FOLLOW MARVEL DEVELOPS FOR MORE</text>
+      <text x="${72 + padX}" y="${cardY + 108}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="900">Practical engineering &amp; systems breakdowns:</text>
+      ${pillsSvg}
+      ${actionFooterSvg}
+    `
+
     mainContentMarkup = `
-      ${emblemSvg}
       ${eyebrowSvg}
       ${hRes.svg}
       ${bodySvg}
-      ${bottomActionSvg}
+      ${followCardSvg}
     `
   }
 
   // ==========================================================================
-  // COMPOSITION C — VERTICALLY CENTERED HERO METRIC POSTER
+  // C. GIANT HERO METRIC POSTER (Centered)
   // ==========================================================================
   else if (slide.stat && !slide.visual && (!slide.bullets || slide.bullets.length === 0)) {
     const val = slide.stat.value
-    const valSize = val.length <= 9 ? 136 : val.length <= 15 ? 96 : 72
-    const capLines = wrapText(slide.stat.label, 38).slice(0, 2)
-    const hLines = wrapHighlightedHeadline(slide.headline, slide.highlight, 24)
-    const bLines = slide.body ? wrapText(slide.body, 34).slice(0, 3) : []
+    const valSize = val.length <= 9 ? 148 : val.length <= 15 ? 104 : 76
+    const capLines = wrapText(slide.stat.label, 34).slice(0, 2)
+    const hLines = wrapHighlightedText(slide.headline, slide.highlight, 20)
+    const bLines = slide.body ? wrapText(slide.body, 30).slice(0, 3) : []
 
     const totalH =
-      (slide.eyebrow ? 88 : 0) +
+      (slide.eyebrow ? 80 : 0) +
       Math.round(valSize * 1.0) +
       82 +
-      capLines.length * 40 +
-      88 +
-      hLines.length * Math.round(54 * 1.12) +
-      (bLines.length > 0 ? 40 + bLines.length * 46 : 0)
+      capLines.length * 44 +
+      84 +
+      hLines.length * Math.round(64 * 1.08) +
+      (bLines.length > 0 ? 40 + bLines.length * 48 : 0)
 
-    let topY = clamp(Math.round((FLOOR_CEILING + 160 - totalH) / 2), 184, 340)
+    let topY = clamp(Math.round((FLOOR_CEILING + 140 - totalH) / 2), 160, 310)
 
     let eyebrowSvg = ''
     if (slide.eyebrow) {
       const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
       eyebrowSvg = res.svg
-      topY = res.nextY + 32
+      topY = res.nextY + 28
     }
 
     const valBaseline = topY + Math.round(valSize * 0.85)
-    const valSvg = `<text x="72" y="${valBaseline}" fill="${theme.highlightColor}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="${valSize}" font-weight="900" letter-spacing="-2.5">${escapeXml(val)}</text>`
+    const valSvg = `<text x="72" y="${valBaseline}" fill="${theme.highlightColor}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="${valSize}" font-weight="900" letter-spacing="-3">${escapeXml(val)}</text>`
 
-    topY = valBaseline + 34
-    const barSvg = `<rect x="72" y="${topY}" width="110" height="8" rx="4" fill="${theme.accentMain}"/>`
+    topY = valBaseline + 32
+    const barSvg = `<rect x="72" y="${topY}" width="160" height="8" rx="4" fill="${theme.accentMain}"/>`
     topY += 46
 
     const capSvg = capLines
-      .map(
-        (l, li) =>
-          `<text x="72" y="${topY + li * 40}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="30" font-weight="700">${escapeXml(l)}</text>`
-      )
+      .map((l, li) => `<text x="72" y="${topY + li * 44}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="800">${escapeXml(l)}</text>`)
       .join('\n')
-    topY += capLines.length * 40 + 40
+    topY += capLines.length * 44 + 40
 
     const divSvg = `<line x1="72" y1="${topY}" x2="1008" y2="${topY}" stroke="${theme.divider}" stroke-width="2"/>`
-    topY += 48
+    topY += 46
 
-    const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
+    const hRes = renderRichTextLines(slide.headline, slide.highlight, {
       x: 72,
       topY,
-      fontSize: 54,
-      maxChars: 24,
+      fontSize: 64,
+      maxChars: 20,
       fontWeight: 900,
-      theme,
+      baseColor: theme.textPrimary,
+      highlightColor: theme.highlightColor,
+      lineScale: 1.08,
+      letterSpacing: '-2.0',
     })
 
     topY = hRes.bottomY + 38
     const bodySvg = bLines
-      .map(
-        (l, li) =>
-          `<text x="72" y="${topY + 26 + li * 46}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="33" font-weight="400">${escapeXml(l)}</text>`
-      )
+      .map((l, li) => `<text x="72" y="${topY + 26 + li * 48}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="500">${escapeXml(l)}</text>`)
       .join('\n')
 
     mainContentMarkup = `
@@ -1253,480 +1281,212 @@ export function renderCarouselSlideSvg(
   }
 
   // ==========================================================================
-  // COMPOSITION E — ALTERNATING VISUAL DIAGRAM LAYOUTS
-  //   index % 2 === 1 (Odd slides): Diagram FIRST at top, Headline + punch BELOW
-  //   index % 2 === 0 (Even slides): Headline at top, Diagram expansive BELOW
+  // D. ALTERNATING VISUAL DIAGRAM SLIDES (Visual-Top Odd / Headline-Top Even)
   // ==========================================================================
   else if (slide.visual && slide.visual.type !== 'cover-hero') {
     const visualFirst = index % 2 === 1
-    let topY = 182
+    let topY = 166
     let eyebrowSvg = ''
     if (slide.eyebrow) {
       const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
       eyebrowSvg = res.svg
-      topY = res.nextY + 22
+      topY = res.nextY + 20
     }
 
     if (visualFirst) {
-      // Reserve bottom band cleanly for headline + 1-2 line punchline
-      const hSize = slide.headline.length > 42 ? 50 : 56
-      const hLines = wrapHighlightedHeadline(slide.headline, slide.highlight, hSize >= 56 ? 23 : 26)
-      const bLines = slide.body ? wrapText(slide.body, 36).slice(0, 2) : []
-      const hBlockH = hLines.length * Math.round(hSize * 1.12)
-      const bBlockH = bLines.length > 0 ? 28 + bLines.length * 42 : 0
-      const bottomBandH = hBlockH + bBlockH + 46
+      const hSize = slide.headline.length > 40 ? 54 : 62
+      const hLines = wrapHighlightedText(slide.headline, slide.highlight, hSize >= 62 ? 20 : 23)
+      const bLines = slide.body ? wrapText(slide.body, 33).slice(0, 2) : []
+      const hBlockH = hLines.length * Math.round(hSize * 1.1)
+      const bBlockH = bLines.length > 0 ? 28 + bLines.length * 46 : 0
+      const bottomBandH = hBlockH + bBlockH + 44
 
       const vY = topY + 6
-      const vH = clamp(FLOOR_CEILING - vY - bottomBandH - 26, 260, 520)
+      const vH = clamp(FLOOR_CEILING - vY - bottomBandH - 26, 260, 540)
       const visualSvg = renderVisualBlock(slide.visual, vY, vH, theme, isDark, template)
 
       const copyTop = vY + vH + 34
       const divSvg = `<line x1="72" y1="${copyTop}" x2="1008" y2="${copyTop}" stroke="${theme.divider}" stroke-width="2"/>`
 
-      const hStart = copyTop + 34
-      const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
+      const hRes = renderRichTextLines(slide.headline, slide.highlight, {
         x: 72,
-        topY: hStart,
+        topY: copyTop + 34,
         fontSize: hSize,
-        maxChars: hSize >= 56 ? 23 : 26,
+        maxChars: hSize >= 62 ? 20 : 23,
         fontWeight: 900,
-        theme,
+        baseColor: theme.textPrimary,
+        highlightColor: theme.highlightColor,
+        lineScale: 1.1,
       })
 
       const bodyY = hRes.bottomY + 34
       const bodySvg = bLines
-        .map(
-          (l, li) =>
-            `<text x="72" y="${bodyY + 24 + li * 42}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="31" font-weight="400">${escapeXml(l)}</text>`
-        )
+        .map((l, li) => `<text x="72" y="${bodyY + 26 + li * 46}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="500">${escapeXml(l)}</text>`)
         .join('\n')
 
-      mainContentMarkup = `
-        ${eyebrowSvg}
-        ${visualSvg}
-        ${divSvg}
-        ${hRes.svg}
-        ${bodySvg}
-      `
+      mainContentMarkup = `${eyebrowSvg}${visualSvg}${divSvg}${hRes.svg}${bodySvg}`
     } else {
-      // Standard Headline-Top + Large Diagram Below
-      const hSize = slide.headline.length > 42 ? 52 : 58
-      const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
+      const hSize = slide.headline.length > 40 ? 54 : 62
+      const hRes = renderRichTextLines(slide.headline, slide.highlight, {
         x: 72,
         topY,
         fontSize: hSize,
-        maxChars: hSize >= 58 ? 22 : 25,
+        maxChars: hSize >= 62 ? 20 : 23,
         fontWeight: 900,
-        theme,
+        baseColor: theme.textPrimary,
+        highlightColor: theme.highlightColor,
+        lineScale: 1.1,
       })
 
-      const swissRule =
-        template === 'swiss'
-          ? `<rect x="44" y="${topY + 4}" width="10" height="${Math.max(48, hRes.bottomEdge - topY - 4)}" rx="5" fill="${theme.accentMain}"/>`
-          : ''
-
       topY = hRes.bottomY + 32
-
       let bodySvg = ''
       if (slide.body) {
-        const bLines = wrapText(slide.body, 36).slice(0, 2)
-        const firstB = topY + 24
+        const bLines = wrapText(slide.body, 33).slice(0, 2)
+        const firstB = topY + 26
         bodySvg = bLines
-          .map(
-            (l, li) =>
-              `<text x="72" y="${firstB + li * 42}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="31" font-weight="400">${escapeXml(l)}</text>`
-          )
+          .map((l, li) => `<text x="72" y="${firstB + li * 46}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="500">${escapeXml(l)}</text>`)
           .join('\n')
-        topY = firstB + (bLines.length - 1) * 42 + 34
+        topY = firstB + (bLines.length - 1) * 46 + 34
       }
 
-      const vH = clamp(FLOOR_CEILING - topY - 12, 260, 560)
+      const vH = clamp(FLOOR_CEILING - topY - 12, 260, 580)
       const visualSvg = renderVisualBlock(slide.visual, topY, vH, theme, isDark, template)
 
-      mainContentMarkup = `
-        ${eyebrowSvg}
-        ${swissRule}
-        ${hRes.svg}
-        ${bodySvg}
-        ${visualSvg}
-      `
+      mainContentMarkup = `${eyebrowSvg}${hRes.svg}${bodySvg}${visualSvg}`
     }
   }
 
   // ==========================================================================
-  // COMPOSITION D — 3 ALTERNATING MAGAZINE TEXT LAYOUTS BY INDEX
-  //   index % 3 === 1 -> Asymmetric 2-Column Editorial (giant left numeral rail)
-  //   index % 3 === 2 -> Right-Aligned Bold Statement + Right Accent Rule
-  //   index % 3 === 0 -> Vertically Centered Open Typographic Stack
+  // E. LARGE MOBILE-FIRST EDITORIAL TEXT SLIDES (68-78px Headlines, 32-38px Copy)
   // ==========================================================================
   else {
-    const layoutVariant = index % 3
     const bullets = slide.bullets || []
-    const stepNum =
-      slide.kind === 'checklist'
-        ? '✓'
-        : slide.eyebrow?.match(/\b0?(\d)\b/)?.[0]?.padStart(2, '0') ||
-          String(index + 1).padStart(2, '0')
+    const alignRight = index % 3 === 2
+    const hSize = slide.headline.length > 38 ? 64 : 74
+    const hWrap = hSize >= 74 ? 17 : 20
+    const hLines = wrapHighlightedText(slide.headline, slide.highlight, hWrap)
+    const bLines = slide.body ? wrapText(slide.body, 30).slice(0, 3) : []
+    const bulSize = bullets.length >= 4 ? 31 : 35
+    const bulLineH = bulSize + 11
+    const bulWrap = bulSize >= 35 ? 29 : 33
 
-    if (layoutVariant === 1) {
-      // ASYMMETRIC TWO-COLUMN MAGAZINE LAYOUT (Left numeric rail, right editorial col)
-      const rightX = 296
-      const hSize = slide.headline.length > 36 ? 46 : 52
-      const hLines = wrapHighlightedHeadline(slide.headline, slide.highlight, hSize >= 52 ? 19 : 21)
-      const bLines = slide.body ? wrapText(slide.body, 28).slice(0, 3) : []
-      const bulSize = bullets.length >= 4 ? 26 : 29
-      const bulLineH = bulSize + 9
-      const bulWrap = bulSize >= 29 ? 28 : 31
-      const measuredBullets = bullets.map((b) => {
-        const lines = wrapText(b, bulWrap)
-        return { lines, rowH: lines.length * bulLineH + 22 }
-      })
+    const measuredBullets = bullets.map((b) => {
+      const lines = wrapText(b, bulWrap)
+      return { lines, rowH: lines.length * bulLineH + 28 }
+    })
 
-      const totalRightH =
-        (slide.eyebrow ? 74 : 0) +
-        hLines.length * Math.round(hSize * 1.12) +
-        (bLines.length > 0 ? 32 + bLines.length * 40 : 28) +
-        measuredBullets.reduce((s, m) => s + m.rowH, 0)
+    const totalH =
+      (slide.eyebrow ? 78 : 0) +
+      hLines.length * Math.round(hSize * 1.08) +
+      (bLines.length > 0 ? 40 + bLines.length * 48 : 34) +
+      measuredBullets.reduce((s, m) => s + m.rowH, 0) +
+      30
 
-      let topY = clamp(Math.round((FLOOR_CEILING + 170 - totalRightH) / 2), 184, 340)
-      const railTop = topY
+    let topY = clamp(Math.round((FLOOR_CEILING + 135 - totalH) / 2), 165, 360)
 
-      const leftRailSvg = `
-        <text x="164" y="${railTop + 148}" text-anchor="middle" fill="${theme.accentMain}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="146" font-weight="900" letter-spacing="-4">${escapeXml(stepNum)}</text>
-        <text x="164" y="${railTop + 190}" text-anchor="middle" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="2">KEY POINT</text>
-        <line x1="264" y1="${railTop}" x2="264" y2="${Math.min(FLOOR_CEILING - 20, railTop + Math.max(360, totalRightH))}" stroke="${theme.divider}" stroke-width="2"/>
-      `
-
-      let eyebrowSvg = ''
-      if (slide.eyebrow) {
-        const res = renderEyebrow(slide.eyebrow, topY, theme, 'left', rightX)
-        eyebrowSvg = res.svg
-        topY = res.nextY + 20
-      }
-
-      const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
-        x: rightX,
-        topY,
-        fontSize: hSize,
-        maxChars: hSize >= 52 ? 19 : 21,
-        fontWeight: 900,
-        theme,
-      })
-
-      topY = hRes.bottomY + 32
-      let bodySvg = ''
-      if (bLines.length > 0) {
-        const firstB = topY + 22
-        bodySvg = bLines
-          .map(
-            (l, li) =>
-              `<text x="${rightX}" y="${firstB + li * 40}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="400">${escapeXml(l)}</text>`
-          )
-          .join('\n')
-        topY = firstB + (bLines.length - 1) * 40 + 36
-      }
-
-      const bulletsSvg = measuredBullets
-        .map((item, idx) => {
-          const rowY = topY
-          topY += item.rowH
-          const badge = slide.kind === 'checklist' ? '✓' : `0${idx + 1}`
-          const linesSvg = item.lines
-            .map(
-              (l, li) =>
-                `<text x="${rightX + 54}" y="${rowY + bulSize + li * bulLineH}" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="${bulSize}" font-weight="600">${escapeXml(l)}</text>`
-            )
-            .join('\n')
-          const div =
-            idx < measuredBullets.length - 1
-              ? `<line x1="${rightX}" y1="${topY - 10}" x2="1008" y2="${topY - 10}" stroke="${theme.divider}" stroke-width="1.5"/>`
-              : ''
-          return `
-            <text x="${rightX}" y="${rowY + bulSize}" fill="${theme.accentMain}" font-family="ui-monospace, monospace" font-size="${bulSize}" font-weight="900">${badge}</text>
-            ${linesSvg}
-            ${div}
-          `
-        })
-        .join('\n')
-
-      mainContentMarkup = `
-        ${leftRailSvg}
-        ${eyebrowSvg}
-        ${hRes.svg}
-        ${bodySvg}
-        ${bulletsSvg}
-      `
-    } else if (layoutVariant === 2) {
-      // RIGHT-ALIGNED BOLD HEADLINE + RIGHT VERTICAL ACCENT RULE
-      const hSize = slide.headline.length > 42 ? 52 : 60
-      const hLines = wrapHighlightedHeadline(slide.headline, slide.highlight, hSize >= 60 ? 22 : 25)
-      const bLines = slide.body ? wrapText(slide.body, 34).slice(0, 3) : []
-      const bulSize = bullets.length >= 4 ? 28 : 31
-      const bulLineH = bulSize + 10
-      const bulWrap = bulSize >= 31 ? 33 : 36
-      const measuredBullets = bullets.map((b) => {
-        const lines = wrapText(b, bulWrap)
-        return { lines, rowH: lines.length * bulLineH + 24 }
-      })
-
-      const totalH =
-        (slide.eyebrow ? 78 : 0) +
-        hLines.length * Math.round(hSize * 1.12) +
-        (bLines.length > 0 ? 36 + bLines.length * 44 : 28) +
-        measuredBullets.reduce((s, m) => s + m.rowH, 0) +
-        24
-
-      let topY = clamp(Math.round((FLOOR_CEILING + 165 - totalH) / 2), 184, 340)
-
-      let eyebrowSvg = ''
-      if (slide.eyebrow) {
-        const res = renderEyebrow(slide.eyebrow, topY, theme, 'right')
-        eyebrowSvg = res.svg
-        topY = res.nextY + 24
-      }
-
-      const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
-        x: 1008,
-        topY,
-        fontSize: hSize,
-        maxChars: hSize >= 60 ? 22 : 25,
-        fontWeight: 900,
-        theme,
-        align: 'right',
-      })
-
-      const rightAccentBar = `<rect x="1022" y="${topY + 4}" width="10" height="${Math.max(54, hRes.bottomEdge - topY - 4)}" rx="5" fill="${theme.accentMain}"/>`
-      topY = hRes.bottomY + 36
-
-      let bodySvg = ''
-      if (bLines.length > 0) {
-        const firstB = topY + 24
-        bodySvg = bLines
-          .map(
-            (l, li) =>
-              `<text x="1008" y="${firstB + li * 44}" text-anchor="end" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="33" font-weight="400">${escapeXml(l)}</text>`
-          )
-          .join('\n')
-        topY = firstB + (bLines.length - 1) * 44 + 40
-      }
-
-      let dividerBeforeBullets = ''
-      if (measuredBullets.length > 0) {
-        dividerBeforeBullets = `<line x1="72" y1="${topY - 12}" x2="1008" y2="${topY - 12}" stroke="${theme.divider}" stroke-width="2"/>`
-        topY += 14
-      }
-
-      const bulletsSvg = measuredBullets
-        .map((item, idx) => {
-          const rowY = topY
-          topY += item.rowH
-          const badge = slide.kind === 'checklist' ? '✓' : `0${idx + 1}`
-          const linesSvg = item.lines
-            .map(
-              (l, li) =>
-                `<text x="148" y="${rowY + bulSize + li * bulLineH}" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="${bulSize}" font-weight="600">${escapeXml(l)}</text>`
-            )
-            .join('\n')
-          const div =
-            idx < measuredBullets.length - 1
-              ? `<line x1="72" y1="${topY - 10}" x2="1008" y2="${topY - 10}" stroke="${theme.divider}" stroke-width="1.5"/>`
-              : ''
-          return `
-            <text x="72" y="${rowY + bulSize}" fill="${theme.accentMain}" font-family="ui-monospace, monospace" font-size="${bulSize}" font-weight="900">${badge}</text>
-            ${linesSvg}
-            ${div}
-          `
-        })
-        .join('\n')
-
-      mainContentMarkup = `
-        ${eyebrowSvg}
-        ${rightAccentBar}
-        ${hRes.svg}
-        ${bodySvg}
-        ${dividerBeforeBullets}
-        ${bulletsSvg}
-      `
-    } else {
-      // VERTICALLY CENTERED OPEN EDITORIAL STACK
-      const hSize = slide.headline.length > 42 ? 52 : 60
-      const hLines = wrapHighlightedHeadline(slide.headline, slide.highlight, hSize >= 60 ? 22 : 25)
-      const bLines = slide.body ? wrapText(slide.body, 34).slice(0, 3) : []
-      const bulSize = bullets.length >= 4 ? 28 : 32
-      const bulLineH = bulSize + 10
-      const bulWrap = bulSize >= 32 ? 32 : 36
-      const measuredBullets = bullets.map((b) => {
-        const lines = wrapText(b, bulWrap)
-        return { lines, rowH: lines.length * bulLineH + 26 }
-      })
-
-      const totalH =
-        (slide.eyebrow ? 78 : 0) +
-        hLines.length * Math.round(hSize * 1.12) +
-        (bLines.length > 0 ? 36 + bLines.length * 46 : 30) +
-        measuredBullets.reduce((s, m) => s + m.rowH, 0)
-
-      let topY = clamp(Math.round((FLOOR_CEILING + 165 - totalH) / 2), 184, 360)
-
-      const watermarkSvg = `<text x="1008" y="${topY + 150}" text-anchor="end" fill="${theme.textPrimary}" fill-opacity="0.05" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="220" font-weight="900">${escapeXml(stepNum)}</text>`
-
-      let eyebrowSvg = ''
-      if (slide.eyebrow) {
-        const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
-        eyebrowSvg = res.svg
-        topY = res.nextY + 24
-      }
-
-      const hRes = renderHeadlineSvg(slide.headline, slide.highlight, {
-        x: 72,
-        topY,
-        fontSize: hSize,
-        maxChars: hSize >= 60 ? 22 : 25,
-        fontWeight: 900,
-        theme,
-      })
-
-      const swissRule =
-        template === 'swiss'
-          ? `<rect x="44" y="${topY + 4}" width="10" height="${Math.max(48, hRes.bottomEdge - topY - 4)}" rx="5" fill="${theme.accentMain}"/>`
-          : ''
-
-      topY = hRes.bottomY + 34
-
-      let bodySvg = ''
-      if (bLines.length > 0) {
-        const firstB = topY + 24
-        bodySvg = bLines
-          .map(
-            (l, li) =>
-              `<text x="72" y="${firstB + li * 46}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="400">${escapeXml(l)}</text>`
-          )
-          .join('\n')
-        topY = firstB + (bLines.length - 1) * 46 + 38
-      }
-
-      const bulletsSvg = measuredBullets
-        .map((item, idx) => {
-          const rowY = topY
-          topY += item.rowH
-          const badge = slide.kind === 'checklist' ? '✓' : `0${idx + 1}`
-          const linesSvg = item.lines
-            .map(
-              (l, li) =>
-                `<text x="148" y="${rowY + bulSize + li * bulLineH}" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="${bulSize}" font-weight="600">${escapeXml(l)}</text>`
-            )
-            .join('\n')
-          const div =
-            idx < measuredBullets.length - 1
-              ? `<line x1="72" y1="${topY - 10}" x2="1008" y2="${topY - 10}" stroke="${theme.divider}" stroke-width="1.5"/>`
-              : ''
-          return `
-            <text x="72" y="${rowY + bulSize}" fill="${theme.accentMain}" font-family="ui-monospace, monospace" font-size="${bulSize}" font-weight="900">${badge}</text>
-            ${linesSvg}
-            ${div}
-          `
-        })
-        .join('\n')
-
-      mainContentMarkup = `
-        ${watermarkSvg}
-        ${eyebrowSvg}
-        ${swissRule}
-        ${hRes.svg}
-        ${bodySvg}
-        ${bulletsSvg}
-      `
+    let eyebrowSvg = ''
+    if (slide.eyebrow) {
+      const res = renderEyebrow(slide.eyebrow, topY, theme, alignRight ? 'right' : 'left')
+      eyebrowSvg = res.svg
+      topY = res.nextY + 24
     }
+
+    const hRes = renderRichTextLines(slide.headline, slide.highlight, {
+      x: alignRight ? 1008 : 72,
+      topY,
+      fontSize: hSize,
+      maxChars: hWrap,
+      fontWeight: 900,
+      baseColor: theme.textPrimary,
+      highlightColor: theme.highlightColor,
+      align: alignRight ? 'right' : 'left',
+      lineScale: 1.08,
+      letterSpacing: '-2.2',
+    })
+
+    const barWidth = 340
+    const accentRule = `<rect x="${alignRight ? 1008 - barWidth : 72}" y="${hRes.bottomEdge + 22}" width="${barWidth}" height="6" rx="3" fill="${theme.highlightColor}"/>`
+
+    topY = hRes.bottomEdge + 54
+
+    let bodySvg = ''
+    if (bLines.length > 0) {
+      const firstB = topY + 24
+      bodySvg = bLines
+        .map(
+          (l, li) =>
+            `<text x="${alignRight ? 1008 : 72}" y="${firstB + li * 48}"${alignRight ? ' text-anchor="end"' : ''} fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="37" font-weight="500">${escapeXml(l)}</text>`
+        )
+        .join('\n')
+      topY = firstB + (bLines.length - 1) * 48 + 42
+    }
+
+    const bulletsSvg = measuredBullets
+      .map((item, idx) => {
+        const rowY = topY
+        topY += item.rowH
+        const badge = slide.kind === 'checklist' ? '✓' : `0${idx + 1}`
+        const linesSvg = item.lines
+          .map(
+            (l, li) =>
+              `<text x="150" y="${rowY + bulSize + li * bulLineH}" fill="${theme.textPrimary}" font-family="Inter, system-ui, sans-serif" font-size="${bulSize}" font-weight="600">${escapeXml(l)}</text>`
+          )
+          .join('\n')
+        const div =
+          idx < measuredBullets.length - 1
+            ? `<line x1="72" y1="${topY - 12}" x2="1008" y2="${topY - 12}" stroke="${theme.divider}" stroke-width="1.6"/>`
+            : ''
+        return `
+          <text x="72" y="${rowY + bulSize}" fill="${theme.highlightColor}" font-family="ui-monospace, monospace" font-size="${bulSize}" font-weight="900">${badge}</text>
+          ${linesSvg}
+          ${div}
+        `
+      })
+      .join('\n')
+
+    mainContentMarkup = `
+      ${eyebrowSvg}
+      ${hRes.svg}
+      ${accentRule}
+      ${bodySvg}
+      ${bulletsSvg}
+    `
   }
 
-  // --------------------------------------------------------------------------
-  // Generative Template Background Composition
-  // --------------------------------------------------------------------------
-  let bgDecorMarkup = ''
-  if (template === 'editorial') {
-    bgDecorMarkup = `
-      <rect width="1080" height="1350" fill="url(#grid)"/>
-      <rect width="1080" height="1350" fill="url(#glow)"/>
-      ${buildOrbitalGeometrySvg(theme.accentSoft, isDark, isCover)}
-    `
-  } else if (template === 'swiss') {
-    bgDecorMarkup = `
-      <rect width="1080" height="1350" fill="url(#dotMatrix)"/>
-      <path d="M 996 154 L 1020 154 M 1008 142 L 1008 166" stroke="${theme.accentMain}" stroke-opacity="0.5" stroke-width="2.2"/>
-    `
-  } else if (template === 'blueprint') {
-    bgDecorMarkup = `
-      <rect width="1080" height="1350" fill="url(#grid)"/>
-      <rect width="1080" height="1350" fill="url(#glow)"/>
-      ${buildBlueprintBracketsSvg(theme.accentSoft, isDark)}
-    `
-  } else if (template === 'kinetic') {
-    bgDecorMarkup = `
-      <rect width="1080" height="1350" fill="url(#glow)"/>
-      ${buildHarmonicRibbonSvg(theme.accentSoft, isDark, isCover)}
-    `
-  } else {
-    bgDecorMarkup = `
-      <rect width="1080" height="1350" fill="url(#prismIso)"/>
-      <rect width="1080" height="1350" fill="url(#glow)"/>
-      ${buildPrismFacetsSvg(theme.accentMain, isDark, isCover)}
-    `
-  }
-
-  // Clean Minimalist Domain-Only Footer Signature
+  // Minimal Domain-Only Footer Signature (No name/handle/circle bloat)
   const footerDomain = options?.footerDomain || 'marveldevelops.com'
-  const swipeHintText = index < safeTotal - 1 ? 'SWIPE →' : 'SAVE & SHARE ↗'
-  const swipePillW = index < safeTotal - 1 ? 168 : 262
-  const swipeHintColor = isDark
-    ? theme.accentSoft
-    : template === 'swiss' && accentKey === 'gold'
-    ? '#92400E'
-    : template === 'blueprint' && accentKey === 'blue'
-    ? '#0369A1'
-    : theme.accentMain
-
-  const swipeMarkup = `
-    <rect x="${1008 - swipePillW}" y="1240" width="${swipePillW}" height="48" rx="24" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.18' : '0.12'}" stroke="${theme.accentMain}" stroke-opacity="0.5" stroke-width="1.8"/>
-    <text x="${1008 - swipePillW / 2}" y="1272" text-anchor="middle" fill="${swipeHintColor}" font-family="ui-monospace, monospace" font-size="22" font-weight="800" letter-spacing="1.1">${swipeHintText}</text>
-  `
+  const swipeHintText = index < safeTotal - 1 ? 'SWIPE →' : 'SAVE & FOLLOW ↗'
+  const swipeHintColor = theme.highlightColor
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1080" y2="1350" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${theme.bgStart}"/>
-      <stop offset="100%" stop-color="${theme.bgEnd}"/>
+      <stop offset="0%" stop-color="${bgStart}"/>
+      <stop offset="100%" stop-color="${bgEnd}"/>
     </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="${theme.accentMain}" stop-opacity="${isDark ? '0.32' : '0.12'}"/>
+    <radialGradient id="glow" cx="85%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="${theme.accentMain}" stop-opacity="${isDark ? '0.26' : '0.10'}"/>
       <stop offset="100%" stop-color="${theme.accentMain}" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="${theme.gridStroke}" stroke-width="1.2"/>
-    </pattern>
-    <pattern id="dotMatrix" width="32" height="32" patternUnits="userSpaceOnUse">
-      <circle cx="16" cy="16" r="1.5" fill="${theme.textMuted}" fill-opacity="${isDark ? '0.14' : '0.18'}"/>
-    </pattern>
-    <pattern id="prismIso" width="70" height="121" patternUnits="userSpaceOnUse">
-      <path d="M 35 0 L 70 20 L 70 60 L 35 80 L 0 60 L 0 20 Z M 35 80 L 35 121" fill="none" stroke="${theme.gridStroke}" stroke-width="1.1"/>
-    </pattern>
   </defs>
 
   <rect width="1080" height="1350" fill="url(#bg)"/>
-  ${bgDecorMarkup}
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+  <!-- Backdrop Pattern Layer -->
+  ${backdropMarkup}
 
-  <!-- Top Progress Track & Slide Counter -->
-  <rect x="72" y="64" width="936" height="8" rx="4" fill="${isDark ? 'rgba(255,255,255,0.12)' : '#E2E8F0'}"/>
-  <rect x="72" y="64" width="${progressWidth}" height="8" rx="4" fill="${theme.accentMain}"/>
-  <text x="72" y="116" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="2">MARVEL DEVELOPS</text>
-  <text x="1008" y="116" text-anchor="end" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="22" font-weight="700">${topRightLabel}</text>
+  <!-- Minimal Edge Progress Track & Top Header -->
+  <rect x="0" y="0" width="1080" height="8" fill="${isDark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.08)'}"/>
+  <rect x="0" y="0" width="${progressWidth}" height="8" fill="${theme.accentMain}"/>
+  <text x="72" y="76" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="2.2">MARVEL DEVELOPS</text>
+  <text x="1008" y="76" text-anchor="end" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="22" font-weight="700">${topRightLabel}</text>
 
-  <!-- Art-Directed Slide Composition -->
+  <!-- Main Foreground Content -->
   ${mainContentMarkup}
 
   <!-- Minimal Domain-Only Footer Signature -->
-  <line x1="72" y1="1208" x2="1008" y2="1208" stroke="${theme.divider}" stroke-width="2"/>
-  <rect x="72" y="1256" width="14" height="14" rx="4" fill="${theme.accentMain}"/>
-  <text x="100" y="1272" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="24" font-weight="700" letter-spacing="0.5">${escapeXml(footerDomain)}</text>
-  ${swipeMarkup}
+  <rect x="72" y="1272" width="16" height="16" rx="4" fill="${theme.accentMain}"/>
+  <text x="102" y="1288" fill="${theme.textMuted}" font-family="ui-monospace, monospace" font-size="24" font-weight="700" letter-spacing="0.5">${escapeXml(footerDomain)}</text>
+  <text x="1008" y="1288" text-anchor="end" fill="${swipeHintColor}" font-family="ui-monospace, monospace" font-size="24" font-weight="800" letter-spacing="1.2">${swipeHintText}</text>
 </svg>`
 }
