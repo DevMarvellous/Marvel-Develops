@@ -5,7 +5,7 @@
 // and short-form video. Powers /admin/content (Mobile Content Vault).
 // ============================================================================
 
-import type { CarouselTemplate } from './carousel-svg'
+import type { CarouselTemplate, SlideVisual } from './carousel-svg'
 
 export type ContentPillar =
   | 'Websites & CRO'
@@ -19,9 +19,11 @@ export interface CarouselSlide {
   theme?: 'dark' | 'light'
   eyebrow?: string
   headline: string
+  highlight?: string
   body?: string
   bullets?: string[]
   stat?: { value: string; label: string }
+  visual?: SlideVisual
   accent?: 'blue' | 'gold' | 'emerald'
 }
 
@@ -57,7 +59,7 @@ export const contentBank: ContentPost[] = [
     pillar: 'Websites & CRO',
     title: 'Why Pretty Websites Lose Paying Clients in 5 Seconds',
     hookType: 'Contrarian / CRO',
-    defaultTemplate: 'authority',
+    defaultTemplate: 'editorial',
     canvaEditUrl: 'https://canva.link/2i5oknnh5hfzler',
     slides: [
       {
@@ -65,7 +67,13 @@ export const contentBank: ContentPost[] = [
         theme: 'dark',
         eyebrow: 'WEBSITE CONVERSION',
         headline: 'Why Pretty Websites Lose Paying Clients in 5 Seconds.',
+        highlight: 'Lose Paying Clients',
         body: 'Most business homepages look like art galleries and convert like empty storefronts.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'funnel',
+          badge: '5-SECOND CONVERSION AUDIT',
+        },
         accent: 'gold',
       },
       {
@@ -73,6 +81,7 @@ export const contentBank: ContentPost[] = [
         theme: 'light',
         eyebrow: 'MISTAKE 01',
         headline: 'Vague Clever Headlines',
+        highlight: 'Clever Headlines',
         body: '"Empowering Digital Synergy for Tomorrow" tells a busy buyer zero useful information.',
         bullets: [
           'State exactly what you build or solve in under 10 words.',
@@ -86,7 +95,14 @@ export const contentBank: ContentPost[] = [
         theme: 'dark',
         eyebrow: 'MISTAKE 02',
         headline: 'Too Many Competing Buttons',
-        body: 'When a visitor sees 6 links in your header and 3 buttons in your hero, they hesitate and close the tab.',
+        highlight: 'Competing Buttons',
+        body: 'When visitors see 6 navbar links and 3 buttons above the fold, they hesitate and exit.',
+        visual: {
+          type: 'browser',
+          url: 'yourcompany.com',
+          mode: 'leaky',
+          caption: 'Every top-bar link competes against your primary CTA',
+        },
         stat: { value: '1 Primary CTA', label: 'Every section should point toward one clear next step' },
         accent: 'gold',
       },
@@ -95,6 +111,7 @@ export const contentBank: ContentPost[] = [
         theme: 'light',
         eyebrow: 'MISTAKE 03',
         headline: 'Zero Proof Above the Fold',
+        highlight: 'Above the Fold',
         body: 'Buyers spending $3,000+ scan for evidence before scrolling.',
         bullets: [
           'Show concrete outcomes (hours saved, calls cut, speed gained).',
@@ -108,7 +125,17 @@ export const contentBank: ContentPost[] = [
         theme: 'dark',
         eyebrow: 'MISTAKE 04',
         headline: 'Slow Mobile Load Times',
+        highlight: 'Mobile Load Times',
         body: 'Over 65% of B2B discovery happens on a phone from LinkedIn, Instagram, or X.',
+        visual: {
+          type: 'bars',
+          title: 'MOBILE VISITOR DROP-OFF BY LOAD SPEED',
+          items: [
+            { label: 'Under 1.5s (Fast Stack)', value: 18, display: 'Low Bounce', tone: 'success' },
+            { label: '3.0s (Average Builder)', value: 52, display: '32% Exit', tone: 'accent' },
+            { label: '5.0s+ (Heavy Template)', value: 88, display: '53%+ Lost', tone: 'danger' },
+          ],
+        },
         stat: { value: '< 1.5 Sec', label: 'Target mobile load speed to prevent bounce drop-offs' },
         accent: 'blue',
       },
@@ -204,7 +231,13 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         theme: 'dark',
         eyebrow: 'AI SEARCH (GEO) · 2026',
         headline: 'How to Make ChatGPT & Perplexity Recommend Your Business.',
+        highlight: 'ChatGPT & Perplexity',
         body: 'Google rankings matter — yet buyers now ask AI who to hire before clicking a single link.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'orbital',
+          badge: 'GEO · AI ENGINE DISCOVERY',
+        },
         accent: 'blue',
       },
       {
@@ -212,6 +245,7 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         theme: 'light',
         eyebrow: 'STEP 01 · CRAWLER ACCESS',
         headline: 'Check Your robots.txt Today',
+        highlight: 'robots.txt',
         body: 'Many websites accidentally block AI search crawlers while allowing Google.',
         bullets: [
           'Explicitly allow Bingbot and OAI-SearchBot (powers ChatGPT Search).',
@@ -225,7 +259,18 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         theme: 'dark',
         eyebrow: 'STEP 02 · BING INDEXNOW',
         headline: 'Wire Up Bing IndexNow',
-        body: 'ChatGPT Search and Microsoft Copilot lean heavily on Bing’s index — yet 90% of sites only register on Google.',
+        highlight: 'Bing IndexNow',
+        body: 'ChatGPT Search leans heavily on Bing — notify Bing instantly when you publish.',
+        visual: {
+          type: 'flow',
+          title: 'INSTANT AI SEARCH PIPELINE',
+          steps: [
+            { label: 'Publish Page', sub: 'Clean HTML' },
+            { label: 'IndexNow API', sub: '< 1 sec ping', active: true },
+            { label: 'Bing Index', sub: 'Minutes' },
+            { label: 'AI Citations', sub: 'Eligible' },
+          ],
+        },
         stat: { value: 'Minutes vs Weeks', label: 'IndexNow notifies Bing instantly when you publish or edit' },
         accent: 'gold',
       },
@@ -234,6 +279,7 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         theme: 'light',
         eyebrow: 'STEP 03 · PUBLISH /llms.txt',
         headline: 'Add an /llms.txt Cheat-Sheet',
+        highlight: '/llms.txt',
         body: 'Just like robots.txt guides search bots, /llms.txt gives AI engines a clean Markdown summary of your business.',
         bullets: [
           'State clearly who you are and who you serve.',
@@ -247,6 +293,7 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         theme: 'dark',
         eyebrow: 'STEP 04 · FAQ SCHEMA',
         headline: 'Add FAQPage JSON-LD Schema',
+        highlight: 'FAQPage JSON-LD',
         body: 'AI engines love direct Question → Answer blocks they can verify and quote verbatim.',
         bullets: [
           'Answer real buyer questions (cost, timeline, ownership, process).',
@@ -260,11 +307,16 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
         theme: 'light',
         eyebrow: 'STEP 05 · ENTITY CONSISTENCY',
         headline: 'Match Your Positioning Everywhere',
-        body: 'AI engines cross-check your website against LinkedIn, X, YouTube, GitHub, and Google Business Profile.',
+        highlight: 'Positioning Everywhere',
+        body: 'AI engines cross-check your domain against your LinkedIn, X, GitHub, and directories.',
+        visual: {
+          type: 'radar',
+          centerLabel: 'YOUR DOMAIN',
+          nodes: ['LinkedIn', 'X Profile', 'Bing Places', 'GitHub', 'Substack', '/llms.txt'],
+        },
         bullets: [
-          'Use the exact same name, domain, and service focus everywhere.',
-          'Publish concrete proof and realistic numbers.',
-          'Delete thin, 1-paragraph AI filler blog posts that drag trust down.',
+          'Use the exact same brand name, domain, and service offer everywhere.',
+          'Trim thin 1-paragraph filler blog posts that dilute domain authority.',
         ],
         accent: 'gold',
       },
@@ -342,14 +394,20 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
     pillar: 'Automation',
     title: 'Why Small Businesses Pay $300/Mo for Zapier When $10/Mo Runs Unlimited Tasks',
     hookType: 'Hard Math Comparison',
-    defaultTemplate: 'hormozi',
+    defaultTemplate: 'swiss',
     slides: [
       {
         kind: 'cover',
         theme: 'dark',
         eyebrow: 'WORKFLOW AUTOMATION',
         headline: 'Why Businesses Pay $300/Mo for Zapier When $10/Mo Runs Unlimited Tasks.',
+        highlight: '$10/Mo Runs Unlimited',
         body: 'Per-task billing quietly taxes you every time your order volume grows.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'bars',
+          badge: '50,000 TASKS / MONTH MATH',
+        },
         accent: 'emerald',
       },
       {
@@ -357,12 +415,16 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
         theme: 'light',
         eyebrow: 'THE TRAP',
         headline: 'Zapier Looks Cheap on Day 1',
-        body: '$29/month feels harmless when you process 30 leads a month.',
-        bullets: [
-          'Now scale to 400 orders/week with 5 steps per order.',
-          'CRM log + Slack ping + Invoice PDF + Email + Sheet update.',
-          'Suddenly you burn 8,000–50,000 tasks every single month.',
-        ],
+        highlight: 'Cheap on Day 1',
+        body: '$29/mo feels tiny at 30 leads — then 400 orders × 5 workflow steps hits 50,000 tasks.',
+        visual: {
+          type: 'curve',
+          title: 'MONTHLY COST AS VOLUME GROWS',
+          xStart: '500 tasks/mo',
+          xEnd: '50,000 tasks/mo',
+          seriesA: { label: 'Per-Task SaaS', points: [29, 75, 145, 230, 310], tone: 'danger' },
+          seriesB: { label: 'Self-Hosted n8n', points: [10, 10, 10, 12, 12], tone: 'success' },
+        },
         accent: 'blue',
       },
       {
@@ -370,12 +432,18 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
         theme: 'dark',
         eyebrow: '50,000 TASKS / MONTH MATH',
         headline: 'Zapier vs. Make vs. Self-Hosted n8n',
-        bullets: [
-          'Zapier: ~$300+/month — simple UI, steep per-task pricing',
-          'Make: ~$35–$60/month — stronger logic, operation limits apply',
-          'Self-Hosted n8n: ~$5–$10/month VPS — unlimited executions, 100% private data',
-        ],
-        stat: { value: '$3,400+ Saved / Yr', label: 'Exact difference at 50k monthly operations' },
+        highlight: 'Self-Hosted n8n',
+        body: 'Exact monthly bill once CRM updates, Slack pings, PDF invoices, and emails scale up:',
+        visual: {
+          type: 'bars',
+          title: 'MONTHLY BILL AT 50,000 TASKS',
+          items: [
+            { label: 'Zapier (Per-Task Billing)', value: 300, display: '$300+/mo', tone: 'danger' },
+            { label: 'Make (Operations Tier)', value: 60, display: '$35–$60/mo', tone: 'accent' },
+            { label: 'Self-Hosted n8n (Own VPS)', value: 12, display: '$5–$10/mo', tone: 'success' },
+          ],
+        },
+        stat: { value: '$3,400+ Saved / Yr', label: 'Kept inside your business with unlimited executions' },
         accent: 'emerald',
       },
       {
@@ -471,14 +539,20 @@ Not sure which tasks to automate first? Score your business in 2 minutes at marv
     pillar: 'Digital Marketing',
     title: 'Sending Paid Ad Traffic to Your Homepage Wastes Half Your Budget',
     hookType: 'Cost-Aversion / Meta Ads',
-    defaultTemplate: 'hormozi',
+    defaultTemplate: 'kinetic',
     slides: [
       {
         kind: 'cover',
         theme: 'dark',
         eyebrow: 'META & GOOGLE ADS CRO',
         headline: 'Sending Paid Ad Traffic to Your Homepage Wastes Half Your Budget.',
+        highlight: 'Wastes Half Your Budget',
         body: 'Cold ad clickers give you 3 seconds — stop dropping them into a maze.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'funnel',
+          badge: 'PAID AD CONVERSION FIX',
+        },
         accent: 'gold',
       },
       {
@@ -486,12 +560,31 @@ Not sure which tasks to automate first? Score your business in 2 minutes at marv
         theme: 'light',
         eyebrow: 'THE PROBLEM',
         headline: 'Homepages Have Too Many Exits',
-        body: 'A homepage serves 5 audiences at once: job seekers, press, existing clients, readers, and new prospects.',
-        bullets: [
-          'Every navbar link (Blog, About, Careers) is a paid click leaking out.',
-          'Cold visitors forget why they clicked your ad within 5 seconds.',
-          'Meta charges higher CPA when landing page conversion drops.',
-        ],
+        highlight: 'Too Many Exits',
+        body: 'Every top-bar link is an exit door for a click you just paid $3–$12 to earn.',
+        visual: {
+          type: 'split',
+          left: {
+            tag: 'HOMEPAGE',
+            title: 'Too Many Exits',
+            points: [
+              '6 navbar links leak clicks',
+              'Written for 5 audiences',
+              'Higher Meta CPA per lead',
+            ],
+            tone: 'danger',
+          },
+          right: {
+            tag: '/start PAGE',
+            title: '1 Ad → 1 Action',
+            points: [
+              'Zero navbar distractions',
+              'Matches exact ad promise',
+              'Fires clean Lead events',
+            ],
+            tone: 'success',
+          },
+        },
         accent: 'blue',
       },
       {
@@ -499,7 +592,14 @@ Not sure which tasks to automate first? Score your business in 2 minutes at marv
         theme: 'dark',
         eyebrow: 'THE FIX · DEDICATED /start PAGE',
         headline: '1 Ad → 1 Distraction-Free Page',
-        body: 'Build a focused landing page on your own domain (e.g. yoursite.com/start) with zero navbar clutter.',
+        highlight: 'Distraction-Free Page',
+        body: 'Host a focused conversion page on your own domain with zero navbar clutter.',
+        visual: {
+          type: 'browser',
+          url: 'yourcompany.com/start',
+          mode: 'focused',
+          caption: 'Exact ad message match lifts cold conversion fast',
+        },
         stat: { value: '1 Goal Only', label: 'Book a call, submit a brief, or claim one offer' },
         accent: 'emerald',
       },
@@ -602,7 +702,13 @@ Save this before your next ad campaign — and check out marveldevelops.com/star
         theme: 'dark',
         eyebrow: 'TECHNICAL SEO CHECKLIST',
         headline: '6 Technical SEO Fixes Most Developers Forget to Ship.',
+        highlight: 'Forget to Ship',
         body: 'Great code means little if Google and Bing flag errors on launch day.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'grid-prism',
+          badge: 'LAUNCH-DAY TECH AUDIT',
+        },
         accent: 'blue',
       },
       {
@@ -646,10 +752,19 @@ Save this before your next ad campaign — and check out marveldevelops.com/star
         theme: 'dark',
         eyebrow: 'CHECK 06',
         headline: 'Structured JSON-LD + Server Rendering',
+        highlight: 'JSON-LD + Server Rendering',
+        visual: {
+          type: 'scorecard',
+          title: 'PRODUCTION DEPLOY HEALTH TARGETS',
+          metrics: [
+            { label: 'Unique Meta & Canonical', score: 100, display: '100%' },
+            { label: 'Clean 301 & Sitemap', score: 100, display: '0 Errors' },
+            { label: 'Schema & IndexNow', score: 96, display: 'Ready' },
+          ],
+        },
         bullets: [
-          'Keep marketing pages as Server Components (avoid wrapping whole pages in "use client").',
-          'Ship valid JSON-LD (ProfessionalService, Article, FAQPage).',
-          'Ping Bing IndexNow immediately on launch.',
+          'Keep marketing pages as Server Components + ship valid JSON-LD.',
+          'Ping Bing IndexNow right after launch.',
         ],
         accent: 'blue',
       },
@@ -723,14 +838,20 @@ Save this checklist for your next deploy, and follow for more practical web and 
     pillar: 'Websites & CRO',
     title: 'Stop Sending Google Forms to $5,000+ Clients',
     hookType: 'Authority / B2B Psychology',
-    defaultTemplate: 'authority',
+    defaultTemplate: 'prism',
     slides: [
       {
         kind: 'cover',
         theme: 'dark',
         eyebrow: 'B2B CLIENT EXPERIENCE',
         headline: 'Stop Sending Google Forms to $5,000+ Clients.',
+        highlight: 'Google Forms',
         body: 'Free forms work for lunch surveys. In high-ticket sales, they quietly erode trust.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'grid-prism',
+          badge: 'HIGH-TICKET ONBOARDING',
+        },
         accent: 'gold',
       },
       {
@@ -762,11 +883,21 @@ Save this checklist for your next deploy, and follow for more practical web and 
         theme: 'light',
         eyebrow: 'THE UPGRADE',
         headline: 'What a Branded Intake Portal Does',
-        body: 'Sending prospects to yourcompany.com/start changes the entire conversation:',
+        highlight: 'Branded Intake Portal',
+        body: 'Sending prospects to yourcompany.com/start upgrades the entire buyer experience:',
+        visual: {
+          type: 'flow',
+          title: 'MODERN CLIENT INTAKE PIPELINE',
+          steps: [
+            { label: 'Branded Intake', sub: 'Your domain' },
+            { label: 'Auto Scope', sub: 'Instant email', active: true },
+            { label: 'Book Call', sub: 'Calendar sync' },
+            { label: 'CRM Alert', sub: 'Under 60s' },
+          ],
+        },
         bullets: [
-          'Your domain, colors, and guided step-by-step questions.',
-          'Instant branded confirmation email + calendar booking link.',
-          'Automatic Slack/CRM alert so your team replies in minutes.',
+          'Zero forced Gmail logins + instant branded confirmation email.',
+          'Automatic Slack/CRM notification so your team replies fast.',
         ],
         accent: 'emerald',
       },
@@ -847,15 +978,21 @@ Want to see how an interactive intake flow feels? Try my AI Project Planner live
     batch: 'Batch 01',
     pillar: 'Business Leverage',
     title: 'Why Charging $500 Attracts Nightmare Clients (And $5,000 Attracts Great Ones)',
-    hookType: 'Hormozi Pricing Truth',
-    defaultTemplate: 'hormozi',
+    hookType: 'Pricing Psychology',
+    defaultTemplate: 'swiss',
     slides: [
       {
         kind: 'cover',
         theme: 'dark',
         eyebrow: 'PRICING & LEVERAGE',
         headline: 'Why Charging $500 Attracts Nightmare Clients.',
+        highlight: '$500 Attracts',
         body: 'Low prices do not lower client expectations — they attract buyers with the highest stress per dollar.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'bars',
+          badge: 'HIGH-LEVERAGE PRICING',
+        },
         accent: 'gold',
       },
       {
@@ -876,11 +1013,30 @@ Want to see how an interactive intake flow feels? Try my AI Project Planner live
         theme: 'dark',
         eyebrow: 'THE $5,000 BUYER DIFFERENCE',
         headline: 'Serious Buyers Pay For Speed & Certainty',
-        bullets: [
-          '$500 Buyer: Buys hours and micromanages every pixel.',
-          '$5,000 Buyer: Buys a solved business bottleneck.',
-          'One $5,000 client equals TEN $500 clients at 10% of the admin stress.',
-        ],
+        highlight: 'Speed & Certainty',
+        visual: {
+          type: 'split',
+          left: {
+            tag: '$500 BUYER',
+            title: 'Buys Cheap Hours',
+            points: [
+              '12 unbudgeted revisions',
+              'Micromanages every pixel',
+              '10 clients needed / mo',
+            ],
+            tone: 'danger',
+          },
+          right: {
+            tag: '$5,000+ BUYER',
+            title: 'Buys Solved Bottlenecks',
+            points: [
+              'Sends clear brief fast',
+              'Cares about speed & ROI',
+              '1 client = 90% less stress',
+            ],
+            tone: 'success',
+          },
+        },
         stat: { value: '10× Less Admin', label: 'Same monthly revenue with 1 great client instead of 10' },
         accent: 'emerald',
       },
@@ -973,15 +1129,21 @@ Want to scope a real software system in two minutes? Try my AI Project Planner a
     batch: 'Batch 01',
     pillar: 'Business Leverage',
     title: 'Busy Is Not a Business Model: 4 Systems That Buy Back 15 Hours a Week',
-    hookType: 'Hormozi Operational Leverage',
-    defaultTemplate: 'hormozi',
+    hookType: 'Operational Leverage',
+    defaultTemplate: 'kinetic',
     slides: [
       {
         kind: 'cover',
         theme: 'dark',
         eyebrow: 'OPERATIONAL LEVERAGE',
         headline: 'Busy Is Not a Business Model.',
+        highlight: 'Not a Business Model',
         body: 'Working 12 hours a day answering routine messages does not scale — systems do.',
+        visual: {
+          type: 'cover-hero',
+          variant: 'nodes',
+          badge: '15+ HRS / WK RECLAIMED',
+        },
         accent: 'gold',
       },
       {
@@ -1023,8 +1185,17 @@ Want to scope a real software system in two minutes? Try my AI Project Planner a
         theme: 'dark',
         eyebrow: 'WHAT HAPPENS AFTER',
         headline: 'Same Team. Double the Order Capacity.',
+        highlight: 'Double the Order Capacity',
+        body: 'Software works 24/7 with zero missed follow-ups and zero extra admin payroll.',
+        visual: {
+          type: 'curve',
+          title: 'WEEKLY ORDER CAPACITY OVER TIME',
+          xStart: 'Month 1',
+          xEnd: 'Month 6',
+          seriesA: { label: 'Manual Ops', points: [25, 38, 42, 43, 44], tone: 'muted' },
+          seriesB: { label: 'Automated Stack', points: [25, 52, 86, 128, 170], tone: 'success' },
+        },
         stat: { value: '15+ Hrs / Wk Back', label: 'Reclaimed without hiring another admin employee' },
-        body: 'Software never calls in sick, never forgets a follow-up, and costs less than one part-time hire.',
         accent: 'emerald',
       },
       {

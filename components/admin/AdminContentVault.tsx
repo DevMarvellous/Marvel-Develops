@@ -86,21 +86,26 @@ function PostVaultCard({
   post,
   isPosted,
   onTogglePosted,
+  avatarDataUri,
 }: {
   post: ContentPost
   isPosted: boolean
   onTogglePosted: (id: string) => void
+  avatarDataUri: string | null
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
-  const [template, setTemplate] = useState<CarouselTemplate>(post.defaultTemplate || 'authority')
+  const [template, setTemplate] = useState<CarouselTemplate>(post.defaultTemplate || 'editorial')
   const [activeTab, setActiveTab] = useState<CopyTab>('instagram')
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const [exporting, setExporting] = useState<'idle' | 'single' | 'all'>('idle')
 
   const totalSlides = post.slides.length
   const currentSvg = useMemo(
-    () => renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template),
-    [post.slides, slideIdx, totalSlides, template]
+    () =>
+      renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template, {
+        avatarDataUri,
+      }),
+    [post.slides, slideIdx, totalSlides, template, avatarDataUri]
   )
 
   const svgDataUri = useMemo(
@@ -156,7 +161,9 @@ function PostVaultCard({
       const blobs: { blob: Blob; filename: string }[] = []
 
       for (let i = 0; i < totalSlides; i++) {
-        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template)
+        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template, {
+          avatarDataUri,
+        })
         const blob = await svgToPngBlob(svg)
         const filename = `${post.id}-slide-${String(i + 1).padStart(2, '0')}.png`
         blobs.push({ blob, filename })
@@ -190,7 +197,9 @@ function PostVaultCard({
 
     const pagesHtml = post.slides
       .map((slide, idx) => {
-        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template)
+        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template, {
+          avatarDataUri,
+        })
         return `<div class="slide-page">${svg}</div>`
       })
       .join('')
@@ -308,20 +317,22 @@ function PostVaultCard({
             ))}
           </div>
 
-          {/* 1-Tap Template Style Switcher */}
-          <div className="mx-auto flex max-w-[360px] items-center justify-center gap-1.5 rounded-full border border-border bg-[#F8FAFC] p-1">
+          {/* 1-Tap Template Style Switcher (5 Mathematical Design Systems) */}
+          <div className="mx-auto flex max-w-[360px] flex-wrap items-center justify-center gap-1 rounded-2xl border border-border bg-[#F8FAFC] p-1">
             {(
               [
-                { id: 'authority', label: 'Authority' },
-                { id: 'hormozi', label: 'Hormozi Bold' },
+                { id: 'editorial', label: 'Editorial' },
+                { id: 'swiss', label: 'Swiss' },
                 { id: 'blueprint', label: 'Blueprint' },
+                { id: 'kinetic', label: 'Kinetic' },
+                { id: 'prism', label: 'Prism' },
               ] as const
             ).map((tpl) => (
               <button
                 key={tpl.id}
                 type="button"
                 onClick={() => setTemplate(tpl.id)}
-                className={`flex-1 rounded-full px-3 py-1.5 font-sans text-xs font-bold transition-colors ${
+                className={`rounded-xl px-2.5 py-1.5 font-sans text-[11px] font-bold transition-colors ${
                   template === tpl.id
                     ? 'bg-navy-deep text-white shadow-xs'
                     : 'text-text-mid hover:text-navy-deep'
@@ -498,6 +509,7 @@ export function AdminContentVault() {
   const [selectedPillar, setSelectedPillar] = useState<'All' | ContentPillar>('All')
   const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
   const [postedIds, setPostedIds] = useState<Record<string, boolean>>({})
+  const [founderDataUri, setFounderDataUri] = useState<string | null>(null)
 
   useEffect(() => {
     try {
@@ -505,6 +517,27 @@ export function AdminContentVault() {
       if (saved) setPostedIds(JSON.parse(saved))
     } catch {
       // Ignore storage read errors
+    }
+
+    let cancelled = false
+    fetch('/founder.jpg')
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!blob || cancelled) return
+        const reader = new FileReader()
+        reader.onloadend = () => {
+          if (!cancelled && typeof reader.result === 'string') {
+            setFounderDataUri(reader.result)
+          }
+        }
+        reader.readAsDataURL(blob)
+      })
+      .catch(() => {
+        // Fallback monogram renders gracefully if avatar fetch fails
+      })
+
+    return () => {
+      cancelled = true
     }
   }, [])
 
@@ -621,6 +654,7 @@ export function AdminContentVault() {
               post={post}
               isPosted={Boolean(postedIds[post.id])}
               onTogglePosted={togglePosted}
+              avatarDataUri={founderDataUri}
             />
           ))}
         </div>
