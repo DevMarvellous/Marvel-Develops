@@ -21,6 +21,8 @@ export interface NonCarouselItem {
   formatLabel: string
   pillar: string
   title: string
+  subtitle?: string
+  coverImageIdea?: string
   hookPreview: string
   body: string
   threadsVersion?: string
@@ -61,13 +63,13 @@ export const PLATFORM_PLAYBOOKS: Record<NonCarouselPlatform, PlatformPlaybook> =
   },
   'substack-personal': {
     id: 'substack-personal',
-    label: 'Substack Personal',
+    label: 'Substack',
     shortLabel: 'Substack',
-    audience: 'Readers who follow Marvellous as a person: builders, creatives, young professionals, quiet workers.',
+    audience: 'Readers following Marvellous for honest thoughts on everyday AI & tech, branding, business, and personal motivation.',
     whatWins:
-      'Honest first-person essays about discipline, building quietly, doubt, motivation, and real life outside client pitches, plus short Substack Notes for organic discovery.',
-    cadence: '1 personal essay every 1-2 weeks + 3-5 short Substack Notes per week.',
-    voiceNote: 'Personal, grounded, non-salesy. Share what you actually noticed this week rather than preaching.',
+      '1-2 finished weekly Full Articles (with a simple real photo) plus 3-5 short copy-paste Substack Notes per week for free organic discovery.',
+    cadence: '1-2 Full Articles/week + daily Substack Notes (zero sales pitch).',
+    voiceNote: 'Plain human English. Everything here is finished and ready to paste straight into Substack.',
   },
   'youtube-community': {
     id: 'youtube-community',

@@ -1,18 +1,25 @@
 export * from '@/lib/non-carousel-types'
 export { xThreadsPosts, linkedinTextPosts } from '@/lib/non-carousel-social'
+export { substackNotes } from '@/lib/substack-notes'
+export { substackArticles } from '@/lib/substack-articles'
 export {
-  substackPersonalPosts,
   youtubeCommunityPosts,
   beehiivDigestPosts,
 } from '@/lib/non-carousel-longform'
 
 import type { NonCarouselItem, NonCarouselPlatform } from '@/lib/non-carousel-types'
 import { xThreadsPosts, linkedinTextPosts } from '@/lib/non-carousel-social'
+import { substackNotes } from '@/lib/substack-notes'
+import { substackArticles } from '@/lib/substack-articles'
 import {
-  substackPersonalPosts,
   youtubeCommunityPosts,
   beehiivDigestPosts,
 } from '@/lib/non-carousel-longform'
+
+export const substackPersonalPosts: NonCarouselItem[] = [
+  ...substackArticles,
+  ...substackNotes,
+]
 
 export const nonCarouselBank: NonCarouselItem[] = [
   ...xThreadsPosts,

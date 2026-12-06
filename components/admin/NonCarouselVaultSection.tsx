@@ -33,6 +33,14 @@ function buildCopyPayload(item: NonCarouselItem, variant: 'primary' | 'threads')
     return item.threadsVersion
   }
 
+  // Full Substack Articles copy cleanly as publish-ready Title + Subtitle + Body (zero outline clutter)
+  if (item.platform === 'substack-personal' && item.formatLabel === 'Full Article') {
+    const articleParts = [item.title]
+    if (item.subtitle) articleParts.push(item.subtitle)
+    articleParts.push('', item.body.trim())
+    return articleParts.join('\n')
+  }
+
   const parts: string[] = [item.body.trim()]
 
   if (item.pollOptions && item.pollOptions.length > 0) {
@@ -122,6 +130,11 @@ function NonCarouselCard({
           <h3 className="font-display text-lg font-bold leading-snug text-navy-deep sm:text-xl">
             {item.title}
           </h3>
+          {item.subtitle && (
+            <p className="mt-1 font-sans text-xs sm:text-sm text-text-muted">
+              {item.subtitle}
+            </p>
+          )}
         </div>
 
         {/* Version Switcher when Threads Adaptation Exists */}
@@ -204,6 +217,10 @@ function NonCarouselCard({
                     <Copy className="h-3.5 w-3.5" />
                     {item.pollOptions
                       ? 'Copy Poll + Question'
+                      : item.formatLabel === 'Full Article'
+                      ? 'Copy Full Article'
+                      : item.formatLabel === 'Substack Note'
+                      ? 'Copy Ready-to-Post Note'
                       : item.outlinePoints
                       ? 'Copy Draft + Outline'
                       : hasThreadsVersion
@@ -260,6 +277,18 @@ function NonCarouselCard({
           </div>
         )}
 
+        {/* Optional Cover Image Suggestion for Full Articles */}
+        {item.coverImageIdea && (
+          <div className="min-w-0 rounded-2xl border border-indigo-200/80 bg-indigo-50/50 p-3.5">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-800">
+              Suggested Cover Image
+            </span>
+            <p className="mt-1 break-words font-sans text-xs leading-relaxed text-indigo-950">
+              {item.coverImageIdea}
+            </p>
+          </div>
+        )}
+
         {/* LinkedIn First Comment Box */}
         {item.firstComment && (
           <div className="min-w-0 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5">
@@ -287,6 +316,18 @@ function NonCarouselCard({
             </div>
             <p className="mt-1.5 break-words font-sans text-xs leading-relaxed text-amber-950">
               {item.firstComment}
+            </p>
+          </div>
+        )}
+
+        {/* Cover Photo Idea for Full Substack Articles */}
+        {item.coverImageIdea && (
+          <div className="min-w-0 rounded-2xl border border-indigo-200/80 bg-indigo-50/50 p-3.5">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-800">
+              Suggested Cover Photo
+            </span>
+            <p className="mt-1 break-words font-sans text-xs leading-relaxed text-navy-deep/90">
+              {item.coverImageIdea}
             </p>
           </div>
         )}
