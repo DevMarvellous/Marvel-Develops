@@ -1,14 +1,14 @@
  // ============================================================================
 // MARVEL DEVELOPS — AUTHORITY CONTENT BANK
 //
-// Structured international B2B content bank for Instagram, LinkedIn, X, TikTok,
+// Structured international content bank for Instagram, LinkedIn, X, TikTok,
 // and short-form video. Powers /admin/content (Mobile Content Vault).
 // ============================================================================
 
 import type { CarouselTemplate, SlideVisual } from './carousel-svg'
 
 export type ContentPillar =
-  | 'Websites & CRO'
+  | 'Websites & Sales'
   | 'SEO & AI Search'
   | 'Automation'
   | 'Digital Marketing'
@@ -46,7 +46,7 @@ export interface ContentPost {
 
 export const contentPillars: ('All' | ContentPillar)[] = [
   'All',
-  'Websites & CRO',
+  'Websites & Sales',
   'SEO & AI Search',
   'Automation',
   'Digital Marketing',
@@ -57,9 +57,9 @@ export const contentBank: ContentPost[] = [
   {
     id: 'pretty-websites-lose-clients',
     batch: 'Batch 01',
-    pillar: 'Websites & CRO',
+    pillar: 'Websites & Sales',
     title: 'Why Pretty Websites Lose Paying Clients in 5 Seconds',
-    hookType: 'Contrarian / CRO',
+    hookType: 'Contrarian / Website Sales',
     defaultTemplate: 'editorial',
     canvaEditUrl: 'https://canva.link/2i5oknnh5hfzler',
     slides: [
@@ -97,12 +97,12 @@ export const contentBank: ContentPost[] = [
         eyebrow: 'MISTAKE 02',
         headline: 'Too Many Competing Buttons',
         highlight: 'Competing Buttons',
-        body: '6 navbar links and 3 hero buttons force hesitation — stick to 1 clear CTA.',
+        body: '6 navbar links and 3 hero buttons force hesitation — stick to 1 clear button.',
         visual: {
           type: 'browser',
           url: 'yourcompany.com',
           mode: 'leaky',
-          caption: 'Every top-bar link competes against your primary CTA',
+          caption: 'Every top-bar link competes against your main action button',
         },
         accent: 'gold',
       },
@@ -126,7 +126,7 @@ export const contentBank: ContentPost[] = [
         eyebrow: 'MISTAKE 04',
         headline: 'Slow Mobile Load Times',
         highlight: 'Mobile Load Times',
-        body: 'Target under 1.5 seconds on cellular — over 65% of B2B traffic is mobile.',
+        body: 'Target under 1.5 seconds on cellular — over 65% of business traffic is mobile.',
         visual: {
           type: 'bars',
           title: 'MOBILE VISITOR DROP-OFF BY LOAD SPEED',
@@ -145,7 +145,7 @@ export const contentBank: ContentPost[] = [
         headline: 'Pass This Audit Today',
         bullets: [
           'Can a stranger explain what you sell in 5 seconds?',
-          'Is there one unmistakable primary CTA button?',
+          'Is there one unmistakable main action button?',
           'Does your mobile page load under 1.5 seconds?',
           'Is there real proof right under your hero?',
         ],
@@ -189,12 +189,12 @@ After auditing dozens of SMB websites, the leaks are almost always the same 4 th
 
 Swipe through this 7-slide breakdown to audit your homepage in under 2 minutes.
 
-Which of these 4 mistakes do you see most often on B2B sites?`,
+Which of these 4 mistakes do you see most often on business sites?`,
     linkedinFirstComment: `Here's the free 15-Point Website & Automation Audit Checklist mentioned on Slide 7 (instant score + printable PDF): https://marveldevelops.com/checklist`,
-    xPost: `Your website loses paying B2B buyers in 5 seconds for 4 simple reasons:
+    xPost: `Your website loses paying business buyers in 5 seconds for 4 simple reasons:
 
 1. Clever hero headline nobody can decode
-2. 6 competing header links fighting your main CTA
+2. 6 competing header links fighting your main button
 3. Zero concrete proof above the fold
 4. Slow 4-second mobile load speed
 
@@ -228,14 +228,14 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
       {
         kind: 'cover',
         theme: 'dark',
-        eyebrow: 'AI SEARCH (GEO) · 2026',
+        eyebrow: 'AI SEARCH · 2026',
         headline: 'How to Make ChatGPT & Perplexity Recommend Your Business.',
         highlight: 'ChatGPT & Perplexity',
         body: 'Google rankings matter — yet buyers now ask AI who to hire before clicking a single link.',
         visual: {
           type: 'cover-hero',
           variant: 'orbital',
-          badge: 'GEO · AI ENGINE DISCOVERY',
+          badge: 'AI ENGINE DISCOVERY',
         },
         accent: 'blue',
       },
@@ -289,13 +289,13 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
       {
         kind: 'point',
         theme: 'dark',
-        eyebrow: 'STEP 04 · FAQ SCHEMA',
-        headline: 'Add FAQPage JSON-LD Schema',
-        highlight: 'FAQPage JSON-LD',
-        body: 'AI engines love direct Question → Answer blocks they can verify and quote verbatim.',
+        eyebrow: 'STEP 04 · STRUCTURED FAQ',
+        headline: 'Add Structured FAQ Answers',
+        highlight: 'FAQ Answers',
+        body: 'AI engines love direct Question → Answer blocks they can verify and quote word-for-word.',
         bullets: [
           'Answer real buyer questions (cost, timeline, ownership, process).',
-          'Embed valid Schema.org FAQPage JSON-LD in your page HTML.',
+          'Add clean structured FAQ markup inside your page code.',
           'Keep every answer under 3 plain sentences.',
         ],
         accent: 'blue',
@@ -329,11 +329,11 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
 
 If your site is only set up for 2019 Google SEO, AI engines skip right over you.
 
-Here is the exact 5-step AI Search (GEO) checklist I ship on modern sites:
+Here is the exact 5-step AI Search checklist I ship on modern sites:
 1. Welcome Bingbot, OAI-SearchBot & PerplexityBot in robots.txt
 2. Connect Bing Webmaster Tools + IndexNow
 3. Publish a clean /llms.txt file on your root domain
-4. Add structured FAQPage JSON-LD schema
+4. Add structured FAQ answers in your page code
 5. Keep your bio, domain & services identical across LinkedIn, X, and Google Business Profile
 
 Save this and send it to whoever manages your website.
@@ -343,14 +343,14 @@ Have you started tracking traffic coming from ChatGPT or Perplexity yet?
 #seo #aiseo #chatgptsearch #webdevelopment #digitalmarketing`,
     linkedinPost: `90% of businesses still optimize ONLY for Google — and completely ignore how ChatGPT Search, Copilot, and Perplexity pick who to recommend.
 
-Last week I rolled out a clean 5-part AI Search (GEO) setup on my own site, and Bing indexed every route with zero SEO/GEO issues in minutes.
+Last week I rolled out a clean 5-part AI Search setup on my own site, and Bing indexed every route cleanly in minutes.
 
 Here is the exact 5-step blueprint (swipe the slides to save it):
 
 1. Open robots.txt to Bingbot, OAI-SearchBot, and PerplexityBot
 2. Implement Bing IndexNow (ChatGPT Search relies heavily on Bing's index)
 3. Publish /llms.txt — a plain Markdown directory of your services, guides, and links
-4. Ship valid FAQPage JSON-LD schema answering real buyer cost & timeline questions
+4. Ship structured FAQ answers covering real buyer cost & timeline questions
 5. Keep entity details consistent across LinkedIn, Google Business Profile, and your site
 
 Are you already tracking traffic coming from ChatGPT and Perplexity in your analytics?`,
@@ -362,7 +362,7 @@ Are you already tracking traffic coming from ChatGPT and Perplexity in your anal
 1. Allow Bingbot + OAI-SearchBot + PerplexityBot in robots.txt
 2. Wire up Bing IndexNow (instant indexing)
 3. Ship /llms.txt on your root domain
-4. Add FAQPage JSON-LD schema
+4. Add structured FAQ markup in code
 5. Trim thin AI filler blog posts
 
 Send this to a founder or dev who needs it.`,
@@ -377,7 +377,7 @@ Do these five things this week:
 One: Check your robots.txt and make sure Bingbot, OAI-SearchBot, and PerplexityBot aren't blocked.
 Two: Connect Bing Webmaster Tools and Bing IndexNow — ChatGPT Search leans heavily on Bing's index.
 Three: Add a /llms.txt file at your root domain explaining clearly what you do and linking your best pages.
-Four: Put FAQPage JSON-LD schema on your homepage answering real buyer questions.
+Four: Put structured FAQ answers on your homepage answering real buyer questions.
 Five: Delete thin, 1-paragraph filler blog posts so crawlers trust your domain.
 
 [45–60s CTA]
@@ -417,7 +417,7 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
           title: 'MONTHLY COST AS VOLUME GROWS',
           xStart: '500 tasks/mo',
           xEnd: '50,000 tasks/mo',
-          seriesA: { label: 'Per-Task SaaS', points: [29, 75, 145, 230, 310], tone: 'danger' },
+          seriesA: { label: 'Per-Task Tools', points: [29, 75, 145, 230, 310], tone: 'danger' },
           seriesB: { label: 'Self-Hosted n8n', points: [10, 10, 10, 12, 12], tone: 'success' },
         },
         accent: 'blue',
@@ -435,7 +435,7 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
           items: [
             { label: 'Zapier (Per-Task Billing)', value: 300, display: '$300+/mo', tone: 'danger' },
             { label: 'Make (Operations Tier)', value: 60, display: '$35–$60/mo', tone: 'accent' },
-            { label: 'Self-Hosted n8n (Own VPS)', value: 12, display: '$5–$10/mo', tone: 'success' },
+            { label: 'Self-Hosted n8n (Own Server)', value: 12, display: '$5–$10/mo', tone: 'success' },
           ],
         },
         accent: 'emerald',
@@ -498,7 +498,7 @@ Here is the real math at 50,000 monthly operations (easy to hit once every lead 
 
 • Zapier: ~$300+/month
 • Make: ~$35–$60/month
-• Self-hosted n8n: ~$5–$10/month on a basic VPS (unlimited tasks + full data privacy)
+• Self-hosted n8n: ~$5–$10/month on a basic cloud server (unlimited tasks + full data privacy)
 
 That is $3,400+/year kept inside your business instead of paying a toll on every webhook.
 
@@ -511,7 +511,7 @@ Which tool is running your core business workflows right now — Zapier, Make, n
 Same 50,000 monthly tasks:
 - Zapier: ~$300+/mo
 - Make: ~$35–$60/mo
-- Self-hosted n8n on a basic VPS: ~$5–$10/mo
+- Self-hosted n8n on a basic cloud server: ~$5–$10/mo
 
 Unlimited workflows. Full data ownership. $3,400+/yr saved.
 
@@ -539,7 +539,7 @@ Save this breakdown before upgrading your Zapier plan — and let me know in the
       {
         kind: 'cover',
         theme: 'dark',
-        eyebrow: 'META & GOOGLE ADS CRO',
+        eyebrow: 'META & GOOGLE ADS',
         headline: 'Sending Paid Ad Traffic to Your Homepage Wastes Half Your Budget.',
         highlight: 'Wastes Half Your Budget',
         body: 'Cold ad clickers give you 3 seconds — stop dropping them into a maze.',
@@ -565,7 +565,7 @@ Save this breakdown before upgrading your Zapier plan — and let me know in the
             points: [
               '6 navbar links leak clicks',
               'Written for 5 audiences',
-              'Higher Meta CPA per lead',
+              'Higher cost per lead on ads',
             ],
             tone: 'danger',
           },
@@ -640,7 +640,7 @@ Sending paid Instagram or Google clicks straight to a busy homepage leaks 40–6
 
 What converts cold traffic instead:
 1. A distraction-free landing page on your own domain (yoursite.com/start)
-2. Zero navbar links — only your logo + primary CTA
+2. Zero navbar links — only your logo + main action button
 3. Exact message match between the ad hook and page headline
 4. Meta Pixel firing real Lead & Schedule events (never optimize for plain clicks)
 
@@ -655,7 +655,7 @@ Your homepage is built for everyone — press, existing customers, job seekers, 
 
 Instead, build a single distraction-free landing page right on your own domain (e.g. yourcompany.com/start):
 
-• Minimal header (logo + 1 CTA, zero navbar maze)
+• Minimal header (logo + 1 main button, zero navbar maze)
 • Headline matching the exact promise of your ad
 • 2 concrete proof points right below the fold
 • Meta Pixel firing real Lead & Schedule conversion events (marked noindex so it never cannibalizes organic SEO)
@@ -666,12 +666,12 @@ Swipe through the 6-slide breakdown to check your funnel before spending another
 
 Fix it in 1 afternoon:
 1. Build a clean /start page on your own domain
-2. Strip the navbar (logo + 1 CTA only)
+2. Strip the navbar (logo + 1 main button only)
 3. Match the headline to the exact ad hook
 4. Fire real Lead & Schedule Pixel events
 5. Mark it noindex
 
-Same ad spend. Way lower CPA.`,
+Same ad spend. Way lower cost per lead.`,
     videoScript: `[0–3s HOOK]
 Stop sending your Instagram and Facebook ad traffic to your homepage — you are burning half your budget.
 
@@ -828,15 +828,15 @@ Save this checklist for your next deploy, and follow for more practical web and 
   {
     id: 'stop-sending-google-forms-high-ticket',
     batch: 'Batch 01',
-    pillar: 'Websites & CRO',
+    pillar: 'Websites & Sales',
     title: 'Stop Sending Google Forms to $5,000+ Clients',
-    hookType: 'Authority / B2B Psychology',
+    hookType: 'Authority / Buyer Psychology',
     defaultTemplate: 'prism',
     slides: [
       {
         kind: 'cover',
         theme: 'dark',
-        eyebrow: 'B2B CLIENT EXPERIENCE',
+        eyebrow: 'HIGH-TICKET CLIENT EXPERIENCE',
         headline: 'Stop Sending Google Forms to $5,000+ Clients.',
         highlight: 'Google Forms',
         body: 'Free forms work for lunch surveys. In high-ticket sales, they quietly erode trust.',
@@ -852,7 +852,7 @@ Save this checklist for your next deploy, and follow for more practical web and 
         theme: 'light',
         eyebrow: 'BUYER PSYCHOLOGY',
         headline: 'Onboarding Signals How You Deliver',
-        body: 'Before a B2B client signs a $5,000–$20,000 contract, they judge your operational maturity by your intake process.',
+        body: 'Before a serious client signs a $5,000–$20,000 contract, they judge how organized you are by your intake process.',
         bullets: [
           'A generic purple form signals "we haven’t invested in our own systems."',
           'Clients compare your polish against every competitor they spoke with.',
@@ -910,7 +910,7 @@ Save this checklist for your next deploy, and follow for more practical web and 
         accent: 'gold',
       },
     ],
-    instagramCaption: `Google Forms is great for quick team polls — and terrible when pitching a $5,000+ B2B client.
+    instagramCaption: `Google Forms is great for quick team polls — and terrible when pitching a $5,000+ client.
 
 Before a high-ticket buyer wires a deposit, your intake experience silently tells them how organized your business actually is.
 
@@ -941,7 +941,7 @@ If winning just ONE extra client pays for a custom intake portal 5x over, "free"
 
 What does your client onboarding flow look like right now?`,
     linkedinFirstComment: `What are you using for client intake right now — custom portal, Typeform, Tally, or Google Forms?`,
-    xPost: `Sending a Google Form to a $5,000+ B2B client quietly costs you deals.
+    xPost: `Sending a Google Form to a $5,000+ client quietly costs you deals.
 
 3 leaks in generic forms:
 - Forced Gmail login to upload files
@@ -1257,5 +1257,1400 @@ Four: Put a 3-question qualifier ahead of your calendar link so every call is wo
 
 [45–60s CTA]
 Want to spot which system your business is missing first? Take my 2-minute interactive audit at marveldevelops.com/checklist.`,
+  },
+
+  // ==========================================================================
+  // BATCH 02 — 10 NEW CAROUSELS (80/20 non-salesy endings)
+  // ==========================================================================
+  {
+    id: 'contact-form-asking-too-much',
+    batch: 'Batch 02',
+    pillar: 'Websites & Sales',
+    title: 'Your Contact Form Is Asking Too Much',
+    hookType: 'Friction / Lead Capture',
+    defaultTemplate: 'swiss',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'LEAD CAPTURE',
+        headline: 'Your Contact Form Is Asking Too Much.',
+        highlight: 'Asking Too Much',
+        body: 'Every extra field is a reason for a busy buyer to close the tab.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'THE PROBLEM',
+        headline: 'Nobody Wants A 12-Field Form',
+        highlight: '12-Field Form',
+        body: 'A first message should take 30 seconds, not a tax return.',
+        bullets: [
+          'Ask only what you need to reply.',
+          'Name, email, and one open question is enough.',
+          'Collect the rest on the discovery call.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'comparison',
+        theme: 'dark',
+        eyebrow: 'BEFORE VS AFTER',
+        headline: 'Short Forms Get Answered',
+        highlight: 'Short Forms',
+        body: 'Same page, same traffic, less friction.',
+        visual: {
+          type: 'split',
+          left: {
+            tag: 'LONG FORM',
+            title: '12 Fields',
+            points: ['Budget, deadline, company size', 'Feels like a screening test', 'Easy to abandon midway'],
+            tone: 'danger',
+          },
+          right: {
+            tag: 'SHORT FORM',
+            title: '3 Fields',
+            points: ['Name, email, one question', 'Feels like a conversation', 'Quick to finish on mobile'],
+            tone: 'success',
+          },
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'REMOVE THE FEAR',
+        headline: 'Say What Happens Next',
+        highlight: 'What Happens Next',
+        bullets: [
+          'Add one line: "I reply within 1 business day."',
+          'Show a real person or a clear brand name.',
+          'Confirm with an instant thank-you email.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'THE SIMPLE MATH',
+        headline: 'A Small Lift Is Real Money',
+        highlight: 'Real Money',
+        body: 'At 1,000 monthly visitors, a 2% form rate gives 20 leads. A 3% rate gives 30, with no extra ad spend.',
+        stat: { value: '+10 Leads', label: 'From a 1-point lift on 1,000 visitors' },
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'QUICK WIN',
+        headline: 'Cut One Field Today.',
+        highlight: 'One Field',
+        body: 'Open your contact form and delete the field nobody needs.',
+        actionTag: 'SAVE · WHICH FIELD WOULD YOU CUT?',
+        accent: 'gold',
+      },
+    ],
+    instagramCaption: `Most contact forms ask for far more than a first message needs.
+
+Every extra field is a small reason to leave. A busy buyer on a phone will not fill in 12 boxes just to ask a question.
+
+Try this instead:
+1. Name
+2. Email
+3. One open question
+
+Then tell them what happens next ("I reply within 1 business day") and confirm with an instant thank-you email.
+
+At 1,000 monthly visitors, going from a 2% to a 3% form rate is 10 extra leads with zero extra ad spend.
+
+Which field would you cut first?
+
+#conversionrateoptimization #webdesign #leadgeneration #smallbusiness #websitetips`,
+    linkedinPost: `Your contact form might be the most expensive page on your website.
+
+Not because it costs money, but because every extra field quietly costs you leads.
+
+A first message should take about 30 seconds. Instead, many forms ask for budget, deadline, company size, and phone number before anyone has spoken to a human.
+
+What works better:
+1. Name, email, and one open question
+2. One line that says what happens next
+3. An instant confirmation email
+
+Do the math: at 1,000 monthly visitors, a 2% form rate gives 20 leads. A 3% rate gives 30. Same traffic, same ad spend.
+
+Collect the detail on the discovery call, where it belongs.
+
+How many fields does your contact form have right now?`,
+    linkedinFirstComment: `If you try the 3-field version, give it a few weeks and compare the form completion rate before and after.`,
+    xPost: `Your contact form is asking too much.
+
+Better:
+1. Name
+2. Email
+3. One open question
+
+Say what happens next. Send an instant confirmation.
+
+At 1,000 visitors, 2% to 3% is 10 extra leads with no extra ad spend.`,
+    videoScript: `[0–3s HOOK]
+If your contact form has more than five fields, it is probably costing you leads.
+
+[3–15s PROBLEM]
+A first message should take thirty seconds. When a form asks for budget, deadline, company size, and phone number, a busy buyer on a phone just leaves.
+
+[15–45s BREAKDOWN]
+Cut it down to name, email, and one open question. Add one line telling them what happens next, like "I reply within one business day." Then send an instant thank-you email. At a thousand visitors a month, moving from two percent to three percent is ten extra leads, and you did not spend a cent more on ads.
+
+[45–60s CTA]
+Save this and tell me in the comments which field you would delete first.`,
+  },
+  {
+    id: 'title-tag-is-your-google-ad',
+    batch: 'Batch 02',
+    pillar: 'SEO & AI Search',
+    title: 'Your Title Tag Is Your Ad On Google',
+    hookType: 'How-To / On-Page SEO',
+    defaultTemplate: 'blueprint',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'ON-PAGE SEO',
+        headline: 'Your Title Tag Is Your Ad On Google.',
+        highlight: 'Your Ad',
+        body: 'It is the first thing a buyer reads. Most businesses waste it.',
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'MISTAKE 01',
+        headline: 'Stop Writing "Home | Welcome"',
+        highlight: 'Home | Welcome',
+        body: 'A title that says nothing earns no clicks.',
+        bullets: [
+          'Lead with what you do and who it is for.',
+          'Keep it under about 60 characters.',
+          'Put your brand name last, not first.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'THE FORMULA',
+        headline: 'A Simple Title Formula',
+        highlight: 'Title Formula',
+        body: 'Four parts, in this order.',
+        visual: {
+          type: 'flow',
+          title: 'BUILD A TITLE THAT EARNS THE CLICK',
+          steps: [
+            { label: 'What You Do', sub: 'Websites for dentists' },
+            { label: 'Who It Helps', sub: 'Local clinics', active: true },
+            { label: 'Brand Name', sub: 'Short, at the end' },
+            { label: 'Under 60', sub: 'No cut-off text' },
+          ],
+        },
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'MISTAKE 02',
+        headline: 'One Unique Title Per Page',
+        highlight: 'Unique Title',
+        bullets: [
+          'Duplicate titles confuse search engines.',
+          'Give every service page its own promise.',
+          'Match the title to the page headline.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'comparison',
+        theme: 'dark',
+        eyebrow: 'SIDE BY SIDE',
+        headline: 'Weak Title vs Strong Title',
+        highlight: 'Strong Title',
+        visual: {
+          type: 'split',
+          left: {
+            tag: 'WEAK',
+            title: 'Home | Welcome',
+            points: ['No keyword', 'No benefit', 'Wastes the click'],
+            tone: 'danger',
+          },
+          right: {
+            tag: 'STRONG',
+            title: 'Websites for Dentists',
+            points: ['Says what you do', 'Names who it helps', 'Earns the click'],
+            tone: 'success',
+          },
+        },
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'FIVE-MINUTE FIX',
+        headline: 'Rewrite One Title Today.',
+        highlight: 'One Title',
+        body: 'Start with your most important service page.',
+        actionTag: 'SAVE FOR YOUR NEXT SEO AUDIT',
+        accent: 'emerald',
+      },
+    ],
+    instagramCaption: `Your title tag is the blue headline people see on Google. For most businesses, it says "Home | Welcome" and earns nothing.
+
+A better formula, in this order:
+1. What you do
+2. Who it helps
+3. Your brand name
+4. Under about 60 characters
+
+"Websites for Dentists | Brand" beats "Home | Welcome" every time.
+
+Also: give every page its own unique title. Duplicates confuse search engines and waste your best real estate.
+
+Pick your most important page and rewrite its title today.
+
+#seo #onpageseo #smallbusiness #websitetips #digitalmarketing`,
+    linkedinPost: `Your title tag is the closest thing your website has to an ad on Google.
+
+Yet most business sites still use titles like "Home | Welcome" or just the company name.
+
+A simple structure that works:
+1. What you do
+2. Who it helps
+3. Your brand name last
+4. Under roughly 60 characters so it is not cut off
+
+Two more rules:
+- Every page gets its own unique title
+- The title should match the page headline
+
+"Websites for Dentists | Brand" tells a searcher exactly why to click. "Home | Welcome" tells them nothing.
+
+This is a five-minute fix with a long-term payoff.
+
+What does the title tag on your homepage say right now?`,
+    linkedinFirstComment: `Quick check: search your own brand on Google and read your homepage title as if you were a stranger. Would you click it?`,
+    xPost: `Your title tag is your ad on Google.
+
+Formula:
+1. What you do
+2. Who it helps
+3. Brand name last
+4. Under ~60 characters
+
+"Websites for Dentists | Brand" > "Home | Welcome"
+
+Unique title on every page.`,
+    videoScript: `[0–3s HOOK]
+The blue link on Google is an ad you wrote, and most businesses wrote it badly.
+
+[3–15s PROBLEM]
+Your title tag is the first thing a buyer reads. If yours says "Home | Welcome", it earns no clicks, no matter how good your site is.
+
+[15–45s BREAKDOWN]
+Use this order: what you do, who it helps, then your brand name, and keep it under about sixty characters. Give every page its own unique title. "Websites for Dentists | Brand" beats "Home | Welcome" every single time.
+
+[45–60s CTA]
+Rewrite one title today, then save this video for your next SEO check.`,
+  },
+  {
+    id: 'five-automations-one-weekend',
+    batch: 'Batch 02',
+    pillar: 'Automation',
+    title: '5 Automations A Small Business Can Build In One Weekend',
+    hookType: 'Listicle / Quick Wins',
+    defaultTemplate: 'kinetic',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'SMALL BUSINESS AUTOMATION',
+        headline: '5 Automations You Can Build In One Weekend.',
+        highlight: 'One Weekend',
+        body: 'No developer team. No huge budget. Just fewer repetitive tasks.',
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'AUTOMATION 01',
+        headline: 'Catch Every Lead Instantly',
+        highlight: 'Every Lead',
+        bullets: [
+          'Form submission creates a CRM row and an email alert.',
+          'An auto-reply confirms you got the message.',
+          'The confirmation includes your booking link.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'AUTOMATION 02',
+        headline: 'From Won Deal To Paid Invoice',
+        highlight: 'Paid Invoice',
+        body: 'Stop typing invoices by hand.',
+        visual: {
+          type: 'flow',
+          title: 'GET PAID WITH FEWER STEPS',
+          steps: [
+            { label: 'Deal Marked Won', sub: 'In your CRM' },
+            { label: 'Invoice Built', sub: 'PDF, auto-filled', active: true },
+            { label: 'Sent To Client', sub: 'With payment link' },
+            { label: 'Gentle Reminder', sub: 'If still unpaid' },
+          ],
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'AUTOMATION 03',
+        headline: 'Status Updates Without Emails',
+        highlight: 'Without Emails',
+        bullets: [
+          'Send a message when a project stage changes.',
+          'Share one tracking link instead of replying.',
+          'End the "any update?" emails.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'AUTOMATIONS 04 AND 05',
+        headline: 'Reports And Reminders On Autopilot',
+        highlight: 'On Autopilot',
+        bullets: [
+          'A weekly leads and revenue summary lands in your inbox.',
+          'Appointment reminders cut no-shows.',
+          'Read it Monday, act on it by 10am.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'PICK ONE',
+        headline: 'Start With The Task You Hate Most.',
+        highlight: 'Hate Most',
+        body: 'Automate one thing this weekend and build from there.',
+        actionTag: 'SAVE · WHICH ONE SAVES YOU THE MOST TIME?',
+        accent: 'emerald',
+      },
+    ],
+    instagramCaption: `You do not need a big budget to automate your business. These five can be set up in a weekend:
+
+1. Lead capture: form submission creates a CRM row, an email alert, and an auto-reply
+2. Deal won to invoice: PDF invoice built and sent with a payment link
+3. Gentle payment reminders if an invoice is still unpaid
+4. Project status updates sent when a stage changes
+5. A weekly leads and revenue summary in your inbox
+
+Start with the task you hate most. Automate one thing, then build from there.
+
+Which one would save you the most time?
+
+#automation #smallbusiness #n8n #workflowautomation #productivity`,
+    linkedinPost: `Five automations a small business can realistically build in one weekend:
+
+1. Instant lead capture: form to CRM row, email alert, and an auto-reply with a booking link
+2. Deal won to invoice: a PDF invoice is built and sent with a payment link
+3. Payment reminders when an invoice is still unpaid
+4. Project status updates when a stage changes, instead of "any update?" emails
+5. A weekly leads and revenue summary that lands in your inbox
+
+None of these need a developer team. They need clear steps you already repeat every week.
+
+My advice: pick the task you dislike most and automate only that this weekend.
+
+Which of the five would save your team the most time?`,
+    linkedinFirstComment: `The best first automation is usually the one tied to money: lead alerts and invoice reminders tend to pay back fastest.`,
+    xPost: `5 automations to build in one weekend:
+
+1. Lead form to CRM + alert + auto-reply
+2. Deal won to invoice, sent automatically
+3. Payment reminders
+4. Project status updates
+5. Weekly leads & revenue summary
+
+Start with the task you hate most.`,
+    videoScript: `[0–3s HOOK]
+Here are five automations you can build in one weekend without hiring a developer.
+
+[3–15s PROBLEM]
+Most small teams lose hours every week copying leads into spreadsheets, typing invoices, and answering "any update?" messages.
+
+[15–45s BREAKDOWN]
+One: send every form submission to your CRM with an email alert and an auto-reply. Two: build and send the invoice automatically when a deal is won. Three: send a polite reminder if it is still unpaid. Four: message the client when a project stage changes. Five: get a weekly summary of leads and revenue every Monday.
+
+[45–60s CTA]
+Pick the one you hate most and automate it this weekend. Save this and tell me which one you chose.`,
+  },
+  {
+    id: 'followers-are-not-customers',
+    batch: 'Batch 02',
+    pillar: 'Digital Marketing',
+    title: 'Followers Are Not Customers',
+    hookType: 'Contrarian / Social To Sales',
+    defaultTemplate: 'prism',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'SOCIAL TO SALES',
+        headline: 'Followers Are Not Customers.',
+        highlight: 'Not Customers',
+        body: 'Likes feel good. A clear path to an offer pays the bills.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'FIX 01',
+        headline: 'Your Bio Is A Billboard',
+        highlight: 'A Billboard',
+        bullets: [
+          'Say who you help and the result.',
+          'One clear link, not a link maze.',
+          'Pin a post that explains your offer.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'FIX 02',
+        headline: 'Build A Path, Not Just A Feed',
+        highlight: 'A Path',
+        body: 'Every post should lead somewhere.',
+        visual: {
+          type: 'flow',
+          title: 'FROM SCROLL TO CONVERSATION',
+          steps: [
+            { label: 'Attention Post', sub: 'Earns the stop' },
+            { label: 'Profile Visit', sub: 'Clear bio and link', active: true },
+            { label: 'Free Resource', sub: 'Earns the email' },
+            { label: 'Conversation', sub: 'Reply or booking' },
+          ],
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'comparison',
+        theme: 'light',
+        eyebrow: 'FIX 03',
+        headline: 'Track What Pays, Not What Pops',
+        highlight: 'What Pays',
+        visual: {
+          type: 'split',
+          left: {
+            tag: 'VANITY',
+            title: 'Likes And Views',
+            points: ['Feels like progress', 'Hard to tie to revenue', 'Easy to chase'],
+            tone: 'danger',
+          },
+          right: {
+            tag: 'BUSINESS',
+            title: 'Leads And Calls',
+            points: ['Clicks to your offer', 'Replies and bookings', 'Tracks to revenue'],
+            tone: 'success',
+          },
+        },
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'FIX 04',
+        headline: 'One Offer, Repeated',
+        highlight: 'One Offer',
+        bullets: [
+          'Pick one primary action per post.',
+          'Repeat the same offer in different formats.',
+          'Measure replies, not applause.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'CHECK YOUR PROFILE',
+        headline: 'Would A Stranger Know What To Do Next?',
+        highlight: 'What To Do Next',
+        body: 'If not, fix the path before posting more.',
+        actionTag: 'SAVE · WHAT IS YOUR ONE CLEAR OFFER?',
+        accent: 'gold',
+      },
+    ],
+    instagramCaption: `You can have 10,000 followers and still have no customers.
+
+Followers are attention. Customers need a path:
+1. A bio that says who you help and the result
+2. One clear link
+3. A free resource that earns an email
+4. A real conversation or booking
+
+Track what pays, not what pops. Leads, replies, and calls matter more than likes and views.
+
+Pick one offer and repeat it in different formats.
+
+Would a stranger know what to do next on your profile?
+
+#socialmediamarketing #smallbusiness #contentmarketing #digitalmarketing #entrepreneurship`,
+    linkedinPost: `Followers are not customers.
+
+I see it constantly: strong content, growing audience, and no clear path from "nice post" to "let's talk."
+
+Four fixes that help:
+1. Your bio should say who you help and the result
+2. Use one clear link instead of a link maze
+3. Offer something useful that earns an email address
+4. Track leads, replies, and calls instead of likes and views
+
+Then pick one offer and repeat it in different formats. Consistency of offer beats variety of content.
+
+If a stranger visited your profile today, would they know what to do next?`,
+    linkedinFirstComment: `Honest question: what is the one action you want a new profile visitor to take? If it takes you a minute to answer, that is the first thing to fix.`,
+    xPost: `Followers are not customers.
+
+Fix the path:
+1. Bio: who you help + result
+2. One clear link
+3. A free resource that earns an email
+4. A real conversation
+
+Track leads and calls, not likes.`,
+    videoScript: `[0–3s HOOK]
+You can have ten thousand followers and still have no customers.
+
+[3–15s PROBLEM]
+Followers are attention, but customers need a clear path from your post to your offer.
+
+[15–45s BREAKDOWN]
+Make your bio say who you help and the result. Use one clear link. Offer a free resource that earns an email address. Then track leads, replies, and calls, not likes and views. Pick one offer and repeat it in different formats.
+
+[45–60s CTA]
+Look at your profile like a stranger would. If they would not know what to do next, fix that first.`,
+  },
+  {
+    id: 'packages-beat-custom-quotes',
+    batch: 'Batch 02',
+    pillar: 'Business Leverage',
+    title: 'Stop Quoting Every Project From Scratch',
+    hookType: 'Offer Design / Leverage',
+    defaultTemplate: 'editorial',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'OFFER DESIGN',
+        headline: 'Stop Quoting Every Project From Scratch.',
+        highlight: 'From Scratch',
+        body: 'A clear package sells faster than a blank-page proposal.',
+        accent: 'blue',
+      },
+      {
+        kind: 'comparison',
+        theme: 'light',
+        eyebrow: 'THE DIFFERENCE',
+        headline: 'Custom Quote vs Clear Package',
+        highlight: 'Clear Package',
+        visual: {
+          type: 'split',
+          left: {
+            tag: 'CUSTOM QUOTE',
+            title: 'Starts From Zero',
+            points: ['Long back-and-forth', 'Price anxiety on both sides', 'Slow to close'],
+            tone: 'danger',
+          },
+          right: {
+            tag: 'PACKAGE',
+            title: 'Defined Scope',
+            points: ['Fixed price and timeline', 'Easy to compare and approve', 'Faster to close'],
+            tone: 'success',
+          },
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'WHAT MAKES A GOOD ONE',
+        headline: 'Anatomy Of A Good Package',
+        highlight: 'Good Package',
+        bullets: [
+          'One problem it clearly solves.',
+          'A fixed scope and delivery time.',
+          'A price you can explain in one line.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'WHY IT SCALES',
+        headline: 'Repeatable Beats Reinventing',
+        highlight: 'Repeatable',
+        body: 'The more repeatable your delivery, the less time every new client costs you.',
+        stat: { value: '1 Process', label: 'Built once, delivered many times' },
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'STAY FLEXIBLE',
+        headline: 'Keep Room For Custom Work',
+        highlight: 'Custom Work',
+        bullets: [
+          'Offer tiers: Starter, Standard, Advanced.',
+          'Add optional extras at fixed prices.',
+          'Reserve custom builds for bigger budgets.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'FOR SERVICE BUSINESSES',
+        headline: 'Sell A Result, Not A Blank Page.',
+        highlight: 'A Result',
+        body: 'Define it once and sell it many times.',
+        actionTag: 'SAVE · DO YOU SELL PACKAGES OR QUOTES?',
+        accent: 'blue',
+      },
+    ],
+    instagramCaption: `If every project starts with a blank-page quote, you are rebuilding your sales process every time.
+
+A clear package is easier to buy and faster to sell:
+- One problem it clearly solves
+- A fixed scope and delivery time
+- A price you can explain in one line
+
+Keep room for custom work with tiers (Starter, Standard, Advanced) and optional extras at fixed prices. Reserve fully custom builds for bigger budgets.
+
+The more repeatable your delivery, the less time each new client costs you.
+
+Do you sell packages or custom quotes?
+
+#businessgrowth #servicebusiness #freelancing #pricingstrategy #entrepreneurship`,
+    linkedinPost: `Stop quoting every project from scratch.
+
+Custom quotes create long back-and-forth, price anxiety on both sides, and slow closes.
+
+A clear package fixes most of that:
+1. One problem it clearly solves
+2. A fixed scope and delivery time
+3. A price you can explain in one line
+
+You do not have to give up flexibility. Offer tiers (Starter, Standard, Advanced), add optional extras at fixed prices, and keep fully custom work for bigger budgets.
+
+The real benefit is leverage: a process you build once can be delivered many times.
+
+Do you sell packages or custom quotes today?`,
+    linkedinFirstComment: `If you already have a package, what is the one-line price explanation you use? Curious to see how others phrase it.`,
+    xPost: `Stop quoting every project from scratch.
+
+A good package has:
+1. One clear problem solved
+2. Fixed scope and timeline
+3. A price you can explain in one line
+
+Tiers for flexibility. Custom work for bigger budgets.
+
+Repeatable beats reinventing.`,
+    videoScript: `[0–3s HOOK]
+If you quote every project from scratch, you are slowing down your own sales.
+
+[3–15s PROBLEM]
+Custom quotes mean long back-and-forth, price anxiety on both sides, and slow closes.
+
+[15–45s BREAKDOWN]
+Build a package instead: one problem it solves, a fixed scope and delivery time, and a price you can explain in one line. Add tiers like Starter, Standard, and Advanced, plus optional extras at fixed prices. Keep fully custom work for bigger budgets.
+
+[45–60s CTA]
+Repeatable beats reinventing. Save this and tell me whether you sell packages or quotes.`,
+  },
+  {
+    id: 'website-used-with-one-thumb',
+    batch: 'Batch 02',
+    pillar: 'Websites & Sales',
+    title: 'Your Website Is Used With One Thumb',
+    hookType: 'Checklist / Mobile Experience',
+    defaultTemplate: 'blueprint',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'MOBILE EXPERIENCE',
+        headline: 'Your Website Is Used With One Thumb.',
+        highlight: 'One Thumb',
+        body: 'Design for the phone in a hand, not the monitor on a desk.',
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'RULE 01',
+        headline: 'Make Buttons Easy To Hit',
+        highlight: 'Easy To Hit',
+        bullets: [
+          'Use large, well-spaced tap targets.',
+          'Keep the main action within easy thumb reach.',
+          'Never place tiny links side by side.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'RULE 02',
+        headline: 'Hit These Mobile Targets',
+        highlight: 'Mobile Targets',
+        body: 'Common guideline numbers to check against.',
+        visual: {
+          type: 'scorecard',
+          title: 'MOBILE PAGE HEALTH TARGETS',
+          metrics: [
+            { label: 'Readable Text', score: 100, display: '16px+' },
+            { label: 'Tap Targets', score: 90, display: '44px+' },
+            { label: 'Load Speed', score: 85, display: '< 2.5s' },
+          ],
+        },
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'RULE 03',
+        headline: 'Cut Pop-Ups That Block Content',
+        highlight: 'Block Content',
+        bullets: [
+          'Full-screen pop-ups frustrate mobile visitors.',
+          'Delay or shrink any prompt you must keep.',
+          'Make the close button obvious.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'RULE 04',
+        headline: 'Test On A Real Phone',
+        highlight: 'Real Phone',
+        bullets: [
+          'Open your site on cellular, not Wi-Fi.',
+          'Try booking or buying with one hand.',
+          'Fix the first thing that annoys you.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'TRY IT NOW',
+        headline: 'Use Your Own Site With One Thumb.',
+        highlight: 'One Thumb',
+        body: 'The first friction you feel is the one your visitors feel too.',
+        actionTag: 'SAVE · WHEN DID YOU LAST TEST ON YOUR PHONE?',
+        accent: 'blue',
+      },
+    ],
+    instagramCaption: `Most visitors will see your website on a phone, held in one hand.
+
+Four rules for a thumb-friendly site:
+1. Large, well-spaced tap targets (aim for 44px or more)
+2. Readable text (16px or more) and a fast load (under about 2.5 seconds)
+3. No full-screen pop-ups that block content
+4. Test on a real phone, on cellular, using one hand
+
+The first thing that annoys you is the thing that annoys your visitors.
+
+When did you last use your own website with one thumb?
+
+#webdesign #mobileux #websitetips #conversionrateoptimization #smallbusiness`,
+    linkedinPost: `Most of your website visitors are on a phone, probably using one hand.
+
+A quick mobile checklist:
+1. Large, well-spaced tap targets (a common guideline is 44px or more)
+2. Readable body text (16px or more)
+3. Fast loading (aim for under about 2.5 seconds)
+4. No full-screen pop-ups that block the content
+5. Test on a real phone, on cellular data, with one thumb
+
+None of this is glamorous, but each friction point quietly costs you enquiries.
+
+When did you last try to book or buy on your own site from your phone?`,
+    linkedinFirstComment: `Try this today: open your site on your phone on mobile data and try to complete your main action with one hand. Note the first thing that annoys you.`,
+    xPost: `Your website is used with one thumb.
+
+Check:
+1. Big, spaced tap targets (44px+)
+2. Readable text (16px+)
+3. Loads fast (< ~2.5s)
+4. No pop-ups blocking content
+5. Test on a real phone, on cellular
+
+First annoyance = your visitors' annoyance.`,
+    videoScript: `[0–3s HOOK]
+Pick up your phone and use your own website with one thumb. What annoyed you first?
+
+[3–15s PROBLEM]
+Most of your visitors are on a phone, in one hand. Tiny buttons, slow loads, and pop-ups that block the page quietly cost you enquiries.
+
+[15–45s BREAKDOWN]
+Use large, well-spaced tap targets, around forty-four pixels or more. Keep text at sixteen pixels or more. Aim for a load time under about two and a half seconds. Cut pop-ups that block content, and test on a real phone on mobile data.
+
+[45–60s CTA]
+Fix the first thing that annoys you. Save this for your next website review.`,
+  },
+  {
+    id: 'first-to-reply-usually-wins',
+    batch: 'Batch 02',
+    pillar: 'Automation',
+    title: 'The First To Reply Usually Wins',
+    hookType: 'Speed-To-Lead',
+    defaultTemplate: 'kinetic',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'LEAD RESPONSE',
+        headline: 'The First To Reply Usually Wins.',
+        highlight: 'First To Reply',
+        body: 'Leads cool down fast. Slow follow-up hands them to a competitor.',
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'WHY SPEED MATTERS',
+        headline: 'Interest Fades Quickly',
+        highlight: 'Fades Quickly',
+        body: 'An illustration of how attention drops without a fast reply.',
+        visual: {
+          type: 'curve',
+          title: 'ILLUSTRATIVE LEAD INTEREST OVER TIME',
+          xStart: 'Minutes',
+          xEnd: 'Days',
+          seriesA: { label: 'Slow reply', points: [60, 45, 25, 12, 6], tone: 'danger' },
+          seriesB: { label: 'Instant reply', points: [60, 58, 52, 46, 40], tone: 'success' },
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'THE FIX',
+        headline: 'Build An Instant Response Flow',
+        highlight: 'Instant Response',
+        visual: {
+          type: 'flow',
+          title: 'FROM FORM TO BOOKED CALL',
+          steps: [
+            { label: 'Form Submitted', sub: 'Lead arrives' },
+            { label: 'Auto-Reply Sent', sub: 'Within seconds', active: true },
+            { label: 'Owner Alerted', sub: 'Phone or Slack' },
+            { label: 'Call Booked', sub: 'Via your link' },
+          ],
+        },
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'WRITE IT WELL',
+        headline: 'What The Auto-Reply Should Say',
+        highlight: 'Auto-Reply',
+        bullets: [
+          'Thank them by name.',
+          'Say when a human will follow up.',
+          'Include a booking link.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'KEEP IT HUMAN',
+        headline: 'Automate Speed, Not Sincerity',
+        highlight: 'Not Sincerity',
+        bullets: [
+          'Send a personal message after the auto-reply.',
+          'Keep replies short and specific.',
+          'Never hide behind the bot.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'TEST YOURSELF',
+        headline: 'Time Your Own Lead Response.',
+        highlight: 'Your Own',
+        body: 'Submit your own form and see how long a reply takes.',
+        actionTag: 'SAVE · HOW FAST DO YOU REPLY TO LEADS?',
+        accent: 'emerald',
+      },
+    ],
+    instagramCaption: `When a new lead arrives, the clock starts. Slow follow-up often hands the buyer to whoever replies first.
+
+A simple instant response flow:
+1. Form is submitted
+2. Auto-reply goes out within seconds
+3. You get an alert on your phone
+4. They book a call from your link
+
+What the auto-reply should say:
+- Thank them by name
+- Say when a human will follow up
+- Include a booking link
+
+Automate the speed, not the sincerity. Send a personal message after the auto-reply.
+
+Try it: submit your own form and time the reply.
+
+#leadgeneration #automation #salestips #smallbusiness #crm`,
+    linkedinPost: `When a new lead arrives, the clock starts.
+
+Slow follow-up often hands the buyer to whoever replies first, so speed is one of the cheapest advantages a small business can build.
+
+A simple instant response flow:
+1. Form submitted
+2. Auto-reply sent within seconds
+3. Owner alerted by phone or Slack
+4. Call booked through your link
+
+A good auto-reply thanks them by name, says when a human will follow up, and includes a booking link.
+
+One rule: automate the speed, not the sincerity. Follow up with a short personal message.
+
+When did you last submit your own contact form and time the reply?`,
+    linkedinFirstComment: `Do this today: submit your own contact form from your phone and note how long it takes to hear back. The result is often a surprise.`,
+    xPost: `The first to reply usually wins the lead.
+
+Instant flow:
+1. Form submitted
+2. Auto-reply in seconds
+3. You get alerted
+4. Booking link included
+
+Automate the speed. Keep the personal follow-up.`,
+    videoScript: `[0–3s HOOK]
+When a lead fills your form, the clock starts, and slow replies lose deals.
+
+[3–15s PROBLEM]
+Most small businesses answer leads hours later. By then, the buyer has often spoken to someone else.
+
+[15–45s BREAKDOWN]
+Set up an instant flow: the form creates a CRM entry, an auto-reply goes out within seconds, you get an alert on your phone, and the reply includes your booking link. The auto-reply should thank them by name and say when a human will follow up. Then send a short personal message.
+
+[45–60s CTA]
+Submit your own form and time the reply. Save this and tell me how fast yours is.`,
+  },
+  {
+    id: 'free-google-listing-most-owners-ignore',
+    batch: 'Batch 02',
+    pillar: 'SEO & AI Search',
+    title: 'The Free Listing Most Business Owners Ignore',
+    hookType: 'Local SEO / Free Win',
+    defaultTemplate: 'swiss',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'LOCAL SEARCH',
+        headline: 'The Free Listing Most Owners Ignore.',
+        highlight: 'Free Listing',
+        body: 'Your Google Business Profile can bring calls before your website does.',
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'STEP 01',
+        headline: 'Fill In Every Section',
+        highlight: 'Every Section',
+        bullets: [
+          'Accurate name, address, and phone number.',
+          'Correct hours, including holidays.',
+          'The most precise categories you can pick.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STEP 02',
+        headline: 'Keep Details Consistent',
+        highlight: 'Consistent',
+        body: 'Mismatched details across the web erode trust.',
+        visual: {
+          type: 'radar',
+          centerLabel: 'YOUR BUSINESS',
+          nodes: ['Website', 'Google Profile', 'Facebook', 'Directories', 'LinkedIn', 'Bing Places'],
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'STEP 03',
+        headline: 'Show Real Photos',
+        highlight: 'Real Photos',
+        bullets: [
+          'Upload clear photos of your work or team.',
+          'Refresh them every few months.',
+          'Avoid generic stock images.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STEP 04',
+        headline: 'Collect And Answer Reviews',
+        highlight: 'Answer Reviews',
+        bullets: [
+          'Ask happy clients for an honest review.',
+          'Reply politely to every review.',
+          'Never fake or buy reviews.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'TEN-MINUTE CHECK',
+        headline: 'Search Your Own Business Name.',
+        highlight: 'Own Business Name',
+        body: 'See what a customer sees, then fix the gaps.',
+        actionTag: 'SAVE · IS YOUR PROFILE FULLY FILLED IN?',
+        accent: 'blue',
+      },
+    ],
+    instagramCaption: `Your Google Business Profile is free, and for local businesses it can bring in calls before your website does.
+
+Four steps:
+1. Fill in every section: accurate name, address, phone, hours, and precise categories
+2. Keep details consistent across your website, Facebook, directories, and Bing Places
+3. Upload real photos of your work or team and refresh them regularly
+4. Ask for honest reviews and reply to every one (never fake or buy them)
+
+Search your own business name and see what a customer sees.
+
+Is your profile fully filled in?
+
+#localseo #googlebusinessprofile #smallbusiness #seo #digitalmarketing`,
+    linkedinPost: `Your Google Business Profile is free, and many local businesses barely touch it.
+
+Four steps worth ten minutes:
+1. Fill in every section: name, address, phone, hours (including holidays), and the most precise categories
+2. Keep your details identical across your website, Facebook, directories, and Bing Places
+3. Upload real photos of your work or team, and refresh them every few months
+4. Ask happy clients for honest reviews and reply to every one
+
+Do not fake or buy reviews. It is against the rules and customers can tell.
+
+Search your own business name and read the result like a stranger. What would you fix first?`,
+    linkedinFirstComment: `Consistency is the underrated part: the same business name, address, and phone number everywhere helps both customers and search engines trust you.`,
+    xPost: `Your Google Business Profile is free.
+
+1. Fill in every section
+2. Keep details consistent everywhere
+3. Use real photos
+4. Ask for honest reviews and reply to all
+
+Search your own business name. Fix the gaps.`,
+    videoScript: `[0–3s HOOK]
+There is a free listing most business owners ignore, and it can bring in calls.
+
+[3–15s PROBLEM]
+Your Google Business Profile often shows up before your website, but many owners leave it half empty.
+
+[15–45s BREAKDOWN]
+Fill in every section, with an accurate name, address, phone, hours, and precise categories. Keep those details identical across your website and other listings. Upload real photos. Ask happy clients for honest reviews and reply to every one, and never fake them.
+
+[45–60s CTA]
+Search your own business name and see what a customer sees. Save this and fix one gap today.`,
+  },
+  {
+    id: 'delete-automate-delegate',
+    batch: 'Batch 02',
+    pillar: 'Business Leverage',
+    title: 'Delete. Automate. Delegate.',
+    hookType: 'Framework / Time Leverage',
+    defaultTemplate: 'prism',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'TIME LEVERAGE',
+        headline: 'Delete. Automate. Delegate.',
+        highlight: 'Automate',
+        body: 'Before hiring help, decide what should exist at all.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'THE ORDER MATTERS',
+        headline: 'A Simple Order Of Operations',
+        highlight: 'Order Of Operations',
+        visual: {
+          type: 'flow',
+          title: 'WORK THROUGH EVERY TASK IN THIS ORDER',
+          steps: [
+            { label: 'Delete', sub: 'Remove it entirely' },
+            { label: 'Automate', sub: 'Let software run it', active: true },
+            { label: 'Delegate', sub: 'Hand it to a person' },
+            { label: 'Do It Yourself', sub: 'Only what is left' },
+          ],
+        },
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STEP 01',
+        headline: 'Delete First',
+        highlight: 'Delete',
+        bullets: [
+          'Reports nobody reads.',
+          'Meetings without a decision.',
+          'Steps that exist out of habit.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'STEP 02',
+        headline: 'Automate The Repeatable',
+        highlight: 'Repeatable',
+        bullets: [
+          'Same steps every time? Automate it.',
+          'Lead alerts, invoices, and reminders.',
+          'Check it monthly so it stays accurate.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STEP 03',
+        headline: 'Delegate The Rest',
+        highlight: 'The Rest',
+        bullets: [
+          'Write a short how-to for each task.',
+          'Hand it over with clear success criteria.',
+          'Keep your time for sales and strategy.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'THIS WEEK',
+        headline: 'Pick One Task To Delete.',
+        highlight: 'Delete',
+        body: 'The cheapest hour you can save is the one you stop spending.',
+        actionTag: 'SAVE · WHAT WILL YOU DELETE THIS WEEK?',
+        accent: 'gold',
+      },
+    ],
+    instagramCaption: `Before you hire help or buy another tool, run every task through this order:
+
+1. Delete it: reports nobody reads, meetings without decisions, steps that exist out of habit
+2. Automate it: lead alerts, invoices, reminders, anything that repeats the same way
+3. Delegate it: write a short how-to, define success, and hand it over
+4. Do it yourself: only what is left
+
+Most people skip straight to step 3 or 4. The biggest wins usually hide in step 1.
+
+What will you delete this week?
+
+#productivity #businessgrowth #automation #timemanagement #entrepreneurship`,
+    linkedinPost: `Before you hire help or buy another tool, run every task through this order:
+
+1. Delete: reports nobody reads, meetings without decisions, steps that exist out of habit
+2. Automate: lead alerts, invoices, reminders, anything that repeats the same way
+3. Delegate: write a short how-to, define what success looks like, hand it over
+4. Do it yourself: only what is left
+
+Most teams jump straight to delegating. The biggest time savings often come from deleting tasks that should not exist at all.
+
+What is one task you could delete this week?`,
+    linkedinFirstComment: `A quick exercise: list everything you did last week. Mark each item delete, automate, delegate, or keep. The pattern is usually eye-opening.`,
+    xPost: `Run every task through this order:
+
+1. Delete it
+2. Automate it
+3. Delegate it
+4. Do it yourself (only what's left)
+
+Most people skip to step 3. The biggest wins hide in step 1.`,
+    videoScript: `[0–3s HOOK]
+Before you hire anyone, run every task through this order: delete, automate, delegate.
+
+[3–15s PROBLEM]
+Most owners jump straight to delegating, which just hands a bad process to another person.
+
+[15–45s BREAKDOWN]
+First delete: reports nobody reads, meetings without decisions, steps that exist out of habit. Then automate anything that repeats the same way, like lead alerts, invoices, and reminders. Then delegate the rest with a short how-to and clear success criteria. What is left is your real work.
+
+[45–60s CTA]
+Pick one task to delete this week. Save this and tell me what you chose.`,
+  },
+  {
+    id: 'rent-or-own-your-audience',
+    batch: 'Batch 02',
+    pillar: 'Digital Marketing',
+    title: 'Rent Your Audience Or Own It',
+    hookType: 'Contrarian / Owned Audience',
+    defaultTemplate: 'editorial',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'OWNED AUDIENCE',
+        headline: 'Rent Your Audience Or Own It.',
+        highlight: 'Own It',
+        body: 'Platforms can change your reach overnight. Your email list cannot.',
+        accent: 'blue',
+      },
+      {
+        kind: 'comparison',
+        theme: 'light',
+        eyebrow: 'THE DIFFERENCE',
+        headline: 'Social Reach vs Email List',
+        highlight: 'Email List',
+        visual: {
+          type: 'split',
+          left: {
+            tag: 'RENTED',
+            title: 'Social Followers',
+            points: ['Algorithm decides reach', 'Platform can change rules', 'Hard to contact directly'],
+            tone: 'danger',
+          },
+          right: {
+            tag: 'OWNED',
+            title: 'Email List',
+            points: ['You decide when to send', 'Portable if platforms change', 'Direct line to buyers'],
+            tone: 'success',
+          },
+        },
+        accent: 'emerald',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STEP 01',
+        headline: 'Give A Reason To Subscribe',
+        highlight: 'Reason To Subscribe',
+        bullets: [
+          'Offer one genuinely useful checklist.',
+          'Say exactly what they will get.',
+          'Ask for the email address only.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'light',
+        eyebrow: 'STEP 02',
+        headline: 'Send A Simple Welcome Sequence',
+        highlight: 'Welcome Sequence',
+        visual: {
+          type: 'flow',
+          title: 'FIRST EIGHT DAYS',
+          steps: [
+            { label: 'Day 0: Deliver', sub: 'Send the freebie' },
+            { label: 'Day 2: Teach', sub: 'One useful tip', active: true },
+            { label: 'Day 5: Prove', sub: 'A real example' },
+            { label: 'Day 8: Invite', sub: 'A soft next step' },
+          ],
+        },
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STEP 03',
+        headline: 'Send Consistently',
+        highlight: 'Consistently',
+        bullets: [
+          'Pick a schedule you can keep.',
+          'Lead with one useful idea.',
+          'Keep one clear call to action.',
+        ],
+        accent: 'emerald',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'OWN YOUR REACH',
+        headline: 'Build The List Before You Need It.',
+        highlight: 'The List',
+        body: 'Start with one useful freebie and one welcome email.',
+        actionTag: 'SAVE · DO YOU HAVE AN EMAIL LIST YET?',
+        accent: 'blue',
+      },
+    ],
+    instagramCaption: `Social platforms can change your reach overnight. An email list is the audience you actually own.
+
+Rented: social followers. The algorithm decides who sees you.
+Owned: your email list. You decide when to send.
+
+How to start:
+1. Offer one genuinely useful checklist and say exactly what they get
+2. Send a simple welcome sequence: deliver on day 0, teach on day 2, share proof on day 5, invite on day 8
+3. Send consistently on a schedule you can keep
+
+Build the list before you need it.
+
+Do you have an email list yet?
+
+#emailmarketing #digitalmarketing #smallbusiness #contentmarketing #entrepreneurship`,
+    linkedinPost: `Social followers are rented. An email list is owned.
+
+Platforms can change reach, rules, or features overnight. A list of people who asked to hear from you is a direct line you control.
+
+How to start without overcomplicating it:
+1. Offer one genuinely useful checklist and say exactly what people will get
+2. Send a simple welcome sequence: deliver on day 0, teach on day 2, share a real example on day 5, make a soft invitation on day 8
+3. Send on a schedule you can keep, with one idea and one clear call to action
+
+Build the list before you need it.
+
+Do you have an email list yet, and how often do you send?`,
+    linkedinFirstComment: `If you already have a list, what was the first freebie that worked for you? I would like to hear what people offer.`,
+    xPost: `Social followers are rented. Your email list is owned.
+
+Start simple:
+1. One useful freebie
+2. A welcome sequence (day 0, 2, 5, 8)
+3. Send consistently
+
+Build the list before you need it.`,
+    videoScript: `[0–3s HOOK]
+Are you renting your audience, or do you own it?
+
+[3–15s PROBLEM]
+Social platforms can change your reach overnight. Your followers belong to the platform, not to you.
+
+[15–45s BREAKDOWN]
+An email list is the audience you own. Offer one genuinely useful checklist and say exactly what people will get. Then send a simple welcome sequence: deliver on day zero, teach something on day two, share a real example on day five, and make a soft invitation on day eight. Then send consistently.
+
+[45–60s CTA]
+Build the list before you need it. Save this and tell me if you have one yet.`,
   },
 ]

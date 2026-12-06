@@ -1163,7 +1163,7 @@ export function renderCarouselSlideSvg(
     const padX = 40
     const innerW = 936 - padX * 2
 
-    const pillars = ['Websites & CRO', 'AI & Automation', 'Custom Systems']
+    const pillars = ['Websites & Sales', 'AI & Automation', 'Custom Systems']
     const pillW = round1((innerW - 32) / 3)
     const pillsY = cardY + 148
     const pillsSvg = pillars
