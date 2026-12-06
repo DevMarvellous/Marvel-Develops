@@ -261,74 +261,74 @@ interface TemplateWorld {
 }
 
 const TEMPLATE_WORLDS: Record<CarouselTemplate, TemplateWorld> = {
-  // 1. Midnight Cobalt & Electric Gold (Exact Signature Reference World)
+  // 1. Signature — Core Marvel Develops (Deep Navy & Crisp Off-White + Royal Indigo & Gold)
   editorial: {
-    darkBg: ['#060D1E', '#0B1733'],
-    lightBg: ['#F7F6F2', '#FFFFFF'],
+    darkBg: ['#070D20', '#0F1B3D'],
+    lightBg: ['#F7F8FC', '#FFFFFF'],
     darkCard: 'rgba(255,255,255,0.06)',
     lightCard: '#FFFFFF',
     darkBorder: 'rgba(255,255,255,0.16)',
-    lightBorder: '#D6D3CB',
+    lightBorder: '#DCE1EE',
     accents: {
-      blue: { main: '#2563EB', soft: '#60A5FA', lightText: '#93C5FD', darkHighlight: '#FACC15', lightHighlight: '#1D4ED8', pattern: '#2563EB' },
-      gold: { main: '#FACC15', soft: '#FDE047', lightText: '#FEF08A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#2563EB' },
-      emerald: { main: '#10B981', soft: '#34D399', lightText: '#6EE7B7', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#2563EB' },
+      blue: { main: '#4F46E5', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#FACC15', lightHighlight: '#3730A3', pattern: '#4F46E5' },
+      gold: { main: '#F59E0B', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#4F46E5' },
+      emerald: { main: '#4F46E5', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#FACC15', lightHighlight: '#3730A3', pattern: '#4F46E5' },
     },
   },
-  // 2. Stark Jet Black / Pure White + Signal Neon Accent
+  // 2. Obsidian — Executive Charcoal & Cobalt + Warm Amber Highlight
   swiss: {
-    darkBg: ['#050507', '#0A0A0F'],
-    lightBg: ['#FFFFFF', '#F4F4F6'],
-    darkCard: '#141418',
-    lightCard: '#F4F4F5',
-    darkBorder: '#27272A',
-    lightBorder: '#E4E4E7',
+    darkBg: ['#0B0F1A', '#131A2B'],
+    lightBg: ['#FFFFFF', '#F4F6FA'],
+    darkCard: 'rgba(255,255,255,0.05)',
+    lightCard: '#FFFFFF',
+    darkBorder: 'rgba(255,255,255,0.15)',
+    lightBorder: '#DDE3EE',
     accents: {
-      blue: { main: '#2563EB', soft: '#60A5FA', lightText: '#93C5FD', darkHighlight: '#60A5FA', lightHighlight: '#1D4ED8', pattern: '#3B82F6' },
-      gold: { main: '#F97316', soft: '#FB923C', lightText: '#FDBA74', darkHighlight: '#FACC15', lightHighlight: '#C2410C', pattern: '#F97316' },
-      emerald: { main: '#10B981', soft: '#34D399', lightText: '#6EE7B7', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#10B981' },
+      blue: { main: '#2563EB', soft: '#60A5FA', lightText: '#BFDBFE', darkHighlight: '#60A5FA', lightHighlight: '#1D4ED8', pattern: '#2563EB' },
+      gold: { main: '#F59E0B', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#2563EB' },
+      emerald: { main: '#2563EB', soft: '#60A5FA', lightText: '#BFDBFE', darkHighlight: '#60A5FA', lightHighlight: '#1D4ED8', pattern: '#2563EB' },
     },
   },
-  // 3. Architectural Cobalt Blueprint (Rich CAD Blue / Ice Paper + Cyan)
+  // 3. Blueprint — Architectural Cobalt CAD & Ice Paper + Electric Sky & Gold
   blueprint: {
-    darkBg: ['#0B214D', '#071636'],
-    lightBg: ['#EAF2FF', '#F8FBFF'],
-    darkCard: 'rgba(14, 165, 233, 0.08)',
+    darkBg: ['#091B42', '#0E295E'],
+    lightBg: ['#EFF5FF', '#F8FBFF'],
+    darkCard: 'rgba(56, 189, 248, 0.08)',
     lightCard: '#FFFFFF',
     darkBorder: 'rgba(56, 189, 248, 0.28)',
     lightBorder: '#BFDBFE',
     accents: {
       blue: { main: '#38BDF8', soft: '#7DD3FC', lightText: '#BAE6FD', darkHighlight: '#38BDF8', lightHighlight: '#0369A1', pattern: '#38BDF8' },
-      gold: { main: '#F59E0B', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#38BDF8' },
-      emerald: { main: '#10B981', soft: '#34D399', lightText: '#A7F3D0', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#38BDF8' },
+      gold: { main: '#F59E0B', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FBBF24', lightHighlight: '#B45309', pattern: '#38BDF8' },
+      emerald: { main: '#38BDF8', soft: '#7DD3FC', lightText: '#BAE6FD', darkHighlight: '#38BDF8', lightHighlight: '#0369A1', pattern: '#38BDF8' },
     },
   },
-  // 4. Deep Emerald Forest / Mint Paper + Kinetic Neon
+  // 4. Studio Light — Clean Editorial Paper inner slides framed by Navy Cover & CTA
   kinetic: {
-    darkBg: ['#041A15', '#072920'],
-    lightBg: ['#ECFDF7', '#FFFFFF'],
-    darkCard: 'rgba(16, 185, 129, 0.09)',
-    lightCard: '#FFFFFF',
-    darkBorder: 'rgba(52, 211, 153, 0.26)',
-    lightBorder: '#A7F3D0',
-    accents: {
-      blue: { main: '#06B6D4', soft: '#22D3EE', lightText: '#A5F3FC', darkHighlight: '#22D3EE', lightHighlight: '#0E7490', pattern: '#10B981' },
-      gold: { main: '#FACC15', soft: '#FDE047', lightText: '#FEF08A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#10B981' },
-      emerald: { main: '#10B981', soft: '#34D399', lightText: '#A7F3D0', darkHighlight: '#34D399', lightHighlight: '#047857', pattern: '#34D399' },
-    },
-  },
-  // 5. Warm Luxury Espresso / Editorial Cream + Vermilion & Indigo
-  prism: {
-    darkBg: ['#16121E', '#1F1829'],
-    lightBg: ['#F6F0E6', '#FBF8F3'],
-    darkCard: 'rgba(255,255,255,0.06)',
+    darkBg: ['#0F172A', '#1E293B'],
+    lightBg: ['#F4F5F8', '#FFFFFF'],
+    darkCard: 'rgba(255,255,255,0.07)',
     lightCard: '#FFFFFF',
     darkBorder: 'rgba(255,255,255,0.16)',
-    lightBorder: '#E5DDD0',
+    lightBorder: '#DCE1ED',
+    accents: {
+      blue: { main: '#4338CA', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#FACC15', lightHighlight: '#3730A3', pattern: '#4338CA' },
+      gold: { main: '#D97706', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#4338CA' },
+      emerald: { main: '#4338CA', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#FACC15', lightHighlight: '#3730A3', pattern: '#4338CA' },
+    },
+  },
+  // 5. Midnight — Deep Indigo-Ink & Champagne Gold (Zero wine/red-orange/teal clashes)
+  prism: {
+    darkBg: ['#0D0E26', '#171940'],
+    lightBg: ['#F6F6FB', '#FFFFFF'],
+    darkCard: 'rgba(99, 102, 241, 0.08)',
+    lightCard: '#FFFFFF',
+    darkBorder: 'rgba(129, 140, 248, 0.24)',
+    lightBorder: '#DDDDF0',
     accents: {
       blue: { main: '#6366F1', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#A5B4FC', lightHighlight: '#4338CA', pattern: '#6366F1' },
-      gold: { main: '#EA580C', soft: '#FB923C', lightText: '#FDBA74', darkHighlight: '#FB923C', lightHighlight: '#C2410C', pattern: '#EA580C' },
-      emerald: { main: '#14B8A6', soft: '#2DD4BF', lightText: '#99F6E4', darkHighlight: '#2DD4BF', lightHighlight: '#0F766E', pattern: '#14B8A6' },
+      gold: { main: '#F59E0B', soft: '#FBBF24', lightText: '#FDE68A', darkHighlight: '#FACC15', lightHighlight: '#B45309', pattern: '#6366F1' },
+      emerald: { main: '#6366F1', soft: '#818CF8', lightText: '#C7D2FE', darkHighlight: '#A5B4FC', lightHighlight: '#4338CA', pattern: '#6366F1' },
     },
   },
 }
@@ -1264,8 +1264,17 @@ export function renderCarouselSlideSvg(
   template: CarouselTemplate = 'editorial',
   options?: RenderCarouselOptions
 ): string {
-  const isDark = slide.theme !== 'light'
-  const accentKey = slide.accent || 'blue'
+  const safeTotal = Math.max(1, total)
+  const isCover = slide.kind === 'cover'
+  const isCta = slide.kind === 'cta'
+
+  // Studio Light (`kinetic`) frames every deck with dark navy cover & CTA anchors and light editorial inner slides.
+  const isDark =
+    template === 'kinetic' ? isCover || isCta : slide.theme !== 'light'
+
+  // Keep slide colors within the chosen Marvel Develops brand family (semantic danger/success stay strictly in data visuals).
+  const rawAccent = slide.accent || 'blue'
+  const accentKey = rawAccent === 'emerald' ? 'blue' : rawAccent
   const world = TEMPLATE_WORLDS[template]
   const pal = world.accents[accentKey]
 
@@ -1304,15 +1313,12 @@ export function renderCarouselSlideSvg(
     successSoft: isDark ? '#6EE7B7' : '#059669',
   }
 
-  const safeTotal = Math.max(1, total)
   const progressWidth = Math.round(((index + 1) / safeTotal) * 1080)
   const slideCounter = `${String(index + 1).padStart(2, '0')} / ${String(safeTotal).padStart(2, '0')}`
   const topRightLabel =
     template === 'blueprint' ? `BLUEPRINT · ${slideCounter}` : slideCounter
 
   const FLOOR_CEILING = 1220
-  const isCover = slide.kind === 'cover'
-  const isCta = slide.kind === 'cta'
 
   // Choose from 30 distinct graphic patterns deterministically per post + slide + template
   let titleHash = 0
@@ -1739,20 +1745,21 @@ export function renderCarouselSlideSvg(
   const swipeHintText = index < safeTotal - 1 ? 'SWIPE →' : 'SAVE & FOLLOW ↗'
   const swipeHintColor = theme.highlightColor
 
+  const uid = `s${index}-${template}`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1080" y2="1350" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1080" y2="1350" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${bgStart}"/>
       <stop offset="100%" stop-color="${bgEnd}"/>
     </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="18%" r="60%">
+    <radialGradient id="glow-${uid}" cx="85%" cy="18%" r="60%">
       <stop offset="0%" stop-color="${theme.accentMain}" stop-opacity="${isDark ? '0.26' : '0.10'}"/>
       <stop offset="100%" stop-color="${theme.accentMain}" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
-  <rect width="1080" height="1350" fill="url(#bg)"/>
-  <rect width="1080" height="1350" fill="url(#glow)"/>
+  <rect width="1080" height="1350" fill="url(#bg-${uid})"/>
+  <rect width="1080" height="1350" fill="url(#glow-${uid})"/>
   <!-- Backdrop Pattern Layer -->
   ${backdropMarkup}
 

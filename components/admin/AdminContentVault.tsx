@@ -321,15 +321,15 @@ function PostVaultCard({
             ))}
           </div>
 
-          {/* 1-Tap Template Style Switcher (5 Mathematical Design Systems) */}
+          {/* 1-Tap Brand-Consistent Style Switcher (5 Marvel Develops Editions) */}
           <div className="mx-auto flex w-full max-w-[320px] flex-wrap items-center justify-center gap-1 rounded-2xl border border-border bg-[#F8FAFC] p-1 sm:max-w-[360px]">
             {(
               [
-                { id: 'editorial', label: 'Editorial' },
-                { id: 'swiss', label: 'Swiss' },
+                { id: 'editorial', label: 'Signature' },
+                { id: 'swiss', label: 'Obsidian' },
                 { id: 'blueprint', label: 'Blueprint' },
-                { id: 'kinetic', label: 'Kinetic' },
-                { id: 'prism', label: 'Prism' },
+                { id: 'kinetic', label: 'Studio Light' },
+                { id: 'prism', label: 'Midnight' },
               ] as const
             ).map((tpl) => (
               <button
