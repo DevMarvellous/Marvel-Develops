@@ -1,5 +1,5 @@
 import type { Message, PlannerSummary } from '@/lib/types'
-import { getAIClient } from '@/lib/server/gemini'
+import { GEMINI_DEFAULT_MODEL, getAIClient } from '@/lib/server/gemini'
 
 // ============================================================================
 // AI Project Planner system prompt. Unlike Otto (general Q&A), this assistant
@@ -69,28 +69,26 @@ export async function sendPlannerMessage(history: Message[], userMessage: string
     const ai = getAIClient()
 
     const chat = ai.chats.create({
-      model: 'gemini-2.5-flash-lite',
-      history: [
-        {
-          role: 'user',
-          parts: [{ text: 'Here is your system context: ' + PLANNER_SYSTEM_PROMPT }],
-        },
-        {
-          role: 'model',
-          parts: [{ text: 'Understood! I will ask one short question at a time and emit PLAN_READY with the JSON summary once I have all 5 pieces of information.' }],
-        },
-        ...history.map(msg => ({
-          role: msg.role === 'user' ? 'user' : 'model',
-          parts: [{ text: msg.content }],
-        })),
-      ],
+      model: GEMINI_DEFAULT_MODEL,
+      config: {
+        systemInstruction: PLANNER_SYSTEM_PROMPT,
+      },
+      history: history.map(msg => ({
+        role: msg.role === 'user' ? 'user' : 'model',
+        parts: [{ text: msg.content }],
+      })),
     })
 
     const result = await chat.sendMessage({ message: userMessage })
     const text = (result.text || '').trim()
 
-    if (text.startsWith('PLAN_READY')) {
-      const jsonText = text.slice('PLAN_READY'.length).trim()
+    const readyIdx = text.indexOf('PLAN_READY')
+    if (readyIdx !== -1 && readyIdx <= 40) {
+      let jsonText = text.slice(readyIdx + 'PLAN_READY'.length).trim()
+      jsonText = jsonText
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim()
       try {
         const summary = JSON.parse(jsonText) as PlannerSummary
         return { done: true, summary }

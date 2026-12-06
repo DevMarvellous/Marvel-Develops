@@ -52,16 +52,16 @@ export function AdminIndexNowCard({ keyLocation, urlCount }: AdminIndexNowCardPr
             Notify Bing and IndexNow partners whenever you publish or update pages —{' '}
             <strong className="text-navy-deep">{urlCount} live URLs</strong> ready to ping.
           </p>
-          <p className="font-mono text-xs text-text-muted">
+          <p className="break-all font-mono text-xs text-text-muted">
             Key verification file:{' '}
             <a
               href={keyLocation}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-royal-blue hover:underline"
+              className="inline-flex flex-wrap items-center gap-1 break-all text-royal-blue hover:underline"
             >
               {keyLocation}
-              <ExternalLink className="h-3 w-3" />
+              <ExternalLink className="h-3 w-3 shrink-0" />
             </a>
           </p>
         </div>

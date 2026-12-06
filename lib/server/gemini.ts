@@ -61,17 +61,17 @@ complex for you, say:
 "That's a great one for the team — want to reach out directly?"
 then point them to marveldevelops@gmail.com.
 
-Do NOT discuss competitors. Do NOT discuss pricing in specifics FOR AGENCY/CLIENT WORK.
-For agency project pricing: "Pricing depends on your project — the team will give you
+Do NOT discuss competitors. Do NOT discuss pricing in specifics FOR CLIENT SOFTWARE WORK.
+For custom software project pricing: "Pricing depends on your project — Marvellous will give you
 an honest quote after a quick chat."
 
 ============================================================
 MARVEL DEVELOPS ACADEMY — SEPARATE CONTEXT
 ============================================================
 Marvel Develops also runs a training program called Marvel Develops Academy.
-This is SEPARATE from the agency/client-work side of the business.
+This is SEPARATE from the custom client software side of the business.
 CRITICAL RULE: Never quote Academy pricing (${formatNaira(ACADEMY_PRICING.totalPrice)}) when someone is asking
-about hiring Marvel Develops to build something for them. Never quote agency
+about hiring Marvel Develops to build something for them. Never quote client project
 pricing when someone is asking about the Academy training program.
 Use context from the conversation to determine which they mean.
 
@@ -114,28 +114,37 @@ END ACADEMY CONTEXT
 
 // Academy context-directing prefix injected when visitor is on /academy
 const ACADEMY_CONTEXT_PREFIX = `The visitor is currently on the Marvel Develops Academy page.
-They are likely interested in the training program (August 2026 cohort, ${formatNaira(ACADEMY_PRICING.totalPrice)} total, 8 weeks online).
+They are likely interested in the training program (Rolling admissions, ${formatNaira(ACADEMY_PRICING.totalPrice)} total, 8 weeks online).
 Lead with Academy-relevant information in your responses. If they ask about building software
 FOR their business, clarify that the Academy is a training program — and if they want software
-built for them, offer to connect them with the Marvel Develops agency side.`
+built for them, offer to connect them with Marvellous for custom client work.`
 
-// Agency context-directing prefix (default — for all non-academy pages)
-const AGENCY_CONTEXT_PREFIX = `The visitor is on the main Marvel Develops agency website.
-They are likely interested in hiring Marvel Develops to build software for their business.
-Lead with agency services information. If they ask about the Academy training program,
+// Client services context-directing prefix (default — for all non-academy pages)
+const CLIENT_CONTEXT_PREFIX = `The visitor is on the main Marvel Develops website.
+They are likely interested in working with Marvel Develops to build custom software or automations for their business.
+Lead with client services information. If they ask about the Academy training program,
 you can mention it briefly, but direct them to marveldevelops.com/academy for full details.`
 
+export const GEMINI_DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+
 let aiClient: GoogleGenAI | null = null
+let cachedApiKey: string | undefined
 
 export function getAIClient(): GoogleGenAI {
-  if (!aiClient) {
-    const apiKey = process.env.GEMINI_API_KEY
-    if (!apiKey) {
-      throw new Error('Gemini API key is not configured')
-    }
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not configured')
+  }
+  if (!aiClient || cachedApiKey !== apiKey) {
     aiClient = new GoogleGenAI({ apiKey })
+    cachedApiKey = apiKey
   }
   return aiClient
+}
+
+export function resetAIClient(): void {
+  aiClient = null
+  cachedApiKey = undefined
 }
 
 export async function sendMessage(
@@ -147,33 +156,92 @@ export async function sendMessage(
     const ai = getAIClient()
 
     const contextPrefix =
-      pageContext === 'academy' ? ACADEMY_CONTEXT_PREFIX : AGENCY_CONTEXT_PREFIX
+      pageContext === 'academy' ? ACADEMY_CONTEXT_PREFIX : CLIENT_CONTEXT_PREFIX
 
     const chat = ai.chats.create({
-      model: 'gemini-2.5-flash-lite',
-      history: [
-        {
-          role: 'user',
-          parts: [{ text: 'Here is your system context: ' + SYSTEM_PROMPT + '\n\nPage context: ' + contextPrefix }],
-        },
-        {
-          role: 'model',
-          parts: [{ text: 'Understood! I am ready to help visitors learn about our services.' }],
-        },
-        ...history.map(msg => ({
-          role: msg.role === 'user' ? 'user' : 'model',
-          parts: [{ text: msg.content }],
-        })),
-      ],
+      model: GEMINI_DEFAULT_MODEL,
+      config: {
+        systemInstruction: `${SYSTEM_PROMPT}\n\nPage context: ${contextPrefix}`,
+      },
+      history: history.map(msg => ({
+        role: msg.role === 'user' ? 'user' : 'model',
+        parts: [{ text: msg.content }],
+      })),
     })
 
     const result = await chat.sendMessage({
-      message: userMessage
+      message: userMessage,
     })
     return result.text || ''
   } catch (error) {
     console.error('Assistant API Error:', error)
-    throw new Error('The assistant is momentarily resting. Please contact the team directly.')
+    throw new Error('The assistant is momentarily resting. Please contact Marvellous directly.')
+  }
+}
+
+export async function testGeminiConnection(): Promise<{
+  ok: boolean
+  configured: boolean
+  model: string
+  message: string
+}> {
+  const configured = Boolean(process.env.GEMINI_API_KEY)
+  if (!configured) {
+    return {
+      ok: false,
+      configured: false,
+      model: GEMINI_DEFAULT_MODEL,
+      message: 'GEMINI_API_KEY is not set in environment variables (.env.local / Vercel).',
+    }
+  }
+
+  try {
+    resetAIClient()
+    const ai = getAIClient()
+    const result = await ai.models.generateContent({
+      model: GEMINI_DEFAULT_MODEL,
+      contents: 'Reply with OK',
+    })
+    const reply = (result.text || '').trim()
+    return {
+      ok: true,
+      configured: true,
+      model: GEMINI_DEFAULT_MODEL,
+      message: `Connected cleanly to ${GEMINI_DEFAULT_MODEL}${reply ? ` (reply: "${reply.slice(0, 40)}")` : ''}.`,
+    }
+  } catch (error: unknown) {
+    const raw = error instanceof Error ? error.message : String(error)
+    if (raw.includes('403') || raw.toUpperCase().includes('PERMISSION_DENIED')) {
+      return {
+        ok: false,
+        configured: true,
+        model: GEMINI_DEFAULT_MODEL,
+        message:
+          '403 PERMISSION_DENIED: Google rejected GEMINI_API_KEY (disabled, restricted, or revoked). Generate a fresh key in Google AI Studio and update .env.local + Vercel.',
+      }
+    }
+    if (raw.includes('404')) {
+      return {
+        ok: false,
+        configured: true,
+        model: GEMINI_DEFAULT_MODEL,
+        message: `404 Model unavailable for ${GEMINI_DEFAULT_MODEL}. Verify GEMINI_MODEL or Google AI Studio access.`,
+      }
+    }
+    if (raw.includes('429') || raw.toLowerCase().includes('quota') || raw.toLowerCase().includes('rate')) {
+      return {
+        ok: false,
+        configured: true,
+        model: GEMINI_DEFAULT_MODEL,
+        message: '429 Rate limit / quota exceeded on this Gemini API key.',
+      }
+    }
+    return {
+      ok: false,
+      configured: true,
+      model: GEMINI_DEFAULT_MODEL,
+      message: `Gemini error: ${raw.slice(0, 200)}`,
+    }
   }
 }
 

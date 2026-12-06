@@ -4,6 +4,9 @@ import { getAllIndexableUrls, getIndexNowKeyLocation } from '@/lib/server/indexn
 import { AdminBlogQueueManager } from '@/components/admin/AdminBlogQueueManager'
 import { AdminMediaUploader } from '@/components/admin/AdminMediaUploader'
 import { AdminIndexNowCard } from '@/components/admin/AdminIndexNowCard'
+import { AdminSystemHealthCard } from '@/components/admin/AdminSystemHealthCard'
+import { GEMINI_DEFAULT_MODEL } from '@/lib/server/gemini'
+import { getEmailConfigStatus } from '@/lib/server/email'
 import { Mail, Sparkles } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
@@ -13,6 +16,14 @@ export default async function AdminDashboardPage() {
   const posts = getAllPostsForAdmin()
   const indexableUrls = getAllIndexableUrls()
   const keyLocation = getIndexNowKeyLocation()
+  const initialHealth = {
+    gemini: {
+      configured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      model: GEMINI_DEFAULT_MODEL,
+    },
+    email: getEmailConfigStatus(),
+    metaPixelConfigured: Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()),
+  }
 
   return (
     <div className="mx-auto max-w-7xl space-y-8">
@@ -42,6 +53,9 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Live AI, Email & Pixel Health Check */}
+      <AdminSystemHealthCard initialHealth={initialHealth} />
 
       {/* Bing / IndexNow Instant Search Engine Trigger */}
       <AdminIndexNowCard keyLocation={keyLocation} urlCount={indexableUrls.length} />

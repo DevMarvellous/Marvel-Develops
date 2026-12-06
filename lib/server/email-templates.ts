@@ -128,7 +128,7 @@ export function academyRegistrationEmail(
     html: `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;">
         <h2 style="color:#0F172A;">New Academy Registration</h2>
-        <p style="color:#64748B;font-size:13px;margin-bottom:12px;">Someone has registered interest in Marvel Develops Academy (August 2026 cohort).</p>
+        <p style="color:#64748B;font-size:13px;margin-bottom:12px;">Someone has registered interest in Marvel Develops Academy (Rolling Admissions).</p>
         <table style="border-collapse:collapse;width:100%;margin-bottom:16px;">${rowsHtml}</table>
         ${data.message ? `<p style="color:#64748B;font-size:13px;margin-bottom:4px;">Message</p><p style="font-size:14px;color:#0F172A;white-space:pre-wrap;">${escapeHtml(data.message)}</p>` : ''}
         <hr style="border:none;border-top:1px solid #E5E7EB;margin:20px 0;" />
@@ -194,7 +194,7 @@ export function academyConfirmationEmail(
           <!-- Key details -->
           <p style="margin:0 0 8px;font-size:13px;color:#64748B;">A few quick things to know:</p>
           <ul style="margin:0 0 20px;padding-left:20px;">
-            <li style="font-size:14px;line-height:1.7;color:#374151;">Total programme cost is <strong>${formatNaira(ACADEMY_PRICING.totalPrice)}</strong> &mdash; payable in 3 instalments (${formatNaira(ACADEMY_PRICING.installments[0].amount)} at enrollment, ${formatNaira(ACADEMY_PRICING.installments[1].amount)} at week 4, ${formatNaira(ACADEMY_PRICING.installments[2].amount)} at week 6).</li>
+            <li style="font-size:14px;line-height:1.7;color:#374151;">Total programme cost is <strong>${formatNaira(ACADEMY_PRICING.totalPrice)}</strong> &mdash; payable in ${ACADEMY_PRICING.installments.length} instalments (${ACADEMY_PRICING.installments.map((item) => `${formatNaira(item.amount)} ${item.label.toLowerCase()}`).join(', ')}).</li>
             <li style="font-size:14px;line-height:1.7;color:#374151;">You will receive a certificate of completion at the end.</li>
             <li style="font-size:14px;line-height:1.7;color:#374151;">Full refund available if you withdraw before the end of week 2.</li>
           </ul>
@@ -249,14 +249,14 @@ export function leadMagnetDeliveryEmail(data: { fullName: string; email: string 
         <ol style="padding-left:20px;margin:0 0 20px;color:#334155;font-size:14px;">
           <li style="margin-bottom:6px;"><strong>Identify bottlenecks</strong>: Highlight the 2–3 daily tasks where your staff spends more than 1 hour (e.g. status inquiries, manual invoicing, copy-pasting data).</li>
           <li style="margin-bottom:6px;"><strong>Run the ROI calculation</strong>: Calculate how many payroll hours or lost leads can be saved every month.</li>
-          <li style="margin-bottom:6px;"><strong>Automate the first task</strong>: Connect the easiest workflow first with webhooks or a simple portal.</li>
+          <li style="margin-bottom:6px;"><strong>Automate the first task</strong>: Connect the easiest workflow first with a simple automated workflow or portal.</li>
         </ol>
 
         <p style="font-size:14px;color:#475569;background:#EFF6FF;border-left:4px solid #2563EB;padding:12px 16px;border-radius:6px;">
           <strong>Need an expert second opinion?</strong> If you want Marvellous to personally review your current workflow and advise on what to automate first, reply directly to this email or chat on WhatsApp (<a href="https://wa.me/2349030891731" style="color:#2563EB;font-weight:600;">+234 903 089 1731</a>).
         </p>
 
-        <p style="color:#64748B;font-size:13px;margin-top:24px;">— Marvellous Adepoju<br />Lead Architect, Marvel Develops<br />marveldevelops.com</p>
+        <p style="color:#64748B;font-size:13px;margin-top:24px;">— Marvellous Adepoju<br />Marvel Develops<br />marveldevelops.com</p>
       </div>
     `,
   }
