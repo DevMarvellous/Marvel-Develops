@@ -334,7 +334,7 @@ const TEMPLATE_WORLDS: Record<CarouselTemplate, TemplateWorld> = {
 }
 
 // ============================================================================
-// 12 High-Visibility Mathematical Graphic Patterns & Edge-Bleeding Elements
+// 30 High-Visibility Mathematical Graphic Patterns & Edge-Bleeding Elements
 // ============================================================================
 
 function renderGraphicBackdrop(
@@ -350,7 +350,7 @@ function renderGraphicBackdrop(
   const gridOp = isDark ? 0.22 : 0.14
   const fillOp = isDark ? 0.1 : 0.07
 
-  const p = ((patternIdx % 12) + 12) % 12
+  const p = ((patternIdx % 30) + 30) % 30
 
   // 0. Giant Hollow Slide Numeral bleeding off right edge + localized corner grids
   if (p === 0) {
@@ -551,19 +551,298 @@ function renderGraphicBackdrop(
   }
 
   // 11. Geometric Sunburst Rays + Layered Focal Arc
-  const cx = 960
-  const cy = 1140
-  const rays: string[] = []
-  for (let i = 0; i < 18; i++) {
-    const angle = Math.PI + (i / 17) * (Math.PI * 0.75)
-    const x2 = round1(cx + 980 * Math.cos(angle))
-    const y2 = round1(cy + 980 * Math.sin(angle))
-    rays.push(`<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${i % 3 === 0 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.55)}" stroke-width="${i % 3 === 0 ? 2.5 : 1.5}"/>`)
+  if (p === 11) {
+    const cx = 960
+    const cy = 1140
+    const rays: string[] = []
+    for (let i = 0; i < 18; i++) {
+      const angle = Math.PI + (i / 17) * (Math.PI * 0.75)
+      const x2 = round1(cx + 980 * Math.cos(angle))
+      const y2 = round1(cy + 980 * Math.sin(angle))
+      rays.push(`<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${i % 3 === 0 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.55)}" stroke-width="${i % 3 === 0 ? 2.5 : 1.5}"/>`)
+    }
+    return `
+      <g>
+        ${rays.join('')}
+        <circle cx="${cx}" cy="${cy}" r="220" fill="${stroke}" fill-opacity="${fillOp}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2.5"/>
+      </g>
+    `
   }
+
+  // 12. Lissajous Harmonic Knot
+  if (p === 12) {
+    const buildKnot = (shift: number, col: string, op: number, sw: number) => {
+      const pts: string[] = []
+      const steps = 90
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * Math.PI * 2
+        const x = round1(910 + 210 * Math.sin(3 * t + shift))
+        const y = round1(675 + 390 * Math.sin(4 * t))
+        pts.push(i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+      }
+      return `<path d="${pts.join(' ')} Z" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${sw}"/>`
+    }
+    return `<g>${buildKnot(0.5, stroke, strokeOp, 2.4)}${buildKnot(0.85, sec, strokeOp * 0.7, 1.6)}</g>`
+  }
+
+  // 13. Fibonacci Golden Spiral & Architectural Squares
+  if (p === 13) {
+    const arcs = [
+      { r: 80, cx: 920, cy: 620 },
+      { r: 130, cx: 920, cy: 620 },
+      { r: 210, cx: 940, cy: 600 },
+      { r: 340, cx: 960, cy: 580 },
+      { r: 550, cx: 1000, cy: 540 },
+    ]
+    const squares = [140, 226, 366].map((sz, i) =>
+      `<rect x="${round1(1080 - sz)}" y="${round1(540 - sz / 2 + i * 24)}" width="${sz}" height="${sz}" fill="none" stroke="${i === 1 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.6)}" stroke-width="1.8"/>`
+    )
+    const rings = arcs.map((a, i) =>
+      `<circle cx="${a.cx}" cy="${a.cy}" r="${a.r}" fill="none" stroke="${i % 2 === 0 ? stroke : sec}" stroke-opacity="${round1(strokeOp * 0.75)}" stroke-width="${i === 3 ? 2.6 : 1.7}" stroke-dasharray="${i === 2 ? '10 10' : 'none'}"/>`
+    )
+    return `<g>${squares.join('')}${rings.join('')}</g>`
+  }
+
+  // 14. Optical Moiré Interference Rings
+  if (p === 14) {
+    const ringsA: string[] = []
+    const ringsB: string[] = []
+    for (let r = 120; r <= 540; r += 44) {
+      ringsA.push(`<circle cx="940" cy="520" r="${r}" fill="none" stroke="${stroke}" stroke-opacity="${round1(strokeOp * 0.65)}" stroke-width="1.7"/>`)
+      ringsB.push(`<circle cx="885" cy="565" r="${r}" fill="none" stroke="${sec}" stroke-opacity="${round1(strokeOp * 0.45)}" stroke-width="1.5"/>`)
+    }
+    return `<g>${ringsA.join('')}${ringsB.join('')}</g>`
+  }
+
+  // 15. Hexagonal Honeycomb Mesh
+  if (p === 15) {
+    const hexes: string[] = []
+    const r = 54
+    const dx = r * 1.5
+    const dy = r * Math.sqrt(3)
+    for (let col = 0; col < 5; col++) {
+      for (let row = 0; row < 12; row++) {
+        const cx = round1(740 + col * dx)
+        const cy = round1(140 + row * dy + (col % 2 === 1 ? dy / 2 : 0))
+        const pts: string[] = []
+        for (let k = 0; k < 6; k++) {
+          const ang = (k * Math.PI) / 3
+          pts.push(`${round1(cx + (r - 3) * Math.cos(ang))},${round1(cy + (r - 3) * Math.sin(ang))}`)
+        }
+        const active = (col + row) % 5 === 0
+        hexes.push(
+          `<polygon points="${pts.join(' ')}" fill="${active ? sec : stroke}" fill-opacity="${active ? fillOp : 0.015}" stroke="${active ? sec : stroke}" stroke-opacity="${round1(strokeOp * (0.32 + col * 0.12))}" stroke-width="1.6"/>`
+        )
+      }
+    }
+    return `<g>${hexes.join('')}</g>`
+  }
+
+  // 16. Swiss Brutalist Architectural Corner Blocks
+  if (p === 16) {
+    return `
+      <g>
+        <rect x="820" y="96" width="210" height="96" rx="10" fill="${stroke}" fill-opacity="${fillOp * 1.3}" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="2.2"/>
+        <rect x="910" y="212" width="170" height="170" rx="14" fill="none" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="3"/>
+        <rect x="770" y="1060" width="250" height="68" rx="10" fill="${sec}" fill-opacity="${fillOp}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2"/>
+        <rect x="40" y="1030" width="90" height="90" rx="10" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.7}" stroke-width="2"/>
+      </g>
+    `
+  }
+
+  // 17. Parametric Wave Wireframe Mesh
+  if (p === 17) {
+    const horizontals: string[] = []
+    for (let row = 0; row < 10; row++) {
+      const baseY = 210 + row * 98
+      const pts: string[] = []
+      for (let c = 0; c <= 10; c++) {
+        const x = round1(540 + c * 58)
+        const y = round1(baseY + Math.sin(c * 0.55 + row * 0.45) * 36)
+        pts.push(c === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+      }
+      horizontals.push(`<path d="${pts.join(' ')}" fill="none" stroke="${row % 3 === 0 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.65)}" stroke-width="1.8"/>`)
+    }
+    const verticals: string[] = []
+    for (let c = 0; c <= 10; c += 2) {
+      const pts: string[] = []
+      for (let row = 0; row < 10; row++) {
+        const baseY = 210 + row * 98
+        const x = round1(540 + c * 58)
+        const y = round1(baseY + Math.sin(c * 0.55 + row * 0.45) * 36)
+        pts.push(row === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+      }
+      verticals.push(`<path d="${pts.join(' ')}" fill="none" stroke="${stroke}" stroke-opacity="${round1(strokeOp * 0.45)}" stroke-width="1.5"/>`)
+    }
+    return `<g>${horizontals.join('')}${verticals.join('')}</g>`
+  }
+
+  // 18. Compass Star Constellation & Orbital Nodes
+  if (p === 18) {
+    const cx = 920
+    const cy = 675
+    const drawPoly = (r: number, sides: number, rotDeg: number, col: string) => {
+      const pts: string[] = []
+      for (let i = 0; i < sides; i++) {
+        const a = ((rotDeg + (360 / sides) * i) * Math.PI) / 180
+        pts.push(`${round1(cx + r * Math.cos(a))},${round1(cy + r * Math.sin(a))}`)
+      }
+      return `<polygon points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-opacity="${strokeOp}" stroke-width="2.2"/>`
+    }
+    const nodes = [0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+      const a = (deg * Math.PI) / 180
+      return `<circle cx="${round1(cx + 310 * Math.cos(a))}" cy="${round1(cy + 310 * Math.sin(a))}" r="7" fill="${deg % 90 === 0 ? sec : stroke}" fill-opacity="0.75"/>`
+    })
+    return `<g><circle cx="${cx}" cy="${cy}" r="310" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.4}" stroke-width="1.5"/>${drawPoly(310, 4, 0, stroke)}${drawPoly(310, 4, 45, sec)}${drawPoly(185, 8, 22.5, stroke)}${nodes.join('')}</g>`
+  }
+
+  // 19. Stepped Signal Equalizer Columns
+  if (p === 19) {
+    const heights = [120, 210, 165, 290, 380, 240, 460, 340, 560]
+    const bars = heights.map((h, i) => {
+      const bx = 590 + i * 54
+      const by = 1230 - h
+      const active = i === 4 || i === 6 || i === 8
+      return `<rect x="${bx}" y="${by}" width="32" height="${h}" rx="8" fill="${active ? sec : stroke}" fill-opacity="${active ? fillOp * 1.8 : fillOp}" stroke="${active ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.75)}" stroke-width="1.8"/>`
+    })
+    return `<g>${bars.join('')}</g>`
+  }
+
+  // 20. Architectural Cross-Hatch Corner Bands
+  if (p === 20) {
+    const lines: string[] = []
+    for (let i = 0; i < 16; i++) {
+      const off = i * 26
+      lines.push(`<line x1="${740 + off}" y1="0" x2="1080" y2="${340 - off}" stroke="${i % 4 === 0 ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.65)}" stroke-width="2"/>`)
+      lines.push(`<line x1="0" y1="${1010 + off}" x2="${340 - off}" y2="1350" stroke="${stroke}" stroke-opacity="${round1(strokeOp * 0.55)}" stroke-width="2"/>`)
+    }
+    return `<g>${lines.join('')}</g>`
+  }
+
+  // 21. Concentric Rotated Diamond Tunnel
+  if (p === 21) {
+    const cx = 920
+    const cy = 675
+    const layers = Array.from({ length: 8 }, (_, i) => {
+      const sz = 140 + i * 68
+      const rot = 45 + i * 9
+      const half = sz / 2
+      return `<rect x="${cx - half}" y="${cy - half}" width="${sz}" height="${sz}" rx="12" transform="rotate(${rot} ${cx} ${cy})" fill="none" stroke="${i % 3 === 0 ? sec : stroke}" stroke-opacity="${round1(strokeOp - i * 0.03)}" stroke-width="2.1"/>`
+    })
+    return `<g>${layers.join('')}</g>`
+  }
+
+  // 22. Hypotrochoid Spirograph Rosette
+  if (p === 22) {
+    const R = 240
+    const r = 60
+    const d = 140
+    const pts: string[] = []
+    for (let i = 0; i <= 120; i++) {
+      const t = (i / 120) * Math.PI * 2
+      const x = round1(910 + (R - r) * Math.cos(t) + d * Math.cos(((R - r) / r) * t))
+      const y = round1(675 + (R - r) * Math.sin(t) - d * Math.sin(((R - r) / r) * t))
+      pts.push(i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`)
+    }
+    return `<g><path d="${pts.join(' ')} Z" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="2.2"/><circle cx="910" cy="675" r="95" fill="none" stroke="${sec}" stroke-opacity="${strokeOp * 0.7}" stroke-width="2" stroke-dasharray="8 8"/></g>`
+  }
+
+  // 23. Oversized Editorial Brackets & Registration Crosshairs
+  if (p === 23) {
+    return `
+      <g>
+        <path d="M 920 130 L 1036 130 L 1036 320" fill="none" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="4"/>
+        <path d="M 920 1220 L 1036 1220 L 1036 1030" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="4"/>
+        <path d="M 160 1220 L 44 1220 L 44 1030" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.75}" stroke-width="3"/>
+        <path d="M 960 660 L 1010 660 M 985 635 L 985 685" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2.6"/>
+        <circle cx="985" cy="660" r="18" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp}" stroke-width="2"/>
+      </g>
+    `
+  }
+
+  // 24. Vector Flow-Field Particle Stream
+  if (p === 24) {
+    const dashes: string[] = []
+    for (let x = 660; x <= 1040; x += 62) {
+      for (let y = 180; y <= 1180; y += 78) {
+        const theta = Math.sin(x * 0.0045) + Math.cos(y * 0.0045)
+        const len = 32
+        const x2 = round1(x + len * Math.cos(theta))
+        const y2 = round1(y + len * Math.sin(theta))
+        const highlight = (x + y) % 5 === 0
+        dashes.push(
+          `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${highlight ? sec : stroke}" stroke-opacity="${round1(strokeOp * 0.75)}" stroke-width="${highlight ? 3.2 : 2}" stroke-linecap="round"/>`
+        )
+      }
+    }
+    return `<g>${dashes.join('')}</g>`
+  }
+
+  // 25. Split Diagonal Geometric Wedge & Contours
+  if (p === 25) {
+    return `
+      <g>
+        <polygon points="820,0 1080,0 1080,1350 640,1350" fill="${stroke}" fill-opacity="${fillOp * 0.75}" stroke="${stroke}" stroke-opacity="${strokeOp * 0.7}" stroke-width="2"/>
+        <polygon points="910,0 1080,0 1080,1350 760,1350" fill="${sec}" fill-opacity="${fillOp * 0.65}" stroke="${sec}" stroke-opacity="${strokeOp * 0.65}" stroke-width="2"/>
+        <line x1="700" y1="0" x2="520" y2="1350" stroke="${stroke}" stroke-opacity="${strokeOp * 0.45}" stroke-width="2" stroke-dasharray="12 12"/>
+      </g>
+    `
+  }
+
+  // 26. Layered Sweeping Ribbon Arcs
+  if (p === 26) {
+    const paths = [0, 1, 2, 3, 4].map((i) => {
+      const ox = 860 + i * 38
+      const cx1 = 560 + i * 44
+      return `<path d="M ${ox} -40 C ${cx1} 420, ${cx1 + 140} 920, ${ox + 80} 1390" fill="none" stroke="${i === 2 ? sec : stroke}" stroke-opacity="${round1(strokeOp * (0.45 + i * 0.1))}" stroke-width="${i === 2 ? 4 : 2.4}"/>`
+    })
+    return `<g>${paths.join('')}</g>`
+  }
+
+  // 27. Low-Poly Isometric Triangle Tessellation
+  if (p === 27) {
+    const tris: string[] = []
+    const w = 110
+    const h = 95
+    for (let row = 1; row < 12; row++) {
+      for (let col = 0; col < 3; col++) {
+        const bx = 760 + col * w + (row % 2 === 1 ? w / 2 : 0)
+        const by = row * h
+        const accentTri = (row + col) % 4 === 0
+        tris.push(
+          `<polygon points="${bx},${by} ${bx + w},${by} ${bx + w / 2},${by + h}" fill="${accentTri ? sec : stroke}" fill-opacity="${accentTri ? fillOp * 1.4 : fillOp * 0.5}" stroke="${stroke}" stroke-opacity="${round1(strokeOp * 0.55)}" stroke-width="1.6"/>`
+        )
+      }
+    }
+    return `<g>${tris.join('')}</g>`
+  }
+
+  // 28. Data Matrix Telemetry Tile Wall
+  if (p === 28) {
+    const tiles: string[] = []
+    for (let r = 0; r < 11; r++) {
+      for (let c = 0; c < 5; c++) {
+        const tx = 790 + c * 52
+        const ty = 210 + r * 86
+        const lit = (r * 3 + c * 5) % 7 === 0
+        const dim = (r + c) % 3 === 0
+        if (lit || dim) {
+          tiles.push(
+            `<rect x="${tx}" y="${ty}" width="34" height="34" rx="7" fill="${lit ? sec : stroke}" fill-opacity="${lit ? fillOp * 2.2 : fillOp * 0.8}" stroke="${lit ? sec : stroke}" stroke-opacity="${round1(strokeOp * (lit ? 1 : 0.45))}" stroke-width="1.6"/>`
+          )
+        }
+      }
+    }
+    return `<g>${tiles.join('')}</g>`
+  }
+
+  // 29. Orbital Eclipse Halo & Horizon Arc
   return `
     <g>
-      ${rays.join('')}
-      <circle cx="${cx}" cy="${cy}" r="220" fill="${stroke}" fill-opacity="${fillOp}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2.5"/>
+      <circle cx="980" cy="1120" r="480" fill="${stroke}" fill-opacity="${fillOp * 0.9}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="3.5"/>
+      <circle cx="980" cy="1120" r="560" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.6}" stroke-width="2" stroke-dasharray="14 14"/>
+      <circle cx="980" cy="1120" r="650" fill="none" stroke="${stroke}" stroke-opacity="${strokeOp * 0.35}" stroke-width="1.5"/>
+      <circle cx="620" cy="790" r="22" fill="${sec}" fill-opacity="${fillOp * 2.5}" stroke="${sec}" stroke-opacity="${strokeOp}" stroke-width="2.5"/>
     </g>
   `
 }
@@ -1035,24 +1314,27 @@ export function renderCarouselSlideSvg(
   const isCover = slide.kind === 'cover'
   const isCta = slide.kind === 'cta'
 
-  // Choose pattern deterministically across templates & slide positions
+  // Choose from 30 distinct graphic patterns deterministically per post + slide + template
+  let titleHash = 0
+  for (let i = 0; i < slide.headline.length; i++) {
+    titleHash = (titleHash * 31 + slide.headline.charCodeAt(i)) >>> 0
+  }
   const templateOffset =
     template === 'editorial'
       ? 0
       : template === 'blueprint'
-      ? 0
+      ? 7
       : template === 'swiss'
-      ? 4
+      ? 13
       : template === 'kinetic'
-      ? 2
-      : 5
-  const patternIdx = isCover && (template === 'editorial' || template === 'blueprint')
-    ? 0
-    : isCta
-    ? template === 'prism'
-      ? 11
-      : 4
-    : (index * 3 + templateOffset) % 12
+      ? 19
+      : 23
+  const patternIdx =
+    isCover && (template === 'editorial' || template === 'blueprint') && titleHash % 2 === 0
+      ? 0
+      : isCta
+      ? (11 + (titleHash % 10) + templateOffset) % 30
+      : (titleHash + index * 7 + templateOffset) % 30
 
   const backdropMarkup = renderGraphicBackdrop(patternIdx, index + 1, theme, isDark, isCover)
 
@@ -1184,8 +1466,7 @@ export function renderCarouselSlideSvg(
         <text x="540" y="${actionY + 48}" text-anchor="middle" fill="${theme.pillTextColor}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="34" font-weight="900">${escapeXml(slide.stat.value)}</text>
         <text x="540" y="${actionY + 84}" text-anchor="middle" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="23" font-weight="600">${escapeXml(slide.stat.label)}</text>
       `
-    } else {
-      const actionText = slide.actionTag || 'SAVE THIS GUIDE · SHARE WITH A FOUNDER'
+    } else {      const actionText = slide.actionTag || 'SAVE THIS GUIDE · SHARE WITH A FOUNDER'
       actionFooterSvg = `
         <rect x="${72 + padX}" y="${actionY}" width="${innerW}" height="96" rx="22" fill="${theme.accentMain}" fill-opacity="${isDark ? '0.22' : '0.12'}" stroke="${theme.accentMain}" stroke-opacity="0.6" stroke-width="2.2"/>
         <text x="540" y="${actionY + 42}" text-anchor="middle" fill="${theme.pillTextColor}" font-family="ui-monospace, monospace" font-size="24" font-weight="800" letter-spacing="1.1">${escapeXml(actionText.toUpperCase())}</text>

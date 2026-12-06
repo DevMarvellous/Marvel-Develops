@@ -6,6 +6,8 @@
 // ============================================================================
 
 import type { CarouselTemplate, SlideVisual } from './carousel-svg'
+import { contentBankBatch3a } from './content-bank-batch3a'
+import { contentBankBatch3b } from './content-bank-batch3b'
 
 export type ContentPillar =
   | 'Websites & Sales'
@@ -13,6 +15,8 @@ export type ContentPillar =
   | 'Automation'
   | 'Digital Marketing'
   | 'Business Leverage'
+  | 'Tech & Reports'
+  | 'Builder Mindset'
 
 export interface CarouselSlide {
   kind: 'cover' | 'point' | 'comparison' | 'checklist' | 'cta'
@@ -51,6 +55,8 @@ export const contentPillars: ('All' | ContentPillar)[] = [
   'Automation',
   'Digital Marketing',
   'Business Leverage',
+  'Tech & Reports',
+  'Builder Mindset',
 ]
 
 export const contentBank: ContentPost[] = [
@@ -2653,4 +2659,6 @@ An email list is the audience you own. Offer one genuinely useful checklist and 
 [45–60s CTA]
 Build the list before you need it. Save this and tell me if you have one yet.`,
   },
+  ...contentBankBatch3a,
+  ...contentBankBatch3b,
 ]

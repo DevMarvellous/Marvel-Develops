@@ -15,6 +15,7 @@ import {
   Share2,
   Loader2,
   FolderOpen,
+  Search,
 } from 'lucide-react'
 import {
   contentBank,
@@ -234,6 +235,9 @@ function PostVaultCard({
       {/* Top Meta Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 bg-[#F8FAFC] px-4 py-3.5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-navy-deep px-2.5 py-1 font-mono text-[11px] font-bold text-white">
+            {post.batch}
+          </span>
           <span className="rounded-full bg-royal-blue/10 px-3 py-1 font-mono text-[11px] font-bold text-royal-blue">
             {post.pillar}
           </span>
@@ -497,8 +501,10 @@ function PostVaultCard({
 }
 
 export function AdminContentVault() {
+  const [selectedBatch, setSelectedBatch] = useState<string>('All')
   const [selectedPillar, setSelectedPillar] = useState<'All' | ContentPillar>('All')
   const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
+  const [searchQuery, setSearchQuery] = useState('')
   const [postedIds, setPostedIds] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
@@ -522,20 +528,64 @@ export function AdminContentVault() {
     })
   }
 
+  const orderedBatchNames = useMemo(
+    () => Array.from(new Set(contentBank.map((p) => p.batch))).reverse(),
+    []
+  )
+  const batches = useMemo(() => ['All', ...orderedBatchNames], [orderedBatchNames])
+
+  const batchCounts = useMemo(() => {
+    const map: Record<string, number> = { All: contentBank.length }
+    for (const p of contentBank) {
+      map[p.batch] = (map[p.batch] || 0) + 1
+    }
+    return map
+  }, [])
+
+  const pillarCounts = useMemo(() => {
+    const scope =
+      selectedBatch === 'All'
+        ? contentBank
+        : contentBank.filter((p) => p.batch === selectedBatch)
+    const map: Record<string, number> = { All: scope.length }
+    for (const p of scope) {
+      map[p.pillar] = (map[p.pillar] || 0) + 1
+    }
+    return map
+  }, [selectedBatch])
+
   const postedCount = contentBank.filter((p) => postedIds[p.id]).length
   const readyCount = contentBank.length - postedCount
 
   const filteredPosts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
     return contentBank.filter((post) => {
+      const matchesBatch = selectedBatch === 'All' || post.batch === selectedBatch
       const matchesPillar = selectedPillar === 'All' || post.pillar === selectedPillar
       const isPosted = Boolean(postedIds[post.id])
       const matchesStatus =
         statusFilter === 'all' ||
         (statusFilter === 'ready' && !isPosted) ||
         (statusFilter === 'posted' && isPosted)
-      return matchesPillar && matchesStatus
+      const matchesSearch =
+        !q ||
+        post.title.toLowerCase().includes(q) ||
+        post.pillar.toLowerCase().includes(q) ||
+        post.hookType.toLowerCase().includes(q) ||
+        post.batch.toLowerCase().includes(q)
+      return matchesBatch && matchesPillar && matchesStatus && matchesSearch
     })
-  }, [selectedPillar, statusFilter, postedIds])
+  }, [selectedBatch, selectedPillar, statusFilter, searchQuery, postedIds])
+
+  const groupedBatches = useMemo(() => {
+    const order = selectedBatch === 'All' ? orderedBatchNames : [selectedBatch]
+    return order
+      .map((batch) => ({
+        batch,
+        posts: filteredPosts.filter((p) => p.batch === batch),
+      }))
+      .filter((group) => group.posts.length > 0)
+  }, [filteredPosts, selectedBatch, orderedBatchNames])
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
@@ -579,58 +629,111 @@ export function AdminContentVault() {
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
-          {contentPillars.map((pillar) => (
-            <button
-              key={pillar}
-              type="button"
-              onClick={() => setSelectedPillar(pillar)}
-              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors ${
-                selectedPillar === pillar
-                  ? 'bg-royal-blue text-white shadow-sm'
-                  : 'border border-border bg-white text-text-mid hover:text-navy-deep'
-              }`}
-            >
-              {pillar}
-            </button>
-          ))}
+      {/* Search, Batch & Pillar Filters */}
+      <div className="space-y-3 rounded-3xl border border-border bg-white p-4 shadow-xs sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 sm:max-w-md">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search titles, topics, batches..."
+              className="w-full rounded-full border border-border bg-[#F8FAFC] py-2 pl-10 pr-4 font-sans text-sm text-navy-deep placeholder:text-text-muted focus:border-royal-blue focus:outline-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5">
+              {batches.map((batch) => (
+                <button
+                  key={batch}
+                  type="button"
+                  onClick={() => setSelectedBatch(batch)}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition-colors ${
+                    selectedBatch === batch
+                      ? 'bg-navy-deep text-white shadow-xs'
+                      : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
+                  }`}
+                >
+                  {batch} · {batchCounts[batch] || 0}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
+              {(['all', 'ready', 'posted'] as const).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setStatusFilter(st)}
+                  className={`rounded-full px-3 py-1 font-sans text-xs font-semibold capitalize transition-colors ${
+                    statusFilter === st ? 'bg-navy-deep text-white' : 'text-text-mid hover:text-navy-deep'
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5 self-start rounded-full border border-border bg-white p-1">
-          {(['all', 'ready', 'posted'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setStatusFilter(st)}
-              className={`rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold capitalize transition-colors ${
-                statusFilter === st ? 'bg-navy-deep text-white' : 'text-text-mid hover:text-navy-deep'
-              }`}
-            >
-              {st}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
+          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
+            {contentPillars.map((pillar) => (
+              <button
+                key={pillar}
+                type="button"
+                onClick={() => setSelectedPillar(pillar)}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                  selectedPillar === pillar
+                    ? 'bg-royal-blue text-white shadow-sm'
+                    : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
+                }`}
+              >
+                {pillar} · {pillarCounts[pillar] || 0}
+              </button>
+            ))}
+          </div>
+
+          <span className="font-mono text-xs font-semibold text-text-muted">
+            Showing {filteredPosts.length} of {contentBank.length} posts
+          </span>
         </div>
       </div>
 
-      {/* Content Cards */}
-      {filteredPosts.length > 0 ? (
-        <div className="space-y-8">
-          {filteredPosts.map((post) => (
-            <PostVaultCard
-              key={post.id}
-              post={post}
-              isPosted={Boolean(postedIds[post.id])}
-              onTogglePosted={togglePosted}
-            />
+      {/* Grouped Batch Sections */}
+      {groupedBatches.length > 0 ? (
+        <div className="space-y-10">
+          {groupedBatches.map((group) => (
+            <section key={group.batch} className="space-y-5">
+              <div className="flex items-center justify-between border-b border-border pb-2.5">
+                <h2 className="font-display text-lg font-black tracking-tight text-navy-deep sm:text-xl">
+                  {group.batch}
+                </h2>
+                <span className="rounded-full bg-slate-200/70 px-3 py-1 font-mono text-xs font-bold text-text-mid">
+                  {group.posts.length} {group.posts.length === 1 ? 'post' : 'posts'}
+                </span>
+              </div>
+
+              <div className="space-y-8">
+                {group.posts.map((post) => (
+                  <PostVaultCard
+                    key={post.id}
+                    post={post}
+                    isPosted={Boolean(postedIds[post.id])}
+                    onTogglePosted={togglePosted}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       ) : (
         <div className="rounded-3xl border border-dashed border-border bg-white p-12 text-center">
-          <p className="font-display text-lg font-bold text-navy-deep">No posts in this view</p>
+          <p className="font-display text-lg font-bold text-navy-deep">No posts match these filters</p>
           <p className="mt-1 font-sans text-sm text-text-muted">
-            Switch filters above to see your other queued or posted carousels.
+            Clear your search or switch batch/topic filters above to see your queued carousels.
           </p>
         </div>
       )}
