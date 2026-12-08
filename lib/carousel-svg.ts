@@ -64,8 +64,11 @@ export type SlideVisual =
       badge?: string
     }
 
+export type CarouselVisualEdition = 'classic' | 'editorial-v2'
+
 export interface RenderCarouselOptions {
   footerDomain?: string
+  visualEdition?: CarouselVisualEdition
 }
 
 interface ThemeColors {
@@ -241,6 +244,252 @@ function renderRichTextLines(
     bottomEdge: lastBaseline + Math.round(options.fontSize * 0.2),
     lineCount: tokenLines.length,
   }
+}
+
+// ============================================================================
+// Editorial V2 Organic Hand-Drawn Helpers (Zero Math Patterns, Canva-Grade)
+// ============================================================================
+
+function estimateTextWidth(text: string, fontSize: number, letterSpacing = 0): number {
+  let width = 0
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    let factor = 0.56
+    if (ch === ' ') factor = 0.27
+    else if ('ilI1|!.,:;\'"`'.includes(ch)) factor = 0.29
+    else if ('fjrt()-/'.includes(ch)) factor = 0.38
+    else if ('MWmw@%'.includes(ch)) factor = 0.84
+    else if ('ABCDEFGHKNOPQRSTUVXYZ'.includes(ch)) factor = 0.68
+    else if ('023456789$#&?'.includes(ch)) factor = 0.60
+    width += fontSize * factor
+  }
+  if (text.length > 1) {
+    width += (text.length - 1) * letterSpacing
+  }
+  return Math.max(0, width)
+}
+
+function renderHandDrawnCircle(
+  x1: number,
+  x2: number,
+  baselineY: number,
+  fontSize: number,
+  color: string
+): string {
+  const padX = Math.max(20, Math.round(fontSize * 0.28))
+  const left = round1(Math.max(44, x1 - padX))
+  const right = round1(Math.min(1036, x2 + padX))
+  const cx = round1((left + right) / 2)
+  const rx = round1((right - left) / 2)
+  const cy = round1(baselineY - fontSize * 0.31)
+  const ry = round1(fontSize * 0.60)
+
+  // Organic imperfect Apple-Pencil / Sharpie loop with slight overshoot tail
+  const topLeftX = round1(cx - rx * 0.72)
+  const topLeftY = round1(cy - ry * 0.86)
+  const d1 = [
+    `M ${round1(cx + rx * 0.22)} ${round1(cy - ry * 0.96)}`,
+    `C ${round1(cx - rx * 0.52)} ${round1(cy - ry * 1.08)}, ${round1(cx - rx * 1.07)} ${round1(cy - ry * 0.52)}, ${round1(cx - rx * 1.02)} ${round1(cy + ry * 0.08)}`,
+    `C ${round1(cx - rx * 0.97)} ${round1(cy + ry * 0.78)}, ${round1(cx - rx * 0.28)} ${round1(cy + ry * 1.06)}, ${round1(cx + rx * 0.36)} ${round1(cy + ry * 0.95)}`,
+    `C ${round1(cx + rx * 0.98)} ${round1(cy + ry * 0.82)}, ${round1(cx + rx * 1.09)} ${round1(cy + ry * 0.14)}, ${round1(cx + rx * 0.94)} ${round1(cy - ry * 0.44)}`,
+    `C ${round1(cx + rx * 0.78)} ${round1(cy - ry * 0.95)}, ${round1(cx + rx * 0.08)} ${round1(cy - ry * 1.06)}, ${topLeftX} ${topLeftY}`,
+  ].join(' ')
+
+  // Subtle soft echo pass for authentic hand-inked weight
+  const d2 = [
+    `M ${round1(cx - rx * 0.86)} ${round1(cy + ry * 0.44)}`,
+    `C ${round1(cx - rx * 0.22)} ${round1(cy + ry * 1.04)}, ${round1(cx + rx * 0.74)} ${round1(cy + ry * 0.88)}, ${round1(cx + rx * 0.98)} ${round1(cy + ry * 0.16)}`,
+  ].join(' ')
+
+  return `
+    <g transform="rotate(-1.4 ${cx} ${cy})">
+      <path d="${d1}" fill="none" stroke="${color}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+      <path d="${d2}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.45"/>
+    </g>
+  `
+}
+
+function renderHandDrawnUnderline(
+  x1: number,
+  x2: number,
+  baselineY: number,
+  fontSize: number,
+  color: string
+): string {
+  const left = round1(Math.max(54, x1 - 4))
+  const right = round1(Math.min(1026, x2 + 6))
+  const w = Math.max(24, right - left)
+  const y = round1(baselineY + Math.max(10, fontSize * 0.15))
+
+  const d1 = `M ${left} ${round1(y + 3)} Q ${round1(left + w * 0.35)} ${round1(y - 5)}, ${round1(left + w * 0.72)} ${round1(y + 1)} T ${right} ${round1(y - 3)}`
+  const d2 = `M ${round1(left + w * 0.12)} ${round1(y + 11)} Q ${round1(left + w * 0.52)} ${round1(y + 5)}, ${round1(right - w * 0.06)} ${round1(y + 9)}`
+
+  return `
+    <g>
+      <path d="${d1}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.92"/>
+      <path d="${d2}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.48"/>
+    </g>
+  `
+}
+
+function renderHandDrawnSparkle(
+  cx: number,
+  cy: number,
+  size: number,
+  color: string,
+  opacity = 0.75
+): string {
+  const s = size
+  return `
+    <g stroke="${color}" stroke-opacity="${opacity}" stroke-width="3.8" stroke-linecap="round">
+      <path d="M ${cx} ${round1(cy - s)} Q ${round1(cx + 2)} ${cy}, ${round1(cx - 1)} ${round1(cy + s)}"/>
+      <path d="M ${round1(cx - s * 0.9)} ${round1(cy + 1)} Q ${cx} ${round1(cy - 2)}, ${round1(cx + s * 0.9)} ${round1(cy - 1)}"/>
+      <path d="M ${round1(cx - s * 0.55)} ${round1(cy - s * 0.55)} L ${round1(cx + s * 0.52)} ${round1(cy + s * 0.52)}" stroke-width="2.6" stroke-opacity="${round1(opacity * 0.7)}"/>
+    </g>
+  `
+}
+
+function renderEditorialRichTextLines(
+  text: string,
+  highlight: string | undefined,
+  options: {
+    x: number
+    topY: number
+    fontSize: number
+    maxChars: number
+    fontWeight: number
+    baseColor: string
+    highlightColor: string
+    markerColor: string
+    markerStyle?: 'auto' | 'circle' | 'underline' | 'none'
+    lineScale?: number
+    fontFamily?: string
+    letterSpacing?: number
+  }
+): { svg: string; bottomY: number; bottomEdge: number; lineCount: number } {
+  const lineHeight = Math.round(options.fontSize * (options.lineScale ?? 1.15))
+  const tokenLines = wrapHighlightedText(text, highlight, options.maxChars)
+  const firstBaseline = options.topY + Math.round(options.fontSize * 0.85)
+  const ff =
+    options.fontFamily ||
+    "'Plus Jakarta Sans', 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif"
+  const lsNum = options.letterSpacing ?? -1.6
+
+  // Count how many lines contain highlighted tokens to choose circle vs underline cleanly
+  const hlLinesCount = tokenLines.filter((line) => line.some((t) => t.hl)).length
+  const totalHlChars = tokenLines
+    .flat()
+    .filter((t) => t.hl)
+    .map((t) => t.word)
+    .join(' ').length
+
+  const requestedStyle = options.markerStyle ?? 'auto'
+  const useCircle =
+    requestedStyle === 'circle' ||
+    (requestedStyle === 'auto' && hlLinesCount === 1 && totalHlChars > 0 && totalHlChars <= 16)
+  // If a 2-word highlight wraps across 2 lines and the first highlighted word is short (<=10 chars),
+  // we can circle that punchy word on odd-style slides or underline the full phrase cleanly.
+  const circleSingleWord =
+    !useCircle &&
+    requestedStyle === 'auto' &&
+    hlLinesCount >= 2 &&
+    tokenLines[0]?.some((t) => t.hl) &&
+    tokenLines[0]
+      .filter((t) => t.hl)
+      .map((t) => t.word)
+      .join(' ').length <= 10
+
+  const underDecorations: string[] = []
+  const overDecorations: string[] = []
+
+  const textLinesSvg = tokenLines
+    .map((lineTokens, li) => {
+      const y = firstBaseline + li * lineHeight
+      const runs: { text: string; hl: boolean }[] = []
+      lineTokens.forEach((tok, ti) => {
+        const prefix = ti === 0 ? '' : ' '
+        const last = runs[runs.length - 1]
+        if (last && last.hl === tok.hl) {
+          last.text += prefix + tok.word
+        } else {
+          if (last && prefix) last.text += ' '
+          runs.push({ text: tok.word, hl: tok.hl })
+        }
+      })
+
+      // Measure horizontal spans for hand-drawn circle / underline on highlighted runs
+      if (requestedStyle !== 'none') {
+        let cursorX = options.x
+        for (const r of runs) {
+          const trimmed = r.text.trim()
+          const leadingSpaces = r.text.length - r.text.trimStart().length
+          const leadW = leadingSpaces > 0 ? estimateTextWidth(' '.repeat(leadingSpaces), options.fontSize, lsNum) : 0
+          const runW = estimateTextWidth(r.text, options.fontSize, lsNum)
+          const trimmedW = estimateTextWidth(trimmed, options.fontSize, lsNum)
+          if (r.hl && trimmed.length > 0) {
+            const hx1 = cursorX + leadW
+            const hx2 = hx1 + trimmedW
+            if (useCircle || (circleSingleWord && li === 0 && trimmed.length <= 10)) {
+              overDecorations.push(renderHandDrawnCircle(hx1, hx2, y, options.fontSize, options.markerColor))
+            } else {
+              underDecorations.push(renderHandDrawnUnderline(hx1, hx2, y, options.fontSize, options.markerColor))
+            }
+          }
+          cursorX += runW
+        }
+      }
+
+      const tspans = runs
+        .map(
+          (r) =>
+            `<tspan fill="${r.hl ? options.highlightColor : options.baseColor}">${escapeXml(r.text)}</tspan>`
+        )
+        .join('')
+
+      return `<text x="${options.x}" y="${y}" xml:space="preserve" font-family="${ff}" font-size="${options.fontSize}" font-weight="${options.fontWeight}" letter-spacing="${lsNum}">${tspans}</text>`
+    })
+    .join('\n')
+
+  const lastBaseline = firstBaseline + (tokenLines.length - 1) * lineHeight
+  return {
+    svg: `${underDecorations.join('\n')}\n${textLinesSvg}\n${overDecorations.join('\n')}`,
+    bottomY: lastBaseline,
+    bottomEdge: lastBaseline + Math.round(options.fontSize * 0.24),
+    lineCount: tokenLines.length,
+  }
+}
+
+function renderEditorialV2Backdrop(
+  theme: ThemeColors,
+  isDark: boolean,
+  isCover: boolean,
+  isCta: boolean,
+  slideIdx: number
+): string {
+  // Pure clean editorial framing — ZERO geometric grids, cubes, or math graphs
+  const frameStroke = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'
+  const softDotFill = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.05)'
+
+  const cornerDoodle =
+    isCover
+      ? `
+        ${renderHandDrawnSparkle(968, 178, 22, theme.highlightColor, isDark ? 0.72 : 0.65)}
+        <path d="M 800 1208 Q 882 1192, 954 1214" fill="none" stroke="${theme.highlightColor}" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.65"/>
+        <path d="M 938 1198 L 958 1214 L 936 1224" fill="none" stroke="${theme.highlightColor}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
+      `
+      : isCta
+      ? `${renderHandDrawnSparkle(972, 184, 20, theme.highlightColor, isDark ? 0.68 : 0.62)}`
+      : slideIdx % 2 === 1
+      ? `<circle cx="988" cy="176" r="6" fill="${theme.highlightColor}" fill-opacity="0.55"/>`
+      : ''
+
+  return `
+    <g>
+      <rect x="34" y="34" width="1012" height="1282" rx="32" fill="none" stroke="${frameStroke}" stroke-width="1.6"/>
+      <circle cx="964" cy="1176" r="140" fill="${softDotFill}"/>
+      ${cornerDoodle}
+    </g>
+  `
 }
 
 // ============================================================================
@@ -1267,29 +1516,43 @@ export function renderCarouselSlideSvg(
   const safeTotal = Math.max(1, total)
   const isCover = slide.kind === 'cover'
   const isCta = slide.kind === 'cta'
+  const isEditorialV2 = options?.visualEdition === 'editorial-v2'
 
-  // Studio Light (`kinetic`) frames every deck with dark navy cover & CTA anchors and light editorial inner slides.
-  const isDark =
-    template === 'kinetic' ? isCover || isCta : slide.theme !== 'light'
+  // In Editorial V2, lock surface polarity & accent across the ENTIRE deck so
+  // consecutive slides never clash or flip color schemes mid-carousel.
+  const isDark = isEditorialV2
+    ? template !== 'kinetic'
+    : template === 'kinetic'
+    ? isCover || isCta
+    : slide.theme !== 'light'
 
   // Keep slide colors within the chosen Marvel Develops brand family (semantic danger/success stay strictly in data visuals).
   const rawAccent = slide.accent || 'blue'
-  const accentKey = rawAccent === 'emerald' ? 'blue' : rawAccent
+  const accentKey: 'blue' | 'gold' = isEditorialV2
+    ? template === 'blueprint' || template === 'kinetic'
+      ? 'blue'
+      : 'gold'
+    : rawAccent === 'emerald'
+    ? 'blue'
+    : rawAccent
   const world = TEMPLATE_WORLDS[template]
   const pal = world.accents[accentKey]
 
-  const bgStart = isDark ? world.darkBg[0] : world.lightBg[0]
-  const bgEnd = isDark ? world.darkBg[1] : world.lightBg[1]
-  const textPrimary = isDark ? '#FFFFFF' : '#09090B'
-  const textMuted = isDark ? '#CBD5E1' : '#475569'
-  const cardBg = isDark ? world.darkCard : world.lightCard
-  const cardBgInner = isDark ? 'rgba(8,12,24,0.85)' : '#F8FAFC'
-  const cardBorder = isDark ? world.darkBorder : world.lightBorder
-  const divider = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)'
+  const bgStart = isEditorialV2 && !isDark ? '#FAF8F4' : isDark ? world.darkBg[0] : world.lightBg[0]
+  const bgEnd = isEditorialV2 && !isDark ? '#F3EFE6' : isDark ? world.darkBg[1] : world.lightBg[1]
+  const textPrimary = isDark ? '#FFFFFF' : '#0F172A'
+  const textMuted = isDark ? '#CBD5E1' : '#334155'
+  const cardBg = isEditorialV2 && !isDark ? '#FFFFFF' : isDark ? world.darkCard : world.lightCard
+  const cardBgInner = isEditorialV2 && !isDark ? '#F8F6F0' : isDark ? 'rgba(8,12,24,0.85)' : '#F8FAFC'
+  const cardBorder = isEditorialV2 && !isDark ? '#E5DFD3' : isDark ? world.darkBorder : world.lightBorder
+  const divider = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.12)'
 
   const pillTextColor = isDark
     ? pal.lightText
     : pal.lightHighlight
+
+  // Consistent hand-drawn marker ink per deck
+  const v2MarkerColor = isDark ? '#FACC15' : '#D97706'
 
   const theme: ThemeColors = {
     bgStart,
@@ -1305,7 +1568,13 @@ export function renderCarouselSlideSvg(
     accentMain: pal.main,
     accentSoft: pal.soft,
     accentLightText: pal.lightText,
-    highlightColor: isDark ? pal.darkHighlight : pal.lightHighlight,
+    highlightColor: isEditorialV2
+      ? isDark
+        ? '#FACC15'
+        : '#1D4ED8'
+      : isDark
+      ? pal.darkHighlight
+      : pal.lightHighlight,
     pillTextColor,
     danger: '#EF4444',
     dangerSoft: isDark ? '#FCA5A5' : '#DC2626',
@@ -1320,7 +1589,8 @@ export function renderCarouselSlideSvg(
 
   const FLOOR_CEILING = 1220
 
-  // Choose from 30 distinct graphic patterns deterministically per post + slide + template
+  // Choose from 30 distinct graphic patterns deterministically per post + slide + template (classic),
+  // OR use ultra-clean organic Editorial V2 framing (zero geometric math clutter).
   let titleHash = 0
   for (let i = 0; i < slide.headline.length; i++) {
     titleHash = (titleHash * 31 + slide.headline.charCodeAt(i)) >>> 0
@@ -1342,14 +1612,74 @@ export function renderCarouselSlideSvg(
       ? (11 + (titleHash % 10) + templateOffset) % 30
       : (titleHash + index * 7 + templateOffset) % 30
 
-  const backdropMarkup = renderGraphicBackdrop(patternIdx, index + 1, theme, isDark, isCover)
+  const backdropMarkup = isEditorialV2
+    ? renderEditorialV2Backdrop(theme, isDark, isCover, isCta, index)
+    : renderGraphicBackdrop(patternIdx, index + 1, theme, isDark, isCover)
 
   let mainContentMarkup = ''
 
   // ==========================================================================
-  // A. GIANT POSTER COVER (Matches Reference Screenshot Scale + Bold Accent Rule)
+  // A. GIANT POSTER COVER (Editorial V2 Hand-Drawn OR Classic)
   // ==========================================================================
-  if (isCover) {
+  if (isCover && isEditorialV2) {
+    const coverSize = slide.headline.length > 56 ? 78 : slide.headline.length > 42 ? 86 : 94
+    const coverWrap = coverSize >= 94 ? 14 : coverSize >= 86 ? 16 : 18
+    const coverLineH = Math.round(coverSize * 1.14)
+    const tokenLines = wrapHighlightedText(slide.headline, slide.highlight, coverWrap)
+
+    const bodyText = slide.body ? slide.body.trim() : ''
+    const bLines = bodyText ? wrapText(bodyText, 30).slice(0, 4) : []
+
+    const totalH =
+      (slide.eyebrow ? 86 : 0) +
+      tokenLines.length * coverLineH +
+      64 +
+      (bLines.length > 0 ? bLines.length * 54 + 44 : 0)
+
+    let topY = clamp(Math.round((FLOOR_CEILING + 120 - totalH) / 2), 175, 340)
+
+    let eyebrowSvg = ''
+    if (slide.eyebrow) {
+      const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
+      eyebrowSvg = res.svg
+      topY = res.nextY + 30
+    }
+
+    const hRes = renderEditorialRichTextLines(slide.headline, slide.highlight, {
+      x: 78,
+      topY,
+      fontSize: coverSize,
+      maxChars: coverWrap,
+      fontWeight: 900,
+      baseColor: theme.textPrimary,
+      highlightColor: theme.highlightColor,
+      markerColor: v2MarkerColor,
+      markerStyle: 'auto',
+      lineScale: 1.14,
+      letterSpacing: -2.2,
+    })
+
+    const subTop = hRes.bottomEdge + 46
+    const bSvg = bLines
+      .map(
+        (l, li) =>
+          `<text x="78" y="${subTop + 34 + li * 54}" fill="${theme.textMuted}" font-family="'Plus Jakarta Sans', Inter, system-ui, sans-serif" font-size="40" font-weight="500">${escapeXml(l)}</text>`
+      )
+      .join('\n')
+
+    const swipePillY = Math.min(FLOOR_CEILING - 74, subTop + (bLines.length > 0 ? bLines.length * 54 + 46 : 24))
+    const swipePillSvg = `
+      <rect x="78" y="${swipePillY}" width="256" height="62" rx="31" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="2"/>
+      <text x="206" y="${swipePillY + 40}" text-anchor="middle" fill="${theme.highlightColor}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="25" font-weight="800" letter-spacing="1.2">SWIPE TO READ →</text>
+    `
+
+    mainContentMarkup = `
+      ${eyebrowSvg}
+      ${hRes.svg}
+      ${bSvg}
+      ${swipePillSvg}
+    `
+  } else if (isCover) {
     const coverSize = slide.headline.length > 56 ? 78 : slide.headline.length > 42 ? 86 : 96
     const coverWrap = coverSize >= 96 ? 14 : coverSize >= 86 ? 16 : 18
     const coverLineH = Math.round(coverSize * 1.06)
@@ -1413,18 +1743,32 @@ export function renderCarouselSlideSvg(
       topY = res.nextY + 20
     }
 
-    const ctaSize = slide.headline.length > 48 ? 62 : 70
-    const hRes = renderRichTextLines(slide.headline, slide.highlight, {
-      x: 72,
-      topY,
-      fontSize: ctaSize,
-      maxChars: ctaSize >= 70 ? 19 : 22,
-      fontWeight: 900,
-      baseColor: theme.textPrimary,
-      highlightColor: theme.highlightColor,
-      lineScale: 1.08,
-      letterSpacing: '-2.0',
-    })
+    const ctaSize = slide.headline.length > 48 ? 64 : 72
+    const hRes = isEditorialV2
+      ? renderEditorialRichTextLines(slide.headline, slide.highlight, {
+          x: 72,
+          topY,
+          fontSize: ctaSize,
+          maxChars: ctaSize >= 72 ? 19 : 22,
+          fontWeight: 900,
+          baseColor: theme.textPrimary,
+          highlightColor: theme.highlightColor,
+          markerColor: v2MarkerColor,
+          markerStyle: 'underline',
+          lineScale: 1.12,
+          letterSpacing: -1.8,
+        })
+      : renderRichTextLines(slide.headline, slide.highlight, {
+          x: 72,
+          topY,
+          fontSize: ctaSize,
+          maxChars: ctaSize >= 72 ? 19 : 22,
+          fontWeight: 900,
+          baseColor: theme.textPrimary,
+          highlightColor: theme.highlightColor,
+          lineScale: 1.08,
+          letterSpacing: '-2.0',
+        })
 
     topY = hRes.bottomY + 34
     let bodySvg = ''
@@ -1539,17 +1883,31 @@ export function renderCarouselSlideSvg(
     const divSvg = `<line x1="72" y1="${topY}" x2="1008" y2="${topY}" stroke="${theme.divider}" stroke-width="2"/>`
     topY += 46
 
-    const hRes = renderRichTextLines(slide.headline, slide.highlight, {
-      x: 72,
-      topY,
-      fontSize: 64,
-      maxChars: 20,
-      fontWeight: 900,
-      baseColor: theme.textPrimary,
-      highlightColor: theme.highlightColor,
-      lineScale: 1.08,
-      letterSpacing: '-2.0',
-    })
+    const hRes = isEditorialV2
+      ? renderEditorialRichTextLines(slide.headline, slide.highlight, {
+          x: 72,
+          topY,
+          fontSize: 64,
+          maxChars: 20,
+          fontWeight: 900,
+          baseColor: theme.textPrimary,
+          highlightColor: theme.highlightColor,
+          markerColor: v2MarkerColor,
+          markerStyle: 'auto',
+          lineScale: 1.12,
+          letterSpacing: -1.8,
+        })
+      : renderRichTextLines(slide.headline, slide.highlight, {
+          x: 72,
+          topY,
+          fontSize: 64,
+          maxChars: 20,
+          fontWeight: 900,
+          baseColor: theme.textPrimary,
+          highlightColor: theme.highlightColor,
+          lineScale: 1.08,
+          letterSpacing: '-2.0',
+        })
 
     topY = hRes.bottomY + 38
     const bodySvg = bLines
@@ -1571,7 +1929,7 @@ export function renderCarouselSlideSvg(
   // D. ALTERNATING VISUAL DIAGRAM SLIDES (Visual-Top Odd / Headline-Top Even)
   // ==========================================================================
   else if (slide.visual && slide.visual.type !== 'cover-hero') {
-    const visualFirst = index % 2 === 1
+    const visualFirst = isEditorialV2 ? false : index % 2 === 1
     let topY = 166
     let eyebrowSvg = ''
     if (slide.eyebrow) {
@@ -1613,30 +1971,50 @@ export function renderCarouselSlideSvg(
 
       mainContentMarkup = `${eyebrowSvg}${visualSvg}${divSvg}${hRes.svg}${bodySvg}`
     } else {
-      const hSize = slide.headline.length > 40 ? 54 : 62
-      const hRes = renderRichTextLines(slide.headline, slide.highlight, {
-        x: 72,
-        topY,
-        fontSize: hSize,
-        maxChars: hSize >= 62 ? 20 : 23,
-        fontWeight: 900,
-        baseColor: theme.textPrimary,
-        highlightColor: theme.highlightColor,
-        lineScale: 1.1,
-      })
+      const hSize = isEditorialV2
+        ? slide.headline.length > 36
+          ? 58
+          : 66
+        : slide.headline.length > 40
+        ? 54
+        : 62
+      const hRes = isEditorialV2
+        ? renderEditorialRichTextLines(slide.headline, slide.highlight, {
+            x: 72,
+            topY,
+            fontSize: hSize,
+            maxChars: hSize >= 66 ? 19 : 22,
+            fontWeight: 900,
+            baseColor: theme.textPrimary,
+            highlightColor: theme.highlightColor,
+            markerColor: v2MarkerColor,
+            markerStyle: 'auto',
+            lineScale: 1.14,
+            letterSpacing: -1.8,
+          })
+        : renderRichTextLines(slide.headline, slide.highlight, {
+            x: 72,
+            topY,
+            fontSize: hSize,
+            maxChars: hSize >= 62 ? 20 : 23,
+            fontWeight: 900,
+            baseColor: theme.textPrimary,
+            highlightColor: theme.highlightColor,
+            lineScale: 1.1,
+          })
 
-      topY = hRes.bottomY + 32
+      topY = hRes.bottomEdge + (isEditorialV2 ? 26 : 16)
       let bodySvg = ''
       if (slide.body) {
-        const bLines = wrapText(slide.body, 33).slice(0, 2)
+        const bLines = wrapText(slide.body, isEditorialV2 ? 42 : 33).slice(0, isEditorialV2 ? 3 : 2)
         const firstB = topY + 26
         bodySvg = bLines
-          .map((l, li) => `<text x="72" y="${firstB + li * 46}" fill="${theme.textMuted}" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="500">${escapeXml(l)}</text>`)
+          .map((l, li) => `<text x="72" y="${firstB + li * 46}" fill="${theme.textMuted}" font-family="'Plus Jakarta Sans', Inter, system-ui, sans-serif" font-size="${isEditorialV2 ? 35 : 34}" font-weight="500">${escapeXml(l)}</text>`)
           .join('\n')
         topY = firstB + (bLines.length - 1) * 46 + 34
       }
 
-      const vH = clamp(FLOOR_CEILING - topY - 12, 260, 580)
+      const vH = clamp(FLOOR_CEILING - topY - 12, 260, 560)
       const visualSvg = renderVisualBlock(slide.visual, topY, vH, theme, isDark, template)
 
       mainContentMarkup = `${eyebrowSvg}${hRes.svg}${bodySvg}${visualSvg}`
@@ -1644,9 +2022,115 @@ export function renderCarouselSlideSvg(
   }
 
   // ==========================================================================
-  // E. LARGE MOBILE-FIRST EDITORIAL TEXT SLIDES (68-78px Headlines, 32-38px Copy)
+  // E. LARGE MOBILE-FIRST EDITORIAL TEXT SLIDES (Editorial V2 Cards OR Classic)
   // ==========================================================================
-  else {
+  else if (isEditorialV2) {
+    const bullets = slide.bullets || []
+    const hSize = slide.headline.length > 36 ? 64 : 74
+    const hWrap = hSize >= 74 ? 17 : 20
+    const hLines = wrapHighlightedText(slide.headline, slide.highlight, hWrap)
+    const bLines = slide.body ? wrapText(slide.body, 40).slice(0, 3) : []
+
+    let bulSize = bullets.length >= 4 ? 32 : 35
+    let bulLineH = bulSize + 11
+    let bulWrap = bulSize >= 35 ? 38 : 42
+    let cardPadY = bullets.length >= 4 ? 18 : 24
+    let cardGap = bullets.length >= 4 ? 14 : 18
+
+    const measureCards = (bSize: number, bLineH: number, bWrap: number, padY: number, gap: number) =>
+      bullets.map((b) => {
+        const lines = wrapText(b, bWrap)
+        const cardH = lines.length * bLineH + padY * 2
+        return { lines, cardH, rowStep: cardH + gap }
+      })
+
+    let measuredBullets = measureCards(bulSize, bulLineH, bulWrap, cardPadY, cardGap)
+    const headerPlusBodyH =
+      (slide.eyebrow ? 78 : 0) +
+      hLines.length * Math.round(hSize * 1.14) +
+      36 +
+      (bLines.length > 0 ? bLines.length * 48 + 38 : 16)
+    const bulletsTotalH = measuredBullets.reduce((s, m) => s + m.rowStep, 0)
+
+    // Auto-tighten bullet cards cleanly if a slide has 4+ long bullets so it never clips the footer
+    if (165 + headerPlusBodyH + bulletsTotalH > FLOOR_CEILING) {
+      bulSize = 28
+      bulLineH = 38
+      bulWrap = 36
+      cardPadY = 14
+      cardGap = 12
+      measuredBullets = measureCards(bulSize, bulLineH, bulWrap, cardPadY, cardGap)
+    }
+
+    const totalH =
+      headerPlusBodyH + measuredBullets.reduce((s, m) => s + m.rowStep, 0)
+
+    let topY = clamp(Math.round((FLOOR_CEILING + 130 - totalH) / 2), 160, 320)
+
+    let eyebrowSvg = ''
+    if (slide.eyebrow) {
+      const res = renderEyebrow(slide.eyebrow, topY, theme, 'left')
+      eyebrowSvg = res.svg
+      topY = res.nextY + 24
+    }
+
+    const hRes = renderEditorialRichTextLines(slide.headline, slide.highlight, {
+      x: 72,
+      topY,
+      fontSize: hSize,
+      maxChars: hWrap,
+      fontWeight: 900,
+      baseColor: theme.textPrimary,
+      highlightColor: theme.highlightColor,
+      markerColor: v2MarkerColor,
+      markerStyle: 'auto',
+      lineScale: 1.14,
+      letterSpacing: -2.0,
+    })
+
+    topY = hRes.bottomEdge + 34
+
+    let bodySvg = ''
+    if (bLines.length > 0) {
+      const firstB = topY + 26
+      bodySvg = bLines
+        .map(
+          (l, li) =>
+            `<text x="72" y="${firstB + li * 48}" fill="${theme.textMuted}" font-family="'Plus Jakarta Sans', Inter, system-ui, sans-serif" font-size="37" font-weight="500">${escapeXml(l)}</text>`
+        )
+        .join('\n')
+      topY = firstB + (bLines.length - 1) * 48 + 40
+    }
+
+    const bulletsSvg = measuredBullets
+      .map((item, idx) => {
+        const cardY = topY
+        topY += item.rowStep
+        const badge = slide.kind === 'checklist' ? '✓' : `0${idx + 1}`
+        const badgeBoxY = Math.round(cardY + (item.cardH - 52) / 2)
+        const textStartY = cardY + cardPadY + Math.round(bulSize * 0.88)
+        const linesSvg = item.lines
+          .map(
+            (l, li) =>
+              `<text x="176" y="${textStartY + li * bulLineH}" fill="${theme.textPrimary}" font-family="'Plus Jakarta Sans', Inter, system-ui, sans-serif" font-size="${bulSize}" font-weight="600">${escapeXml(l)}</text>`
+          )
+          .join('\n')
+        return `
+          <rect x="72" y="${cardY}" width="936" height="${item.cardH}" rx="22" fill="${theme.cardBg}" stroke="${theme.cardBorder}" stroke-width="1.8"/>
+          <rect x="96" y="${badgeBoxY}" width="56" height="52" rx="14" fill="${theme.highlightColor}" fill-opacity="${isDark ? '0.18' : '0.12'}"/>
+          <text x="124" y="${badgeBoxY + 36}" text-anchor="middle" fill="${theme.highlightColor}" font-family="ui-monospace, monospace" font-size="28" font-weight="900">${badge}</text>
+          ${linesSvg}
+        `
+      })
+      .join('\n')
+
+    mainContentMarkup = `
+      ${eyebrowSvg}
+      ${hRes.svg}
+      ${bodySvg}
+      ${bulletsSvg}
+    `
+  } else {
     const bullets = slide.bullets || []
     const alignRight = index % 3 === 2
     const hSize = slide.headline.length > 38 ? 64 : 74
@@ -1753,8 +2237,8 @@ export function renderCarouselSlideSvg(
       <stop offset="100%" stop-color="${bgEnd}"/>
     </linearGradient>
     <radialGradient id="glow-${uid}" cx="85%" cy="18%" r="60%">
-      <stop offset="0%" stop-color="${theme.accentMain}" stop-opacity="${isDark ? '0.26' : '0.10'}"/>
-      <stop offset="100%" stop-color="${theme.accentMain}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${isEditorialV2 && isDark ? '#4F46E5' : theme.accentMain}" stop-opacity="${isEditorialV2 ? (isDark ? '0.16' : '0.06') : isDark ? '0.26' : '0.10'}"/>
+      <stop offset="100%" stop-color="${isEditorialV2 && isDark ? '#4F46E5' : theme.accentMain}" stop-opacity="0"/>
     </radialGradient>
   </defs>
 

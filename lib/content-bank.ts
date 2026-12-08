@@ -5,7 +5,7 @@
 // and short-form video. Powers /admin/content (Mobile Content Vault).
 // ============================================================================
 
-import type { CarouselTemplate, SlideVisual } from './carousel-svg'
+import type { CarouselTemplate, CarouselVisualEdition, SlideVisual } from './carousel-svg'
 import { contentBankBatch3a } from './content-bank-batch3a'
 import { contentBankBatch3b } from './content-bank-batch3b'
 
@@ -39,6 +39,7 @@ export interface ContentPost {
   title: string
   hookType: string
   defaultTemplate?: CarouselTemplate
+  visualEdition?: CarouselVisualEdition
   canvaEditUrl?: string
   slides: CarouselSlide[]
   instagramCaption: string
@@ -67,6 +68,7 @@ export const contentBank: ContentPost[] = [
     title: 'Why Pretty Websites Lose Paying Clients in 5 Seconds',
     hookType: 'Contrarian / Website Sales',
     defaultTemplate: 'editorial',
+    visualEdition: 'editorial-v2',
     canvaEditUrl: 'https://canva.link/2i5oknnh5hfzler',
     slides: [
       {
@@ -230,6 +232,7 @@ I put all 15 website and automation checks into a free 2-minute interactive scor
     title: 'How to Make ChatGPT & Perplexity Recommend Your Business',
     hookType: 'Teardown / 2026 Shift',
     defaultTemplate: 'blueprint',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',
@@ -396,6 +399,7 @@ Save this video and check out marveldevelops.com/llms.txt to see a clean live ex
     title: 'Why Small Businesses Pay $300/Mo for Zapier When $10/Mo Runs Unlimited Tasks',
     hookType: 'Hard Math Comparison',
     defaultTemplate: 'swiss',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',
@@ -541,6 +545,7 @@ Save this breakdown before upgrading your Zapier plan — and let me know in the
     title: 'Sending Paid Ad Traffic to Your Homepage Wastes Half Your Budget',
     hookType: 'Cost-Aversion / Meta Ads',
     defaultTemplate: 'kinetic',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',
@@ -697,6 +702,7 @@ Save this before your next ad campaign, and share it with anyone currently runni
     title: '6 Technical SEO Fixes Most Developers Forget to Ship',
     hookType: 'Checklist / Tech + Business Authority',
     defaultTemplate: 'blueprint',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',
@@ -838,6 +844,7 @@ Save this checklist for your next deploy, and follow for more practical web and 
     title: 'Stop Sending Google Forms to $5,000+ Clients',
     hookType: 'Authority / Buyer Psychology',
     defaultTemplate: 'prism',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',
@@ -976,6 +983,7 @@ Save this before sending out your next proposal, and share it with an agency own
     title: 'Why Charging $500 Attracts Nightmare Clients (And $5,000 Attracts Great Ones)',
     hookType: 'Pricing Psychology',
     defaultTemplate: 'swiss',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',
@@ -1128,6 +1136,7 @@ Save this reminder for your next proposal — have you noticed cheaper clients a
     title: 'Busy Is Not a Business Model: 4 Systems That Buy Back 15 Hours a Week',
     hookType: 'Operational Leverage',
     defaultTemplate: 'kinetic',
+    visualEdition: 'editorial-v2',
     slides: [
       {
         kind: 'cover',

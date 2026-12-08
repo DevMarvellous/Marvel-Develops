@@ -108,9 +108,13 @@ function PostVaultCard({
   const [exporting, setExporting] = useState<'idle' | 'single' | 'all'>('idle')
 
   const totalSlides = post.slides.length
+  const renderOpts = useMemo(
+    () => ({ visualEdition: post.visualEdition }),
+    [post.visualEdition]
+  )
   const currentSvg = useMemo(
-    () => renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template),
-    [post.slides, slideIdx, totalSlides, template]
+    () => renderCarouselSlideSvg(post.slides[slideIdx], slideIdx, totalSlides, template, renderOpts),
+    [post.slides, slideIdx, totalSlides, template, renderOpts]
   )
 
   const svgDataUri = useMemo(
@@ -166,7 +170,7 @@ function PostVaultCard({
       const blobs: { blob: Blob; filename: string }[] = []
 
       for (let i = 0; i < totalSlides; i++) {
-        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template)
+        const svg = renderCarouselSlideSvg(post.slides[i], i, totalSlides, template, renderOpts)
         const blob = await svgToPngBlob(svg)
         const filename = `${post.id}-slide-${String(i + 1).padStart(2, '0')}.png`
         blobs.push({ blob, filename })
@@ -200,7 +204,7 @@ function PostVaultCard({
 
     const pagesHtml = post.slides
       .map((slide, idx) => {
-        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template)
+        const svg = renderCarouselSlideSvg(slide, idx, totalSlides, template, renderOpts)
         return `<div class="slide-page">${svg}</div>`
       })
       .join('')
@@ -247,6 +251,11 @@ function PostVaultCard({
           <span className="rounded-full bg-navy-deep px-2.5 py-1 font-mono text-[11px] font-bold text-white">
             {post.batch}
           </span>
+          {post.visualEdition === 'editorial-v2' && (
+            <span className="rounded-full bg-amber-100 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-800">
+              Editorial V2
+            </span>
+          )}
           <span className="rounded-full bg-royal-blue/10 px-2.5 py-1 font-mono text-[11px] font-bold text-royal-blue sm:px-3">
             {post.pillar}
           </span>
