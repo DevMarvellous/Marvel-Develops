@@ -1902,4 +1902,184 @@ Websites that age well stick to four basics: clear headlines in plain English, r
 [45–60s CTA]
 Score your own site across fifteen practical checks in two minutes at marveldevelops.com/checklist.`,
   },
+  {
+    id: 'why-people-buy-from-the-nicest-reply',
+    batch: 'Batch 03',
+    pillar: 'Websites & Sales',
+    title: 'The 14-Tab Rule: Why Buyers Pick the Clearest Business (Not the Cheapest)',
+    hookType: 'Human Buyer Psychology',
+    defaultTemplate: 'prism',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'BUYER PSYCHOLOGY',
+        headline: 'Buyers Rarely Pick the Cheapest Option.',
+        highlight: 'Cheapest Option',
+        body: 'They pick the business that feels clearest, fastest, and easiest to trust.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'THE 14-TAB PARADOX',
+        headline: 'Nobody Enjoys Comparing 14 Tabs',
+        highlight: '14 Tabs',
+        body: 'People open 10 websites to compare prices, get tired in 4 minutes, and pay the first business that replies nicely with a straight answer.',
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'WHAT ACTUALLY WINS',
+        headline: '3 Things That Beat a Lower Price',
+        highlight: 'Beat a Lower Price',
+        bullets: [
+          'A homepage that explains what you do in 5 plain seconds.',
+          'A fast reply (under 5 minutes) instead of "I will check tomorrow."',
+          'Real before-and-after proof instead of loud bragging.',
+        ],
+        accent: 'gold',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'STOP HIDING THE NEXT STEP',
+        headline: 'Make It Easy to Pay You',
+        highlight: 'Easy to Pay You',
+        body: 'If a customer has to hunt for your button, log into Gmail, or wait 8 hours for a reply, they quietly move on.',
+        accent: 'gold',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'QUICK REALITY CHECK',
+        headline: 'Fix Clarity Before Dropping Your Price.',
+        highlight: 'Fix Clarity',
+        body: 'Test your own website and reply speed like a tired stranger tonight.',
+        actionTag: 'marveldevelops.com/checklist',
+        accent: 'gold',
+      },
+    ],
+    instagramCaption: `Be honest: have you ever opened 10 tabs to compare prices and still bought from the one business that replied nicely in 2 minutes?
+
+Most business owners think they lose deals because their price is too high.
+Half the time, they just made the customer work too hard to understand what they sell or how to reach them.
+
+Fix clarity and reply speed before cutting your price.
+
+#businessgrowth #sales #websites #smallbusiness #marveldevelops`,
+    linkedinPost: `We like to think buyers are doing careful spreadsheet math across 10 vendors.
+
+In reality, most buyers are tired, busy, and slightly skeptical. They open 8 tabs, get annoyed by slow sites and vague slogans, and hire the one business that speaks plainly and replies fast without attitude.
+
+Before lowering your price this quarter, test your own buyer experience like a stranger. You might not have a pricing problem at all.`,
+    linkedinFirstComment: `You can run a quick 2-minute check on your own site and lead flow at https://marveldevelops.com/checklist`,
+    xPost: `Buyers open 14 tabs to compare prices and still pay the first business that speaks plainly and replies in 2 minutes.
+
+Fix clarity and speed before cutting your price.`,
+    videoScript: `HOOK (curious, slight smile):
+Be honest with me — have you ever opened 10 tabs to compare prices, and still bought from the one business that replied nicely in two minutes?
+
+BODY:
+Every single time, right? People think buying is pure math. It's not. Most buyers are just tired and looking for one business that doesn't stress them out.
+If your website is clear in five seconds, shows real proof, and replies fast without attitude, you beat cheaper competitors all week.
+
+CLOSE:
+Don't drop your price until you fix how hard it is to buy from you.`,
+  },
+  {
+    id: 'your-whatsapp-is-not-a-website',
+    batch: 'Batch 03',
+    pillar: 'Automation',
+    title: 'WhatsApp Is Great for Closing Sales. Terrible for Running Operations.',
+    hookType: 'Relatable Operations Truth',
+    defaultTemplate: 'blueprint',
+    slides: [
+      {
+        kind: 'cover',
+        theme: 'dark',
+        eyebrow: 'OPERATIONS REALITY',
+        headline: 'WhatsApp Is Great for Sales. Terrible for Operations.',
+        highlight: 'Terrible for Operations',
+        body: 'Once you pass 30 orders a week, chat threads start leaking money.',
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'THE DAILY SCENE',
+        headline: 'Scrolling Past 90 Voice Notes for One Receipt',
+        highlight: '90 Voice Notes',
+        body: 'A dispatch rider is waiting outside while someone zooms into a blurry transfer screenshot from last Thursday.',
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'WHAT BREAKS FIRST',
+        headline: '3 Quiet Leaks Inside Chat-Only Businesses',
+        highlight: '3 Quiet Leaks',
+        bullets: [
+          'Customers message "any update?" 40 times a day.',
+          'Unpaid invoices get forgotten because nobody tracks them.',
+          'New staff cannot see order history trapped on the owner\'s phone.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'point',
+        theme: 'dark',
+        eyebrow: 'THE SIMPLE FIX',
+        headline: 'Keep WhatsApp for People. Use a System for Records.',
+        highlight: 'System for Records',
+        bullets: [
+          'One clean tracking link so customers check status themselves.',
+          'Automatic PDF receipts & polite payment reminders.',
+          'All orders logged in one dashboard your team can actually search.',
+        ],
+        accent: 'blue',
+      },
+      {
+        kind: 'cta',
+        theme: 'dark',
+        eyebrow: 'BUY BACK YOUR TUESDAY',
+        headline: 'Stop Running a Growing Company Inside a Chat App.',
+        highlight: 'Chat App',
+        body: 'Spot the exact manual leaks eating your week in 2 minutes.',
+        actionTag: 'marveldevelops.com/checklist',
+        accent: 'blue',
+      },
+    ],
+    instagramCaption: `It is 2026. Rockets land themselves backwards on boats, and half of us are still scrolling past 90 WhatsApp voice notes trying to verify one bank transfer screenshot.
+
+WhatsApp is amazing for chatting and closing a sale.
+It is terrible as your company database.
+
+Keep WhatsApp for real human conversations. Move tracking, receipts, and order records into one clean system.
+
+#automation #smallbusiness #operations #systems #marveldevelops`,
+    linkedinPost: `WhatsApp feels effortless when a business handles 5 orders a week.
+
+Around 30+ orders a week, the cracks show up fast:
+- Staff digging through old chats for payment screenshots
+- Constant "any update on my order?" interruptions
+- Invoices typed manually at 11 PM
+
+You don't need giant corporate software to fix it. You just need one clean tracking link, automatic receipts, and a searchable order log so WhatsApp goes back to closing sales.`,
+    linkedinFirstComment: `Take the free 2-minute 15-point operations audit here: https://marveldevelops.com/checklist`,
+    xPost: `WhatsApp is great for closing a sale.
+It is terrible as your company database.
+
+Keep chat for humans. Put orders, tracking, and receipts in one clean system.`,
+    videoScript: `HOOK (amused disbelief):
+It is 2026. Rockets literally land themselves backwards on boats. And yet half of small businesses are still zooming into blurry transfer screenshots inside WhatsApp.
+
+BODY:
+The dispatch rider is outside, the customer says "I paid ten minutes ago," and somebody is scrolling past 90 voice notes playing detective.
+WhatsApp is awesome for talking to customers and closing deals. It is terrible as your database. Give customers a clean tracking link and automate your receipts so you get your afternoon back.
+
+CLOSE:
+Send this to a business owner whose WhatsApp search bar is fighting for its life right now.`,
+  },
 ]

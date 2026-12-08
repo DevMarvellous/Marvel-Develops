@@ -26,7 +26,7 @@ export function WorkTeaser() {
             <SectionHeader
               number="02"
               label="Case Studies"
-              headline={<>Real problems we&apos;ve<br />solved.</>}
+              headline={<>Real problems I&apos;ve<br />solved.</>}
             />
           </motion.div>
           <Link

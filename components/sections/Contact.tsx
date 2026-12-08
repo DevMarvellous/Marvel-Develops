@@ -91,7 +91,7 @@ export function Contact() {
               number="07"
               label="Contact"
               headline={<span className="font-serif italic text-text-white">Have something<br />in mind?</span>}
-              subtext="Tell us what you're building. We'll tell you how we'd approach it. No pitch. Just a real conversation."
+              subtext="Tell me what you're building. I'll tell you how I'd approach it. No pitch. Just a real conversation."
               dark
             />
 

@@ -251,11 +251,6 @@ function PostVaultCard({
           <span className="rounded-full bg-navy-deep px-2.5 py-1 font-mono text-[11px] font-bold text-white">
             {post.batch}
           </span>
-          {post.visualEdition === 'editorial-v2' && (
-            <span className="rounded-full bg-amber-100 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-800">
-              Editorial V2
-            </span>
-          )}
           <span className="rounded-full bg-royal-blue/10 px-2.5 py-1 font-mono text-[11px] font-bold text-royal-blue sm:px-3">
             {post.pillar}
           </span>
@@ -334,11 +329,11 @@ function PostVaultCard({
           <div className="mx-auto flex w-full max-w-[320px] flex-wrap items-center justify-center gap-1 rounded-2xl border border-border bg-[#F8FAFC] p-1 sm:max-w-[360px]">
             {(
               [
-                { id: 'editorial', label: 'Signature' },
+                { id: 'editorial', label: 'Navy' },
                 { id: 'swiss', label: 'Obsidian' },
-                { id: 'blueprint', label: 'Blueprint' },
-                { id: 'kinetic', label: 'Studio Light' },
-                { id: 'prism', label: 'Midnight' },
+                { id: 'blueprint', label: 'Emerald' },
+                { id: 'kinetic', label: 'Warm Paper' },
+                { id: 'prism', label: 'Crimson' },
               ] as const
             ).map((tpl) => (
               <button

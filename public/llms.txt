@@ -25,7 +25,6 @@
 ## Featured Case Studies
 - [Fraogo Operations Platform](https://marveldevelops.com/work/fraogo-operations-platform): Custom logistics portal with live self-serve customer tracking and one-click PDF invoicing — saved 15+ hours/week and cut status inquiry calls by 85%.
 - [Faadey Couture Digital Storefront](https://marveldevelops.com/work/faadey-couture-fashion-platform): Mobile-first luxury bespoke fashion lookbook with 1-tap WhatsApp order builder and 10-second smartphone admin publishing for UK & US diaspora clients.
-- [Rael Real Estate Tech](https://marveldevelops.com/work/rael-real-estate-tech): Property platform and automated inspection booking & WhatsApp confirmation system that cut inspection no-shows by 70%.
 - [Brandsor Brand Identity Platform](https://marveldevelops.com/work/brandsor-brand-identity-platform): Modern web platform for brand strategy and creative positioning.
 - [Automated Business Workflows (n8n)](https://marveldevelops.com/work/automated-business-workflows-n8n): Zero-per-task-fee workflow automations linking website forms, WhatsApp, Google Sheets, Stripe/Paystack, and automated invoicing.
 

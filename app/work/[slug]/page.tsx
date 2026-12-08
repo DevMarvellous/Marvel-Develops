@@ -160,7 +160,9 @@ export default async function CaseStudyPage({
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-royal-blue hover:underline"
                 >
-                  Visit live site
+                  {project.liveUrl.includes('lnkd.in') || project.liveUrl.includes('linkedin.com')
+                    ? 'Watch demo video on LinkedIn'
+                    : 'Visit live site'}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               )}

@@ -1,12 +1,13 @@
 'use client'
 
 const stack = [
-  'React',
   'Next.js',
   'TypeScript',
-  'Node.js',
   'n8n',
+  'Zapier',
   'Make.com',
+  'HubSpot',
+  'SEMrush',
   'React Native',
   'Flutter',
   'PostgreSQL',
