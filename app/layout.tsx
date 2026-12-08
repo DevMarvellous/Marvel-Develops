@@ -24,17 +24,21 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Marvel Develops — Software, end to end',
-  description: 'Marvellous Adepoju (Marvel Develops) builds custom web applications, client portals, mobile apps, and AI automations for businesses worldwide.',
-  keywords: 'custom software development, web app development, SaaS, mobile app development, Marvellous Adepoju, DevMarvellous, Marvel Develops, Next.js developer, full-stack developer Nigeria, n8n workflow automation, custom business management software, AI integration, React, TypeScript',
+  title: {
+    default: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
+    template: '%s | Marvel Develops',
+  },
+  description: 'Marvellous Adepoju (Marvel Develops) builds fast business websites, custom client portals, web apps, and n8n/AI workflow automations for companies worldwide.',
+  keywords: 'Marvellous Adepoju, Marvel Develops, DevMarvellous, custom business websites, client portal developer, n8n workflow automation, custom software developer Nigeria, Next.js full-stack developer, AI automation consultant, web application development',
   authors: [{ name: 'Marvellous Adepoju', url: 'https://marveldevelops.com/about' }],
   creator: 'Marvellous Adepoju',
+  publisher: 'Marvel Develops',
   alternates: {
     canonical: './',
   },
   openGraph: {
-    title: 'Marvel Develops — Software, end to end',
-    description: 'Marvellous Adepoju (Marvel Develops) builds custom web applications, client portals, mobile apps, and AI automations for businesses worldwide.',
+    title: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
+    description: 'Marvellous Adepoju (Marvel Develops) builds fast business websites, custom client portals, web apps, and n8n/AI workflow automations for companies worldwide.',
     url: 'https://marveldevelops.com',
     siteName: 'Marvel Develops',
     locale: 'en_US',
@@ -43,13 +47,14 @@ export const metadata: Metadata = {
       url: '/og-image.png',
       width: 1200,
       height: 630,
-      alt: 'Marvel Develops — Custom Web Apps & Software Solutions',
+      alt: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Marvel Develops — Software, end to end',
-    description: 'Marvellous Adepoju (Marvel Develops) builds custom web applications, client portals, mobile apps, and AI automations for businesses worldwide.',
+    creator: '@marveldevelops_',
+    title: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
+    description: 'Marvellous Adepoju (Marvel Develops) builds fast business websites, custom client portals, web apps, and n8n/AI workflow automations for companies worldwide.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -80,79 +85,101 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // JSON-LD structured data for Google Knowledge Graph
+  // Unified @graph JSON-LD for Google Knowledge Graph, Bing & AI Search (GEO)
+  const sameAsProfiles = [
+    'https://github.com/DevMarvellous',
+    'https://www.linkedin.com/in/marveldevelops',
+    'https://x.com/marveldevelops_',
+    'https://instagram.com/marvel.develops',
+    'https://marveldevelops.substack.com',
+    'https://facebook.com/marveldevelops',
+    'https://youtube.com/@marveldevelops',
+    'https://tiktok.com/@marveldevelops',
+  ]
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Marvel Develops',
-    image: 'https://marveldevelops.com/brand-logo.svg',
-    description: 'Marvel Develops is the software & automation brand of Marvellous Adepoju — building custom web apps, client portals, and business workflows.',
-    '@id': 'https://marveldevelops.com',
-    url: 'https://marveldevelops.com',
-    telephone: '+2349030891731',
-    email: 'marveldevelops@gmail.com',
-    priceRange: '$$$',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'NG'
-    },
-    areaServed: 'Worldwide',
-    founder: {
-      '@type': 'Person',
-      name: 'Marvellous Adepoju',
-      jobTitle: 'Full-Stack Developer & System Architect',
-      url: 'https://marveldevelops.com/about',
-      image: 'https://marveldevelops.com/founder.jpg'
-    },
-    knowsAbout: [
-      'Full-Stack Web Development',
-      'Next.js & React Applications',
-      'Mobile App Development',
-      'SaaS System Architecture',
-      'Google Gemini AI Integrations',
-      'Custom API Development'
-    ],
-    sameAs: [
-      'https://github.com/DevMarvellous',
-      'https://www.linkedin.com/in/marveldevelops',
-      'https://x.com/marveldevelops_',
-      'https://instagram.com/marvel.develops',
-      'https://marveldevelops.substack.com',
-      'https://facebook.com/marveldevelops',
-      'https://youtube.com/@marveldevelops',
-      'https://tiktok.com/@marveldevelops',
-    ],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Software Development Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Custom Web Application Development',
-            description: 'Scalable, modern web apps built with Next.js, React, and TypeScript.'
-          }
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://marveldevelops.com/#website',
+        url: 'https://marveldevelops.com',
+        name: 'Marvel Develops',
+        alternateName: ['Marvellous Adepoju', 'DevMarvellous'],
+        description: 'Official website of Marvellous Adepoju (Marvel Develops) — custom business websites, client portals, and AI workflow automations.',
+        publisher: { '@id': 'https://marveldevelops.com/#marvellous' },
+      },
+      {
+        '@type': 'Person',
+        '@id': 'https://marveldevelops.com/#marvellous',
+        name: 'Marvellous Adepoju',
+        alternateName: ['Marvel Develops', 'DevMarvellous'],
+        jobTitle: 'Full-Stack Software Developer & System Architect',
+        url: 'https://marveldevelops.com/about',
+        image: 'https://marveldevelops.com/founder.jpg',
+        email: 'mailto:marveldevelops@gmail.com',
+        worksFor: { '@id': 'https://marveldevelops.com/#brand' },
+        knowsAbout: [
+          'Full-Stack Web Development',
+          'Next.js & React Applications',
+          'Custom Client Portals',
+          'n8n Workflow Automation',
+          'Google Gemini AI Integrations',
+          'Technical SEO & AI Search Optimization (GEO)',
+        ],
+        sameAs: sameAsProfiles,
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': 'https://marveldevelops.com/#brand',
+        name: 'Marvel Develops',
+        alternateName: ['Marvellous Adepoju', 'DevMarvellous'],
+        image: 'https://marveldevelops.com/og-image.png',
+        logo: 'https://marveldevelops.com/brand-logo.svg',
+        description: 'Marvel Develops is the personal software engineering & automation brand of Marvellous Adepoju — building fast websites, client portals, and automated business workflows worldwide.',
+        url: 'https://marveldevelops.com',
+        telephone: '+2349030891731',
+        email: 'marveldevelops@gmail.com',
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'NG',
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'SaaS Architecture & Development',
-            description: 'End-to-end SaaS application engineering, database design, and cloud deployment.'
-          }
+        areaServed: ['Worldwide', 'Nigeria', 'United Kingdom', 'United States', 'Canada'],
+        founder: { '@id': 'https://marveldevelops.com/#marvellous' },
+        sameAs: sameAsProfiles,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Software & Automation Services',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'High-Converting Business Websites & Web Apps',
+                description: 'Fast, mobile-first business websites and Next.js web applications built to win paying clients.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Custom Client Portals & Operations Systems',
+                description: 'Bespoke tracking, invoicing, and internal management portals that eliminate manual WhatsApp chaos.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'AI & n8n Business Workflow Automation',
+                description: 'Automated lead follow-up, instant notifications, invoicing, and custom AI assistants.',
+              },
+            },
+          ],
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'AI Integration & Chatbot Solutions',
-            description: 'Custom AI assistants and automated planning tools integrated into business platforms.'
-          }
-        }
-      ]
-    }
-  };
+      },
+    ],
+  }
 
   return (
     <html

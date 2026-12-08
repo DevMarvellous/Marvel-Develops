@@ -72,7 +72,7 @@ export function Hero() {
 
         {/* Headline */}
         <h1 className="mb-7 max-w-4xl font-display text-[clamp(34px,6vw,60px)] font-bold leading-[1.08] tracking-tight">
-          {['Custom software built to', 'grow your business &', null].map((line, i) =>
+          {['Websites, client portals &', 'automations that stop', null].map((line, i) =>
             line ? (
               <motion.span
                 key={i}
@@ -91,7 +91,7 @@ export function Hero() {
                 transition={{ duration: 0.8, ease, delay: 0.25 + i * 0.12 }}
                 className="block"
               >
-                <span className="text-gradient">save you time.</span>
+                <span className="text-gradient">manual chaos &amp; win clients.</span>
               </motion.span>
             )
           )}
@@ -104,8 +104,8 @@ export function Hero() {
           transition={{ duration: 0.8, ease, delay: 0.7 }}
           className="mb-10 max-w-2xl font-sans text-lg font-normal leading-relaxed text-white/75"
         >
-          Stop struggling with software that doesn&apos;t fit your business. We build custom websites,
-          mobile apps, and management tools made to fit exactly how you operate.
+          I build fast websites, custom tracking &amp; booking portals, and automated workflows
+          so your business stops losing leads to slow pages and scattered WhatsApp chats.
         </motion.p>
 
         {/* CTAs */}
@@ -130,7 +130,7 @@ export function Hero() {
             href="/work"
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-3.5 font-sans text-base font-semibold text-white backdrop-blur transition-all duration-250 hover:border-white/40 hover:bg-white/10 sm:w-auto"
           >
-            See our case studies
+            See real projects
           </Link>
         </motion.div>
 

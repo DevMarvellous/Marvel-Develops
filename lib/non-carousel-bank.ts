@@ -6,6 +6,12 @@ export {
   youtubeCommunityPosts,
   beehiivDigestPosts,
 } from '@/lib/non-carousel-longform'
+export {
+  humanXThreadsPosts,
+  humanLinkedinPosts,
+  humanSubstackNotes,
+  humanVideoScripts,
+} from '@/lib/human-content-pack'
 
 import type { NonCarouselItem, NonCarouselPlatform } from '@/lib/non-carousel-types'
 import { xThreadsPosts, linkedinTextPosts } from '@/lib/non-carousel-social'
@@ -15,14 +21,24 @@ import {
   youtubeCommunityPosts,
   beehiivDigestPosts,
 } from '@/lib/non-carousel-longform'
+import {
+  humanXThreadsPosts,
+  humanLinkedinPosts,
+  humanSubstackNotes,
+  humanVideoScripts,
+} from '@/lib/human-content-pack'
 
 export const substackPersonalPosts: NonCarouselItem[] = [
+  ...humanSubstackNotes,
   ...substackArticles,
   ...substackNotes,
 ]
 
 export const nonCarouselBank: NonCarouselItem[] = [
+  ...humanVideoScripts,
+  ...humanXThreadsPosts,
   ...xThreadsPosts,
+  ...humanLinkedinPosts,
   ...linkedinTextPosts,
   ...substackPersonalPosts,
   ...youtubeCommunityPosts,

@@ -209,21 +209,21 @@ Which of these 4 mistakes do you see most often on business sites?`,
 Fix those 4 before spending another dollar on ads.
 
 Full 15-point audit checklist: marveldevelops.com/checklist`,
-    videoScript: `[0–3s HOOK]
-If your website looks great to you, yet barely brings in booked calls — check these 4 leaks right now.
+    videoScript: `HOOK (look straight at camera, slightly amused):
+Be honest with me. Have you ever opened a business website, read the headline three times, and still had zero idea what they actually sell?
 
-[3–15s PROBLEM]
-Most business owners spend thousands on trendy design, then put a vague headline like "Innovative Digital Solutions" at the top. A busy buyer gives you five seconds. If they have to decode what you sell, they close the tab.
+BODY (conversational, natural pace):
+Because I see this almost every day. Someone pays good money for a nice website, and then the very first sentence on the screen says "Empowering innovative digital solutions for tomorrow."
+Bro, what does that even mean? Do you sell bread? Do you fix roofs? Do you build software?
 
-[15–45s BREAKDOWN]
-Fix these four things this week:
-First, rewrite your headline in plain English — what you build, who it helps, and the outcome.
-Second, cut competing buttons so there is ONE clear action per section.
-Third, move real results and metrics right underneath your hero.
-Fourth, test your site on cellular data — if it takes more than two seconds to load, you are paying for clicks that bounce.
+When a real customer taps your link, they are probably in traffic or half-watching TV. They give you five seconds.
+If they have to think hard just to understand what you do, they are not going to investigate. They just close the tab and message your competitor whose page simply says "We deliver packages across Lagos in 3 hours."
 
-[45–60s CTA]
-I put all 15 website and automation checks into a free 2-minute interactive scorecard. Go to marveldevelops.com/checklist to score your site right now.`,
+So before you pay anyone to redesign your site, just fix three boring things:
+Say what you sell in plain English. Put one obvious button on the screen instead of six. And test it on your own phone without Wi-Fi.
+
+CLOSE (casual, zero cheese):
+If you want to check your own site in two minutes, the free checklist is at marveldevelops.com/checklist.`,
   },
   {
     id: 'chatgpt-perplexity-ai-seo-2026',
@@ -375,22 +375,20 @@ Are you already tracking traffic coming from ChatGPT and Perplexity in your anal
 5. Trim thin AI filler blog posts
 
 Send this to a founder or dev who needs it.`,
-    videoScript: `[0–3s HOOK]
-Google SEO alone isn't enough anymore — here are 5 things to add to your website so ChatGPT and Perplexity actually recommend your business.
+    videoScript: `HOOK (casual, leaning in):
+Quick question: when was the last time you opened page two of Google? Probably 2019, right?
 
-[3–15s PROBLEM]
-Right now, decision-makers are typing "best agency or builder for X" straight into ChatGPT and Perplexity. Most websites are invisible to them because they only set up Google Search Console years ago.
+BODY (plain English, zero dev jargon):
+Now half of us don't even click links anymore. We just open ChatGPT or Perplexity and type "Who is a good dentist near me?" or "Who builds custom websites for fashion brands?" and we call the two names it gives us.
 
-[15–45s BREAKDOWN]
-Do these five things this week:
-One: Check your robots.txt and make sure Bingbot, OAI-SearchBot, and PerplexityBot aren't blocked.
-Two: Connect Bing Webmaster Tools and Bing IndexNow — ChatGPT Search leans heavily on Bing's index.
-Three: Add a /llms.txt file at your root domain explaining clearly what you do and linking your best pages.
-Four: Put structured FAQ answers on your homepage answering real buyer questions.
-Five: Delete thin, 1-paragraph filler blog posts so crawlers trust your domain.
+Here is the crazy part: most good businesses don't show up in those answers at all. Not because they are bad at their job, but because their website barely explains what they do in clear sentences.
 
-[45–60s CTA]
-Save this video and check out marveldevelops.com/llms.txt to see a clean live example.`,
+AI tools don't guess. They read your website like a very literal intern. If your homepage is just pretty pictures and vague slogans, ChatGPT skips right past you and recommends your louder competitor.
+
+Put a plain FAQ on your homepage answering the exact questions customers ask you on WhatsApp, and write clearly about who you serve and where you operate.
+
+CLOSE:
+Go ask ChatGPT to recommend a business in your exact niche right now. If your name doesn't come up, you know what to fix this week.`,
   },
   {
     id: 'zapier-vs-self-hosted-n8n-math',
@@ -526,17 +524,18 @@ Same 50,000 monthly tasks:
 Unlimited workflows. Full data ownership. $3,400+/yr saved.
 
 Zapier is great at 300 tasks/mo. At scale, own your pipes.`,
-    videoScript: `[0–3s HOOK]
-If your business is paying $200 to $300 a month for Zapier, you are paying a growth tax you can cut by 90%.
+    videoScript: `HOOK (dry humor, holding up coffee/phone):
+Paying $300 a month for Zapier just to move rows into a spreadsheet is honestly a polite robbery.
 
-[3–15s PROBLEM]
-Zapier starts at $29 a month, which feels cheap. Then your business grows. Every order triggers five steps — log to CRM, ping Slack, generate an invoice, send an email, update a sheet. Suddenly you're burning 30,000 tasks a month and paying $300 for basic data routing.
+BODY (clear, relatable math):
+Look, Zapier is great when you're starting out and paying $20. Nobody argues with that.
+The trap happens the moment your business actually grows. Every single customer order triggers five tiny steps — send an email, update a sheet, ping your team, generate a receipt. Suddenly you're burning 30,000 tasks a month and getting billed $300 for basic plumbing.
 
-[15–45s BREAKDOWN]
-Here is the exact alternative modern teams use: self-hosted n8n. You put it on a simple $5 to $10 a month cloud server. You get a clean visual drag-and-drop workflow builder, unlimited executions, zero per-task fees, and your customer data stays on your own server. That saves over $3,000 a year while giving you stronger logic and error handling.
+Here is what most smart teams switch to once the bill gets annoying: self-hosted n8n.
+You put it on a basic $10-a-month server, build the exact same automations visually, and you don't pay per task anymore. Same workflows, your data stays on your own server, and you keep over $3,000 a year in your pocket.
 
-[45–60s CTA]
-Save this breakdown before upgrading your Zapier plan — and let me know in the comments which tool you currently use.`,
+CLOSE:
+Use the easy tools to start. Just don't keep paying rent on simple automations once they get expensive.`,
   },
   {
     id: 'ad-traffic-to-homepage-mistake',
@@ -683,17 +682,19 @@ Fix it in 1 afternoon:
 5. Mark it noindex
 
 Same ad spend. Way lower cost per lead.`,
-    videoScript: `[0–3s HOOK]
-Stop sending your Instagram and Facebook ad traffic to your homepage — you are burning half your budget.
+    videoScript: `HOOK (direct, slightly blunt):
+If you are paying for Instagram ads and sending people straight to your homepage, you are basically paying for guests to enter your shop and then handing them six exit doors.
 
-[3–15s PROBLEM]
-Think about what happens when someone taps your ad. They land on your homepage and see six links in the menu: About, Blog, Services, Pricing, Careers. They click around for ten seconds, get distracted, and leave. You just paid for that click and got nothing.
+BODY (specific real scene):
+Think about what actually happens when you tap an ad on Instagram. You were curious about ONE specific offer.
+Then the page opens and the top menu says: Home, About Us, Blog, Careers, Gallery, Services.
+So you tap "About Us," get distracted by a WhatsApp notification, and forget why you even clicked. That business just paid for your click and got nothing.
 
-[15–45s BREAKDOWN]
-Here is what top performance marketers do instead: create one clean landing page on your own domain, like yoursite.com/start. Remove the entire navigation menu. Match the headline word-for-word to the ad they clicked. Show two real results right underneath. And wire your Meta Pixel to fire a real Lead or Schedule event so the ad algorithm hunts for actual buyers, not random clickers.
+Next time you run an ad, send people to one clean page with zero menu links at the top.
+Repeat the exact promise from your ad at the top of the page, show one piece of real proof, and give them one button to message you or book.
 
-[45–60s CTA]
-Save this before your next ad campaign, and share it with anyone currently running paid ads.`,
+CLOSE:
+Same ad budget, way less wasted money. Try it before you blame the ad algorithm.`,
   },
   {
     id: '6-technical-seo-fixes-devs-forget',
@@ -819,23 +820,20 @@ Swipe through the 6-slide checklist and bookmark it for your next production lau
 6. Entire page.tsx marked 'use client'
 
 Bookmark for launch day.`,
-    videoScript: `[0–3s HOOK]
-Six technical SEO fixes most web developers completely forget to ship before launching a site.
+    videoScript: `HOOK (relatable builder honesty):
+You ever share your brand-new website link in a WhatsApp chat and the preview shows a weird blank box or the wrong title? Yeah, that hurts.
 
-[3–15s PROBLEM]
-You can build the fastest Next.js website on earth — yet if Bing and Google hit duplicate titles, 180-character meta descriptions, or broken OpenGraph tags, your rankings stall from day one.
+BODY (plain English, no code jargon):
+Most people think once a website looks nice on their laptop, launch day is done.
+Then they share the link on WhatsApp or LinkedIn and there is no preview image. Or half their pages still have the exact same browser title as the homepage, so Google has no clue which page is which.
 
-[15–45s BREAKDOWN]
-Run these six checks on every deploy:
-One: Keep every meta description between 120 and 155 characters.
-Two: Make sure every single route has its own unique title — never duplicate the homepage.
-Three: Strip thin or unfinished pages out of your sitemap.xml.
-Four: Add permanent 301 redirects whenever you retire an old URL.
-Five: Never pass an SVG to og:image — LinkedIn and WhatsApp need PNG or JPG.
-Six: Keep your landing pages server-rendered and ship valid JSON-LD schema.
+Before you announce any new website, do a 2-minute sanity check:
+Paste your link into a WhatsApp chat with yourself and make sure the banner image actually loads.
+Check that every page has its own clear title.
+And submit your own contact form on your phone to be 100% sure the email actually hits your inbox.
 
-[45–60s CTA]
-Save this checklist for your next deploy, and follow for more practical web and SEO breakdowns.`,
+CLOSE:
+Half the "nobody is contacting us" problems I see are literally just broken forms and lazy launch checks.`,
   },
   {
     id: 'stop-sending-google-forms-high-ticket',
@@ -964,17 +962,18 @@ What does your client onboarding flow look like right now?`,
 One extra closed client pays for a branded intake portal 5x over.
 
 Build it on your own domain.`,
-    videoScript: `[0–3s HOOK]
-If you charge $5,000 or more for your service, stop sending prospects a Google Form.
+    videoScript: `HOOK (dry humor, raised eyebrow):
+Asking someone to pay you serious money after filling out a plain purple Google Form feels like showing up to a bank loan meeting in bathroom slippers.
 
-[3–15s PROBLEM]
-Google Forms is fine for a quick survey. When a corporate buyer is deciding whether to trust you with a serious budget, landing on a generic purple form that forces them to log into Gmail just to upload a document instantly lowers your perceived value.
+BODY (real buyer psychology):
+Look, Google Forms is fine for a quick class survey or asking friends what food they want.
+But when a serious client is deciding whether to trust you with a big budget, the tiny details speak louder than your pitch.
+If they click your link and get hit with a generic form that asks them to sign in to Gmail just to send a file, their brain quietly downgrades you before you even get on the call.
 
-[15–45s BREAKDOWN]
-Replace it with a clean branded intake page on your own domain — like yourcompany.com/start. Give them short guided steps, no forced login, an automatic branded confirmation email with your calendar link, and an instant Slack or CRM ping to your team so you reply within five minutes.
+Put a clean intake page on your own website. No forced login, five clear questions, and an instant confirmation email so they immediately feel like they're dealing with a pro.
 
-[45–60s CTA]
-Save this before sending out your next proposal, and share it with an agency owner who still sends Google Forms.`,
+CLOSE:
+People judge how you will handle their project by how you handle the first two minutes.`,
   },
   {
     id: 'charging-500-vs-5000-clients',
@@ -1117,17 +1116,18 @@ $5,000 clients send the brief, approve milestones fast, and refer 3 friends.
 One $5,000 deal = ten $500 deals with 90% less stress.
 
 Sell solved business bottlenecks, not cheap hours.`,
-    videoScript: `[0–3s HOOK]
-Why do $500 clients give you ten times more headaches than $5,000 clients?
+    videoScript: `HOOK (honest laugh / real talk):
+Have you noticed that the client who begs for the biggest discount is almost always the one texting you at 11:45 PM on a Sunday?
 
-[3–15s PROBLEM]
-When a buyer picks you only because you're the cheapest option, they micromanage every pixel, keep adding "just one small change," and eat up 30 hours of your week for pennies.
+BODY (sharp, relatable):
+It sounds backwards until you live through it.
+When someone only hires you because you are the cheapest option, they don't trust your judgment — they're just stressed about the money. So they micromanage every color, ask for "just one tiny extra thing" twelve times, and drain your whole week.
 
-[15–45s BREAKDOWN]
-One $5,000 client makes the exact same revenue as ten $500 clients — with ninety percent less admin stress. To earn $5,000 deals honestly, stop selling "pages" or "hours." Sell a clear business fix: faster lead capture, automated invoicing, or a custom client portal that saves a team 15 hours every week. Lock a fixed scope, show real ROI math, and deliver fast.
+Higher-paying clients usually care about one thing: did you solve the problem cleanly without wasting their time?
+And the fastest way to attract them isn't pretending to be fancy. It's stopping the "I build websites" pitch and starting to talk about the actual headache you remove — faster leads, fewer missed orders, less manual chaos.
 
-[45–60s CTA]
-Save this reminder for your next proposal — have you noticed cheaper clients are always the hardest too?`,
+CLOSE:
+Tell me I'm lying — hasn't your cheapest client always been your loudest one?`,
   },
   {
     id: 'busy-is-not-a-business-model',
@@ -1257,21 +1257,19 @@ Install these 4 systems before hiring more admin staff:
 4. Pre-call intake + Calendly sync
 
 Software works 24/7 with zero payroll.`,
-    videoScript: `[0–3s HOOK]
-Being busy for 12 hours a day doesn't mean your business is growing — it usually means you're missing four simple systems.
+    videoScript: `HOOK (blunt, relatable):
+Some of us aren't actually growing our business — we are just really good at staying exhausted for 12 hours a day.
 
-[3–15s PROBLEM]
-Do the math: if you or your staff spend just three hours a day replying to "any update?" emails, typing invoices manually, and copying leads into spreadsheets, that's 780 hours lost every year.
+BODY (real everyday picture):
+Look at what actually ate your Tuesday.
+You answered "any update on my order?" fourteen times on WhatsApp. You typed three invoices manually from scratch. You chased one payment you forgot to remind someone about last week.
+You worked hard all day, and yet the business didn't move forward by one inch.
 
-[15–45s BREAKDOWN]
-Install these four systems before hiring another admin person:
-One: Route every web inquiry into your CRM and Slack automatically in under 30 seconds.
-Two: Give customers a clean link to check their own order or project status.
-Three: Send branded PDF invoices and polite 48-hour payment reminders on autopilot.
-Four: Put a 3-question qualifier ahead of your calendar link so every call is worth your time.
+Before you stress about hiring more staff, automate the boring stuff that keeps interrupting you:
+Instant replies when someone fills your form. A simple tracking link so customers stop asking for updates. Automatic payment reminders so you don't feel awkward chasing people.
 
-[45–60s CTA]
-Want to spot which system your business is missing first? Take my 2-minute interactive audit at marveldevelops.com/checklist.`,
+CLOSE:
+Being busy feels productive right up until you realize a $10 tool could have done half your Tuesday.`,
   },
 
   // ==========================================================================

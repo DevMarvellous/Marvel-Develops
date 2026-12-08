@@ -1,4 +1,5 @@
 export type NonCarouselPlatform =
+  | 'video-scripts'
   | 'x-threads'
   | 'linkedin-text'
   | 'substack-personal'
@@ -33,6 +34,7 @@ export interface NonCarouselItem {
 }
 
 export const PLATFORM_ORDER: NonCarouselPlatform[] = [
+  'video-scripts',
   'x-threads',
   'linkedin-text',
   'substack-personal',
@@ -41,6 +43,16 @@ export const PLATFORM_ORDER: NonCarouselPlatform[] = [
 ]
 
 export const PLATFORM_PLAYBOOKS: Record<NonCarouselPlatform, PlatformPlaybook> = {
+  'video-scripts': {
+    id: 'video-scripts',
+    label: 'Video Scripts',
+    shortLabel: 'Video Scripts',
+    audience: 'TikTok, Instagram Reels, and YouTube Shorts viewers who scroll past robotic lectures in 1.5 seconds.',
+    whatWins:
+      '30–45 second spoken-word talking-head scripts with a human emotional or dry-humor hook, real everyday scenes, zero corporate jargon, and zero textbook "One, Two, Three" stiffness.',
+    cadence: '3–4 short videos/week filmed casually on your phone in natural light.',
+    voiceNote: 'Read it like you are talking to a friend over coffee — contractions, natural pauses, slight smile, zero announcer voice.',
+  },
   'x-threads': {
     id: 'x-threads',
     label: 'X & Threads',
