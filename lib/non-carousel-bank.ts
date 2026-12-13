@@ -17,6 +17,7 @@ import type { NonCarouselItem, NonCarouselPlatform } from '@/lib/non-carousel-ty
 import { xThreadsPosts, linkedinTextPosts } from '@/lib/non-carousel-social'
 import { substackNotes } from '@/lib/substack-notes'
 import { substackArticles } from '@/lib/substack-articles'
+import { substackExtraArticles, substackExtraNotes } from '@/lib/substack-extra'
 import {
   youtubeCommunityPosts,
   beehiivDigestPosts,
@@ -29,9 +30,11 @@ import {
 } from '@/lib/human-content-pack'
 
 export const substackPersonalPosts: NonCarouselItem[] = [
+  ...substackExtraArticles,
   ...humanSubstackNotes,
   ...substackArticles,
   ...substackNotes,
+  ...substackExtraNotes,
 ]
 
 export const nonCarouselBank: NonCarouselItem[] = [

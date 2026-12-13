@@ -24,10 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
-    template: '%s | Marvel Develops',
-  },
+  title: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
   description: 'Marvellous Adepoju (Marvel Develops) builds fast business websites, custom client portals, web apps, and n8n/AI workflow automations for companies worldwide.',
   keywords: 'Marvellous Adepoju, Marvel Develops, DevMarvellous, custom business websites, client portal developer, n8n workflow automation, custom software developer Nigeria, Next.js full-stack developer, AI automation consultant, web application development',
   authors: [{ name: 'Marvellous Adepoju', url: 'https://marveldevelops.com/about' }],

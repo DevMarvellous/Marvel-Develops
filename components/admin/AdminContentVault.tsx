@@ -30,6 +30,7 @@ import {
   type NonCarouselPlatform,
 } from '@/lib/non-carousel-bank'
 import { NonCarouselVaultSection } from '@/components/admin/NonCarouselVaultSection'
+import { AdminInstallAppButton } from '@/components/admin/AdminPwaRegister'
 import { renderCarouselSlideSvg, type CarouselTemplate } from '@/lib/carousel-svg'
 
 const STORAGE_KEY = 'marvel_content_vault_posted_v1'
@@ -665,16 +666,19 @@ export function AdminContentVault() {
                 {activePostedCount} Posted
               </span>
             </div>
-            <a
-              href={CANVA_FOLDER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-3.5 py-2 font-sans text-xs font-bold text-navy-deep transition-colors hover:bg-gold sm:px-4"
-            >
-              <FolderOpen className="h-3.5 w-3.5 text-royal-blue" />
-              Canva Folder
-              <ExternalLink className="h-3 w-3" />
-            </a>
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <AdminInstallAppButton />
+              <a
+                href={CANVA_FOLDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-3.5 py-2 font-sans text-xs font-bold text-navy-deep transition-colors hover:bg-gold sm:px-4"
+              >
+                <FolderOpen className="h-3.5 w-3.5 text-royal-blue" />
+                Canva Folder
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
