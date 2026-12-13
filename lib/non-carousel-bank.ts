@@ -12,6 +12,15 @@ export {
   humanSubstackNotes,
   humanVideoScripts,
 } from '@/lib/human-content-pack'
+export {
+  funnelVideoScripts,
+  funnelLinkedinPosts,
+  funnelXThreadsPosts,
+  funnelSubstackIssues,
+} from '@/lib/funnel-content-pack'
+export { videoShortsPack } from '@/lib/video-shorts-pack'
+export { youtubeLongformPack } from '@/lib/youtube-longform-pack'
+export { socialVolumeX, socialVolumeLinkedin } from '@/lib/social-volume-pack'
 
 import type { NonCarouselItem, NonCarouselPlatform } from '@/lib/non-carousel-types'
 import { xThreadsPosts, linkedinTextPosts } from '@/lib/non-carousel-social'
@@ -28,8 +37,18 @@ import {
   humanSubstackNotes,
   humanVideoScripts,
 } from '@/lib/human-content-pack'
+import {
+  funnelVideoScripts,
+  funnelLinkedinPosts,
+  funnelXThreadsPosts,
+  funnelSubstackIssues,
+} from '@/lib/funnel-content-pack'
+import { videoShortsPack } from '@/lib/video-shorts-pack'
+import { youtubeLongformPack } from '@/lib/youtube-longform-pack'
+import { socialVolumeX, socialVolumeLinkedin } from '@/lib/social-volume-pack'
 
 export const substackPersonalPosts: NonCarouselItem[] = [
+  ...funnelSubstackIssues,
   ...substackExtraArticles,
   ...humanSubstackNotes,
   ...substackArticles,
@@ -38,9 +57,16 @@ export const substackPersonalPosts: NonCarouselItem[] = [
 ]
 
 export const nonCarouselBank: NonCarouselItem[] = [
+  ...videoShortsPack,
+  ...funnelVideoScripts,
   ...humanVideoScripts,
+  ...youtubeLongformPack,
+  ...socialVolumeX,
+  ...funnelXThreadsPosts,
   ...humanXThreadsPosts,
   ...xThreadsPosts,
+  ...socialVolumeLinkedin,
+  ...funnelLinkedinPosts,
   ...humanLinkedinPosts,
   ...linkedinTextPosts,
   ...substackPersonalPosts,

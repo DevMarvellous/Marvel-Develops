@@ -577,6 +577,7 @@ export function AdminContentVault() {
   const platformCounts = useMemo(() => {
     const counts: Record<NonCarouselPlatform, number> = {
       'video-scripts': 0,
+      'youtube-longform': 0,
       'x-threads': 0,
       'linkedin-text': 0,
       'substack-personal': 0,

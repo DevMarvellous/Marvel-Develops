@@ -1,5 +1,6 @@
 export type NonCarouselPlatform =
   | 'video-scripts'
+  | 'youtube-longform'
   | 'x-threads'
   | 'linkedin-text'
   | 'substack-personal'
@@ -35,6 +36,7 @@ export interface NonCarouselItem {
 
 export const PLATFORM_ORDER: NonCarouselPlatform[] = [
   'video-scripts',
+  'youtube-longform',
   'x-threads',
   'linkedin-text',
   'substack-personal',
@@ -45,13 +47,23 @@ export const PLATFORM_ORDER: NonCarouselPlatform[] = [
 export const PLATFORM_PLAYBOOKS: Record<NonCarouselPlatform, PlatformPlaybook> = {
   'video-scripts': {
     id: 'video-scripts',
-    label: 'Video Scripts',
-    shortLabel: 'Video Scripts',
+    label: 'Video Shorts',
+    shortLabel: 'Shorts',
     audience: 'TikTok, Instagram Reels, and YouTube Shorts viewers who scroll past robotic lectures in 1.5 seconds.',
     whatWins:
-      '30–45 second spoken-word talking-head scripts with a human emotional or dry-humor hook, real everyday scenes, zero corporate jargon, and zero textbook "One, Two, Three" stiffness.',
-    cadence: '3–4 short videos/week filmed casually on your phone in natural light.',
-    voiceNote: 'Read it like you are talking to a friend over coffee — contractions, natural pauses, slight smile, zero announcer voice.',
+      '25-45 second Face/Walk and Screen-Record short blueprints with a human emotional or dry-humor hook, real everyday scenes, and zero corporate jargon.',
+    cadence: '4-5 short videos/week mixing casual phone clips and quick laptop screen-recordings.',
+    voiceNote: 'Speak like you are talking to a friend over coffee: contractions, natural pauses, slight smile, zero announcer voice.',
+  },
+  'youtube-longform': {
+    id: 'youtube-longform',
+    label: 'YouTube Long-Form',
+    shortLabel: 'YT Long-Form',
+    audience: 'Business owners, founders, and ambitious builders searching for honest, practical deep dives that build deep trust.',
+    whatWins:
+      '8-18 minute authority videos combining a sharp first-20-second retention hook, bold 3-4 word thumbnail, clear chapter structure, SEO description, and a pinned comment.',
+    cadence: '1 focused long-form upload/week (talking head + screen-share B-roll or clean screen-record walkthrough).',
+    voiceNote: 'Teach from real shipped work and lived observations. Talk naturally off the chapter bullets instead of reading stiffly word for word.',
   },
   'x-threads': {
     id: 'x-threads',
