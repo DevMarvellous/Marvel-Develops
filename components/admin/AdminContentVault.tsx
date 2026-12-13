@@ -30,14 +30,16 @@ import {
   type NonCarouselPlatform,
 } from '@/lib/non-carousel-bank'
 import { NonCarouselVaultSection } from '@/components/admin/NonCarouselVaultSection'
+import { SingleVisualsVaultSection } from '@/components/admin/SingleVisualsVaultSection'
 import { AdminInstallAppButton } from '@/components/admin/AdminPwaRegister'
 import { renderCarouselSlideSvg, type CarouselTemplate } from '@/lib/carousel-svg'
+import { singleVisualsBank } from '@/lib/single-visuals-bank'
 
 const STORAGE_KEY = 'marvel_content_vault_posted_v1'
 const CANVA_FOLDER_URL = 'https://www.canva.com/folder/FAHcqPaq6ds'
 const CAROUSEL_PAGE_SIZE = 8
 
-type VaultFormatTab = 'carousels' | NonCarouselPlatform
+type VaultFormatTab = 'carousels' | 'single-visuals' | NonCarouselPlatform
 type CopyTab = 'instagram' | 'linkedin' | 'x' | 'video'
 
 /**
@@ -592,6 +594,7 @@ export function AdminContentVault() {
 
   const activeItemsIds = useMemo(() => {
     if (formatTab === 'carousels') return contentBank.map((p) => p.id)
+    if (formatTab === 'single-visuals') return singleVisualsBank.map((item) => item.id)
     return nonCarouselBank.filter((item) => item.platform === formatTab).map((item) => item.id)
   }, [formatTab])
 
@@ -635,7 +638,7 @@ export function AdminContentVault() {
   }, [visiblePosts, selectedBatch, orderedBatchNames])
 
   const activeNonCarouselItems = useMemo(() => {
-    if (formatTab === 'carousels') return []
+    if (formatTab === 'carousels' || formatTab === 'single-visuals') return []
     return nonCarouselBank.filter((item) => item.platform === formatTab)
   }, [formatTab])
 
@@ -647,7 +650,7 @@ export function AdminContentVault() {
           <div className="min-w-0">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-gold">
               <Smartphone className="h-3.5 w-3.5" />
-              Daily Posting Hub · {contentBank.length + nonCarouselBank.length} Total Pieces
+              Daily Posting Hub · {contentBank.length + singleVisualsBank.length + nonCarouselBank.length} Total Pieces
             </span>
             <h1 className="mt-2.5 font-display text-xl font-black tracking-tight sm:mt-3 sm:text-3xl">
               Marvel Develops Content Vault
@@ -697,6 +700,18 @@ export function AdminContentVault() {
             }`}
           >
             Carousels ({contentBank.length})
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setFormatTab('single-visuals')}
+            className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-xs font-bold transition-colors sm:text-sm ${
+              formatTab === 'single-visuals'
+                ? 'bg-navy-deep text-white shadow-xs'
+                : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
+            }`}
+          >
+            Single Visuals ({singleVisualsBank.length})
           </button>
 
           {PLATFORM_ORDER.map((platformId) => {
@@ -849,6 +864,12 @@ export function AdminContentVault() {
             </div>
           )}
         </>
+      ) : formatTab === 'single-visuals' ? (
+        <SingleVisualsVaultSection
+          items={singleVisualsBank}
+          postedIds={postedIds}
+          onTogglePosted={togglePosted}
+        />
       ) : (
         <NonCarouselVaultSection
           platform={formatTab}
