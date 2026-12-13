@@ -3,7 +3,7 @@ import { AdminPwaRegister } from '@/components/admin/AdminPwaRegister'
 
 // Admin-only PWA metadata — public marveldevelops.com routes do NOT load this manifest or SW.
 export const metadata: Metadata = {
-  title: 'Marvel Vault — Admin',
+  title: 'Marvel Admin',
   manifest: '/admin-manifest.webmanifest',
   robots: {
     index: false,
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'Marvel Vault',
+    title: 'Marvel Admin',
     statusBarStyle: 'black-translucent',
   },
   icons: {

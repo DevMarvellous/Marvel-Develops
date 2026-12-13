@@ -1,8 +1,8 @@
 {
   "id": "/admin/content",
-  "name": "Marvel Vault — Content & Admin",
-  "short_name": "Marvel Vault",
-  "description": "Private Content Vault & Admin Hub for Marvel Develops",
+  "name": "Marvel Develops Admin",
+  "short_name": "Marvel Admin",
+  "description": "Private Admin & Content Hub for Marvel Develops",
   "start_url": "/admin/content",
   "scope": "/admin",
   "display": "standalone",
