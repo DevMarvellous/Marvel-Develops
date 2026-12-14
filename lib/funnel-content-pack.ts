@@ -62,21 +62,21 @@ A clear headline beats a fancy animation every single day of the week.`,
     platform: 'video-scripts',
     formatLabel: 'Faceless Screen Short',
     pillar: 'Automation & AI',
-    title: 'The $10 Automation Replacing Manual WhatsApp Lead Sorting',
-    hookPreview: 'A client was losing 2 hours a day copying website inquiries into spreadsheets and WhatsApp. Here is the fix.',
+    title: 'The $10 Self-Hosted Automation That Beats Manual WhatsApp Sorting',
+    hookPreview: 'I built a simple n8n workflow that turns website inquiries into instant WhatsApp and Slack alerts in 15 seconds.',
     body: `[ON SCREEN: Open an n8n workflow canvas showing 4 clean connected nodes: Webhook (Website Form) -> Google Gemini (Summarize & Score) -> Google Sheets (Log Lead) -> Slack / WhatsApp Alert.]
 VOICEOVER:
-Here is a simple $10-a-month workflow that saves small teams 10 hours every single week.
+Here is a simple $10-a-month workflow I built that replaces hours of manual copy-pasting between forms, spreadsheets, and WhatsApp.
 
 [ON SCREEN: Click on the Form trigger node, then highlight the Gemini node and the formatted output message.]
 VOICEOVER:
-Normally, someone fills out a form on your website, the email sits unread for 6 hours, and by the time you reply, the buyer moved on.
-With this setup, the second they hit submit, AI reads their request, logs it neatly in Google Sheets, emails them a clean confirmation, and pings your phone on WhatsApp or Slack with a 2-line summary in under 15 seconds.
+Normally, someone fills out a form on a website, the email sits unread for 6 hours, and by the time anyone replies, the buyer has already moved on.
+With this setup, the second they hit submit, AI summarizes their request, logs it neatly in Google Sheets, sends a clean confirmation email, and pings your phone on WhatsApp or Slack in under 15 seconds.
 
-[ON SCREEN: Show the clean Slack/WhatsApp alert popping up with Name, Budget, Service Needed, and a direct reply link.]
+[ON SCREEN: Show the clean Slack/WhatsApp alert popping up with Name, Service Needed, and a direct reply link.]
 VOICEOVER:
-Zero Zapier per-task bills. Zero leads slipping through the cracks.
-If you want to see which manual tasks are draining your week, grab the free 15-point checklist at marveldevelops.com/checklist.`,
+Zero per-task fees. Zero leads sitting unread in a messy inbox.
+If you want to see which manual tasks are draining your week, grab my free 15-point checklist at marveldevelops.com/checklist.`,
     postingNote: 'Zoom in slightly on each n8n node as you mention it so mobile viewers can read the node labels clearly.',
   },
   {
@@ -234,19 +234,20 @@ export const funnelLinkedinPosts: NonCarouselItem[] = [
     platform: 'linkedin-text',
     formatLabel: 'DM Hand-Raiser',
     pillar: 'Lead Leaks & Audits',
-    title: 'The 60-Second Contact Form Bug Costing Quiet Money',
-    hookPreview: 'I audited 6 small business websites this month. Two of them had completely broken contact forms.',
-    body: `I audited 6 small business websites this month. Two of them had completely broken contact forms.
+    title: 'Ranking the 4 Quiet Website Bugs I Keep Seeing on Mobile',
+    hookPreview: 'I opened a handful of random business websites on mobile data this week. Ranking the 4 worst leaks I saw.',
+    body: `I opened a handful of random small business websites on normal mobile data this week just to see what buyers actually experience. Here is my ranking of the 4 worst leaks, from mildly annoying to instant tab-close:
 
-The owners thought January and February were just "slow months." Meanwhile, warm buyers were typing out inquiries, hitting Send, and watching the form quietly fail in the background because nobody tested the site after a plugin update.
+4. Giant stock banners that push the real headline off the first phone screen.
+3. "Learn More" buttons that give zero clue what happens when you tap.
+2. Pages taking over 6 seconds to load on 4G while visitors stare at a blank white screen.
+1. Contact forms that show "Sent!" on screen while silently failing in the background because nobody tested them in months.
 
-Another two took over 6 seconds to open on mobile data. On a phone, 6 seconds feels like forever. People do not wait politely; they close the tab and message your competitor.
+Catching leaks like this takes two minutes, not a full website rebuild. Run a quick check on your own front door before spending another cent on ads.
 
-Catching leaks like this takes two minutes, not a full website rebuild. Run a quick quarterly check on your own front door before spending another cent on marketing.
+I built a free 15-point interactive Website & Operations Checklist you can click through in 2 minutes (live score + printable PDF, zero signup wall).
 
-I put together a plain-English 15-point Operations & Website Audit Checklist you can click through in 2 minutes (with a live score and printable PDF).
-
-Comment "CHECKLIST" below and I will DM you the direct link. Zero pitch attached.`,
+Comment "CHECKLIST" below and I will DM you the direct link.`,
     firstComment: 'Prefer to grab it straight away without waiting for a DM? Here is the free interactive checklist: https://marveldevelops.com/checklist',
     postingNote: `DM REPLY SCRIPT (send within 15 mins of comment):
 "Hey [First Name], thanks for commenting! Here is the free 15-point checklist (no signup wall, takes 2 mins): https://marveldevelops.com/checklist
@@ -258,22 +259,20 @@ Quick curiosity: are you mostly trying to tighten up your website leads right no
     platform: 'linkedin-text',
     formatLabel: 'DM Hand-Raiser',
     pillar: 'Automation & Ops',
-    title: 'How We Cut 15 Hours of Manual WhatsApp Chasing Every Week',
-    hookPreview: 'A logistics owner told me his team answered "where is my order?" over 40 times a day.',
-    body: `A logistics owner told me his team answered "where is my order?" over 40 times a day.
+    title: 'How One Tracking Portal Replaced 40 Daily Order Calls',
+    hookPreview: 'When a logistics team answers "where is my order?" 40 times a day, growth turns into pure noise.',
+    body: `When a logistics or delivery team answers "where is my order?" 40 times a day, every extra customer creates twice as much stress.
 
-Every single status update meant digging through WhatsApp chats, calling a dispatch rider, typing a reply, and then manually editing a Word document to send an invoice. By 4 PM, nobody had touched actual growth work.
+Every status check means digging through WhatsApp chats, calling a dispatch rider, typing a reply, and then manually editing a Word document to send an invoice. By 4 PM, nobody has touched actual growth work.
 
-When I built the operations platform for Fraogo, we did not add complicated enterprise software. We fixed three boring bottlenecks:
+When I built the operations platform for Fraogo, we skipped complicated bloat and fixed three boring bottlenecks:
 1. A self-serve tracking page where customers paste a code and see live order stages.
 2. Automatic email updates triggered whenever staff update an order status.
 3. A 1-click PDF invoice generator that emails branded receipts straight from the order screen.
 
 Status calls dropped by roughly 85%, and the team got back over 15 hours a week.
 
-Most growing businesses are sitting on 2 or 3 repetitive loops just like this without realizing how simple they are to automate.
-
-If you want me to send over the 1-page breakdown of the 5 workflows I automate first for service businesses, comment "FLOW" and I will send it straight to your DMs.`,
+If you want me to send over the 1-page breakdown of the 5 repetitive loops worth automating first, comment "FLOW" and I will send it straight to your DMs.`,
     firstComment: 'You can also see the live Fraogo build and other shipped platforms here: https://marveldevelops.com/work',
     postingNote: `DM REPLY SCRIPT:
 "Hey [First Name], sending over the quick breakdown. The 5 loops that save the most hours right away are: (1) instant form-to-WhatsApp/email lead alerts, (2) self-serve order/project status tracking, (3) 1-click PDF invoicing, (4) pre-call qualification + calendar reminders, and (5) automated review/follow-up checks.
@@ -295,7 +294,7 @@ Think about what happens in a buyer's head when they tap an ad promising one cle
 
 They get mildly annoyed for 3 seconds, then tap back to Instagram. You still pay for the click.
 
-Whenever I build a campaign landing page for a client or for myself, I strip out the distractions:
+When I design a campaign landing page (like my own at marveldevelops.com/start), I strip out the distractions:
 - One headline matching the exact promise of the ad
 - Plain proof (real work, real reviews, zero hype)
 - Mobile load time under 2 seconds
@@ -369,14 +368,14 @@ Out of curiosity, did you try searching your business category on ChatGPT yet? H
     hookPreview: 'Nothing drains a service team faster than driving across town for someone who forgot the appointment.',
     body: `Nothing drains a service team faster than driving across town for a prospect who completely forgot the appointment.
 
-This happens constantly in real estate inspections, clinic consultations, and high-ticket service calls. Someone says "sure, let's meet Thursday" in a casual chat, nothing gets confirmed, and your team wastes half a day in traffic.
+This happens constantly in real estate inspections, clinic consultations, and booked service calls. Someone says "sure, let's meet Thursday" in a casual chat, nothing gets confirmed, and a team wastes half a day in traffic.
 
-When we automated the booking workflow for a real estate inspection process, we only added three small steps:
+The simplest booking workflow that fixes this only needs three small steps:
 1. A 3-question intake check before locking a slot (filters out casual window-shoppers politely).
 2. Automatic calendar invite with a direct map pin sent instantly.
 3. An automatic WhatsApp confirmation ping 2 hours before the slot.
 
-No-shows dropped by roughly 70%, and the team got back 10+ hours a week.
+Simple setups like this cut no-shows by up to 70% and give back 10+ hours a week.
 
 Good automation is rarely flashy. It just removes awkward human forgetfulness from your revenue pipeline.
 
@@ -423,7 +422,7 @@ Comment "SPEED" below and I will DM you so you can drop your URL.`,
     hookPreview: 'Most small business owners do not need 5 new hires. They need 2 boring workflows running cleanly.',
     body: `Most small business owners do not need 5 new hires. They need 2 boring workflows running cleanly in the background.
 
-Every week I talk to founders running solid businesses on a fragile stack of 40 unread WhatsApp chats, manual Excel sheets, and hand-typed invoices. They are working hard, yet every extra customer creates twice as much stress.
+Look at how most small businesses still run day to day: a fragile stack of 40 unread WhatsApp chats, manual Excel sheets, and hand-typed invoices. Everyone works hard, yet every extra customer creates twice as much stress.
 
 Over the next few weeks, I am putting together a free, no-fluff live workshop walking through:
 - How to audit your website and lead flow in under 10 minutes
@@ -462,7 +461,7 @@ Customers are trying to solve a problem, not judge a film festival.`,
     pillar: 'Builder Humor',
     title: 'The 14-Plugin WordPress Jenga Tower',
     hookPreview: 'Nothing makes a developer sweat faster than updating one plugin on a 2019 WordPress site.',
-    body: `Opening a client's old WordPress dashboard with 34 outdated plugins feels like playing Jenga on a moving bus.
+    body: `Opening an old WordPress dashboard with 34 outdated plugins feels like playing Jenga on a moving bus.
 
 Update one slider plugin and suddenly the contact page speaks German.`,
     threadsVersion: `Anyone else have mild trauma from updating one single WordPress plugin and watching the entire homepage layout fold in half?`,
@@ -486,18 +485,18 @@ The minute you separate "chatting" from "tracking," your entire week gets quiete
     id: 'fx-04',
     platform: 'x-threads',
     formatLabel: 'Funnel / Volume',
-    pillar: 'Builder Humor',
-    title: 'The "No Budget Yet" Scope Creep Classic',
-    hookPreview: 'Client: "Just a very simple site, nothing big." Also client: "Basically like Uber plus Amazon."',
-    body: `Client: "We just need a super simple, lightweight website. Nothing crazy."
+    pillar: 'Tech Rankings',
+    title: 'Ranking 5 Free Tools Every Broke Builder Should Actually Use',
+    hookPreview: 'You do not need $300/month in subscriptions to build real things. My honest free tool ranking:',
+    body: `Ranking 5 free tools I actually use to build real websites and workflows on a $0 budget:
 
-Me: "Cool, what should it do?"
-
-Client: "Basically Airbnb, plus live Uber tracking, plus a social media feed."
-
-Every developer has lived this exact Tuesday.`,
-    threadsVersion: `Favorite recurring line in tech: "It's a super simple app, basically just Amazon plus Uber, should take like a week right?"`,
-    postingNote: 'Light human humor to keep the feed fun and shareable.',
+1. VS Code (still undefeated)
+2. Chrome DevTools on Slow 3G (catches bugs fast)
+3. Vercel free tier (fast live deploys)
+4. Figma starter (clean mockups)
+5. Self-hosted n8n (beats per-task bills)`,
+    threadsVersion: `Honest ranking of free tools that actually matter when you are starting from zero: VS Code, Chrome DevTools, Vercel, Figma, and n8n. Skip the paid hype.`,
+    postingNote: 'Honest broke-builder tech ranking that gets instant bookmarks and replies.',
   },
   {
     id: 'fx-05',
@@ -609,16 +608,16 @@ If you want a fresh pair of eyes on yours, DM me "SITE" with your URL. I will re
     id: 'fx-12',
     platform: 'x-threads',
     formatLabel: 'Funnel / Volume',
-    pillar: 'Soft Hand-Raiser',
-    title: 'Replacing $100/mo Zapier Bills With Self-Hosted n8n',
-    hookPreview: 'If you are paying $80-$200/mo on Zapier just to move leads into Sheets and WhatsApp, reply "FLOW".',
-    body: `A lot of small businesses are paying $80 to $200/month on Zapier just to move form leads into Google Sheets, send emails, and trigger WhatsApp alerts.
+    pillar: 'Tech Rankings',
+    title: 'Self-Hosted n8n vs. Per-Task Automation Bills',
+    hookPreview: 'Paying per-task fees just to move form leads into Google Sheets and WhatsApp adds up fast. Reply "FLOW".',
+    body: `Ranking automation setups when you want clean lead routing without monthly bloat:
 
-The exact same setup runs cleanly on self-hosted n8n for roughly $10/month flat.
+Paying per-task bills just to send form leads into Google Sheets, email, and WhatsApp adds up fast. Self-hosted n8n runs the exact same 4-node flow cleanly for roughly $10/month flat.
 
-Reply "FLOW" and I will send you the 4-node layout I use.`,
-    threadsVersion: `Paying $100+/month on Zapier for basic lead routing is wild when self-hosted n8n runs the exact same workflows for about $10/mo. Reply "FLOW" if you want my simple 4-step layout.`,
-    postingNote: 'Attracts operations-minded founders who already spend money on tools. DM the 4-step layout + https://marveldevelops.com/checklist.',
+Reply "FLOW" and I will send you the 4-node layout I built.`,
+    threadsVersion: `Honest tool take: self-hosted n8n beats paying per-task automation bills every single time for simple lead capture, Google Sheets logging, and WhatsApp alerts. Reply "FLOW" for my 4-step layout.`,
+    postingNote: 'Practical tool comparison + soft hand-raiser. DM the 4-step layout + https://marveldevelops.com/checklist.',
   },
 ]
 
@@ -629,32 +628,28 @@ export const funnelSubstackIssues: NonCarouselItem[] = [
     formatLabel: 'Newsletter Funnel',
     pillar: 'Speed & Trust',
     title: 'The 6-Second Leak Nobody Notices on Office Wi-Fi',
-    subtitle: 'Why testing your own business from a fast laptop hides the exact reason mobile buyers quietly leave.',
+    subtitle: 'Why testing your own website from a fast laptop hides the exact reason mobile buyers quietly leave.',
     coverImageIdea: 'Clean photo of a smartphone resting next to a coffee mug on a wooden table (Unsplash: "smartphone coffee wooden desk").',
-    hookPreview: 'Last Tuesday a business owner told me his ads were bringing clicks, yet his phone barely rang all week...',
-    body: `Last Tuesday, a business owner told me his ads were bringing steady clicks, yet his phone barely rang all week.
+    hookPreview: 'Try this 60-second test tonight: turn off Wi-Fi on your phone and open your own website on mobile data...',
+    body: `Try a quick 60-second experiment tonight that catches more quiet leaks than most paid tools.
 
-He pulled up his website on his MacBook over fast office Wi-Fi and looked genuinely confused. "Marvellous, look at it. It looks great. Why is nobody booking?"
+Pick up your phone, turn off Wi-Fi, switch to normal mobile data, and tap the link in your own Instagram or LinkedIn bio.
 
-I asked him to turn off Wi-Fi on his phone and open the exact same link on normal mobile data.
+Watch the screen honestly. One second. Three seconds. Six seconds. On office Wi-Fi and a fast laptop, almost every website feels snappy. On a stranger's phone in traffic, six seconds of blank white screen feels like forever. And by the time the top photo finally loads, the main contact button is often still three scrolls down below a welcome paragraph nobody asked for.
 
-We both sat there watching a white screen. One second. Three seconds. Six seconds. By the time the top photo finally faded in, the booking button was still three scrolls down below a welcome paragraph nobody asked for.
-
-He laughed out loud because the problem was instantly obvious once he saw it through a stranger's eyes.
-
-Most business leaks are not dramatic. They are tiny bits of friction you stop noticing because you already know your own business inside out. You know what you sell, you have fast internet, and you know where the contact page lives. A brand-new customer holding their phone in traffic has none of that patience.
+Most business leaks are not dramatic. They are tiny bits of friction you stop noticing because you already know your own business inside out. You know what you sell, you have fast internet, and you know where the contact page lives. A brand-new visitor holding their phone with one thumb has none of that patience.
 
 If you want a quick win this week, run this 2-minute check tonight:
-1. Turn off Wi-Fi on your phone and open your own link from Instagram or LinkedIn.
-2. Check if a total stranger can tell what you sell and how to pay or book you without scrolling once.
+1. Turn off Wi-Fi on your phone and open your own link from social media.
+2. Check if a total stranger can tell what you sell and how to book or message you without scrolling once.
 3. Submit a fake test message on your own contact form and time how long it takes to reach your inbox.
 
-Nine times out of ten, fixing those three quiet leaks brings in more revenue than tweaking your logo or posting twice as often.
+Nine times out of ten, fixing those three quiet leaks brings in more inquiries than tweaking your logo or posting twice as often.
 
 Talk soon,
 Marvellous
 
-P.S. If you want to score your full website and daily operations in 2 minutes, I put together a free interactive 15-point checklist (no signup wall, printable PDF) here: https://marveldevelops.com/checklist
+P.S. If you want to score your full website and daily operations in 2 minutes, I built a free interactive 15-point checklist (no signup wall, printable PDF) here: https://marveldevelops.com/checklist
 If you run it and want a second pair of eyes on your lowest-scoring item, just hit Reply and tell me what broke.`,
     postingNote: 'Ready to send on Substack. Keep the tone calm and friendly. Reply-driven P.S. naturally starts 1-on-1 conversations with warm readers.',
   },
@@ -764,25 +759,26 @@ Or hit Reply and tell me the most repetitive task on your plate this week, and I
     platform: 'substack-personal',
     formatLabel: 'Newsletter Funnel',
     pillar: 'Founder Mindset & Craft',
-    title: 'How One Conversation Changed How I Build Everything',
-    subtitle: 'Nobody wakes up wanting software, code, or design. They wake up wanting one specific headache gone.',
+    title: 'The Realization That Changed How I Talk About Building Software',
+    subtitle: 'Nobody wakes up wanting frameworks, code, or fancy jargon. People want one specific headache gone.',
     coverImageIdea: 'Two coffee cups on a quiet cafe table in soft morning light (Unsplash: "two coffee cups quiet cafe").',
-    hookPreview: 'Early in my career, I spent ten proud minutes explaining my technical stack to a client and got humbled fast...',
-    body: `Early in my career, I spent ten proud minutes explaining my technical stack to a business owner.
+    hookPreview: 'For a long time, I talked about frameworks and clean code and wondered why normal business owners zoned out...',
+    body: `For a long time, whenever someone asked what I build, I immediately started talking about frameworks, clean code, speed scores, and backend architecture.
 
-I was talking about frontend frameworks, clean code, and fast hosting, feeling pretty pleased with myself. He listened politely, took a sip of water, and asked one simple question:
+And almost every time, I watched normal business owners nod politely and change the subject thirty seconds later.
 
-"That sounds great, Marvellous. So will my staff stop calling me at 10 PM to ask if a customer actually paid?"
+It took me a while to admit why: nobody outside tech wakes up excited about "Next.js" or "API webhooks." They wake up tired of losing buyers to slow mobile links. Tired of chasing blurry payment screenshots inside WhatsApp. Tired of paying for ads that point to a confusing homepage.
 
-I went quiet because he was completely right.
+If I rank what a buyer actually cares about from least to most, it looks like this:
+5. What programming language you used.
+4. Fancy scroll animations.
+3. Clever slogans.
+2. How fast and clean the page feels on their phone.
+1. Whether your work removes a real headache from their week.
 
-Whether you write code, design brands, run ads, or sell physical goods, it is dangerously easy to fall in love with your own craft and forget why the person across the table is actually paying you.
+That shift changed how I think about every single build at Marvel Develops. Before writing a line of code, I start with one plain question: "If this works 30 days from now, what specific daily annoyance disappears?"
 
-Clients rarely wake up excited about "a new website" or "workflow automation." They wake up tired of losing serious diaspora buyers to clunky links. Tired of driving across town for inspection no-shows. Tired of paying for Instagram ads that point to a broken page.
-
-That one sentence changed how I scope every single project at Marvel Develops. Before writing a line of code, I now ask one plain question: "If this works 30 days from now, what specific headache disappears from your week?"
-
-If you run a business yourself, try turning that exact lens on your own offer this week. Talk a little less about your ingredients, and a little more about the relief your buyer feels when the job is done right.
+Whether you write code, design, or sell physical goods, talk a little less about your ingredients and a little more about the relief your buyer feels when the job is done right.
 
 Talk soon,
 Marvellous

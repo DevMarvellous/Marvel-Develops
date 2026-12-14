@@ -19,15 +19,15 @@ export const youtubeLongformPack: NonCarouselItem[] = [
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
     pillar: 'Systems & Teardowns',
-    title: 'I Audited 5 Real Small Business Websites (Here Is Why Buyers Leave)',
+    title: 'I Opened 5 Random Business Websites on Mobile Data (Here Is Why Buyers Leave)',
     subtitle:
-      'Alt 1: Why 80% of Small Business Websites Lose Customers in 6 Seconds | Alt 2: Brutally Honest Website Teardown for Business Owners | 12-15 mins',
+      'Alt 1: Why Small Business Websites Lose Customers in 6 Seconds on Mobile | Alt 2: Brutally Honest Live Mobile Website Teardown | 12-15 mins',
     coverImageIdea:
       'Split screen: left side shows a blurred mobile website stuck on a white loading spinner with a red 7.4s timer badge; right side shows Marvellous pointing at the screen looking unimpressed. Bold white/yellow text (3 words): "6 SECONDS LOST"',
     hookPreview:
-      'I opened 5 real service business websites on a regular mobile connection this morning, and 4 of them made me want to close the tab before the logo finished loading.',
+      'I opened 5 random service business websites on a regular mobile connection this morning, and 4 of them made me want to close the tab before the logo finished loading.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Open directly on a screen recording of Chrome DevTools throttled to Fast 3G loading a real local service business homepage. Count out loud while the white screen sits there: "One, two, three, four, five... still blank." Cut to face cam: "If a paying customer taps your link from Instagram and waits 6 seconds to see a headline, they don't think your site is loading. They think you went out of business. Today I'm auditing 5 real business sites and showing the exact fixes you can make this weekend."
+Open directly on a screen recording of Chrome DevTools throttled to Fast 3G loading a real local service business homepage. Count out loud while the white screen sits there: "One, two, three, four, five... still blank." Cut to face cam: "If a paying customer taps your link from Instagram and waits 6 seconds to see a headline, they don't think your site is loading. They think you went out of business. Today I'm testing 5 random business sites live and showing the exact fixes you can make this weekend."
 
 TALKING POINTS & CHAPTERS:
 1. 0:00 - The 6-Second Mobile Test (Why Speed Quietly Kills Ad Spend)
@@ -45,8 +45,8 @@ TALKING POINTS & CHAPTERS:
    - Explain why high-intent buyers bail when reaching you feels like applying for a visa.
 
 4. 8:10 - Site #4: Stock Photos That Make You Look Fake
-   - Show the generic smiling corporate handshake stock image next to a real phone photo of a workshop, storefront, or finished client project.
-   - Contrast with Faadey Couture: real mobile photos of finished outfits converted diaspora buyers faster than glossy generic banners ever could.
+   - Show the generic smiling corporate handshake stock image next to a real phone photo of a workshop, storefront, or actual product in daylight.
+   - Explain why one honest phone photo of real work builds more trust than ten glossy stock banners.
 
 5. 10:30 - Site #5: Zero Proof Above the Fold
    - Show how Site #5 hides all client reviews and real work at the very bottom footer.
@@ -74,13 +74,13 @@ https://marveldevelops.com/work`,
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
     pillar: 'Systems & Teardowns',
-    title: 'I Rebuilt a Cluttered Service Business Homepage Live (Before vs After)',
+    title: 'I Rebuilt a Confusing Local Business Homepage Live (Before vs After)',
     subtitle:
-      'Alt 1: Fixing a Broken Business Website in 15 Minutes (Real Redesign) | Alt 2: Why Clean Websites Outsell Fancy Animated Ones Every Time | 13-16 mins',
+      'Alt 1: Fixing a Cluttered Business Website in 15 Minutes (Live Redesign) | Alt 2: Why Clean Websites Outsell Fancy Animated Ones Every Time | 13-16 mins',
     coverImageIdea:
       'Clean split Before/After mockup: left half cramped red-tinted messy homepage labeled "BEFORE"; right half crisp navy-and-white clean hero section with one bold button labeled "AFTER". Bold text (3 words): "FIXED IN 15M"',
     hookPreview:
-      'A business owner told me they spent $1,500 on this homepage and got zero inquiries in two months. Give me 15 minutes and I will show you why.',
+      'I found a cluttered local service business homepage online today where you cannot even tell what they sell in 10 seconds. Give me 15 minutes and watch the before vs after.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
 Flash the cluttered "Before" homepage on screen for 4 seconds (3 overlapping sliders, 6 nav links, tiny gray text, two competing popups), then snap-cut to the clean "After" version loading in under 1 second with one clear promise and one booking button. Talking head: "This redesign didn't need fancy 3D animations or a giant budget. It needed clarity. Let me walk you through every single change I made and why each one matters to a real buyer."
 
@@ -99,7 +99,7 @@ TALKING POINTS & CHAPTERS:
 
 4. 8:05 - Step 3: Adding Real Proof Right Under the Hero
    - Replace fake vanity stats ("100% Satisfaction!") with concrete proof: real project screenshots, actual delivery timelines, and specific client outcomes.
-   - Mention how showing real mobile screens on marveldevelops.com/work immediately shortens client calls.
+   - Mention how showing real mobile screens on marveldevelops.com/work immediately gives visitors concrete proof in 5 seconds.
 
 5. 10:40 - Step 4: Fixing the Inquiry Flow So Leads Don't Vanish
    - Replace a generic "Send us a message" box with a focused 3-question inquiry form plus a direct WhatsApp or 15-minute call option.
@@ -127,9 +127,9 @@ https://marveldevelops.com/checklist`,
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
     pillar: 'Systems & Teardowns',
-    title: 'Why Running Your Business on WhatsApp Breaks at 30 Orders a Week',
+    title: 'Why Running Your Business on WhatsApp Breaks at 30 Orders a Week (Live Portal Demo)',
     subtitle:
-      'Alt 1: WhatsApp Is Great for Sales and Terrible for Operations | Alt 2: How One Logistics Brand Saved 15 Hours a Week Without Hiring More Staff | 11-14 mins',
+      'Alt 1: WhatsApp Is Great for Sales and Terrible for Operations | Alt 2: Replacing Messy WhatsApp Order Tracking With a Simple Web Portal | 11-14 mins',
     coverImageIdea:
       'Close-up of a smartphone overflowing with red unread WhatsApp notification badges (99+) next to a calm green checkmark tracking screen. Marvellous looking stressed on left. Bold text (4 words): "WHATSAPP BROKE AT 30"',
     hookPreview:
@@ -148,21 +148,21 @@ TALKING POINTS & CHAPTERS:
    - Breaking point 3: Typing the same invoice details manually into Canva or Word for every buyer.
    - Breaking point 4: Staff turnover. When one sales rep leaves or loses their phone, your entire customer database walks out the door.
 
-3. 5:45 - Real Case Study: Inside the Fraogo Logistics Portal
-   - Screen-share the Fraogo case study and walkthrough screenshots.
+3. 5:45 - Live Demo: Inside the Fraogo Logistics Portal I Built
+   - Screen-share the Fraogo tracking and invoicing portal walkthrough.
    - Show the exact shift: instead of texting staff 4 times, customers type their tracking code on a clean web page and see live status immediately.
-   - Show the 1-click PDF invoice generator (under 1 minute per invoice instead of 15 minutes of copy-pasting).
+   - Show the 1-click PDF invoice generator (creates a clean branded PDF in under 1 minute instead of manually editing Canva templates).
 
-4. 8:40 - The Actual Numbers After Moving Operations Out of Chat
-   - Share real shipped numbers only: 15+ hours saved every week, 85% fewer "Where is my order?" calls, under 1-minute invoicing.
-   - Explain why the owner didn't need to hire 2 extra customer service reps to handle double the orders.
+4. 8:40 - Why Moving Operations Out of Chat Changes Your Whole Week
+   - Walk through the simple math: even 15 minutes per manual invoice and 20 daily status texts add up to a full workday lost every week.
+   - Show how a small self-serve tracking screen lets a lean team handle more orders calmly without immediately hiring extra admin staff.
 
 5. 10:45 - The Hybrid Setup That Works Best (Keep WhatsApp Where It Wins)
    - Show how WhatsApp still handles warm sales questions and automated status notifications, while a simple web portal holds the source of truth.
    - Give viewers a 3-question test to know if they are ready for a portal or still fine with a spreadsheet.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-WhatsApp is unbeatable for closing sales, but running operations, tracking, and invoicing inside chat groups quietly eats 15+ hours of your week once orders pick up. In this video, I break down the exact 30-order tipping point and walk through how Fraogo replaced chat chaos with a simple self-serve portal.
+WhatsApp is unbeatable for closing sales, yet running operations, tracking, and invoicing inside chat groups quietly eats hours of your week once orders pick up. In this video, I break down the 30-order tipping point and demo the self-serve tracking and 1-click PDF invoicing portal I built to replace chat chaos.
 
 Check how many hours your current workflow is leaking (free 15-point audit):
 https://marveldevelops.com/checklist
@@ -183,9 +183,9 @@ https://marveldevelops.com/work`,
     subtitle:
       'Alt 1: Sending a Google Form to a High-Paying Client Quietly Kills Trust | Alt 2: When to Keep Free Forms vs Upgrade Your Client Intake | 10-13 mins',
     coverImageIdea:
-      'Side-by-side comparison: left side shows a generic purple Google Form with a $2,500 price tag cracking; right side shows a sleek dark-navy branded client intake screen. Bold text (4 words): "STOP SENDING THIS"',
+      'Side-by-side comparison: left side shows a generic purple Google Form with a warning icon; right side shows a sleek dark-navy branded intake screen. Bold text (4 words): "STOP SENDING THIS"',
     hookPreview:
-      'Picture quoting a serious client two thousand dollars or two million Naira, and the very next thing you send them is a default purple Google Form.',
+      'Picture a business asking you for a serious deposit, and the very next link they text you is a default purple Google Form.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
 Show a default purple Google Form on screen with a messy URL (docs.google.com/forms/d/e/1FAIpQL...). Talking head: "I have nothing against Google Forms. I use them for quick internal surveys all the time. But the moment you are asking a serious client to pay you real money, every link you send tells them how organized you are before you ever deliver the work. Let's look at what buyers quietly notice in the first 30 seconds."
 
@@ -262,7 +262,7 @@ TALKING POINTS & CHAPTERS:
    - Give a fair rule: buy off-the-shelf for accounting and email; build a focused custom tool when your core daily workflow is costing your team 10+ hours every week.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Paying for four disconnected subscriptions only to copy-paste between them every evening isn't a system. In this walkthrough, I break down the exact screens, design choices, and plain-English architecture behind a custom operations portal that saves teams 15+ hours a week without SaaS bloat.
+Paying for four disconnected subscriptions only to copy-paste between them every evening is a headache. In this walkthrough, I break down the exact screens, design choices, and plain-English architecture behind a custom order tracking and 1-click PDF invoice portal I built without bloated monthly SaaS fees.
 
 Explore real client builds and systems at Marvel Develops:
 https://marveldevelops.com/work
@@ -278,49 +278,55 @@ https://marveldevelops.com/plan`,
     id: 'ytlf-06',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Systems & Teardowns',
-    title: 'How We Replaced a Slow WordPress Site With a 1-Second Luxury Storefront',
+    pillar: 'Tech Rankings',
+    title: 'Tier-Listing Every Website Platform in 2026 (WordPress, Wix, Webflow, Shopify, Next.js)',
     subtitle:
-      'Alt 1: Why Slow WordPress Themes Kill High-End Fashion & Retail Sales | Alt 2: Real Case Study: Turning Instagram DMs Into 1-Tap WhatsApp Orders | 11-14 mins',
+      'Alt 1: Honest Website Builder Tier List (No Affiliate Links) | Alt 2: Which Website Platform Should You Actually Use in 2026? | 12-15 mins',
     coverImageIdea:
-      'Luxury mobile storefront mockup on a clean smartphone frame with a bright green "0.8s Load" badge next to a faded spinning WordPress icon. Bold text (3 words): "0.8 SECOND STORE"',
+      'Classic S-A-B-C-F Tier List board with clean platform logos (Next.js, Shopify, Webflow, WordPress, Wix, Carrd) and Marvellous thinking beside it. Bold text (4 words): "WEBSITE TIER LIST"',
     hookPreview:
-      'If someone in London or Houston wants to buy a bespoke outfit from your brand and your website takes 8 seconds to load one photo, they do not wait. They close the app.',
+      'Every website platform comparison on YouTube is secretly an affiliate ad for whoever pays the highest commission. Here is my zero-sponsor tier list based on speed, cost, and real headaches.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Show a crisp mobile recording of the Faadey Couture storefront scrolling smoothly with instant high-res lookbook photos and a 1-tap WhatsApp order builder. Talking head: "Fashion and retail brands spend thousands on photography and ads, then put those photos on a clunky WordPress theme that takes 8 seconds to open on a phone. Here is the real breakdown of how I upgraded Faadey Couture into a sub-1-second mobile lookbook built for UK and US diaspora buyers."
+Open straight onto a clean S-to-F tier list canvas on screen with Wix, Carrd, WordPress, Squarespace, Shopify, Webflow, Framer, and Custom Next.js lined up at the bottom. Talking head: "Most developers hate all no-code builders blindly, and most YouTubers love whichever one pays them a $50 affiliate payout. Today I'm ranking 8 real website platforms honestly so you know which one actually fits your stage and budget."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - The Real Problem With Most Bespoke & Retail Websites
-   - Explain the two extremes most brands get stuck in: either zero website (only messy Instagram DMs where buyers ask "Price?" 40 times) or a bloated WordPress site with 24 plugins breaking every month.
-   - Explain how diaspora buyers in the UK, US, and Canada judge brand quality in the first 3 seconds.
+1. 0:00 - The 4 Rules I Am Grading Every Platform On
+   - Mobile load speed on normal cellular data.
+   - Monthly cost when you are broke or growing.
+   - How easy it is to edit without breaking the whole page.
+   - Whether you actually own your code and SEO/AI search setup.
 
-2. 2:45 - Why We Ditched Traditional Cart Checkout for a 1-Tap WhatsApp Order Builder
-   - Explain bespoke buying behavior: customers buying custom outfits rarely want a cold 5-page e-commerce checkout because they have sizing, fabric, and delivery timeline questions.
-   - Screen demo: tapping an outfit pre-fills the exact item name, photo reference, and inquiry straight into WhatsApp so the buyer never types "How much is the 3rd dress on your page?"
+2. 2:10 - Carrd & Wix (Great for Day 1, Limited Later)
+   - Show Carrd loading fast: amazing $19/year starting card if you just need a link live tonight.
+   - Show Wix's hidden trap: easy drag-and-drop at first, then sluggish mobile pages and pricey renewals.
 
-3. 5:40 - Solving the Owner's Hidden Headache: 10-Second Smartphone Uploads
-   - Point out why most fashion websites go stale after 2 months: uploading new pieces requires opening a laptop, compressing images, and fighting a confusing dashboard.
-   - Show how we built a 10-second smartphone photo upload flow so new designs go live right from the studio.
+3. 4:45 - WordPress (Powerful Ecosystem, Plugin Graveyard)
+   - Give WordPress fair credit: runs a massive chunk of the web and has a plugin for everything.
+   - Show the real downside: 20 un-updated plugins slowing mobile load to 7 seconds and breaking contact forms silently.
 
-4. 8:15 - Speed & Image Optimization (Without Making Luxury Photos Look Blurry)
-   - Show in plain English how modern web image delivery keeps crisp editorial photos loading in under 1 second on mobile data.
-   - Explain why fast sites also make Instagram and Meta ad clicks way cheaper.
+4. 7:15 - Shopify, Webflow & Framer (Strong Mid-Tier Specialists)
+   - Shopify: S-Tier if you sell 50+ physical products with shipping, inventory, and card checkout.
+   - Webflow / Framer: Great for fast visual marketing sites, though monthly plans climb fast if you run multiple sites.
 
-5. 10:20 - What Any Retail or Fashion Brand Owner Should Copy From This
-   - Recap the 3 core takeaways: sub-1-second mobile load, frictionless ordering matched to how your buyers actually talk, and an admin flow fast enough that you actually update your catalog.
+5. 9:45 - Custom Next.js + Tailwind on Vercel (Why I Build With It)
+   - Demo marveldevelops.com loading in under 1 second with zero monthly database bills, total control over llms.txt/SEO, and free hosting on Vercel's starter tier.
+   - Be honest about the tradeoff: you need to know how to code (or hire someone who does).
+
+6. 11:40 - Final Tier Board Recap (Pick Based on Your Stage)
+   - Zoom out on the finished tier list so viewers can screenshot it.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Great photography shouldn't be trapped inside a slow website or lost in 60 unread Instagram DMs. Here is the complete breakdown of how I rebuilt Faadey Couture into a sub-1-second mobile storefront with a 1-tap WhatsApp order builder and 10-second phone uploads for UK and US buyers.
+No sponsors, no affiliate links. Here is my honest 2026 tier list of Carrd, Wix, WordPress, Shopify, Webflow, Framer, and custom Next.js code based on mobile speed, monthly cost, and how painful they are to maintain.
 
-See the full Faadey Couture case study and other builds:
-https://marveldevelops.com/work
+Test how fast and clear your current website is with my free 15-point checker:
+https://marveldevelops.com/checklist
 
-Want a fast, high-trust website or ordering system for your brand? Start here:
-https://marveldevelops.com/start`,
+See the fast custom sites and tools I build:
+https://marveldevelops.com/work`,
     firstComment:
-      'If you buy from Instagram brands, which annoys you more: commenting "Price?" and waiting 6 hours for a DM, or tapping a website link that takes forever to load? Let me know below.',
+      'Which website platform did I rank too high or too low? Drop your honest take (and what your own site is built on right now) in the comments.',
     postingNote:
-      'Use a vertical phone frame overlay during the screen recording so viewers experience the exact mobile lookbook feel. Very strong portfolio video to share directly with prospective retail/fashion leads.',
+      'Drag each platform logo onto the live tier board on screen while explaining your reasoning. Tier lists have some of the highest retention on YouTube.',
   },
 
   // =========================================================================
@@ -331,13 +337,13 @@ https://marveldevelops.com/start`,
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
     pillar: 'AI & Automation',
-    title: 'Self-Hosted n8n vs $300/Month Zapier: Honest Breakdown for Small Businesses',
+    title: 'Self-Hosted n8n vs Zapier: Honest Breakdown + Live Workflow Demo',
     subtitle:
-      'Alt 1: Stop Paying Per Task for Business Automation (n8n Full Walkthrough) | Alt 2: How I Automate Leads, WhatsApp & Invoices for $0 Per Task | 14-18 mins',
+      'Alt 1: Stop Paying Per Task for Automation (Full n8n Walkthrough) | Alt 2: How I Built My Own Lead & AI Summary Workflow for $0 Per Task | 14-18 mins',
     coverImageIdea:
-      'Clean split visual: n8n node canvas glowing on a dark screen on the right with "$0 / TASK" in green; Zapier monthly bill "$299/MO" crossed out in red on the left. Bold text (3 words): "STOP OVERPAYING"',
+      'Clean split visual: n8n node canvas glowing on a dark screen on the right with "$0 / TASK" in green; Zapier task counter limit in red on the left. Bold text (3 words): "N8N VS ZAPIER"',
     hookPreview:
-      'Zapier is awesome until your business actually gets busy and your monthly bill jumps from $29 to $300 just for moving text from a form into a spreadsheet.',
+      'Zapier is awesome until your workflow actually gets used and your free plan runs out in two days just from moving text from a form into a spreadsheet.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
 Show a real n8n workflow canvas executing cleanly on screen (Form Trigger -> Lead Filter -> Google Sheets -> WhatsApp Alert -> PDF Invoice) in under 2 seconds. Talking head: "I'm not here to tell you Zapier is terrible. It's great for your first two simple automations. But the second you connect real daily operations, per-task pricing punishes you for growing. Today I'll compare Zapier vs self-hosted n8n honestly, show the exact math, and walk you through a live workflow that responds to leads in under 30 seconds."
 
@@ -482,354 +488,348 @@ https://marveldevelops.com/work`,
     id: 'ytlf-10',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'AI & Automation',
-    title: '5 AI Tools I Actually Use Every Week (And 7 Hyped Ones I Deleted)',
+    pillar: 'Tech Rankings',
+    title: 'Ranking Every AI Tool I Actually Tested While Broke (S-Tier to Instant Delete)',
     subtitle:
-      'Alt 1: Honest AI Tool Stack for Builders & Small Business Owners | Alt 2: Stop Buying $20/Month AI Subscriptions You Never Open | 10-13 mins',
+      'Alt 1: Honest Zero-Budget AI Tool Tier List for Builders | Alt 2: Stop Buying $20/Month AI Wrappers You Never Open | 10-13 mins',
     coverImageIdea:
-      'Desk/screen layout split down the middle: 5 clean checkmarked app icons on the green "KEEP" side, 7 blurred icons in a trash can on the red "DELETED" side. Bold text (3 words): "KEEP VS DELETE"',
+      'S-to-F Tier List board with clean AI tool icons on screen, Marvellous shaking his head at the bottom row. Bold text (3 words): "AI TIER LIST"',
     hookPreview:
       'Every single Tuesday someone on X posts "10 AI tools that just killed Google," and by Friday nobody remembers what half of them did.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Sit casually at your desk holding a coffee mug or looking straight into lens: "If you bought every AI subscription influencers told you was 'mandatory' this year, you would be spending $240 a month just to summarize emails you could have read in 15 seconds. Today I'm giving you an honest tour of the 5 AI tools I genuinely open every week to build real client work, plus the 7 hyped categories I tested and deleted."
+Sit casually at your desk looking straight into the lens: "When you are building on a tight budget, you cannot afford to waste money on shiny $20/month AI wrappers influencers get paid to hype. Today I'm putting every AI tool and category I actually tested onto an honest S-to-F tier list, showing what stays open in my browser every day and what got deleted in 10 minutes."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - The $20/Month Subscription Trap
-   - Talk honestly about shiny-object fatigue: spending 3 hours testing a new AI wrapper feels productive, even though zero client work moved forward.
-   - Share the one filter every tool has to pass: does it save me at least 2 real hours a week without creating cleanup work?
+1. 0:00 - The Shiny-Object Trap (Why Free Tiers Beat 5 Paid Wrappers)
+   - Talk honestly about shiny-object fatigue: spending 3 hours testing a new AI wrapper feels productive, even though zero real code or content shipped.
+   - Share the one filter every tool has to pass: does it save me real hours every week without creating cleanup work?
 
-2. 2:20 - The 5 AI Tools I Actually Keep Open Every Week
-   - Walk through each practically with quick screen clips of real usage (not sponsorships):
-     1. Core frontier chat/coding model (Gemini / Claude / ChatGPT) for architecture checks, debugging, and first-draft structure.
-     2. AI code editor / agent workflow for speeding up real shipping while still reviewing every line.
-     3. Voice-to-text transcription for capturing raw human ideas for newsletters, specs, and client recaps while walking.
-     4. n8n + API nodes for silent background automations (zero babysitting).
-     5. Simple meeting summary / action-item capture so nothing promised on a client call gets forgotten.
+2. 2:20 - S-Tier & A-Tier: The Tools I Actually Keep Open Every Week
+   - Walk through each practically with quick screen clips of real usage (zero sponsorships):
+     1. Core frontier chat/coding models (Google Gemini / Claude / ChatGPT) for debugging, architecture sanity checks, and plain-English copy checks.
+     2. AI code editor / agent workflow for shipping web builds faster while still reading and understanding every line.
+     3. Voice-to-text transcription for turning messy 60-second spoken thoughts into clean drafts without losing your voice.
+     4. n8n + Gemini API nodes for quiet background automations that run without babysitting.
 
-3. 6:45 - The First 4 Hyped AI Tool Categories I Deleted (Content & Websites)
+3. 6:45 - C-Tier & F-Tier: The Hyped AI Categories I Deleted Fast
    - Category 1: "1-Click Full Social Media Autopilot" tools (output reads like a corporate hostage note).
-   - Category 2: Generic AI website builders that spit out slow, cookie-cutter pages clients hate editing.
-   - Category 3: AI cold-DM spam bots (fastest way to burn your reputation).
+   - Category 2: Generic AI website builders that spit out slow, cookie-cutter pages nobody wants to edit.
+   - Category 3: AI cold-DM spam bots (fastest way to get blocked and burn your name).
    - Category 4: Over-engineered "AI second brain" note apps that take longer to organize than doing the actual work.
 
-4. 9:00 - The Other 3 Subscriptions I Cut (Avatars, Multi-Agent Wrappers & Logo Mills)
-   - Explain why AI avatar videos pretending to be you quietly kill personal trust faster than a slightly imperfect real phone video.
-   - Show why paying for 4 overlapping wrapper apps on top of the exact same frontier model just burns cash.
+4. 9:00 - Why Fake AI Avatars Quietly Kill Trust
+   - Explain why an AI avatar pretending to be you looks uncanny fast, while a slightly imperfect real phone video builds genuine human trust.
 
-5. 10:45 - How to Audit Your Own Tool Stack in 5 Minutes
-   - Simple challenge: open your bank statement, list every software charge, and cancel anything you didn't touch in the last 14 days.
+5. 10:30 - Final Tier Board Recap
+   - Zoom out on the finished S-to-F board so viewers can compare with their own stack.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Most AI tool lists on the internet are affiliate commercials. Here is my honest, zero-sponsor breakdown of the 5 AI tools I actually use every week to build real software and run Marvel Develops, plus the 7 hyped tool categories I tested and deleted.
+Most AI tool lists on YouTube are affiliate commercials. Here is my honest, zero-sponsor tier list of the AI tools I actually use every week while building on a tight budget, plus the hyped categories I tested and deleted immediately.
 
 I write plain-English weekly notes on practical AI, software, and building online on Substack:
 https://marveldevelops.substack.com
 
-Check out real AI & automation systems I build for clients:
+Check out the real websites and automation tools I build:
 https://marveldevelops.com/work`,
     firstComment:
-      'What is one AI tool you paid for this year and quietly stopped opening after week two? Be honest in the comments, no judgment here.',
+      'What is one hyped AI tool you tried this year and quietly closed after 10 minutes? Be honest in the comments.',
     postingNote:
-      'Conversational talking-head style with quick 5-second screen B-roll flashes of each tool. Dry humor works great here, keep it punchy and unpretentious.',
+      'Conversational talking-head style with a clean S-to-F tier board on screen. Dry humor works great here, keep it punchy and unpretentious.',
   },
   {
     id: 'ytlf-11',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'AI & Automation',
-    title: 'How One Simple Automation Cut Property Inspection No-Shows by 70%',
+    pillar: 'Tech Rankings',
+    title: 'Ranking the 7 Free Tools Every Broke Developer & Builder Needs in 2026',
     subtitle:
-      'Alt 1: Real Estate Lead Automation Walkthrough (Zero Expensive CRM Needed) | Alt 2: Stop Driving Across Town for Unqualified Leads | 10-13 mins',
+      'Alt 1: My Entire $0 Tech Stack for Building Real Websites & Automations | Alt 2: Stop Buying Paid Subscriptions Before Shipping Anything | 10-13 mins',
     coverImageIdea:
-      'Clean map pin icon + WhatsApp confirmation bubble ("Confirmed for 2 PM!") next to a bold green downward arrow "-70% NO-SHOWS". Bold text (3 words): "70% LESS FLAKING"',
+      'Clean dark desk screen with 7 crisp tool icons (VS Code, GitHub, Vercel, Cloudflare, n8n, Gemini, Excalidraw) and a bold green "$0/MO" badge. Bold text (3 words): "$0 TECH STACK"',
     hookPreview:
-      'If you have ever driven 45 minutes through traffic to show a property only for the buyer to stop picking up your calls, this 10-minute video is for you.',
+      'People love blaming a lack of budget for why they have not shipped anything yet, when you can build and launch real production web apps for literally zero dollars a month.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Start with the exact painful scene: "You block 2 hours on your calendar, pay for fuel, sit in traffic, arrive at the property, and send 'I am here.' Blue ticks. Silence. That single afternoon just cost your team half a workday. Today I'm breaking down the exact 3-step booking and WhatsApp confirmation flow we set up for real estate inspections that cut no-shows by 70% and gave back over 10 hours a week."
+Open on a clean screen showing marveldevelops.com running fast, an n8n workflow canvas, and a GitHub repo. Talking head: "I am early in my journey and building on a strict budget, which forces you to separate tools that actually help you ship from tools that just eat your bank account. Here is my honest ranking of the 7 free tools carrying my entire workflow right now."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - Why "Just DM Me to Book" Attracts Time-Wasters
-   - Explain the psychology: when booking takes zero effort ("I'll come Saturday"), canceling also feels like zero effort.
-   - Show how adding 30 seconds of polite structure filters out window shoppers without annoying real buyers.
+1. 0:00 - Why Being Broke Is Secretly Good for Your Tech Stack
+   - Zero patience for bloated $49/month subscriptions. You learn clean fundamentals instead of stacking 8 paid plugins.
 
-2. 2:30 - Step 1: The 3-Question Buyer Pre-Qualification Form
-   - Show the exact 3 questions on screen: target budget band, preferred location/timeline, and whether they are buying for themselves or representing someone.
-   - Explain why keeping it to 3 smart questions gets high completion while surfacing serious buyers immediately.
+2. 1:50 - #7 & #6: Excalidraw + Brevo Free SMTP Tier
+   - Excalidraw for sketching system flows and YouTube thumbnails/diagrams in 2 minutes with zero login wall.
+   - Brevo SMTP free tier for sending real transactional emails from contact forms without paying for Mailgun or SendGrid on day one.
 
-3. 5:10 - Step 2: Instant Calendar Invite + Direct Google Maps Pin
-   - Show the automated confirmation message firing in under 30 seconds.
-   - Point out the tiny detail most agents miss: sending the exact map pin and parking/gate note automatically stops "I got lost so I went home" excuses.
+3. 4:00 - #5 & #4: Cloudflare Free DNS + Google Gemini API Free Tier
+   - Cloudflare handles DNS, SSL, and clean caching for $0.
+   - Google Gemini API free tier powers real prototypes, AI summaries in n8n, and interactive tools like my Project Scope Planner.
 
-4. 7:30 - Step 3: The 2-Hour WhatsApp Confirmation Check
-   - Walk through the automated reminder sent 2 hours before the inspection: "Quick check, are we still good for 2:00 PM at [Location]? Reply YES to confirm or RESCHEDULE if traffic changed your plans."
-   - Show why giving an easy "Reschedule" button saves you from driving out for a ghost appointment.
+4. 6:30 - #3 & #2: Self-Hosted n8n + Vercel Hobby Tier
+   - n8n replaces expensive per-task Zapier bills for connecting forms, Slack, email, and Google Sheets.
+   - Vercel deploys Next.js apps straight from GitHub in 30 seconds with fast global delivery for $0 while starting out.
 
-5. 9:45 - How Any Service Business Can Copy This Tomorrow
-   - Show how consultants, clinics, interior designers, and car dealers can copy the exact same 3-step flow to reclaim 10+ hours/week.
+5. 9:00 - #1 (Undisputed S-Tier): VS Code + GitHub
+   - Everything starts here. Clean code, version history, free hosting bridges, and zero excuses.
+
+6. 10:30 - The Only Thing Worth Paying For Early
+   - Buy one clean domain name ($10 to $15/year) so your work lives on yourname.com instead of a random free subdomain.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-No-shows don't just waste time, they drain your energy and fuel money every week. Here is the exact 3-step pre-qualification, map-pin calendar invite, and 2-hour WhatsApp confirmation system that cut property inspection no-shows by 70% and reclaimed 10+ hours a week.
+You do not need $300/month in software subscriptions to build fast websites, interactive tools, and AI automations. Here is my honest ranking of the 7 free tools I actually use every week to build and ship projects from zero.
 
-Audit your own lead and booking workflow in 5 minutes (free checklist):
-https://marveldevelops.com/checklist
+See what I built using this exact zero-bloat stack:
+https://marveldevelops.com/work
 
-Want a similar booking or WhatsApp automation built for your business?
-https://marveldevelops.com/start`,
+Try the free 15-point Website & Operations Checker I built:
+https://marveldevelops.com/checklist`,
     firstComment:
-      'Service owners and realtors: what is your current policy when a lead ghosts an appointment? Do you require a pre-confirmation message before heading out?',
+      'What is the #1 free tool in your stack right now that you refuse to give up? Drop it below so other broke builders can steal it.',
     postingNote:
-      'Draw the 3-step flow cleanly on a whiteboard/Excalidraw screen while walking through each step. Super clear, practical video that attracts real estate and high-ticket service owners directly.',
+      'Show 5 seconds of your actual screen inside each tool (your real Vercel dashboard, Cloudflare, Excalidraw, n8n). Real proof beats stock graphics every time.',
   },
 
   // =========================================================================
-  // 3. FREELANCING, POSITIONING, PRICING & CLIENT PSYCHOLOGY (ytlf-12 to ytlf-16)
+  // 3. LIVE RANKINGS, REAL DEMOS & DAY-1 HONESTY (ytlf-12 to ytlf-16)
   // =========================================================================
   {
     id: 'ytlf-12',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Freelancing & Clients',
-    title: 'Why Your Cheapest Clients Are Always the Hardest to Work With',
+    pillar: 'Tech Rankings',
+    title: 'Ranking the 8 Worst Website Mistakes Small Businesses Make (Tested Live)',
     subtitle:
-      'Alt 1: The $150 Client vs the $3,000 Client (Real Psychology) | Alt 2: 5 Red Flags Before You Sign a Nightmare Freelance Client | 11-14 mins',
+      'Alt 1: From Mildly Annoying to Instant Bounce: Website Mistake Tier List | Alt 2: 8 Silent Leaks Killing Small Business Websites on Mobile | 12-15 mins',
     coverImageIdea:
-      'Split screen: left side shows a phone buzzing with 27 unread messages under "$200 CLIENT"; right side shows one calm message "Looks great, invoice paid!" under "$3,000 CLIENT". Bold text (3 words): "CHEAP COSTS MORE"',
+      'Clean mobile phone frame with red warning labels stacked over a messy site next to a bold tier chart. Bold text (4 words): "WORST SITE MISTAKES"',
     hookPreview:
-      'Almost every freelancer learns this the painful way: the client who negotiated 40% off your rate will text you at 11:30 PM on Sunday asking to move a button two pixels left.',
+      'I spent an hour opening random small business websites on mobile data and ranking the 8 exact mistakes that make normal people hit the Back button in under 5 seconds.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Sit forward slightly, relaxed honest tone: "Here is a weird paradox nobody warns you about when you start building websites or automations for clients. You think charging a super low price makes the client grateful and easygoing. In reality, your cheapest projects usually come with the most revisions, the slowest payments, and the worst stress. Let's talk about why that happens psychologically, and the 5 red flags that tell you to walk away before signing."
+Open Chrome DevTools in iPhone mobile view (390px) and scroll past a giant 6-second loading banner, a cookie popup, and a dead button. Talking head: "Most business owners never see their own website the way a tired stranger sees it on cellular data. Today I'm ranking the 8 worst small business website mistakes from mildly annoying all the way up to instant tab close, with live browser examples for every single one."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - Why Low Budgets Create High Anxiety
-   - Plain-English explanation: when someone is scraping their last $200 together, every dollar feels scary, so they micromanage every color and font to feel safe.
-   - Contrast with an established business owner paying $2,500+ to save 15 hours a week: they don't want to micromanage your font size, they want the problem solved reliably.
+1. 0:00 - #8 & #7 (Mildly Annoying): Generic Stock Handshakes + Outdated Copyright Year
+   - Show why cheesy stock photos and "Copyright 2021" quietly whisper that nobody is home.
 
-2. 2:45 - The 5 Early Red Flags I Never Ignore Anymore
-   - Red flag 1: "This should be super quick and easy for you" (before explaining the actual scope).
-   - Red flag 2: Refusing a clear written scope or milestone deposit ("Just start, I'll pay when it's done").
-   - Red flag 3: Trashing the last 3 developers or designers they hired.
-   - Red flag 4: Asking for a discount in the first 3 minutes while promising "lots of future referrals."
-   - Red flag 5: Taking 9 days to send you content, then expecting delivery in 24 hours.
+2. 2:30 - #6 & #5: "DM for Price" Everywhere + Unclickable Tiny Mobile Menus
+   - Explain why busy buyers browsing at 11 PM bounce when there is zero starting price or range.
+   - Demo tapping tiny nav links on a 390px mobile screen.
 
-3. 6:30 - How Your Own Presentation Accidentally Attracts Bargain Hunters
-   - Honest mirror check: if your portfolio has no clear outcomes, no clean process, and you say "I can build anything for any budget," you attract shoppers comparing you on price alone.
+3. 5:15 - #4 & #3: Vague Corporate Headlines + Sending Paid Ads to a Crowded Homepage
+   - Read a vague "Tailored Modern Solutions" hero out loud and rewrite it live in Inspect Element.
+   - Contrast a crowded 9-link homepage with one focused mobile landing page like marveldevelops.com/start.
 
-4. 9:00 - What to Say Politely When a Budget Doesn't Fit
-   - Give 2 exact word-for-word scripts that stay respectful, protect your reputation, and leave the door open for later (or point them to a smaller phased starter scope).
+4. 8:15 - #2: The 3-Pop-Up Ambush on Mobile
+   - Show an incognito mobile load where cookie bar + newsletter modal + floating WhatsApp bubble swallow 80% of the screen.
 
-5. 11:00 - Raising Your Floor Without Feeling Like an Impostor
-   - Practical tip: raise your standards one project at a time, put everything in a 1-page scope doc, and always take a deposit before writing line one.
+5. 10:15 - #1 (Instant Bounce Tier): Slow 7-Second Mobile Load + Silently Broken Contact Forms
+   - Show the Slow 3G test and explain why testing your own contact form once a month catches the single most expensive bug on the web.
+
+6. 12:00 - Run All 8 Checks on Your Own Site in 2 Minutes
+   - Demo marveldevelops.com/checklist live so viewers can grade their own site for free.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Charging rock-bottom prices doesn't make clients easier to work with. It usually attracts the most stressful projects. Here is the real client psychology behind budget micromanagement, the 5 early red flags to watch for, and how to hold clean boundaries politely.
+Most websites do not fail because they lack fancy animations. They fail because of simple mobile leaks nobody tested. Here is my live ranking of the 8 worst website mistakes small businesses make, from mildly annoying to instant tab close.
 
-I share honest weekly essays on client work, building systems, and focus on Substack:
-https://marveldevelops.substack.com
+Grade your own website in 2 minutes with my free 15-point checklist:
+https://marveldevelops.com/checklist
 
-See how I structure real client projects at Marvel Develops:
+See fast, clean builds and demos at Marvel Develops:
 https://marveldevelops.com/work`,
     firstComment:
-      'Freelancers and builders: what is the #1 red flag phrase a prospective client can say that immediately makes you pause? Mine is "It is a super simple app, kind of like Uber."',
+      'Be honest: which of these 8 mistakes did you just realize is sitting on your own website right now? Drop the number below.',
     postingNote:
-      'Pure conversational talking-head video with clean on-screen text callouts for the 5 red flags. Zero screen-share required, super fast to film and edit.',
+      'Blur any real business brand names you demo live in Chrome DevTools so it stays helpful and classy. High retention because viewers wait to see #1.',
   },
   {
     id: 'ytlf-13',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Freelancing & Clients',
-    title: 'How to Get Your First Global Remote Clients Honestly (No Fake Case Studies)',
+    pillar: 'Day-1 Journey',
+    title: 'Trying to Land My First Dollar Client From Nigeria (Honest Day-1 Plan)',
     subtitle:
-      'Alt 1: Landing UK & US Clients From Anywhere Without Cold Spam | Alt 2: What International Clients Actually Check Before Hiring You | 13-16 mins',
+      'Alt 1: Starting From Zero: No Fake Flex, Just My Real Plan to Win Global Work | Alt 2: Why I Refuse to Fake Authority While Building From Scratch | 11-14 mins',
     coverImageIdea:
-      'Clean world map pins (Lagos -> London -> New York -> Toronto) with a crisp laptop showing "Proposal Accepted". Bold text (3 words): "GLOBAL CLIENTS"',
+      'Honest desk shot of Marvellous with laptop open to his portfolio + notebook showing "DAY 1 -> $0 TO FIRST GLOBAL CLIENT". Bold text (3 words): "HONEST DAY 1"',
     hookPreview:
-      'If you are trying to land international remote clients from Nigeria or anywhere outside the US and UK, sending 200 copy-paste "Dear Sir, I am a passionate developer" messages is why nobody replies.',
+      'I have never been paid in dollars by a foreign client yet, I am building from Nigeria on a tight budget, and I am done pretending online like I already made it.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Show a generic copy-paste cold DM on screen and cross it out. Talking head: "International clients do not reject remote builders because of where they live nearly as often as people think. They reject uncertainty. They are asking three quiet questions: Can you actually do the work? Will you communicate clearly without disappearing? And will I regret wiring you money? Today I'm sharing the honest, zero-gimmick playbook for winning your first global clients."
+Calm, direct eye contact, zero hype music: "Almost every video on YouTube about getting foreign remote clients is made by somebody flexing a fake Stripe screenshot or pretending it took 7 days. Here is the truth: I haven't landed my first foreign dollar client yet. I'm early in my journey, building from Nigeria, and instead of faking authority, I'm documenting my exact Day-1 plan publicly so you can watch what actually works and what flops."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - The Trust Gap (And How to Close It Fast)
-   - Name the reality openly: global buyers have been burned by flaky contractors before, so they play defense first.
-   - Show the 3 trust anchors that beat any resume: a fast, crisp personal website on your own domain, 2 to 3 real visual case studies with concrete outcomes, and clear spoken/written English.
+1. 0:00 - Why Fake Authority Online Makes Me Cringe (And Why I Stopped)
+   - Talk honestly about why pretending to have massive foreign paydays when you are starting out ruins your own voice and makes filming feel fake.
+   - Showing real code, real demos, and real honesty beats fake flexing every time.
 
-2. 3:15 - Proof of Work Beats Begging (The 3-Minute Teardown Method)
-   - Show how to pick 10 real businesses (UK/US/Canada diaspora brands or niche service firms), spot one obvious website speed or workflow leak, and record a calm 2-minute screen video showing how to fix it.
-   - Explain why 10 tailored teardown videos outperform 300 copy-paste DMs every single time.
+2. 2:45 - Step 1: Building Proof Nobody Can Argue With (Even Before Paying Clients)
+   - Show what I actually built on marveldevelops.com: fast sub-1-second pages, a live interactive 15-point website checker (/checklist), an AI project planner (/plan), and working n8n + Gemini workflows.
+   - Why a stranger trusts a working live demo 10x faster than a PDF resume.
 
-3. 6:30 - Why Diaspora Business Owners Are the Smartest Starting Bridge
-   - Practical insight: Nigerian, Ghanaian, and African diaspora founders running fashion, logistics, real estate, and consulting businesses in London, Houston, and Toronto already understand your culture and value speed + reliability.
-   - Mention Faadey Couture serving UK/US buyers as a real-world example of cross-border trust.
+3. 5:45 - Step 2: Replacing Spammy "Dear Sir" DMs With 2-Minute Live Teardowns
+   - Show the exact honest approach: pick real businesses with slow mobile sites or broken forms, record a calm 2-minute screen video showing one real fix they can use for free, zero begging.
 
-4. 9:10 - Communication Habits That Make International Clients Keep You for Years
-   - Daily or milestone updates before the client has to ask "Any update?"
-   - Stating clear timelines in their timezone, owning small bugs honestly instead of making excuses, and sending clean Loom walkthroughs on delivery.
+4. 8:30 - Step 3: Showing Up Consistently in Plain English (YouTube, Substack, LinkedIn, X)
+   - Documenting real builds, honest tech rankings, and live website teardowns instead of copying generic ChatGPT tips.
 
-5. 11:45 - Getting Paid Cleanly & Looking Professional From Day One
-   - Keep onboarding smooth: clear 1-page scope, 50% deposit milestone, clean PDF invoice, zero awkward chasing.
+5. 10:45 - What I Will Report Back in 60 Days (Wins AND Rejections)
+   - Commit on camera to sharing the real numbers later: how many teardowns sent, how many ignored, what actually got replies.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Landing global remote clients in the UK, US, or Canada doesn't require fake credentials or spamming 500 strangers. It requires removing risk for the buyer. Here is the honest step-by-step playbook on proof of work, 2-minute teardowns, diaspora bridges, and communication habits that actually win global work.
+No fake Stripe screenshots, no made-up big-ticket stories. I am early in my journey building websites and n8n automations from Nigeria, and this is my honest Day-1 plan to land my first international client through real proof of work, free useful tools, and 2-minute live teardowns.
 
-Want to learn how to build real modern websites & AI systems from scratch? Check out the Academy:
-https://marveldevelops.com/academy
+Follow my honest weekly progress notes on Substack:
+https://marveldevelops.substack.com
 
-Follow my weekly notes on building and client work:
-https://marveldevelops.substack.com`,
+Check out the real tools and demos I have built so far:
+https://marveldevelops.com/work`,
     firstComment:
-      'Where are you building from right now, and what has been the hardest part of getting serious international clients to take you seriously? Let me know in the comments.',
+      'If you are also starting from zero right now (no fake flex, just building real skills), drop what you are working on in the comments so we can track progress together.',
     postingNote:
-      'Talking head + simple Excalidraw/keynote slides listing the 3 trust anchors and the 2-minute teardown script. Strong audience-growth video for ambitious builders.',
+      'Pure honest talking-head video with quick screen flashes of your real site and tools. Raw Day-1 honesty builds die-hard subscribers way faster than fake guru energy.',
   },
   {
     id: 'ytlf-14',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Freelancing & Clients',
-    title: 'How to Price Websites & Automation Systems Without Racing to the Bottom',
+    pillar: 'Real Demos',
+    title: 'I Built a Free 15-Point Website Checker Tool From Scratch (Full Demo)',
     subtitle:
-      'Alt 1: Stop Charging Per Page (Simple Pricing Framework for Builders) | Alt 2: How to Answer "That Is Too Expensive" Calmly | 12-15 mins',
+      'Alt 1: Why Building a Free Useful Tool Beats Sending 200 Cold DMs | Alt 2: Inside My Zero-Database Next.js Audit Tool (marveldevelops.com/checklist) | 10-13 mins',
     coverImageIdea:
-      'Simple 3-tier pricing card mockup on screen with the cheap "$300" option crossed out and the middle "$1,800 SYSTEM" tier glowing. Bold text (3 words): "PRICE IT RIGHT"',
+      'Crisp screen shot of the interactive 15-point checklist live score bar + Print PDF button with Marvellous smiling beside it. Bold text (3 words): "FREE TOOL DEMO"',
     hookPreview:
-      'The fastest way to stay broke as a developer or automation builder is quoting "5 pages = $400" like you are selling bricks at a hardware store.',
+      'Instead of spamming strangers asking "do you need a website?", I spent a weekend building a free 2-minute website checker tool anyone can use with zero login wall.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Write "$400 for 5 pages" on screen and draw a line through it. Talking head: "When you price by page count or hours worked, you immediately force the client to compare you against the cheapest person on Fiverr. Business owners don't wake up wanting 5 web pages. They wake up wanting fewer lost leads and 15 hours of their week back. Here is the plain-English pricing method I use so projects actually make sense for both sides."
+Open marveldevelops.com/checklist on screen, check off 4 boxes, and watch the live score bar update and generate a clean printable PDF summary. Talking head: "Everyone tells builders to send 100 cold DMs a day begging for work. I hated how desperate that felt. So I built a free interactive 15-point website and operations checker that actually helps a business owner in 2 minutes. Let me walk you through how it works, how I built it with zero database bills, and why free micro-tools beat cold spam."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - Why Hourly & Per-Page Pricing Punishes You for Getting Good
-   - Simple example: if you build a clean n8n automation in 6 hours because you know what you're doing, should you earn less than someone who fumbles through it for 30 hours?
-   - Explain why clients actually prefer fixed project pricing too: zero surprise bills.
+1. 0:00 - Why Free Micro-Tools Beat Begging in DMs
+   - Contrast "Hi sir, I build websites" with "Hey, I built a free 2-minute checker that spots slow mobile loads and broken forms, no signup needed."
+   - A working interactive tool proves you can actually code before a conversation even starts.
 
-2. 2:45 - Anchoring Price to the Real Operational Leak
-   - Walk through a real calculation live on screen:
-     - Team wastes 12 hours/week manually chasing orders and typing invoices = 48 hours/month.
-     - Or business loses 2 warm buyers a month due to slow mobile site / 9-hour reply lag.
-   - Show how a $1,500 to $3,000 build looks completely reasonable next to a leak costing that every 60 days.
+2. 2:40 - Live Walkthrough of marveldevelops.com/checklist
+   - Click through the 15 plain-English checks on screen (mobile speed, headline clarity, broken contact forms, WhatsApp chaos, AI search visibility).
+   - Show the instant live score calculation and the Print / Save as PDF feature.
 
-3. 6:00 - The 2-Option Proposal Trick (Kills the Yes/No Standoff)
-   - Show why sending one single price forces the client into "Yes or No," while sending 2 clean options (Option A: Core Fix, Option B: Core Fix + Automation/Portal) turns the conversation into "Which one fits right now?"
+3. 5:45 - Under the Hood: Zero-Database Architecture (Fast & $0/Month)
+   - Show briefly why I skipped setting up an external SQL database for this: instant sub-second static load, zero database hosting costs, clean Brevo SMTP email delivery only when someone chooses to email their report.
 
-4. 8:45 - How to Respond When a Client Says "That Is Too Expensive"
-   - Never get defensive and never slash your price for the exact same scope.
-   - Give the exact calm line: "Totally fair. If we want to keep the budget around X, here is what we can trim from Phase 1 so you still get the biggest win first, and we can add the rest later."
+4. 8:30 - How Any Builder Can Ship Their Own Free Micro-Tool This Weekend
+   - Give 3 simple free-tool ideas for other developers or designers: a homepage headline grader, an image size compressor check, or a simple invoice PDF generator.
 
-5. 11:15 - Payment Milestones That Protect Your Cash Flow
-   - 50% upfront to book the slot, 50% on delivery/launch (or 40/30/30 on larger portals). Keep it simple, written, and non-negotiable.
+5. 10:30 - Go Test Your Own Site Right Now
+   - Invite viewers to click through the checklist on their own website and drop their honest score in the comments.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Pricing by page count or hourly rates traps you in a race to the bottom. In this video, I share a plain-English way to price websites, client portals, and business automations around clear outcomes, plus exact word-for-word scripts for handling budget pushback without sounding awkward.
+Instead of sending spammy cold DMs, I built a free 15-point interactive Website & Operations Checker with live scoring and printable PDF output on a zero-database Next.js stack. Here is the full demo and why free micro-tools are the smartest proof of work you can build.
 
-Try the interactive Project Scope Planner to see how I scope builds clearly:
-https://marveldevelops.com/plan
+Try the free 15-point checklist yourself (no login wall):
+https://marveldevelops.com/checklist
 
-Read weekly plain-English notes on freelancing, systems, and AI:
-https://marveldevelops.substack.com`,
+See the rest of my real builds and tools:
+https://marveldevelops.com/work`,
     firstComment:
-      'What is the hardest part of pricing for you right now: naming a higher number without flinching, or handling the "can you do a discount?" reply?',
+      'Go run your website through https://marveldevelops.com/checklist (takes 2 minutes, no login wall) and drop your honest score out of 15 below!',
     postingNote:
-      'Use an iPad or clean screen notepad to do the quick ROI math visually so viewers actually follow the numbers. Calm, confident delivery works best here.',
+      'Screen-first walkthrough with picture-in-picture face cam. Clicking the live checkboxes and watching the score update holds viewer attention naturally.',
   },
   {
     id: 'ytlf-15',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Freelancing & Clients',
-    title: 'What Paying Clients Actually Care About (It Is Not Your Tech Stack)',
+    pillar: 'Personal Opinions',
+    title: 'Why Nobody Cares About Your Tech Stack (Translating Dev Talk Into Plain English)',
     subtitle:
-      'Alt 1: Why Talking About Code Loses Business Clients in 10 Seconds | Alt 2: Translate Developer Talk Into Plain English That Sells | 9-12 mins',
+      'Alt 1: I Used to Brag About Frameworks Until I Realized Nobody Cares | Alt 2: Stop Talking Like a Documentation Page to Normal People | 9-12 mins',
     coverImageIdea:
-      'Speech bubble comparison: left bubble full of messy jargon ("Next.js SSR GraphQL API!") with a yawning client; right bubble says "Loads in 1s. Saves 15 hrs/wk." with client smiling. Bold text (3 words): "SKIP THE JARGON"',
+      'Speech bubble comparison: left bubble full of messy jargon ("Next.js SSR GraphQL API!") with a confused reader; right bubble says "Loads in 1s. Zero monthly database bills." Bold text (3 words): "SKIP THE JARGON"',
     hookPreview:
-      'I once watched a brilliant developer lose a $4,000 project in five minutes because he spent the whole call bragging about his database architecture while the client just wanted to stop losing orders.',
+      'I used to think putting 14 programming framework logos on my website made me look smart, until I realized normal business owners do not recognize 11 of them.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Talking head with a slight amused smile: "If you sit down with a logistics owner or a fashion brand founder and start saying 'I'm going to use React 19 with server components and a headless webhook pipeline,' watch their eyes glaze over in real time. They don't care what engine is under the hood until they know the car actually gets them to work on time. Here are the 4 things paying clients actually care about."
+Talking head with a self-deprecating smile: "If you tell a normal business owner 'I build with React 19, Next.js App Router, Tailwind v4, and headless webhook pipelines,' watch their eyes glaze over in 3 seconds. They do not care what engine is under the hood until they know the car actually gets them to work on time. Here is a quick honesty check on how I started translating dev talk into plain English."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - The Curse of Knowledge (Why Smart Builders Undersell Themselves)
-   - Explain why engineers fall in love with tools and frameworks while buyers only see their daily headache.
-   - Give a quick self-roast: I used to put 14 tech logos on my site before realizing paying owners didn't recognize 11 of them.
+1. 0:00 - My Own Embarrassing Jargon Phase
+   - Honest self-roast: early on I wrote bios and headlines packed with developer buzzwords because I wanted to impress other developers on X.
+   - Realization: fellow developers are rarely the ones hiring you to fix a slow website or messy spreadsheet.
 
-2. 2:20 - What Buyers Actually Pay For (The 4 Plain-English Outcomes)
-   - Outcome 1: Speed & First Impression ("Does my brand look serious in 3 seconds on mobile?").
-   - Outcome 2: Time Back ("Will my staff stop answering the same question 40 times a day?").
-   - Outcome 3: Fewer Dropped Leads ("Will every inquiry get a fast reply and land in one clean place?").
-   - Outcome 4: Low Headache ("Will this thing break next month and leave me stranded?").
+2. 2:20 - What Normal Business Owners Actually Care About (4 Plain Things)
+   - Thing 1: Speed & First Impression ("Does my brand look legit in 3 seconds on a phone?").
+   - Thing 2: Time Back ("Will this stop me from repeating the same manual task 30 times a day?").
+   - Thing 3: Fewer Missed Messages ("Will inquiries actually reach my inbox fast?").
+   - Thing 4: Low Headache ("Will this break next month and cost me surprise monthly bills?").
 
-3. 5:45 - Live Translation Game: Tech Talk vs Client English
+3. 5:30 - Live Translation Game: Dev Talk vs Human English
    - Put 5 real lines on screen and translate them one by one:
-     - "Zero-database static Next.js build" -> "Sub-1-second load speed and zero monthly database bills."
-     - "Self-hosted n8n webhook pipeline" -> "Automatic WhatsApp replies and invoices with $0 per-task Zapier fees."
-     - "Role-based admin dashboard" -> "Your staff can update an order status from their phone in 10 seconds."
+     - "Zero-database static Next.js build" -> "Opens in under 1 second on mobile data with $0/month database bills."
+     - "Self-hosted n8n webhook + Gemini node" -> "Automatic lead summaries and replies in under 30 seconds with $0 Zapier task fees."
+     - "Mobile-first responsive layout" -> "Customers can read your offer and tap Buy with one thumb without zooming."
 
-4. 8:10 - How This Changes Your Website, Proposals, and Discovery Calls
-   - Show marveldevelops.com briefly as an example of leading with plain-English business outcomes while keeping technical rigor behind the scenes.
+4. 8:10 - Checking marveldevelops.com Live Against This Rule
+   - Scroll through marveldevelops.com briefly to show how keeping the front page in plain English works while keeping solid engineering under the hood.
 
-5. 9:55 - The 2-Minute "Auntie Test" Before You Send Any Proposal
-   - Give viewers a quick test: read your proposal out loud. If a smart non-technical business owner has to Google two words in paragraph one, rewrite it before hitting send.
+5. 9:45 - The 60-Second "Friend Test"
+   - Read your bio or website headline out loud to a non-tech friend. If they ask "Wait, what does that mean?", rewrite it immediately.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Clients rarely hire the person who uses the most technical buzzwords. They hire the person who clearly understands their bottleneck and explains the fix in plain English. Here are the 4 things paying clients actually care about and how to translate your skills so business owners listen.
+Developers love arguing about frameworks online, while normal business owners just want fast pages, working contact forms, and fewer manual headaches. Here is my honest self-roast on ditching tech jargon and a live translation game turning developer talk into plain English.
 
-See how I present real projects in plain English:
+See how I present my work in plain English:
 https://marveldevelops.com/work
 
-Grab the free 15-point Website & Operations Audit Checklist:
+Grab the free 15-point Website & Operations Checker:
 https://marveldevelops.com/checklist`,
     firstComment:
-      'Try this in the comments: describe what you do in ONE plain-English sentence without using any technical buzzwords. I will read and give feedback on the best ones.',
+      'Try this in the comments: describe what you build or sell in ONE plain-English sentence with zero industry buzzwords. Let us see who makes it cleanest.',
     postingNote:
-      'Short, high-energy 10-minute video. The "Tech Talk vs Client English" side-by-side table on screen will get tons of screenshots and shares.',
+      'Short, energetic 10-minute video. The "Dev Talk vs Human English" side-by-side table on screen is super screenshot-friendly.',
   },
   {
     id: 'ytlf-16',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Freelancing & Clients',
-    title: 'My 15-Minute Discovery Call Script (How to Close Without Being Pushy)',
+    pillar: 'Real Demos',
+    title: 'Inside My Real n8n + Gemini Workflow (Automating Summaries for $0 Per Task)',
     subtitle:
-      'Alt 1: Stop Pitching on Minute 2: The Calm Client Call Structure | Alt 2: 5 Questions That Turn Awkward Sales Calls Into Signed Projects | 11-14 mins',
+      'Alt 1: Build a Real Slack + Gemini + Google Sheets Automation in n8n | Alt 2: Step-by-Step Practical AI Automation Demo (No Fluff) | 12-15 mins',
     coverImageIdea:
-      'Clean video-call frame showing Marvellous smiling calmly with a notebook and a simple 15:00 timer graphic. Bold text (3 words): "15-MIN CALL"',
+      'Crisp dark-mode n8n workflow canvas showing 4 glowing connected nodes (Webhook -> Gemini -> Sheets -> Slack) with Marvellous pointing at it. Bold text (3 words): "REAL N8N DEMO"',
     hookPreview:
-      'Most people hate sales calls because they think they have to put on a fake radio voice and pitch for 45 minutes straight. Good discovery calls are just 15 minutes of calm diagnosis.',
+      'Instead of talking in theory about AI automation, let me open my actual n8n canvas and walk you through the exact workflow I built with Google Gemini and Slack.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Show a simple 4-block timeline on screen: Minutes 0-2 (Context), Minutes 2-9 (5 Questions), Minutes 9-13 (Simple Fix), Minutes 13-15 (Clear Next Step). Talking head: "If you walk into a doctor's office and they hand you a prescription before asking where it hurts, you walk right back out. Yet that is what most freelancers do on client calls. Here is the exact 15-minute call structure I use so both sides know quickly if working together makes sense."
+Submit a real test form on screen and show the n8n execution spinning green across 4 nodes -> a clean 2-line Gemini summary popping into Slack/email + a new row landing in Google Sheets in under 5 seconds. Talking head: "There are a thousand videos talking about 'AI agents' in vague buzzwords without showing anything working. Today I'm opening my actual n8n workflow and walking through every node step by step so you can build the exact same thing."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - Why 15 Minutes Beats an Aimless 1-Hour Call
-   - Respecting a busy owner's calendar immediately raises your status.
-   - Explain the goal of the call: diagnose the real bottleneck, confirm if you can actually help, and agree on a clear next step.
+1. 0:00 - What This Workflow Actually Does (And Why I Built It)
+   - Plain summary: takes any messy incoming form message, uses Gemini to extract the key details into 2 clean lines, logs it permanently in Google Sheets, and sends an instant alert to Slack or email.
+   - Zero manual copy-pasting, zero per-task Zapier fees.
 
-2. 2:15 - The 5 Exact Questions I Ask (In Order)
-   - Question 1: "What made you reach out this week instead of 6 months ago?" (Surfaces the real trigger).
-   - Question 2: "Walk me through what happens right now when a new customer contacts you." (Exposes the exact manual leak).
-   - Question 3: "Roughly how many hours or leads is this costing you every week?" (Quantifies the stakes plainly).
-   - Question 4: "If we fixed this cleanly in 3 weeks, what would feel like a win?" (Defines done).
-   - Question 5: "Do you have a rough timeline and budget range in mind so I don't build the wrong scope?"
+2. 2:30 - Node 1: The Webhook Trigger (Catching Form Data Live)
+   - Show the exact incoming JSON payload from a real web form submission so viewers see there is nothing mysterious going on.
 
-3. 6:45 - The Quiet Power of Summarizing Back What They Said
-   - Show the exact sentence: "Let me make sure I heard you right..."
-   - Explain why a client hearing their own messy problem summarized in 3 crisp sentences instantly trusts you more than any slide deck.
+3. 5:00 - Node 2: Google Gemini Prompt Node (Clean Summary, Zero Hallucinations)
+   - Open the exact prompt inside the Gemini node: tell it strictly to summarize in 2 short lines, pull out Name, Goal, and Urgency, and never invent missing facts.
 
-4. 9:00 - Sending the 1-Page Scope Within 24 Hours
-   - Show why a bloated 18-page proposal kills momentum, while a clean 1-page summary (Problem, Exact Deliverables, Timeline, Fixed Price, Next Step) gets signed fast.
+4. 7:45 - Node 3 & Node 4: Google Sheets Log + Instant Slack/Email Alert
+   - Show mapping the clean fields into Google Sheets columns so nothing gets lost in chat history.
+   - Show the formatted notification popping up in real time.
 
-5. 11:00 - When to Say "You Actually Don't Need Me Yet"
-   - Honest story: telling a caller they just need a simple $20 fix instead of a $2,000 build earns massive trust and referrals later.
+5. 10:30 - Common Bugs I Hit While Building This (So You Skip Them)
+   - Share 2 real hiccups honestly: webhook test vs production URLs in n8n, and handling empty form fields safely so the flow never crashes.
+
+6. 12:15 - How You Can Adapt This for Almost Any Small Business
+   - Same 4-node skeleton works for contact forms, booking requests, support tickets, or order notifications.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-You don't need pushy closing tricks to win good clients. You need a calm 15-minute diagnosis that uncovers the real problem and leads to a clear 1-page scope. Here are the exact 5 questions I ask on discovery calls and how I follow up within 24 hours.
+No theory, no sci-fi hype. Here is a full live walkthrough of the real n8n + Google Gemini workflow I built to catch form inquiries, summarize them cleanly, log them into Google Sheets, and send an instant Slack/email alert for $0 per task.
 
-Want to book a free 15-minute systems & website call for your business?
-https://marveldevelops.com/start
+Check out my other real tools and website builds:
+https://marveldevelops.com/work
 
-Or map out your project scope online in 2 minutes:
-https://marveldevelops.com/plan`,
+Test your own website and workflow bottlenecks with my free 15-point checklist:
+https://marveldevelops.com/checklist`,
     firstComment:
-      'Which question on a client call feels most awkward for you to ask right now, budget or timeline? Drop it below and I will reply with how I phrase it casually.',
+      'Have you tried n8n yet, or are you still sticking to manual copy-paste? Drop any node or webhook question below and I will answer it.',
     postingNote:
-      'Great direct-to-camera authority piece. Put each of the 5 questions cleanly on screen as lower-third cards so viewers can take notes.',
+      'Pure screen-share + small corner face cam. Running a live test submission in the first 15 seconds proves immediately that the workflow is 100% real.',
   },
 
   // =========================================================================
@@ -840,7 +840,7 @@ https://marveldevelops.com/plan`,
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
     pillar: 'Builder Mindset',
-    title: 'Building a Real Tech Career While Young (Without Falling for Hype)',
+    title: 'Building a Real Tech Career While Young & Broke (Without Falling for Hype)',
     subtitle:
       'Alt 1: Honest Advice for Young Builders Tired of Overnight Rich Scams | Alt 2: Surviving the Quiet 6 Months Where Nobody Cares Yet | 10-13 mins',
     coverImageIdea:
@@ -848,29 +848,29 @@ https://marveldevelops.com/plan`,
     hookPreview:
       'Every time you open your phone at 20 or 23, somebody is standing next to a rented car telling you that if you are not making $20k a month with AI yet, you are already behind.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Calm, unhurried framing, natural light, talking straight to camera like a real conversation: "Social media makes it feel like everybody your age figured life out last Tuesday while you are still debugging one broken form at 11 PM. I want to talk honestly about what building a real skill and a real personal brand actually looks like when you ignore the overnight hype."
+Calm, unhurried framing, natural light, talking straight to camera like a real conversation: "Social media makes it feel like everybody your age figured life out last Tuesday while you are still broke and debugging one stubborn form at 11 PM. I want to talk honestly about what building a real skill and a real personal brand actually looks like when you ignore the overnight hype."
 
 TALKING POINTS & CHAPTERS:
 1. 0:00 - The Comparison Trap of Building Online Today
-   - Call out the distortion clearly: people post their highlight screenshot, never the 11 months of rejected pitches, slow replies, and boring skill-building before it.
+   - Call out the distortion clearly: people post rented-car highlights, never the 11 months of zero replies, tight budgets, and boring skill-building before anything clicks.
    - Explain why chasing a new "side hustle" every 3 weeks guarantees you reset to zero every quarter.
 
-2. 2:40 - Pick One Boring, Useful Problem and Stay With It for 12 Months
-   - Contrast shiny hype ("Start an AI crypto dropshipping agency!") with real durable skills: building fast websites, automating messy spreadsheets, solving real headaches for real business owners.
-   - Show how 3 real shipped projects beat 40 certificates every time.
+2. 2:40 - Pick One Boring, Useful Skill and Stay With It for 12 Months
+   - Contrast shiny hype ("Start an AI crypto dropshipping agency!") with real durable skills: building fast websites, automating messy spreadsheets, fixing broken mobile flows.
+   - Show how 3 real working projects online beat 40 unused certificates every time.
 
 3. 5:30 - Surviving the Quiet Stretch Where Nobody Claps Yet
    - Talk honestly about posting good work to 12 views or 4 likes and wondering if anyone is paying attention.
-   - Share the real truth: half the clients who hire you 6 months from now are silent observers watching whether you stay consistent.
+   - Keep shipping anyway: every real project you build sharpens your skill and stacks public proof nobody can take away.
 
 4. 8:10 - Protecting Your Reputation Early (The Long Game)
-   - Deliver what you promise, communicate when things go wrong, don't cut corners on a small project just because it paid less. Your name compounds faster than any viral post.
+   - Stay honest about where you are, never fake results, deliver cleanly when people give you a shot. Your real name compounds faster than any viral stunt.
 
 5. 10:15 - One Quiet Commitment for the Next 90 Days
-   - Give viewers a grounded challenge: pick one skill, build two real proof projects, document what you learn honestly, and stop checking hype accounts before breakfast.
+   - Give viewers a grounded challenge: pick one useful skill, build two real proof projects you can link publicly, document what you learn honestly, and stop checking hype accounts before breakfast.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Building something real while young feels slow when the internet screams about overnight riches every five minutes. Here is an honest talk on ignoring shiny-object hype, choosing durable useful skills, surviving the quiet stretch, and letting real work compound.
+Building something real while young and broke feels painfully slow when the internet screams about overnight riches every five minutes. Here is an honest talk on ignoring shiny-object hype, choosing durable useful skills, surviving the quiet stretch, and letting real work compound.
 
 I write honest weekly essays on tech, focus, and building from scratch on Substack:
 https://marveldevelops.substack.com
@@ -893,19 +893,19 @@ https://marveldevelops.com/academy`,
     coverImageIdea:
       'Minimal desk shot: phone placed face-down far in the background out of focus, clear laptop + notebook in foreground. Bold text (3 words): "NOT LAZY"',
     hookPreview:
-      'Most people do not have a discipline problem. They are just trying to think deeply while six different apps scream at them every four minutes.',
+      'Your brain feels fried by 2 PM because six different apps are mugging your attention every four minutes.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Hold your phone up, glance at it, then walk it physically out of frame (or put it across the room) and sit back down. Talking head: "Have you ever finished a 9-hour workday feeling completely fried, then looked at your to-do list and realized you barely finished one real task? That used to be my normal Tuesday. Turns out I wasn't lazy or burnt out. My attention was just getting mugged 60 times a day."
+Hold your phone up, glance at it, then walk it physically out of frame (or put it across the room) and sit back down. Talking head: "Have you ever finished a 9-hour workday feeling completely fried, then looked at your to-do list and realized you barely finished one real task? That used to be my normal Tuesday. Turns out my attention was just getting interrupted 60 times a day."
 
 TALKING POINTS & CHAPTERS:
 1. 0:00 - The Hidden Tax of 60 Micro-Interruptions
-   - Explain the real feeling: checking "one quick WhatsApp message" doesn't cost 15 seconds. It costs 15 minutes to rebuild the mental map of the task you were actually working on.
+   - Explain the real feeling: checking "one quick WhatsApp message" doesn't cost 15 seconds. It costs 15 minutes to rebuild the mental map of the code or writing you were actually working on.
    - Call out the worst habit: starting your morning in bed scrolling other people's opinions before you have one clear thought of your own.
 
 2. 2:40 - Spotting "Fake Productivity" (Stuff That Feels Like Work But Moves Nothing)
    - Rearranging Notion dashboards for 3 hours.
    - Watching 9 YouTube tutorials on a tool instead of building one ugly draft.
-   - Tweaking logo colors when you haven't sent one client message all week.
+   - Tweaking logo colors when you haven't shipped one real feature all week.
 
 3. 5:20 - The 3 Boring Rules That Actually Fixed My Focus
    - Rule 1: Phone in another room (not just silent face-down beside your keyboard) for one 90-minute morning block.
@@ -916,10 +916,10 @@ TALKING POINTS & CHAPTERS:
    - Show how closing 18 browser tabs and writing tomorrow's single priority before bed stops that wired, anxious late-night scroll.
 
 5. 9:30 - What Happened After 2 Weeks of Boring Consistency
-   - Share the honest result: finishing real client work by mid-afternoon, feeling way less guilty when resting, and actually enjoying building again.
+   - Share the honest result: finishing real coding and content blocks by mid-afternoon, feeling way less guilty when resting, and actually enjoying building again.
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Feeling tired at the end of the day with nothing real shipped usually isn't a character flaw. It's fragmented attention and fake productivity disguised as busyness. Here are the 3 boring focus rules that helped me get deep work back without waking up at 4 AM.
+Feeling tired at the end of the day with nothing real shipped usually comes down to fragmented attention and fake productivity disguised as busyness. Here are the 3 boring focus rules that helped me get deep work back without waking up at 4 AM.
 
 Read more honest essays on focus, AI, and building sustainably on Substack:
 https://marveldevelops.substack.com
@@ -935,48 +935,47 @@ https://marveldevelops.com/work`,
     id: 'ytlf-19',
     platform: 'youtube-longform',
     formatLabel: 'YouTube Video',
-    pillar: 'Builder Mindset',
-    title: 'What Actually Gets Clients in 2026 (Honest Breakdown, Zero Guru Fluff)',
+    pillar: 'Personal Opinions',
+    title: 'Why I Stopped Chasing Viral Likes and Started Shipping Real Things Online',
     subtitle:
-      'Alt 1: Viral Posts vs Quiet Proof: Where Real Client Inquiries Come From | Alt 2: Why 200 Likes Does Not Equal 200 Buyers | 12-15 mins',
+      'Alt 1: 100 Likes Does Not Pay Rent: Building Proof Instead of Engagement Bait | Alt 2: Why Boring Useful Work Beats Viral Hot Takes | 10-13 mins',
     coverImageIdea:
-      'Simple hand-drawn chart on dark background: a spiky "Viral Likes" line leading to "$0" vs a steady "Helpful Proof" line leading to "Signed Client". Bold text (4 words): "LIKES VS CLIENTS"',
+      'Simple hand-drawn chart on dark background: a spiky "Viral Likes" line leading to "$0" vs a steady "Real Shipped Work" line climbing up cleanly. Bold text (4 words): "LIKES VS PROOF"',
     hookPreview:
-      'One of my posts that got over a hundred likes brought zero inquiries. Meanwhile, a quiet practical breakdown with 11 likes led straight to a paying client call.',
+      'You can post a spicy hot take today, get 200 likes from strangers, and wake up tomorrow morning in the exact same spot with zero real progress.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
-Talking head, direct and candid: "If you listen to growth gurus online, you'd think getting clients is just about going viral every week or blasting 500 cold emails a day. When you actually run a real service brand, you notice something very different: loud vanity metrics almost never pay the bills, while specific, helpful proof quietly fills your calendar. Here is an honest breakdown of what actually brings serious clients in 2026."
+Talking head, direct and candid: "Social media tricks builders into thinking likes equal progress. You spend two hours writing a clever engagement-bait post, refresh notifications all evening, and realize by Friday you didn't build a single real thing nobody can take away from you. Here is why I stopped chasing empty likes and shifted to shipping real tools, honest teardowns, and actual demos."
 
 TALKING POINTS & CHAPTERS:
-1. 0:00 - The Viral Post Illusion
-   - Explain why broad entertainment or engagement-bait gets tons of likes from peers and zero messages from paying business owners.
-   - Contrast "getting attention from everyone" with "being unmistakably clear to the right 50 people."
+1. 0:00 - The Dopamine Trap of Empty Engagement
+   - Explain why broad engagement-bait ("Drop a fire emoji!", "Type YES below!") brings noisy notifications from peers and zero real career or business momentum.
+   - Contrast "getting attention from everyone" with "building something genuinely useful for the right 50 people."
 
-2. 2:45 - Channel 1: Silent Readers & Useful Proof (The Underrated Goldmine)
-   - Talk about the real buyer journey: a business owner sees your practical teardown on LinkedIn, reads two Substack notes, checks marveldevelops.com/work without liking a single post, and messages you 6 weeks later ready to start.
-   - Explain why quitting content because "nobody liked it" cuts the tree down right before fruit grows.
+2. 2:45 - Why Real Proof Beats Loud Opinions
+   - Show the difference between tweeting "Websites should be fast!" vs actually shipping a fast site (marveldevelops.com), a free 15-point checker (/checklist), and live n8n demos.
+   - Opinions are cheap in 2026 because AI can write 50 opinions in 4 seconds. Working software and honest live tests are still rare.
 
-3. 5:45 - Channel 2: Warm Referrals Engineered by Delivering Clean Work
-   - The easiest high-ticket clients come from a past client telling a friend, "Talk to Marvellous, he fixed our tracking chaos."
-   - Show the 1 simple habit after launch: send a crisp before/after recap they can easily forward.
+3. 5:45 - The Quiet Observers Nobody Sees in Analytics
+   - Talk about how serious people actually browse online: they rarely hit like or leave fire emojis. They silently check your links, watch how you think over weeks, and judge you by the quality of what you actually built.
 
-4. 8:30 - Channel 3: Targeted, Helpful Outreach (Not Copy-Paste Spam)
-   - Contrast "Hi, do you need a website?" with noticing one real broken link or slow mobile page and offering a genuine 2-minute tip with zero pressure.
+4. 8:15 - My Simple 80/20 Builder Rule Now
+   - Spend 80% of energy building real skills, real demos, and useful tools; spend 20% documenting them plainly online without pretending or begging.
 
-5. 11:00 - Channel 4: One Clear Landing Page & Free Diagnostic Tool
-   - Show how having one clean destination (marveldevelops.com/checklist or /start) turns casual curiosity into a real conversation without sounding desperate.
+5. 10:15 - One Question to Ask Before Hitting Post
+   - "Does this show real thinking or real work, or am I just fishing for quick notifications?"
 
 YOUTUBE DESCRIPTION (READY TO PASTE):
-Going viral feels nice, but likes don't pay invoices. Here is an honest look at where serious paying clients actually come from in 2026: silent readers, practical teardowns, clean referrals, and having one obvious next step when a buyer is ready.
+Viral engagement-bait feels great for 20 minutes and leaves you with nothing real built by Friday. Here is why I stopped chasing empty likes and focused on shipping real websites, free useful tools, and honest live teardowns instead.
 
-Want to test how well your own website and operations convert buyers? Take my free 15-point audit:
+Check out the free 15-point Website & Operations Checker I built:
 https://marveldevelops.com/checklist
 
-Read my weekly notes on building and client strategy on Substack:
+Read my weekly honest notes on building and tech on Substack:
 https://marveldevelops.substack.com`,
     firstComment:
-      'Where did your last 2 paying clients actually come from: a referral, social media, search, or direct outreach? Let us compare real notes in the comments.',
+      'Be honest: have you ever caught yourself spending more time refreshing likes on a post than actually working on your main project? We have all been there.',
     postingNote:
-      'Use a clean Excalidraw canvas to map out the 4 client channels visually while talking. Very credible video that attracts both founders and fellow freelancers.',
+      'Use a clean Excalidraw canvas to sketch the "Viral Spikes vs Compounding Proof" chart live while talking. Grounded, honest energy.',
   },
   {
     id: 'ytlf-20',
@@ -989,7 +988,7 @@ https://marveldevelops.substack.com`,
     coverImageIdea:
       'Marvellous casually laughing/smirking next to a crossed-out fake guru post ("I woke up at 3 AM and fired myself!"). Bold text (4 words): "POST LIKE A HUMAN"',
     hookPreview:
-      'You know you should share your work online so opportunities can find you, but every time you open LinkedIn or X it feels like you have to act like a fake motivational speaker.',
+      'You know you should share your work online so opportunities can find you, yet every time you open LinkedIn or X it feels like you have to act like a fake motivational speaker.',
     body: `FIRST 20 SECONDS (RETENTION HOOK):
 Read a fake parody LinkedIn post aloud ("Yesterday I dropped my coffee. Here are 7 B2B leadership lessons it taught me...") then shake your head and smile. Talking head: "A lot of genuinely talented builders stay invisible online because they think marketing means acting cringe. Good news: normal humans are exhausted by fake guru posts too. Here is how to share your work cleanly, attract real opportunities, and never burn out."
 
@@ -999,15 +998,15 @@ TALKING POINTS & CHAPTERS:
    - Reframe sharing your work: think of posting as leaving your workshop door open so people can see what you actually build.
 
 2. 2:40 - Document Real Problems Instead of Inventing Wisdom
-   - Stop trying to preach life lessons from a mountain. Just share what you fixed this week, what broke at 10 PM, or a client question you answered three times.
-   - Show the simple 3-part format: Here is what went wrong -> Here is what I changed -> Here is what happened.
+   - Stop trying to preach life lessons from a mountain. Just share a bug you fixed at 10 PM, a random website you tested on your phone, or an honest ranking of tools you actually tried.
+   - Show the simple 3-part format: Here is what I tested -> Here is what broke or surprised me -> Here is what actually works.
 
 3. 5:35 - The 40 / 35 / 25 Human Mix So You Don't Sound Like a Walking Brochure
    - Explain the mix plainly:
      - 40% relatable stories, honest behind-the-scenes moments, and dry humor.
-     - 35% sharp practical tips in plain English.
+     - 35% sharp practical demos, rankings, and plain-English takes.
      - 25% normal smart-human thoughts (focus, habits, weird AI moments, life).
-   - People hire humans they actually like talking to.
+   - People want to follow humans they actually like talking to.
 
 4. 8:20 - A Sustainable Rhythm That Doesn't Eat Your Whole Week
    - Explain why trying to post 4 times a day across 6 apps burns you out in 12 days.

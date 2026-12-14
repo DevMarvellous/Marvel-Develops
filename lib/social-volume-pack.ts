@@ -177,26 +177,29 @@ Polite claps feel good for 10 seconds. Honest feedback actually pays your bills.
     platform: 'x-threads',
     formatLabel: 'Human / Craft',
     pillar: 'Young Builder Honesty',
-    title: 'Saying "Let Me Check and Get Back to You" Builds Trust',
-    hookPreview: 'Pretending you know every answer on the spot makes experienced buyers suspicious fast.',
-    body: `Early on I felt pressured to answer every technical question on the spot so I looked smart.
+    title: 'Saying "Let Me Check First" Builds Real Trust',
+    hookPreview: 'Pretending you know every answer on the spot makes sharp people suspicious fast.',
+    body: `I used to feel pressured to answer every technical question on the spot so I looked smart.
 
-Now I happily say "I want to verify that properly before giving you a number, I will email you by 4 PM." Serious clients trust honesty way more than instant guessing.`,
-    threadsVersion: `Green flag in any professional: they calmly say "let me verify that and get back to you today" instead of guessing just to sound smart.`,
+Now I happily say "Let me test that properly before giving you a straight answer." Real trust comes from being accurate, not guessing quickly.`,
+    threadsVersion: `Green flag in any builder: they calmly say "let me verify that and get back to you" instead of guessing just to sound smart.`,
     postingNote: 'Shows maturity and reliability without bragging.',
   },
   {
     id: 'svx-14',
     platform: 'x-threads',
     formatLabel: 'Human / Humor',
-    pillar: 'Builder Reality',
-    title: 'Refreshing Your Email After Sending a Proposal',
-    hookPreview: 'Me: "I am completely detached from the outcome." Also me: checks email 9 times in 14 minutes.',
-    body: `Me after sending a proposal: "If it lands, great. If not, we move."
+    pillar: 'Tech Rankings',
+    title: 'Ranking AI Tools I Actually Use vs. Pure Hype',
+    hookPreview: 'Half of AI tools on social media are shiny demos. Here is my honest ranking of what I actually use daily.',
+    body: `Honest ranking of AI tools I actually use while building on a tight budget:
 
-Also me: refreshes Gmail 11 times in 8 minutes as if the client is sitting by a fax machine waiting for me.`,
-    threadsVersion: `Freelancers pretending to be calm after sending a quote while checking their inbox every 90 seconds is a universal experience.`,
-    postingNote: 'Self-deprecating humor that fellow founders and freelancers love.',
+1. Coding + debugging assistants (real daily speed)
+2. Quick rubber-duck brainstorming when stuck
+3. Structured n8n lead summaries
+4. Auto-generating social posts untouched (dead last, sounds like a robot)`,
+    threadsVersion: `My honest AI ranking in 2026: great for coding faster, brainstorming, and summarizing messy text. Terrible if you paste its writing online untouched.`,
+    postingNote: 'Sharp, truthful tech ranking that sparks real opinions in replies.',
   },
   {
     id: 'svx-15',
@@ -260,11 +263,11 @@ A crisp photo of your actual team, workshop, storefront, or product taken in goo
     formatLabel: 'Practical Take',
     pillar: 'Buyer Psychology',
     title: 'Showing a Starting Price Saves Everyone Hours',
-    hookPreview: 'Hiding all pricing info does not attract luxury buyers. It attracts 30 "how much?" messages with zero budget.',
-    body: `Service owners worry that listing a starting price will scare clients away.
+    hookPreview: 'As a buyer, nothing makes me close a website faster than zero hint of what anything costs.',
+    body: `As a buyer myself, when a service website hides every single hint of pricing behind a 30-minute mystery call, I usually just close the tab.
 
-In practice, it scares away people who wanted a $100 favor, and makes serious buyers relax because they know you are transparent from day one.`,
-    threadsVersion: `Putting "Projects typically start at $X" on your website saves you from ten awkward discovery calls a month and signals real confidence to serious buyers.`,
+Showing even a rough starting range filters out mismatches politely and makes serious buyers relax immediately.`,
+    threadsVersion: `Putting a simple "starts from" range on your website saves everyone from ten awkward mystery calls a month and signals real confidence.`,
     postingNote: 'Directly speaks to service owners and freelancers.',
   },
   {
@@ -298,12 +301,12 @@ They open it to answer two quiet questions: "Are these real humans?" and "Have t
     platform: 'x-threads',
     formatLabel: 'Practical Take',
     pillar: 'Branding & Trust',
-    title: 'Sending a $3,000 Quote From a Free Gmail Address',
-    hookPreview: 'A custom domain email costs less than lunch and stops your proposals from looking improvised.',
-    body: `If you are pitching $2,000+ contracts internationally, sending proposals from "bestservices2024@gmail.com" quietly works against you before the client opens the PDF.
+    title: 'Domain Email vs. Random Free Gmail',
+    hookPreview: 'A custom domain email costs almost nothing and stops your business from looking improvised.',
+    body: `Tiny trust detail I notice immediately when checking out businesses online: sending quotes from "bestservices2024@gmail.com" quietly works against you before anyone opens the message.
 
-Set up a real domain email. Small trust signals add up fast when clients have never met you in person.`,
-    threadsVersion: `Easy remote-trust upgrade: stop sending client proposals from a random Gmail address. A clean name@yourdomain.com email costs pennies and looks ten times sharper.`,
+A clean name@yourdomain.com email costs pennies and makes remote trust feel instant.`,
+    threadsVersion: `Easy trust upgrade: stop sending business proposals from a random Gmail address. A clean name@yourdomain.com email looks ten times sharper.`,
     postingNote: 'Super practical for remote Nigerian & global service providers.',
   },
   {
@@ -532,10 +535,10 @@ Reply "GEO" and I will DM you the 4-step plain-English checklist I use on client
     formatLabel: 'Funnel / Hand-Raiser',
     pillar: 'Lead Leaks',
     title: 'Test Your Contact Form Tonight (Or DM "FIX")',
-    hookPreview: 'Two out of six small business sites I checked this month had silently broken contact forms.',
-    body: `Two out of six business websites I inspected recently had broken contact forms that showed "Success!" while silently dropping every inquiry.
+    hookPreview: 'So many websites show "Message Sent!" on screen while silently dropping every inquiry.',
+    body: `I tested a few random small business websites on my phone this week and two contact forms showed "Success!" while quietly failing in the background.
 
-Test yours on your phone tonight. If you get an error or nothing hits your inbox in 2 minutes, DM "FIX" and I will point you to the exact culprit.`,
+Go test your own form on mobile data tonight. If nothing hits your inbox in 2 minutes, DM "FIX" and I will tell you what to check.`,
     threadsVersion: `PSA: go submit a fake test inquiry on your own website right now. If it never lands in your inbox (or lands in spam), reply "FIX" and I will tell you what to check.`,
     postingNote: `DM REPLY SCRIPT: "Hey [Name], did your test message fail or hit spam? Drop your domain and I will check the form + email setup in 2 minutes."`,
   },
@@ -579,19 +582,18 @@ What is one thing in your business or work that got noticeably better the moment
   {
     id: 'svl-02',
     platform: 'linkedin-text',
-    formatLabel: 'Builder Reflection',
-    pillar: 'Client Trust',
-    title: 'The Boring Habit That Makes Clients Recommend You Automatically',
-    hookPreview: 'You rarely lose a client because of a small delay. You lose them when you go quiet about it.',
-    body: `After working with business owners across Nigeria, the UK, and North America, I have noticed something surprisingly simple about trust.
+    formatLabel: 'Tech & Habit Ranking',
+    pillar: 'Builder Reality',
+    title: 'Ranking the 4 Habits That Earn Trust Before You Have a Big Resume',
+    hookPreview: 'When you are starting early without a famous resume, how you communicate matters more than fancy claims.',
+    body: `When you are early in your building journey without a long corporate resume, you cannot rely on big logos to earn trust. Here is my honest ranking of the 4 habits that actually make people take you seriously fast:
 
-Clients almost never get angry when a technical detail takes an extra day. What actually wrecks trust is silence, making them wonder if you disappeared or forgot their project while they have a launch date coming up.
+4. Showing real live links instead of claiming skills on paper.
+3. Explaining technical details in plain English without trying to sound clever.
+2. Testing your own work on mobile data before sending a single preview link.
+1. Proactive updates: sending a quick 3-line progress note with a screenshot before anyone ever has to ask "how far?"
 
-The single highest-return habit I built into my workflow is proactive updates: sending a quick 3-line progress note with a screenshot or preview link before the client ever has to ask "how far?"
-
-You can be an average builder with world-class communication and stay fully booked. You can be a genius coder who vanishes for five days and struggle to get a single referral.
-
-Showing up clearly before anyone chases you is still one of the rarest advantages in remote work.`,
+People rarely get upset when a hard detail takes an extra day. What wrecks trust is silence. Showing up clearly before anyone chases you is still one of the rarest advantages in remote work.`,
     postingNote: 'Resonates deeply with both hiring business owners and fellow remote builders.',
   },
   {
@@ -617,15 +619,13 @@ If you have been fighting the same stubborn decision, proposal, or bug for over 
     pillar: 'Personal Brand Honesty',
     title: 'Why I Stopped Pretending to Be a 20-Person Corporation',
     hookPreview: 'Early on, I wrote "we" on everything because I thought sounding bigger would make clients trust me more.',
-    body: `Early on, I used to write "our team" and stiff corporate phrasing on every page because I assumed clients only trusted big companies with marble lobbies.
+    body: `Early on, I used to write stiff corporate phrasing on my pages because I assumed people only trusted big companies with marble lobbies.
 
-Then I started actually listening to business owners who hired me after getting burned by bloated vendors. Almost every single one said the exact same thing: "I hated getting pitched by a senior person and then handed off to a junior who never understood my business."
+Then I noticed what I actually like when I buy or hire online myself: talking directly to the real human doing the work, seeing real things they built, and getting plain answers instead of polished brochure talk.
 
-That was a huge relief. Working directly with the actual person who designs, builds, and thinks through your system is a real advantage, not something to hide.
+At Marvel Develops, I keep it straightforward: I am an independent builder who designs, builds, and thinks through your website or workflow directly, without layers of middlemen translating messages back and forth.
 
-At Marvel Develops, I keep it plain: you talk directly to me, we scope what actually removes your bottleneck, and we ship without layers of account managers translating messages back and forth.
-
-Honest positioning attracts the exact clients you actually enjoy working with.`,
+Honest positioning feels calmer, and it attracts the exact people you actually enjoy working with.`,
     postingNote: 'Authentic personal first-person positioning. Builds instant credibility with buyers tired of middlemen.',
   },
   {
@@ -663,20 +663,22 @@ How do you keep busywork from quietly eating your whole week?`,
   {
     id: 'svl-07',
     platform: 'linkedin-text',
-    formatLabel: 'Human Story',
-    pillar: 'Client Trust',
-    title: 'Why I Told a Prospect Not to Pay Me for a Custom App Last Month',
-    hookPreview: 'Turning down the wrong project scope in week one has earned me more long-term trust than any sales pitch.',
-    body: `Last month a business owner reached out ready to pay for a full custom web application with user logins, dashboards, and mobile notifications.
+    formatLabel: 'Tech Ranking',
+    pillar: 'Websites & Conversions',
+    title: 'Ranking the 5 Worst Mobile Website Mistakes (Mildly Annoying to Instant Close)',
+    hookPreview: 'I open random business websites on my phone every week to study what works. Here is my ranking of the 5 worst leaks.',
+    body: `I open random business websites on my phone every week to study what makes me stay versus what makes me hit back immediately. Here is my honest ranking from mildly annoying to instant tab-close:
 
-Ten minutes into the conversation, I realized they had not yet validated whether customers would even fill out a simple intake form. Building a full custom platform right then would have burned their budget six months too early.
+5. Faint light-gray text on a white background that disappears in outdoor sunlight.
+4. Generic stock photos of suited strangers pointing at whiteboards.
+3. Full-screen newsletter popups attacking your thumb 1.5 seconds after landing.
+2. Uncompressed 5MB banners that stall mobile 4G for 6 seconds on a blank white screen.
+1. Contact forms that smile and say "Sent!" while silently dropping every inquiry into the void.
 
-So I told them plainly: start with a fast single landing page wired into Google Sheets and automated WhatsApp alerts for a fraction of the cost. Once you have 50 real paying customers using it, come back and we will build the custom portal properly.
+Fixing these five basics rarely requires an expensive custom app. It just requires testing your own website like a skeptical stranger on mobile data.
 
-They paused, thanked me for being straight with them, and booked the leaner build the next day.
-
-Short-term honesty beats forcing an oversized scope every single time.`,
-    postingNote: 'High-trust authority story. Shows you care about client ROI over inflating invoices.',
+Which one of these five makes you close a website fastest?`,
+    postingNote: 'Sharp, 100% truthful observational Tech Ranking. High comments and saves.',
   },
   {
     id: 'svl-08',
@@ -705,11 +707,11 @@ Use fast digital tools to execute. Keep something quiet and offline nearby so yo
     pillar: 'Websites & Trust',
     title: 'High-Ticket Buyers Check You Out at 11 PM When You Are Asleep',
     hookPreview: 'By the time a serious buyer messages you on WhatsApp, they have already silently judged your website.',
-    body: `When a serious client in Lagos, London, or Toronto hears your name from a referral, they rarely call you right away.
+    body: `Think about what you personally do when someone recommends a business or service to you. You rarely call right away.
 
-Instead, they quietly Google your business at 10:30 PM from their couch. They open your website on their phone, check whether your work looks real, see if your explanation makes sense, and decide in about fifteen seconds whether you look safe to wire money to.
+Instead, you quietly Google their name at 10:30 PM from your phone. You open their website, check whether their work looks real, see if their explanation makes sense, and decide in about fifteen seconds whether they look safe to pay.
 
-If your link is broken, takes seven seconds to load, or reads like a template from 2016, they will not call to complain. They will just close the tab and reach out to the second name on their list.
+If the link is broken, takes seven seconds to load, or reads like a template from 2016, you do not call to complain. You just close the tab and reach out to the second name on your list.
 
 Your website is not a vanity brochure. It is the quiet meeting that happens before you ever get invited into the room.
 
@@ -744,9 +746,9 @@ Respecting a visitor's screen space makes them far more likely to actually conta
     pillar: 'Branding & Trust',
     title: 'Why Fake Stock Photos Cost You Real Clients',
     hookPreview: 'Nothing makes a legitimate business look suspicious faster than generic stock photos of strangers in glass offices.',
-    body: `I reviewed a solid service company's website recently. Real office, ten-year track record, happy clients.
+    body: `I opened a real service company's website on my phone recently. Real office, solid local reputation, real work.
 
-Yet their homepage looked completely fake because their old web designer filled every section with cheesy stock photos of American models pointing at blank whiteboards. Visitors could feel something was off within two seconds.
+Yet their homepage looked completely fake because whoever built it filled every section with cheesy stock photos of strangers pointing at blank whiteboards. Visitors can feel something is off within two seconds.
 
 Swapping generic stock imagery for real visuals changes trust immediately:
 - Clear screenshots of your actual delivered work or client portals
@@ -781,13 +783,11 @@ Speed removes excuses. The faster you make it to pay you cleanly, the faster mon
     pillar: 'Pricing & Sales',
     title: 'What Happens When You Put Honest Price Expectations on Your Site',
     hookPreview: 'Many service owners hide pricing thinking it creates mystery. Mostly it just creates wasted discovery calls.',
-    body: `A lot of service businesses refuse to mention even a rough starting range on their website because they worry a prospect will see the number and click away.
+    body: `A lot of service businesses refuse to mention even a rough starting range on their website because they worry a visitor will see the number and click away.
 
-Think about who actually clicks away when you say "Custom builds typically start from $X": people who only had 15% of that budget and were never going to buy anyway.
+Think about how you feel as a buyer when you see "Projects typically start from X": you relax immediately. You do not have to sit through a 30-minute mystery call just to find out whether something fits your budget or is ten times out of range.
 
-Meanwhile, serious buyers with real budgets actually relax. They do not have to sit through a 30-minute mystery call just to find out whether you charge $500 or $15,000. They arrive on your calendar already pre-qualified and ready to talk scope.
-
-Transparency filters out mismatched leads politely and makes closing with the right clients far smoother.`,
+Transparency filters out mismatched leads politely and makes closing with the right people far smoother.`,
     postingNote: 'Clear, grounded sales insight that sparks great debate in LinkedIn comments.',
   },
   {

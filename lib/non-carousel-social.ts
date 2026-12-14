@@ -40,7 +40,7 @@ Tuesday: "Cool, who handles delivery riders, disputes, and refunds?"
 Wednesday: Seen at 2:14 PM.
 
 Most "app ideas" do not fail from bad code. They stall when the real-world rules meet reality.`,
-    threadsVersion: `Funny pattern I see often: someone pitches a huge "Uber for X" app idea, and the excitement lasts right up until we talk about who picks up the phone when a driver shows up late.`,
+    threadsVersion: `Funny pattern in tech: someone sketches a huge "Uber for X" app idea, and the excitement lasts right up until you ask who picks up the phone when a driver shows up late.`,
     postingNote: 'Dry builder humor that attracts serious founders who actually respect process.',
   },
   {
@@ -123,7 +123,7 @@ Behind that small button: who gets notified, what if the email bounces, who edit
     body: `Running ads to a slow website with a broken contact form is basically inviting guests to dinner and locking the front gate from inside.
 
 Fix the page first. Buy traffic second.`,
-    threadsVersion: `Before boosting another post on Instagram this week, tap your own bio link like a stranger and try contacting yourself. Half the funnels I check have a dead button or a slow page waiting at the end.`,
+    threadsVersion: `Before boosting another post on Instagram this week, tap your own bio link on mobile data like a stranger and try contacting yourself. You would be surprised how often a dead button or slow page sits at the end.`,
     postingNote: 'Short punchy hook ideal for bookmarking.',
   },
   {
@@ -158,7 +158,7 @@ Test your site on mobile data, not office Wi-Fi. Heavy unresized photos make 4 o
 Homepages with "Book Call", "Download PDF", "Read Blog", "Join Newsletter", and "Follow IG" side-by-side confuse buyers. Give one obvious main next step.
 
 5/ Leak 4: Zero real proof.
-A plain sentence like "We cut Fraogo's weekly invoicing time down to under a minute" beats three vague 5-star badges with no context.
+A plain sentence like "Built Fraogo's portal to cut weekly invoicing down to under a minute" beats three vague 5-star badges with no context.
 
 6/ Leak 5: Broken follow-up.
 If someone fills your form and hears nothing for 18 hours, they already booked someone else. Send an instant confirmation + clear reply window. Fix those 5 before redesigning anything.`,
@@ -222,8 +222,8 @@ A proper sitemap, fast pages, and a clean summary file for search bots make it e
     formatLabel: 'Mini-Thread',
     pillar: 'Digital Marketing',
     title: 'Thread: Why Buying Traffic Before Fixing Onboarding Burns Cash',
-    hookPreview: 'A client spends ₦200k on ads, gets 60 DMs, replies late to 40, and blames Meta...',
-    body: `1/ Seen this story too many times: a business spends real money on Instagram ads, gets 60 inquiries, replies half-heartedly to 20, loses track of the rest, and concludes "ads do not work here."
+    hookPreview: 'Boosting Instagram posts into a messy inbox burns ad money faster than anything...',
+    body: `1/ Ranking the fastest ways small businesses burn ad money on Instagram: spending real cash on clicks, dropping strangers into a cluttered inbox, replying 6 hours late, and concluding "ads do not work here."
 
 2/ Ads are only an amplifier. They multiply whatever system catches the click on the other side.
 
@@ -362,22 +362,21 @@ What part of your business is currently living inside a chat thread that really 
     platform: 'linkedin-text',
     formatLabel: 'Text Post',
     pillar: 'Websites & Sales',
-    title: 'The 5-Second Test Most Business Websites Fail',
-    hookPreview: 'I opened 10 service company websites last week. On 7 of them, I still could not tell what they do in 5 seconds.',
-    body: `I opened 10 service company websites last week.
-On 7 of them, after reading the top banner twice, I still could not tell what they actually sell.
+    title: 'The 5-Second Phone Test Most Business Websites Fail',
+    hookPreview: 'Try the 5-second phone test on your own homepage tonight. Most service websites fail it immediately.',
+    body: `Try a 60-second test on your own website tonight: hand your phone to a friend outside your industry for 5 seconds, then lock the screen and ask what you actually sell.
 
-Lots of founders fall into "big company" wording because they think sounding broad makes them sound impressive:
+Lots of websites fall into "big company" wording because sounding broad feels impressive:
 "Empowering Scalable Future-Ready Enterprises Across Verticals."
 
-Meanwhile, a tired business owner visiting on their phone just wants to know:
-Can you fix my specific headache, have you done it for someone like me, and how do I reach you without jumping through hoops?
+Meanwhile, a tired buyer visiting on their phone just wants to know:
+Can you fix my specific headache, have you built real proof, and how do I reach you without jumping through hoops?
 
 Clear beats clever every single time.
 If you work in logistics, say logistics. If you build custom booking systems for clinics or hotels, write those exact words right at the top.
 
 You rarely lose a buyer because your wording felt too simple. You lose them because they were too busy to decode a puzzle.`,
-    postingNote: 'Pure value post (part of the 80% non-salesy mix). Great for sparking honest conversation from B2B owners.',
+    postingNote: 'Pure value post (part of the 80% non-salesy mix). Verifiable 5-second test anyone can run on their own phone.',
   },
   {
     id: 'li-03',
@@ -415,7 +414,7 @@ When a diaspora shopper sees a dress or bespoke piece at 10 PM UK time, they wan
 
 If they only see "DM for price", they message once, wait 8 hours for someone to wake up, get distracted by work the next morning, and forget.
 
-When we upgraded Faadey Couture from slow pages and manual DM back-and-forth to a fast mobile lookbook with a 1-tap WhatsApp order builder, buyers could browse cleanly in seconds and arrive in WhatsApp with the exact item, size, and preferences already filled out.
+When I rebuilt Faadey Couture from slow pages and manual DM back-and-forth into a fast mobile lookbook with a 1-tap WhatsApp order builder, buyers could browse cleanly in seconds and arrive in WhatsApp with the exact item, size, and preferences already filled out.
 
 Less back-and-forth for the team. Zero friction for the buyer across time zones.`,
     postingNote: 'Strong real case study without bragging. Ideal for retail, hospitality, and luxury founders.',
@@ -427,13 +426,16 @@ Less back-and-forth for the team. Zero friction for the buyer across time zones.
     pillar: 'Automation ROI',
     title: 'Stop Hiring Humans to Copy-Paste Between Spreadsheets',
     hookPreview: 'Before paying another monthly salary for data entry, check what is actually eating your staff hours.',
-    body: `Before hiring another admin staff member just to "help manage the workload," audit what your current staff actually spends 9 AM to 11 AM doing.
+    body: `Before hiring another admin staff member just to "help manage the workload," check what your current team actually spends 9 AM to 11 AM doing.
 
-In most small teams I speak with, smart employees spend their sharpest morning hours copying form answers into a spreadsheet, manually formatting the same invoice PDF 12 times, and messaging clients to ask if they are still showing up for a 2 PM appointment.
+Look at the top 3 repetitive time-drains in almost any small operation:
+1. Copying form answers into a spreadsheet by hand.
+2. Manually formatting the same invoice PDF 12 times a day.
+3. Texting buyers one by one to ask if they are still showing up for a 2 PM appointment.
 
 That is not work that needs human judgment. That is just bridge-building work between two tools that do not talk to each other.
 
-In one real estate setup, adding 3 pre-qualification questions plus automated calendar invites and a 2-hour confirmation check cut inspection no-shows by roughly 70% and handed 10+ hours back every week.
+A simple automated flow with 3 intake questions, an instant calendar invite, and a 2-hour WhatsApp check stops most avoidable no-shows before anyone leaves the office.
 
 Keep your best people for customers, sales, and decisions. Let quiet background workflows move the data.`,
     firstComment: `Wondering which manual tasks in your business are easiest to automate first? Run through our 15-point checklist here: https://marveldevelops.com/checklist`,
@@ -466,16 +468,16 @@ If your website reads like vague poetry, neither a buyer nor an AI search engine
     platform: 'linkedin-text',
     formatLabel: 'Text Post',
     pillar: 'Builder Reality',
-    title: 'Why I Tell Some Business Owners NOT to Build a Mobile App Yet',
-    hookPreview: 'Turning down an app budget is awkward at first, until you remember how quickly unused apps die.',
-    body: `The quickest way to burn money as a growing business is building a custom iOS and Android app before proving customers actually want to download one.
+    title: 'Honest Developer Take: Most Small Businesses Do Not Need a Mobile App Yet',
+    hookPreview: 'Unpopular developer opinion: 8 out of 10 small businesses do not need a custom mobile app yet.',
+    body: `Unpopular developer opinion: the quickest way to burn money as a growing business is building a custom iOS and Android app before proving customers actually want to download one.
 
 Look at your own phone right now. How many small business apps have you kept installed for more than two weeks? Almost none. You prefer opening a fast web link or tapping a quick booking flow in your browser.
 
 For 8 out of 10 service or retail businesses, a fast mobile web portal does 100% of the job at a fraction of the time, maintenance headache, and App Store review delays.
 
-Save native mobile apps for daily repeat habits (delivery riders in the field, staff scanning warehouse stock, or loyalty communities). For almost everything else, fast web software gets you making money months sooner.`,
-    postingNote: 'Honesty builds massive trust on LinkedIn because buyers rarely hear a developer talk them OUT of overspending.',
+Save native mobile apps for daily repeat habits (delivery riders in the field, staff scanning warehouse stock, or loyalty communities). For almost everything else, fast web software gets you live months sooner.`,
+    postingNote: 'Honest developer ranking/opinion that builds trust without pretending past enterprise deals.',
   },
   {
     id: 'li-08',
@@ -487,9 +489,7 @@ Save native mobile apps for daily repeat habits (delivery riders in the field, s
     body: `A broken website form rarely throws fireworks on your screen.
 It looks perfectly polite. It even says "Thank you, message sent!" to the customer.
 
-Meanwhile, an expired email key, a strict spam filter, or an old DNS setting quietly blocks those messages from ever landing in your inbox.
-
-A founder once thought February was "just a slow month" until we checked their form logs and saw warm inquiries failing silently behind the scenes.
+Meanwhile, an expired email key, a strict spam filter, or an old DNS setting can quietly block those messages from ever landing in your inbox while you assume sales are just slow that month.
 
 Take 60 seconds on the 1st of every month:
 Open your own website in an incognito tab on your phone, submit your own form with a spare email, and verify both notifications arrive cleanly.
@@ -504,7 +504,7 @@ Good systems are boring precisely because somebody checks the pipes before they 
     pillar: 'Client Fit & Process',
     title: 'Three Questions I Ask Before Writing a Single Line of Software',
     hookPreview: 'Jumping straight into design before understanding the business bottleneck is how budgets disappear.',
-    body: `Before designing screens or writing code for any client project, I only care about three questions:
+    body: `Before designing screens or writing code for any website or tool, I only care about three questions:
 
 1. Which exact daily bottleneck is costing you time or lost leads right now?
 2. Who uses this every morning, and how comfortable are they with technology?
@@ -558,9 +558,9 @@ Your demand outgrew the spreadsheets, free forms, and shared WhatsApp threads th
 
 Leads wait too long for a reply. Invoices eat up your evenings. International buyers feel hesitant because your site looks slower than the quality of service you actually deliver.
 
-If you are in that exact stage right now, I take on a small number of custom client builds at Marvel Develops each quarter: clean high-converting websites, client portals, and practical automations that buy your time back.
+If your website feels slow on mobile or your daily work still lives inside messy chat threads, I build fast websites, simple portals, and practical automations at Marvel Develops.
 
-And if you are not ready to build yet, grab the free 15-point operations audit checklist in the comments so you can fix the easy wins on your own first.`,
+And if you just want to inspect your own setup first, grab the free 15-point checklist I built in the comments and test your site in two minutes.`,
     firstComment: `Free 15-Point Business Systems Checklist: https://marveldevelops.com/checklist (or book a quick chat at https://marveldevelops.com/start)`,
     postingNote: 'Represents the ~20% direct offer slot in the LinkedIn rotation. Respectful, calm, zero hype.',
   },

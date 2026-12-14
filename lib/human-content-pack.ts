@@ -4,7 +4,7 @@ import type { NonCarouselItem } from '@/lib/non-carousel-types'
  * HUMAN VOICE, DRY HUMOR & OFF-TOPIC SMART-HUMAN PACK
  *
  * Built so Marvellous sounds like a real, sharp, likable human being across
- * X, Threads, LinkedIn, Substack, TikTok, Reels, and YouTube Shorts —
+ * X, Threads, LinkedIn, Substack, TikTok, Reels, and YouTube Shorts:
  * zero AI slop, zero textbook lectures, zero unnecessary ambiguity.
  */
 
@@ -26,11 +26,11 @@ export const humanXThreadsPosts: NonCarouselItem[] = [
     formatLabel: 'Human / Humor',
     pillar: 'AI in Real Life',
     title: 'When You Can Tell AI Wrote a Caption in 2 Seconds',
-    hookPreview: 'Nothing makes me scroll faster than "In today\'s fast-paced digital landscape..."',
-    body: `Nothing makes me scroll past a post faster than seeing "In today's fast-paced digital landscape" in the first line.
+    hookPreview: 'Nothing makes me scroll faster than "In an era of modern digital excellence..."',
+    body: `Nothing makes me scroll past a post faster than seeing "In an era of modern digital excellence" in the first line.
 
 Just talk like a normal person. Nobody speaks like a bank brochure at dinner.`,
-    threadsVersion: `Can we all agree to retire "In today's fast-paced digital landscape" forever? Just say what you want to say like a normal human.`,
+    threadsVersion: `Can we all agree to retire stiff AI corporate intros forever? Just say what you want to say like a normal human.`,
     postingNote: 'Shows taste and self-awareness immediately. Great for X and Threads.',
   },
   {
@@ -57,7 +57,7 @@ Put your phone in another room for 90 minutes and watch your brain come back onl
 
 Me at 1:15 AM: questioning my entire career while 3 new bugs stare back at me.`,
     threadsVersion: `Why does "let me quickly fix this one small thing" at 10 PM always turn into a 3-hour thriller movie?`,
-    postingNote: 'Relatable builder humor — devs and non-devs both laugh at this.',
+    postingNote: 'Relatable builder humor; devs and non-devs both laugh at this.',
   },
   {
     id: 'hx-05',
@@ -120,7 +120,7 @@ Politeness costs zero Naira and might save me in 2040.`,
 
 Honestly, just sleep 7 hours, finish the 2 things that actually pay your bills, and ignore the noise.`,
     threadsVersion: `Unpopular productivity take: you do not need a 14-step morning routine. Sleep well, drink water, and finish the 2 hard tasks you have been avoiding since Monday.`,
-    postingNote: 'Grounded, funny, refreshing — makes people like your personality.',
+    postingNote: 'Grounded, funny, refreshing; makes people like your personality.',
   },
   {
     id: 'hx-10',
@@ -182,24 +182,24 @@ People connect with a real person who actually notices things, tells the truth p
 
 So going forward, less corporate polish and more real talk about what actually happens when you build websites, run automations, work with clients, and try to stay sane doing it.
 
-Be honest — what makes you actually stop and read someone's post on here?`,
+Be honest: what makes you actually stop and read someone's post on here?`,
     postingNote: 'Huge reset post for LinkedIn. Vulnerability + self-awareness almost always outperforms polished advice.',
   },
   {
     id: 'hli-02',
     platform: 'linkedin-text',
     formatLabel: 'Human / Humor',
-    pillar: 'Client Psychology',
+    pillar: 'Buyer Psychology',
     title: 'Why "I Will Get Back to You" Usually Means Goodbye',
-    hookPreview: 'A client smiled on the call, said "this looks amazing, I will get back to you," and vanished.',
-    body: `Early on, whenever a prospect said "This looks great, let me think about it and get back to you," I would actually sit there feeling proud of myself.
+    hookPreview: 'Whenever someone says "looks great, I will get back to you," nine times out of ten it means something felt unclear.',
+    body: `Whenever someone tells you "This looks great, let me think about it and get back to you," it is tempting to feel encouraged and wait by your phone.
 
-Now I know better. Nine times out of ten, "let me get back to you" does not mean they hated you. It means one of three things was still unclear:
+In reality, nine times out of ten, "let me get back to you" does not mean they hated your idea. It means one of three things was still unclear:
 1. They did not see the exact price or timeline clearly enough to decide.
 2. They did not know what the very first small step was.
 3. They had a real doubt they felt too polite to say out loud.
 
-Once I started simply asking, "Totally fair — is there anything about the scope or timing that feels off right now?" half of those quiet ghosts turned into honest conversations.
+Asking calmly, "Totally fair, is there anything about the scope or timing that feels off right now?" turns polite silence into an honest conversation.
 
 Clarity feels slightly awkward for 10 seconds, and saves you 2 weeks of guessing.`,
     postingNote: 'Zero sales pitch. Real human sales lesson every founder and freelancer relates to.',
@@ -231,7 +231,7 @@ Anyone else feel like the internet tries to hand you somebody else's panic befor
     hookPreview: 'My feed is full of 400-word essays that say absolutely nothing in very fancy English.',
     body: `Spend 10 minutes scrolling any platform right now and you will notice something funny.
 
-Everyone suddenly writes in the exact same rhythm. Three-sentence hooks. Dramatic one-liners. Words like "elevate," "unlock," and "game-changer" everywhere.
+Everyone suddenly writes in the exact same rhythm. Three-sentence hooks. Dramatic one-liners. Overused buzzwords everywhere.
 
 AI made it effortless to produce 500 words of smooth, polite, completely forgettable text.
 
@@ -245,16 +245,13 @@ People are not tired of reading. They are just tired of reading things nobody ac
     platform: 'linkedin-text',
     formatLabel: 'Human Story',
     pillar: 'Builder Reality',
-    title: 'The Day I Learned Nobody Cares What Code I Used',
-    hookPreview: 'I once spent 10 minutes proudly explaining my tech stack to a client. He looked completely lost.',
-    body: `A while back, I was proud of how clean a system I built was, so I started explaining the framework, the database setup, and the speed optimizations to a business owner.
+    title: 'Nobody Outside Tech Cares What Code You Used',
+    hookPreview: 'It took me a while to realize normal business owners glaze over the second you start listing frameworks.',
+    body: `One of the funniest traps when you love building software is assuming normal people care about your tech stack.
 
-He nodded politely for two minutes and then asked:
-"Cool — so will my staff stop calling me at 10 PM to ask if a customer paid?"
+You start excitedly talking about frontend frameworks, databases, and performance benchmarks, and watch their eyes glaze over in thirty seconds flat.
 
-That single question permanently fixed how I talk about software.
-
-Business owners do not wake up wanting "Next.js" or "API webhooks." They wake up wanting fewer headaches, faster replies, and a business that does not collapse the moment they put their phone down.
+Because business owners do not wake up wanting "Next.js" or "API webhooks." They wake up wanting fewer headaches, faster replies, and a business that does not collapse the moment they put their phone down.
 
 Good builders know the deep tech. Smart builders translate it into plain English.`,
     postingNote: 'Classic human story that positions you as both technically sharp and easy to work with.',
@@ -265,14 +262,14 @@ Good builders know the deep tech. Smart builders translate it into plain English
     formatLabel: 'Off-Topic / Mindset',
     pillar: 'Mindset & Youth',
     title: 'Being Young in Business Has One Weird Advantage',
-    hookPreview: 'People sometimes underestimate you because of your age — until you ship faster than expected.',
+    hookPreview: 'People sometimes underestimate you because of your age, until you ship faster than expected.',
     body: `When you are young and building seriously, you notice two reactions right away.
 
 Some people immediately assume you are still figuring things out. Others respect the energy but test whether you can actually follow through.
 
 Honestly, I used to let that bother me. Now I treat it like a quiet superpower.
 
-Because when expectations start slightly low and you show up on time, communicate clearly, ask sharp questions, and deliver cleaner work than people twice your age, you earn trust fast — and people remember you.
+Because when expectations start slightly low and you show up on time, communicate clearly, ask sharp questions, and deliver cleaner work than people twice your age, you earn trust fast, and people remember you.
 
 Age only hurts you if your work is sloppy. Clear communication and finished results end the debate every time.`,
     postingNote: 'Deeply authentic to Marvellous. Builds huge respect from older business owners and young builders alike.',
@@ -288,7 +285,7 @@ Age only hurts you if your work is sloppy. Clear communication and finished resu
 
 Wait 5 minutes and check your email.
 
-You would not believe how many times I have audited a business site where the owner swore "nobody is inquiring from our website," only to find out their email key expired four months ago and every single lead was vanishing into thin air.
+You would be surprised how many business sites look completely fine on the surface while their contact form email key expired months ago and every single inquiry has been vanishing into thin air.
 
 Software rarely screams when it breaks. It just smiles politely and loses you money in silence.
 
@@ -353,7 +350,7 @@ A little boredom is not wasted time. It is how your brain finally hears itself t
     hookPreview: 'The fastest way to sound invisible online is letting AI speak for you untouched.',
     body: `I love AI tools. I use them every single day to code faster, brainstorm, and spot blind spots.
 
-The one thing I will not let them do anymore is replace my actual voice. You can smell untouched AI copy from three scrolls away — it is too polite, too vague, and has zero skin in the game.
+The one thing I will not let them do anymore is replace my actual voice. You can smell untouched AI copy from three scrolls away: it is too polite, too vague, and has zero skin in the game.
 
 Use AI to think faster. Use your own brain to say something real.`,
     postingNote: 'Directly reflects your real stance on AI.',
@@ -369,7 +366,7 @@ Use AI to think faster. Use your own brain to say something real.`,
 
 Just reply when you said you would reply. Deliver on Tuesday if you promised Tuesday. Tell people early if something is delayed instead of disappearing for 4 days.
 
-The bar for basic reliability is weirdly low right now — which is great news if you actually care.`,
+The bar for basic reliability is weirdly low right now, which is great news if you actually care.`,
     postingNote: 'Timeless human note. Great for Substack discovery.',
   },
   {
@@ -379,7 +376,7 @@ The bar for basic reliability is weirdly low right now — which is great news i
     pillar: 'Human & Humor',
     title: 'Why Tech People Overcomplicate Everything',
     hookPreview: 'Give a developer a simple problem and they will happily build a spaceship for it.',
-    body: `One of my favorite humbling reminders in tech: sometimes the smartest "software solution" for a small team is literally a clean 1-page form and an automated email — not a 6-month custom app.
+    body: `One of my favorite humbling reminders in tech: sometimes the smartest "software solution" for a small team is literally a clean 1-page form and an automated email, not a 6-month custom app.
 
 If a builder always recommends the most expensive complicated option, they are building for their ego, not your business.`,
     postingNote: 'Builds massive trust with non-technical readers.',
@@ -411,13 +408,13 @@ I looked back at some of my old posts yesterday and honestly... if I saw myself 
 
 BODY (natural, direct):
 Not because the advice was wrong. It was just way too stiff. "Here are 5 ways to optimize your digital presence." Nobody talks like that in real life!
-When I talk to a friend or a client, I just tell them straight: "Bro, your website takes 8 seconds to open on MTN and nobody can find your WhatsApp button."
+When I talk to a friend about their site, I just tell them straight: "Bro, your website takes 8 seconds to open on MTN and nobody can find your WhatsApp button."
 
-ChatGPT can give you polite tips all day. You don't need another textbook on your phone — you want real talk from someone actually building stuff and seeing what works.
+ChatGPT can give you polite tips all day. You don't need another textbook on your phone; you want real talk from someone actually building stuff and seeing what works.
 
 CLOSE (easy smile):
 So yeah, less corporate robot, more real talk from now on. Stick around if you prefer plain English.`,
-    postingNote: 'Film handheld or at your desk in natural light. 30–35 seconds max. Zero stiff announcer tone.',
+    postingNote: 'Film handheld or at your desk in natural light. 30 to 35 seconds max. Zero stiff announcer tone.',
   },
   {
     id: 'vid-02',
@@ -427,7 +424,7 @@ So yeah, less corporate robot, more real talk from now on. Stick around if you p
     title: 'The 14-Tab Rule of How People Actually Buy',
     hookPreview: 'Have you ever opened 12 tabs to compare prices and still bought from the nicest person?',
     body: `HOOK (curious, pointing at camera):
-Be honest with me — have you ever opened 10 different pages to compare prices, and then still bought from the one business that replied nicely in two minutes?
+Be honest with me: have you ever opened 10 different pages to compare prices, and then still bought from the one business that replied nicely in two minutes?
 
 BODY (conversational):
 Every single time, right? Because people think buying is 100% logic, like we're all doing Excel math in our heads.
@@ -451,8 +448,8 @@ I can tell when somebody copy-pasted straight from ChatGPT without reading it in
 
 BODY (light humor):
 Watch out for these three giveaways:
-First, it starts with "In today's fast-paced digital world." Nobody in Lagos, London, or New York has ever started a conversation like that.
-Second, every single word sounds like a motivational poster — "unlock," "elevate," "game-changer."
+First, it starts with "In an era of modern digital excellence." Nobody in Lagos, London, or New York has ever started a conversation like that.
+Second, every single word sounds like a corporate motivational poster filled with stiff buzzwords nobody says aloud.
 Third, you read 300 words and still have no idea what the person actually thinks.
 
 AI is awesome for helping you think faster. Just delete the robotic intro and say it the way you would actually say it out loud.
@@ -466,8 +463,8 @@ Because right now, just sounding like a normal human is basically a cheat code.`
     platform: 'video-scripts',
     formatLabel: '40s Talking Head',
     pillar: 'Builder Reality',
-    title: 'What Clients Think "One Small Button" Means',
-    hookPreview: 'Whenever a client says "it\'s just one small button," my heart rate goes up a little.',
+    title: 'What Non-Tech People Think "One Small Button" Means',
+    hookPreview: 'Whenever someone says "it\'s just one small button," every developer\'s heart rate goes up a little.',
     body: `HOOK (deadpan humor):
 Whenever someone tells me "it's just one small button, should take 10 minutes," my heart rate goes up a little.
 
@@ -478,7 +475,7 @@ Behind that button: what happens if the user taps it twice? What if their intern
 Good software looks effortless on the outside ONLY because someone thought through the messy stuff on the inside.
 
 CLOSE:
-Send this to your favorite developer — they probably need a hug today.`,
+Send this to your favorite developer; they probably need a hug today.`,
     postingNote: 'Funny, human, builds instant credibility as a real engineer without sounding nerdy.',
   },
   {
@@ -495,7 +492,7 @@ BODY:
 Check what you did in the first 20 minutes after opening your eyes.
 You probably opened your phone, saw somebody bragging about making millions before breakfast, saw three stressful news headlines, and read six WhatsApp messages asking for favors.
 
-You didn't even start your own day yet — you just absorbed 40 strangers' emotions before brushing your teeth.
+You didn't even start your own day yet; you just absorbed 40 strangers' emotions before brushing your teeth.
 
 Try one tiny rule tomorrow: do 60 minutes of your own real work before opening any social app. It feels weirdly peaceful.
 
@@ -508,20 +505,19 @@ Try it tomorrow morning and tell me your brain doesn't feel twice as clear.`,
     platform: 'video-scripts',
     formatLabel: '40s Story',
     pillar: 'Builder Reality',
-    title: 'The Question That Changed How I Talk About Tech',
-    hookPreview: 'I once spent 10 minutes explaining my code to a business owner and he humbled me in one sentence.',
+    title: 'The Biggest Mistake Young Builders Make When Showing Their Work',
+    hookPreview: 'Nobody outside tech cares what framework you used. Here is what they actually care about.',
     body: `HOOK (self-deprecating smile):
-I once spent ten whole minutes proudly explaining my code architecture to a business owner... and he humbled me in one sentence.
+Here is a mistake almost every young developer makes when talking about their work, and I used to do this all the time.
 
 BODY:
-I was talking about frameworks, speed, databases — feeling super smart.
-He just nodded politely and said: "That's cool, Marvellous. So will my staff stop calling me at 10 PM to ask if a customer paid?"
+We start proudly listing frameworks, speed scores, and databases, feeling super smart.
+Meanwhile, a business owner listening is only thinking one thing: "Cool, so will my staff stop calling me at 10 PM to ask if a customer paid?"
 
-Silence. He was 100% right.
 Nobody wakes up wanting fancy tech buzzwords. People want their Tuesday back. They want fewer missed orders and less stress.
 
 CLOSE:
-Whether you build software, design, or sell anything — stop bragging about your tools and start talking about the headache you remove.`,
+Whether you build software, design, or sell anything, stop bragging about your tools and start talking about the headache you remove.`,
     postingNote: 'Real personal story. Great on LinkedIn video, Reels, and TikTok.',
   },
   {
@@ -542,7 +538,7 @@ A simple tracking and receipt system takes way less stress than playing detectiv
 
 CLOSE:
 Tag a business owner whose WhatsApp search bar is fighting for its life right now.`,
-    postingNote: 'Very punchy visual humor — great retention in the first 3 seconds.',
+    postingNote: 'Very punchy visual humor; great retention in the first 3 seconds.',
   },
   {
     id: 'vid-08',
@@ -559,7 +555,7 @@ It makes you want to quit because it feels like you're talking to a wall.
 Here is what I keep reminding myself: the people who actually hire you or buy from you almost never hit like first. They just quietly watch you show up for two months until they trust you, and then one random Tuesday they message you out of nowhere.
 
 CLOSE:
-So if you're in the quiet phase right now — don't stop just because the room is quiet. Keep shipping.`,
+So if you're in the quiet phase right now, don't stop just because the room is quiet. Keep shipping.`,
     postingNote: 'Genuine emotional connection. Zero hype, zero fake guru energy.',
   },
   {
@@ -576,9 +572,9 @@ BODY:
 Open your own Instagram or LinkedIn profile on your phone. Tap the link in your bio. Turn off your Wi-Fi and use normal mobile data.
 Now try to contact yourself like a brand-new customer who doesn't know you.
 
-Does the page take forever to load? Is the button cut off? When you submit the form, do you actually get an email — or does it disappear into the void?
+Does the page take forever to load? Is the button cut off? When you submit the form, do you actually get an email, or does it disappear into the void?
 
-I check sites every week where the owner thinks "business is slow," when really their own contact button has been broken since last month.
+So many websites look fine on the surface while their own contact button has been quietly broken since last month.
 
 CLOSE:
 Go test your own link right after this video. Thank me later.`,
@@ -598,7 +594,7 @@ BODY:
 Like two, right? Maybe three?
 Because saving tips feels like progress without doing any actual work. Your brain goes "nice, I'm learning" and then you scroll to the next video.
 
-Here's a deal: don't even save this video. Just pick ONE tiny thing you've been putting off since Monday — send that email, fix that headline, post that idea — and finish it in the next 15 minutes.
+Here's a deal: don't even save this video. Just pick ONE tiny thing you've been putting off since Monday (send that email, fix that headline, post that idea) and finish it in the next 15 minutes.
 
 CLOSE:
 Go do it. Seriously, close the app after this.`,

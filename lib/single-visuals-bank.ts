@@ -558,31 +558,31 @@ export const singleVisualsBank: SingleVisualItem[] = [
     format: 'substack-inline',
     defaultTheme: 'emerald',
     pillar: 'Money & Clients',
-    title: 'The Hidden Math of Discounted Work',
-    eyebrow: 'PRICING REALITY',
-    headline: 'Panic Pricing vs. Fair Clear Scope',
-    highlight: 'Fair Clear Scope',
-    subtitle: 'Cheap projects often carry the heaviest stress and lowest hourly pay.',
+    title: 'The Hidden Cost of Vague Discounted Work',
+    eyebrow: 'SCOPE & PRICING REALITY',
+    headline: 'Vague Discounts vs. Clear Fair Scope',
+    highlight: 'Clear Fair Scope',
+    subtitle: 'Unclear cheap projects carry the heaviest stress and lowest return.',
     linkedArticleTitle: 'Why Cheap Clients Are Usually the Most Expensive Ones',
     data: {
       layout: 'matrix-split',
-      leftTitle: 'Discounted Scope ($100)',
+      leftTitle: 'Vague Discount Scope',
       leftPoints: [
-        '40 hours of late-night revisions',
-        'Real rate drops to $2.50 per hour',
-        'Tight budgets trigger constant anxiety',
+        'Endless late-night revision loops',
+        'No written boundary on deliverables',
+        'Tight budgets trigger constant friction',
       ],
-      rightTitle: 'Clear Value Scope ($400)',
+      rightTitle: 'Clear Value Scope',
       rightPoints: [
-        '25 focused hours with clean boundaries',
-        'Real rate rises to $16.00 per hour',
-        'Trusting clients let you do best work',
+        'Written deliverables agreed upfront',
+        'Focused build hours with calm pacing',
+        'Clear boundaries protect work quality',
       ],
-      bottomTakeaway: 'Sell the outcome, show clear packages, and define what is included.',
+      bottomTakeaway: 'Define deliverables clearly upfront so both sides stay calm.',
     },
     caption:
-      'Placement: Insert right after the math paragraph comparing $100 vs $400 projects. Alt text: Side-by-side pricing math comparing discounted high-friction projects against fair value-priced projects.',
-    postingNote: 'Emerald fits money/pricing math cleanly.',
+      'Placement: Insert right after the pricing math section. Alt text: Side-by-side matrix comparing vague discounted scope against clear, well-bounded project scope.',
+    postingNote: 'Emerald fits scope and pricing clarity cleanly.',
   },
   {
     id: 'sv-sub-18',
@@ -727,11 +727,11 @@ export const singleVisualsBank: SingleVisualItem[] = [
       ],
       bottomTakeaway: 'Run the full free 15-point check at marveldevelops.com/checklist',
     },
-    caption: `Most business owners only check their website on fast office Wi-Fi, so they never see why mobile buyers quietly bounce.
+    caption: `Most business owners only check their website on fast office Wi-Fi, so they never see why mobile visitors quietly bounce.
 
-Run these 5 checks on your phone tonight (turn Wi-Fi off first). Two out of six small business sites I inspected recently had silently broken contact forms while the owners thought sales were just slow.
+Turn off Wi-Fi and run these 5 checks on your own phone tonight. Broken mail keys, slow banners, and buried buttons quietly drop warm inquiries while the desktop site looks totally fine.
 
-Save this graphic for your next quarterly check, or comment "CHECKLIST" and I will DM you the free interactive 15-point score sheet.`,
+Save this graphic for your next check, or comment "CHECKLIST" and I will DM you the free interactive 15-point website checker I built.`,
     postingNote: '4:5 portrait PNG. Post natively on LinkedIn, X, and Instagram Carousel/Single. Put marveldevelops.com/checklist in first comment.',
   },
   {
@@ -807,7 +807,7 @@ Which part of your daily operations still lives inside scattered WhatsApp chats?
     },
     caption: `Half of "we need more leads" problems are really "we reply to leads 8 hours after they asked" problems.
 
-Here is the exact 4-step n8n flow I wire up for small teams for roughly $10/month flat (zero per-task Zapier fees). Every inquiry gets logged, confirmed politely, and pinged straight to your phone in under 30 seconds.
+Here is a simple 4-step self-hosted n8n workflow you can run for a few dollars a month (zero per-task Zapier fees). Every inquiry gets logged, confirmed politely, and pinged straight to your phone in under 30 seconds.
 
 Comment "FLOW" if you want me to send over the plain-English setup notes.`,
     postingNote: '4-step vertical portrait diagram. Save-heavy format on LinkedIn and X.',
@@ -946,9 +946,9 @@ Drop your current homepage headline below if you want a free plain-English rewri
     pillar: 'Automation & Sales',
     title: 'The 4-Step No-Show Killer Flow',
     eyebrow: 'BOOKING AUTOMATION',
-    headline: 'How We Cut Appointment No-Shows by 70%',
-    highlight: 'No-Shows by 70%',
-    subtitle: 'Real workflow built for real estate inspections and consults.',
+    headline: 'A 4-Step Flow to Stop Booking No-Shows',
+    highlight: 'Stop Booking No-Shows',
+    subtitle: 'Simple confirmation loop for inspections, clinics, and calls.',
     data: {
       layout: 'napkin-flow',
       steps: [
@@ -969,7 +969,7 @@ Drop your current homepage headline below if you want a free plain-English rewri
         },
         {
           step: '04',
-          title: '10+ Hours Reclaimed',
+          title: 'Confirmed Meetings Only',
           detail: 'Team only drives or dials for confirmed buyers.',
         },
       ],
@@ -977,10 +977,10 @@ Drop your current homepage headline below if you want a free plain-English rewri
     },
     caption: `Nothing drains a service or real estate team faster than sitting in traffic for an inspection only to hear "sorry, I totally forgot we planned for today."
 
-Adding just three small steps (3 intake questions, automatic map-pin calendar invites, and a 2-hour WhatsApp check) cut no-shows by roughly 70% and gave back 10+ hours every week.
+Adding three simple automated steps (3 intake questions, an instant map-pin calendar invite, and a 2-hour WhatsApp confirmation ping) stops most avoidable no-shows before anyone leaves the office.
 
 Save this blueprint if your team runs booked calls or in-person visits.`,
-    postingNote: 'Verified proof bank numbers. Clean vertical navy flow.',
+    postingNote: 'Clean vertical navy booking workflow diagram.',
   },
   {
     id: 'sv-li-08',
@@ -1055,7 +1055,7 @@ Save this 4-step checklist for your next website update.`,
     },
     caption: `When a diaspora customer in the UK, US, or Canada wants bespoke fashion, they will not wait 8 seconds for a bloated site or send five screenshots just to ask for one style.
 
-For Faadey Couture, we stripped out 10,000+ heavy WordPress files and built a sub-1-second mobile lookbook with 1-tap pre-filled WhatsApp ordering and 10-second phone uploads for staff.
+For Faadey Couture, I stripped out 10,000+ heavy WordPress files and built a sub-1-second mobile lookbook with 1-tap pre-filled WhatsApp ordering and 10-second phone uploads for staff.
 
 Fast, zero-bloat web engineering still beats complicated plugins every day.`,
     postingNote: 'Real verified Faadey Couture case study card.',
@@ -1209,8 +1209,8 @@ How many of these 5 showed up in your week lately?`,
       layout: 'matrix-split',
       leftTitle: 'Quiet Red Flags',
       leftPoints: [
-        'Free Gmail sending $3,000 quotes',
-        'Plain Google Form for high-ticket intake',
+        'Free Gmail sending high-ticket quotes',
+        'Plain Google Form for serious intake',
         'Bio link leading to a slow or broken page',
         'Inconsistent names across LinkedIn & web',
       ],
@@ -1437,9 +1437,9 @@ Which habit on the left sneaks into your week most often?`,
       ],
       bottomTakeaway: 'Never buy Stage 4 software to solve a Stage 1 validation problem.',
     },
-    caption: `I regularly talk founders out of spending thousands on a custom app before they have validated whether customers will even fill out a simple 1-page form.
+    caption: `Honest developer opinion: most early businesses do not need a custom app yet. Before spending serious money on code, check whether customers will even fill out a fast 1-page form.
 
-Match what you build to the stage your business is actually sitting in today. Start lean, fix the real bottleneck in front of you, and expand once paying volume demands it.
+Match what you build to the stage your business is actually sitting in today. Start lean, fix the real bottleneck in front of you, and expand once real volume demands it.
 
 Save this 4-stage map before scoping your next tech investment.`,
     postingNote: 'Builds massive trust because you actively help buyers avoid wasting money.',
@@ -1480,11 +1480,11 @@ Save this 4-stage map before scoping your next tech investment.`,
       ],
       bottomTakeaway: 'Delaying an invoice by 3 days often delays payment by 2 weeks.',
     },
-    caption: `A simple cashflow habit that took me a while to appreciate: when a client agrees to move forward on Tuesday morning, send the clean PDF invoice that exact same hour.
+    caption: `One simple invoicing habit that prevents awkward two-week payment delays: the moment scope is agreed on Tuesday morning, send the clean PDF invoice that exact same hour while the decision is still fresh.
 
-When invoicing feels slow and manual, you put it off until Friday, the client gets distracted by ten other priorities, and suddenly you are chasing money two weeks later.
+When billing feels slow and manual, it gets pushed to Friday, priorities pile up, and suddenly you are chasing payment two weeks later.
 
-Make paying you effortless and watch how quickly invoices clear.`,
+Make paying effortless and watch how much faster invoices clear.`,
     postingNote: 'Clear operational cashflow visual for founders and freelancers.',
   },
   {

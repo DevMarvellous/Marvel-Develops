@@ -19,7 +19,7 @@ export const videoShortsPack: NonCarouselItem[] = [
     title: 'The 5-Minute Reply Window Most Owners Miss',
     hookPreview: 'A slightly average business that replies in 3 minutes beats a brilliant one that replies at 6 PM.',
     body: `HOOK:
-A slightly average business that replies in 3 minutes beats a brilliant one that replies at 6 PM. I watched this happen twice this week.
+A slightly average business that replies in 3 minutes beats a brilliant one that replies at 6 PM. Think about the last time you tried to buy something on WhatsApp.
 
 VISUAL / SHOT:
 Sitting at desk, casual phone camera, natural window light.
@@ -101,56 +101,57 @@ Your laptop fan is fighting for its life because of a blog post you opened on Ma
     platform: 'video-scripts',
     formatLabel: 'Short · Screen + Voice',
     pillar: 'Automation & Ops',
-    title: 'Paying $200 a Month for Zapier When n8n Runs for $10',
-    hookPreview: 'A lot of small teams are paying $150 to $300 a month in Zapier task fees for workflows that cost $10 on n8n.',
+    title: 'Why I Build Automations on n8n Instead of Paying Zapier Per Task',
+    hookPreview: 'Zapier starts free until your workflow actually gets used, and suddenly you are getting billed every time a form submits.',
     body: `HOOK:
-A lot of small teams are paying $150 to $300 a month in Zapier task fees for workflows that run for about $10 a month on self-hosted n8n.
+Zapier starts out free until your automation actually gets used, and suddenly you are getting billed every single time a form submits.
 
 VISUAL / SHOT:
-Screen recording showing a Zapier pricing tier vs a clean self-hosted n8n workflow canvas connecting Form -> Google Sheets -> WhatsApp/Email alert.
+Screen recording showing my own n8n workflow canvas connecting a Website Form -> Google Gemini summary -> Google Sheets -> instant alert.
 
 POINTS TO MENTION:
-- Zapier charges you per task, so the moment your business gets busy and leads pick up, your automation bill jumps every month.
-- With self-hosted n8n on a small server, you pay flat hosting and $0 per-task fees.
-- Walk the cursor over a simple 4-step flow: form submission comes in, logs cleanly in Google Sheets, sends a PDF or confirmation email, and pings your team in under 30 seconds.
-- That setup regularly saves business owners 10 to 15 hours a week without punishing them for growing.
+- Zapier charges per task, so one single form submission that cleans data, logs to Sheets, emails a confirmation, and pings your phone can burn 5 tasks at once.
+- Self-hosted n8n runs on a cheap basic server with $0 per-task fees.
+- Walk through the real workflow I built: form comes in, AI summarizes the message in 2 lines, logs it to Google Sheets, and sends an alert in under 30 seconds.
+- Even if you are building on a tiny budget, learning n8n saves you from expensive monthly automation bills.
 
 ENDING / CTA:
-Comment "SYSTEM" and I will DM you the free operations checklist showing which manual tasks to automate first.
+Comment "SYSTEM" and I will DM you the free 15-point checklist I built to spot manual tasks worth automating first.
 
 CAPTION TO PASTE:
-You should not get billed extra every time a new customer fills out your form. Self-hosted n8n gives small teams fast automation with $0 per-task Zapier fees.
+You should not get billed extra every time a form gets submitted. Here is the real n8n workflow I built to log inquiries, summarize them with Gemini, and alert my phone for $0 per task.
 
-#BusinessAutomation #n8n #SmallBusinessSystems`,
+#BusinessAutomation #n8n #BuildInPublic`,
     postingNote: 'DM reply for "SYSTEM" commenters: "Hey [Name], here is the free 15-point checklist to spot what to automate first: https://marveldevelops.com/checklist - what task eats the most hours in your week right now?"',
   },
   {
     id: 'vs-05',
     platform: 'video-scripts',
     formatLabel: 'Short · Face to Camera',
-    pillar: 'Builder Reality',
-    title: 'Why "My Cousin Can Build It Cheaper" Costs Twice as Much',
-    hookPreview: 'Almost half the website rebuilds I do start with the exact same sentence: my cousin built the first one.',
+    pillar: 'Tech Rankings',
+    title: 'Ranking the 5 Worst Website Mistakes (Mildly Annoying to Instant Close)',
+    hookPreview: 'Ranking the 5 worst small business website mistakes from mildly annoying to instant tab close.',
     body: `HOOK:
-Almost half the website rebuilds I get hired for start with the exact same sentence: "My cousin built the first one for cheap."
+Ranking the 5 worst website mistakes I keep seeing when I test random business sites on my phone, from mildly annoying to instant close.
 
 VISUAL / SHOT:
-Sitting at desk, coffee mug nearby, calm dry humor.
+Sitting at desk, casual phone camera, counting up from #5 to #1 with crisp on-screen rank badges.
 
 POINTS TO MENTION:
-- Mention that it always starts nicely: low price, quick promise, everyone is happy on day one.
-- Three months later, the cousin got busy with school or a new job, nobody knows where the domain password is, and the contact form has been broken for six weeks.
-- Now the business owner pays a real builder to untangle the mess, loses four months of sales, and spends double what a proper build would have cost upfront.
-- Cheap work only looks cheap on the invoice. It gets very expensive on your calendar.
+- #5 (Mildly annoying): Generic stock photos of people shaking hands in a glass office nobody actually works in.
+- #4: Auto-playing music or giant slow animations that freeze a normal phone screen.
+- #3: A headline like "Delivering Modern Excellence" where you still have no idea what they sell.
+- #2: Three stacked pop-ups covering the screen before you read one sentence.
+- #1 (Instant close): A contact button or form that quietly fails when you tap Submit.
 
 ENDING / CTA:
-Have you ever had to pay twice to fix a cheap job in your business?
+Which one of these five makes you hit the Back button fastest?
 
 CAPTION TO PASTE:
-Cheap work only looks cheap on the first invoice. By the time you lose four months and pay someone else to rebuild it from scratch, it becomes the most expensive option on the table.
+Ranking 5 website mistakes from mildly annoying to instant bounce. Number 1 is still the most common leak I spot when testing random sites on mobile data.
 
-#BusinessLessons #WebDevelopment #FounderLife`,
-    postingNote: 'Keep it sympathetic, never snobby. Business owners laugh because almost all of them have lived this exact story.',
+#TechRanking #WebsiteTips #WebDesign`,
+    postingNote: 'Fast, punchy energy with quick jump cuts between #5 and #1. Put big clean rank labels (#5 to #1) on screen.',
   },
   {
     id: 'vs-06',
@@ -281,7 +282,7 @@ POINTS TO MENTION:
 - Everybody knows that one vendor who uploads 38 product photos back to back with zero prices and "DM me" written in tiny font on slide 34.
 - Viewers tap twice, see the tiny dots stretching across the top of the screen, and immediately swipe to the next person.
 - Post 3 to 5 clear slides max: show the best photo, write the real price or starting range, and put one clean link where they can browse the full catalog anytime.
-- That is literally why we built a fast mobile lookbook with 1-tap WhatsApp ordering for Faadey Couture so buyers browse cleanly instead of squinting at 40 status updates.
+- A fast, clean mobile catalog link lets buyers browse in peace and tap straight to WhatsApp with the exact item name pre-filled.
 
 ENDING / CTA:
 Be honest, do you actually watch those 40-dot WhatsApp Statuses or swipe past them?
@@ -380,29 +381,30 @@ Real progress looks quiet on social media. Ignore the rented-car noise, sharpen 
     id: 'vs-14',
     platform: 'video-scripts',
     formatLabel: 'Short · Screen + Voice',
-    pillar: 'Automation & Ops',
-    title: 'How 3 Questions Cut Real Estate Inspection No-Shows by 70%',
-    hookPreview: 'Driving 90 minutes in traffic only for a property buyer to ghost you is a workflow leak you can fix fast.',
+    pillar: 'Tech Rankings',
+    title: 'Ranking 5 Free Tools Every Broke Builder Should Actually Use',
+    hookPreview: 'You do not need $200 a month in software subscriptions to build real things. Here is my ranking of 5 free tools I actually use.',
     body: `HOOK:
-Driving 90 minutes across town for a property inspection only for the buyer to stop picking up calls is a workflow problem.
+You do not need $200 a month in software subscriptions to ship real projects. Here is my honest ranking of 5 free tools I actually use every single week.
 
 VISUAL / SHOT:
-Screen recording walking through a clean 3-question booking form -> automatic calendar invite with Google Map pin -> 2-hour WhatsApp confirmation reminder.
+Screen recording flashing each tool quickly for 4 seconds with bold S-Tier / A-Tier labels on screen.
 
 POINTS TO MENTION:
-- When anyone can book an inspection by just texting "I am free Saturday," half of them are casual browsers with zero budget or readiness.
-- Show the simple 3-step fix we built for real estate inspections: a quick 3-question pre-qualification form (budget, timeline, location), an automatic calendar invite with the exact map pin, and an automatic WhatsApp confirmation check 2 hours before.
-- If they do not tap confirm 2 hours ahead, nobody wastes fuel driving out.
-- Result on a real setup: 70% fewer no-shows and over 10 hours a week reclaimed.
+- #5: Excalidraw (free, zero login needed, turns messy ideas in your head into clean diagrams in 2 minutes).
+- #4: Cloudflare (free DNS, fast caching, and basic security without paying a dime).
+- #3: Google Gemini free tier (great for debugging, checking copy for jargon, and wiring into n8n workflows).
+- #2: Vercel free tier (push code to GitHub and your live site deploys in 30 seconds).
+- #1 (Undisputed S-Tier): VS Code + GitHub (everything you need to build real web apps from scratch while broke).
 
 ENDING / CTA:
-Comment "SYSTEM" if you want my free 15-point operations checklist to spot time leaks like this.
+What is one free tool that carried you way harder than it had any right to?
 
 CAPTION TO PASTE:
-Stop wasting fuel and Saturdays on unconfirmed appointments. Three quick booking questions plus an automatic 2-hour WhatsApp confirmation check cut inspection no-shows by 70%.
+People love buying $30/month tools before shipping anything. These 5 free tools are enough to build, deploy, and automate real projects from zero.
 
-#RealEstateSystems #BusinessAutomation #Operations`,
-    postingNote: 'DM reply for "SYSTEM": "Hey [Name], here is the free 15-point operations checklist: https://marveldevelops.com/checklist - are you in real estate or another service business?"',
+#TechRanking #FreeTools #BuildInPublic`,
+    postingNote: 'Super high save rate among young builders and founders. Keep each tool flash to 4-5 seconds.',
   },
   {
     id: 'vs-15',
@@ -547,29 +549,30 @@ Play it on 2x speed, skip 45 seconds of car horns, and still have to replay it t
     id: 'vs-20',
     platform: 'video-scripts',
     formatLabel: 'Short · Screen + Voice',
-    pillar: 'Branding & Sales',
-    title: 'Uploading a New Product to Your Site in 10 Seconds From Your Phone',
-    hookPreview: 'Most business owners stop updating their own website because adding one new photo feels like flying a spaceship.',
+    pillar: 'Tech Rankings',
+    title: 'Ranking AI Tools I Tested: Actually Useful vs Pure Hype',
+    hookPreview: 'Half the AI tools going viral every week are shiny toys you close after 10 minutes. Here is my honest tier list.',
     body: `HOOK:
-Most business owners abandon their own website after two months because uploading one new product photo feels like flying a spaceship.
+Half the AI tools going viral on X every Tuesday are shiny demos you close after 10 minutes. Here is my honest ranking of what actually holds up.
 
 VISUAL / SHOT:
-Screen recording on phone: flashing a clunky old WordPress dashboard briefly, then showing a clean 10-second smartphone photo upload flow like the one built for Faadey Couture.
+Screen recording of a simple S-Tier to Trash-Tier board (made in Excalidraw or Notes) dragging tool categories into place while talking.
 
 POINTS TO MENTION:
-- If updating your storefront requires opening a laptop, logging into a slow dashboard, resizing images, and praying a plugin does not break, you will just stick to posting on Instagram.
-- Then your website stays stuck in 2023 while your real products moved on.
-- When I rebuilt Faadey Couture's storefront, we made smartphone uploads take about 10 seconds so new bespoke outfits go straight onto a sub-1-second mobile lookbook for UK and US diaspora buyers.
-- Good business software fits how you actually work on a busy Tuesday, not how a developer wishes you worked.
+- Trash Tier: "1-click auto-post my entire social media" bots. They sound like a corporate hostage note and kill your reach.
+- C-Tier: Random $20/month AI wrapper apps charging you for a prompt you could paste directly into Gemini or ChatGPT.
+- B-Tier: AI website builders. Fine for a quick rough draft, messy the second you want real speed or custom flows.
+- A-Tier: Voice-to-text cleanup (rambling your real thoughts for 60 seconds and letting AI format them cleanly).
+- S-Tier: Core frontier models for coding, debugging, and connecting via n8n to automate boring tasks quietly.
 
 ENDING / CTA:
-If you cannot update your own website from your phone in under a minute, your tool is slowing you down.
+Which hyped AI tool did you try once and never open again?
 
 CAPTION TO PASTE:
-A website you hate updating will be outdated in 60 days. When uploading a new outfit or offer takes 10 seconds from your phone, your storefront stays fresh without stressing you out.
+Skip the weekly "this AI tool killed Google" hype. Core coding/chat models, voice cleanup, and n8n workflows beat 95% of viral wrappers.
 
-#EcommerceNigeria #WebDesign #SmallBusinessTools`,
-    postingNote: 'Real verified proof from Faadey Couture. Keep the mobile demo brisk and legible.',
+#AITierList #TechRanking #PracticalAI`,
+    postingNote: 'Dragging items live onto a simple S/A/B/C/Trash board on screen keeps viewers watching all the way to S-Tier.',
   },
   {
     id: 'vs-21',
@@ -586,7 +589,7 @@ Sitting at desk, calm direct tone.
 
 POINTS TO MENTION:
 - Every shady page on the internet says "world-class quality," "100% satisfaction guaranteed," and "fast reliable service." Those words have zero weight left because anyone can type them in 3 seconds.
-- Specific, boring details build real trust: "Delivered in 48 hours across Lagos," "Tracking code emailed the minute your parcel ships," or "One client saved 15+ hours a week after moving off manual spreadsheets."
+- Specific, boring details build real trust: "Delivered in 48 hours across Lagos," "Here is a 20-second screen recording of it working," or "Reply time under 10 minutes."
 - Show one real screenshot, one real timeline, or one exact step in your process.
 - Small specific proof beats big loud claims every single day.
 
@@ -605,24 +608,24 @@ Everyone claims "world-class quality." Buyers believe specific details: exact ti
     formatLabel: 'Short · Walk & Talk',
     pillar: 'Builder Reality',
     title: 'The Night Everything Broke 20 Minutes Before Launch',
-    hookPreview: 'Every developer has that one quiet night where everything worked on localhost and broke 20 minutes before client handover.',
+    hookPreview: 'Every developer has that one quiet night where everything worked on localhost and broke 20 minutes before going live.',
     body: `HOOK:
-Every developer has that one night where everything worked perfectly on their laptop and then broke 20 minutes before handing it to the client.
+Every developer has that one quiet night where everything worked perfectly on localhost and then broke 20 minutes before deploying it live.
 
 VISUAL / SHOT:
 Evening desk lamp or quiet late-day walk, honest slight smile.
 
 POINTS TO MENTION:
-- Describe the exact heartbeat spike when you test the live contact form on your own phone right before sending the launch link, and the email never shows up.
+- Describe the exact heartbeat spike when you test your live contact form on your own phone right after pushing to Vercel, and the email never shows up.
 - Turns out an environment variable had one tiny typo or an SMTP port needed adjusting.
-- That habit of testing everything as a real stranger on mobile data before launch has saved me from embarrassing surprises more times than I can count.
-- Reliability is rarely about never hitting bugs. It is about catching them yourself before your customer ever sees them.
+- That habit of testing everything as a real stranger on mobile data before sharing a link has saved me from embarrassing bugs more times than I can count.
+- Reliability is rarely about never hitting bugs. It is about catching them yourself before anyone else ever sees them.
 
 ENDING / CTA:
-Always test your own product like a tired customer on mobile data before you celebrate launch day.
+Always test your own live link like a tired stranger on mobile data before you celebrate shipping.
 
 CAPTION TO PASTE:
-"It works on my laptop" has ruined more launches than bad ideas. Always run one full test on a normal phone on mobile data before sending the link to a client.
+"It works on localhost" has ruined more launches than bad ideas. Always run one full test on a normal phone on mobile data before sharing the link with anyone.
 
 #DeveloperLife #BuildingInPublic #WebEngineering`,
     postingNote: 'Authentic builder story that makes business owners feel safe hiring you because you test thoroughly.',
@@ -631,29 +634,30 @@ CAPTION TO PASTE:
     id: 'vs-23',
     platform: 'video-scripts',
     formatLabel: 'Short · Face or Screen',
-    pillar: 'Automation & Ops',
-    title: 'The Paper Invoice Tax Nobody Calculates',
-    hookPreview: 'Editing a Canva or Word template for every single customer invoice looks free until you do the Friday math.',
+    pillar: 'Tech Rankings',
+    title: 'Ranking How Small Businesses Lose Buyers on Mobile (5 to 1)',
+    hookPreview: 'I tested random business links on mobile data this week. Here are the 5 fastest ways sites lose buyers, ranked.',
     body: `HOOK:
-Editing a Canva or Word template every time a customer asks for an invoice looks free until you do the math on Friday night.
+I tested a bunch of random business links on mobile data this week. Here is my ranking of the 5 fastest ways they lose buyers on a phone.
 
 VISUAL / SHOT:
-Face to camera opening, then quick screen clip of clicking one button to generate a clean branded PDF invoice (Fraogo style).
+Face to camera opening, then quick phone screen flashes showing each mobile UX leak (#5 down to #1).
 
 POINTS TO MENTION:
-- Typing the customer name, items, totals, and bank details manually takes about 8 to 10 minutes per invoice, plus double-checking you did not leave the previous customer's name on page one.
-- Do that 25 times a week and you just burned 4 hours every single week on copy-paste admin.
-- When we built Fraogo's operations portal, we added 1-click PDF invoicing that generates and formats clean invoices in under 1 minute, helping save over 15 hours a week across tracking and billing.
-- Time spent re-typing customer names is time stolen from closing new sales.
+- #5: Tiny menu links you need surgical precision to tap with your thumb.
+- #4: "DM for price" with zero starting range anywhere on the page.
+- #3: A floating WhatsApp bubble sitting right on top of the main Buy or Contact button.
+- #2: A 5 MB uncompressed banner photo making the page sit blank for 7 seconds on 3G/4G.
+- #1 (Most painful): Making people scroll 4 full screens down just to find out what you sell and how to reach you.
 
 ENDING / CTA:
-Comment "CHECKLIST" and I will DM you the free 15-point operations audit to find hidden admin leaks like this.
+Comment "CHECKLIST" and I will DM you the free 15-point mobile website checker I built at marveldevelops.com/checklist.
 
 CAPTION TO PASTE:
-Manual Canva invoices look free until you realize you spent four hours this week re-typing names and bank details. One-click PDF invoicing pays for itself in week one.
+80% of buyers open your link on a phone with one thumb. Here are the 5 fastest mobile leaks I keep spotting when testing real sites on cellular data.
 
-#OperationsManagement #SmallBusinessOwner #WorkflowAutomation`,
-    postingNote: 'DM reply for "CHECKLIST": "Hey [Name], here is the free 15-point checklist: https://marveldevelops.com/checklist - how are you currently sending invoices to customers?"',
+#MobileUX #TechRanking #WebsiteAudit`,
+    postingNote: 'DM reply for "CHECKLIST": "Hey [Name], here is the free 15-point website checker I built (no login needed): https://marveldevelops.com/checklist - let me know what score your site gets!"',
   },
   {
     id: 'vs-24',
@@ -778,7 +782,7 @@ A 15-item to-do list is a guilt trap. Pick 3 real needle-movers every morning, f
 Diaspora buyers in London, Houston, and Toronto genuinely want to buy from Nigerian brands, until four tiny trust leaks scare them off.
 
 VISUAL / SHOT:
-Face to camera, or split with a quick glance at Faadey Couture's fast mobile storefront built for UK and US diaspora orders.
+Face to camera, or split with a quick mobile screen check comparing a slow clunky page vs a fast clean storefront with clear prices and delivery dates.
 
 POINTS TO MENTION:
 - Mention the real friction diaspora buyers face: a site that takes 7 seconds to load, zero clear pricing or sizing guide, vague shipping timelines, and being asked to transfer money to a random personal account name.
@@ -799,28 +803,30 @@ Selling to UK, US, and Canada diaspora buyers comes down to removing friction an
     id: 'vs-29',
     platform: 'video-scripts',
     formatLabel: 'Short · Face to Camera',
-    pillar: 'Builder Reality',
-    title: 'The Client Red Flag I Stopped Ignoring',
-    hookPreview: 'Whenever a prospect opens with "this should be super easy for you," I already know how the next four weeks will go.',
+    pillar: 'Tech Rankings',
+    title: 'Ranking Website Builders Honestly (Wix, WordPress, Webflow, Custom Code)',
+    hookPreview: 'Every developer hates on website builders, yet here is my honest ranking of when each one actually makes sense.',
     body: `HOOK:
-Whenever a prospect opens a call with "this should be super easy for you, I just need it by Friday," my alarm bells go off immediately.
+Most developers love trashing website builders, so here is my honest, zero-ego ranking of Wix, WordPress, Webflow, and custom code.
 
 VISUAL / SHOT:
-Sitting at desk, calm knowing smile.
+Sitting at desk, casual shirt, crisp on-screen tier labels as you name each one.
 
 POINTS TO MENTION:
-- People who try to shrink the effort before you even hear the full scope almost always add ten "tiny extra tweaks" halfway through.
-- Notice the strange pattern across almost every service industry: the client who fights you for a 40% discount usually sends 30 panicked messages a week, while the client who pays your full fair rate trusts you and lets you do your best work.
-- Saying a polite "I do not think I am the best fit for this timeline" early saves your sanity and frees your calendar for great clients.
+- Wix / Carrd: Totally fine if you have $0 budget and just need a clean 1-page digital business card up by tonight.
+- WordPress: Great ecosystem, yet gets slow and fragile fast the moment you install 22 plugins nobody updates.
+- Webflow / Framer: Awesome for clean marketing pages and quick design tweaks, though monthly costs add up.
+- Custom Code (Next.js + Tailwind): Best when speed, zero monthly plugin bloat, custom tools, or clean SEO/AI search control actually matter.
+- Pick the tool that matches your stage, not whatever Twitter developers are arguing about today.
 
 ENDING / CTA:
-Service providers, what is the #1 early red flag you learned to never ignore?
+Which platform is your current website sitting on, and do you actually like editing it?
 
 CAPTION TO PASTE:
-The cheapest, most rushed project on your calendar almost always creates 80% of your stress. Saying no politely early protects room for clients who respect good work.
+No tool is magic for everyone. Here is my honest breakdown of when Carrd, WordPress, Webflow, or custom Next.js code actually makes sense for your stage.
 
-#FreelanceLessons #ClientRedFlags #ServiceBusiness`,
-    postingNote: 'Great conversation starter for both freelancers and business owners. Keep tone calm and matter-of-fact.',
+#WebDevelopment #TechRanking #WebsiteBuilder`,
+    postingNote: 'Balanced, zero-ego opinion gets way more respectful comments and saves than trashing tools blindly.',
   },
   {
     id: 'vs-30',
@@ -947,7 +953,7 @@ VISUAL / SHOT:
 Sitting at desk, casual shirt, counting smoothly on fingers (1, 2, 3) without sounding stiff.
 
 POINTS TO MENTION:
-- Habit 1: Pasting a messy 15-message client thread and asking for 4 clear action items and open questions so nothing gets missed.
+- Habit 1: Pasting a messy 15-message group chat or email thread and asking for 4 clear action items so nothing gets missed.
 - Habit 2: Checking my own website or proposal draft for confusing jargon and asking it to flag any sentence a busy owner would have to read twice.
 - Habit 3: Writing annoying spreadsheet formulas or cleaning messy CSV contact lists in 10 seconds instead of 40 minutes.
 - Boring tools used daily beat shiny sci-fi demos sitting unused in your bookmarks.
@@ -1106,28 +1112,29 @@ Reply fast, deliver on Tuesday when you said Tuesday, and communicate early if p
     id: 'vs-40',
     platform: 'video-scripts',
     formatLabel: 'Short · Face to Camera',
-    pillar: 'Branding & Sales',
-    title: 'Stop Hiring Another Staff Member Before Checking This One Bottleneck',
-    hookPreview: 'Before you add another monthly salary to your payroll, check if your current team is just stuck repeating the same three tasks.',
+    pillar: 'Tech Rankings',
+    title: 'Ranking 5 Free 60-Second Tests You Should Run on Your Site Tonight',
+    hookPreview: 'Before paying anyone to rebuild your website, run these 5 free 60-second browser tests ranked from easiest to most eye-opening.',
     body: `HOOK:
-Before you add another monthly salary to your payroll, check if your team is actually overloaded or just stuck answering the exact same three questions 40 times a day.
+Before you pay anyone a dime for a new website, run these 5 free 60-second tests on your own site tonight, ranked from easiest to most eye-opening.
 
 VISUAL / SHOT:
-Sitting at desk, calm direct authority, crisp framing.
+Sitting at desk holding phone, or quick screen-flash of Chrome DevTools + marveldevelops.com/checklist.
 
 POINTS TO MENTION:
-- Many growing businesses hit 30 orders a day, feel overwhelmed, and immediately hire another admin assistant to answer WhatsApp messages and type invoices.
-- That adds a permanent monthly payroll bill without fixing the messy process underneath.
-- When I built the operations portal for Fraogo, a self-serve tracking page and 1-click PDF invoicing cut "Where is my order?" calls by 85% and saved over 15 hours every week.
-- Fix the repetitive bottleneck with a simple system first, then hire people for real creative growth work.
+- #5: Open your site in an Incognito phone browser and count how many pop-ups block your headline.
+- #4: Try tapping your own navigation menu and main button using only your thumb.
+- #3: Turn off Wi-Fi, open your site on normal mobile data, and count how many seconds it stays blank.
+- #2: Ask ChatGPT or Perplexity what your business does and see if it even knows you exist.
+- #1 (Most eye-opening): Fill out your own contact form right now and check if the email actually arrives in your inbox.
 
 ENDING / CTA:
-Comment "CHECKLIST" or visit marveldevelops.com/checklist to score your business operations in 2 minutes before your next hire.
+Comment "CHECKLIST" or visit marveldevelops.com/checklist to run my free 15-point website checker and get an instant score.
 
 CAPTION TO PASTE:
-Hiring another person to copy-paste manual updates only hides a broken workflow. Fix the repetitive bottleneck first, save 15+ hours a week, then hire for real growth. Free 2-minute check at marveldevelops.com/checklist.
+Five free 60-second tests that catch 90% of website leaks before you spend a cent on ads or a redesign. Test #1 alone surprises almost everyone. Free full checker at marveldevelops.com/checklist.
 
-#BusinessSystems #SmallBusinessGrowth #Operations`,
-    postingNote: 'DM reply for "CHECKLIST": "Hey [Name], here is the free 15-point operations checklist: https://marveldevelops.com/checklist - what repetitive task is eating the most hours for your team right now?"',
+#TechRanking #WebsiteAudit #SmallBusinessTips`,
+    postingNote: 'DM reply for "CHECKLIST": "Hey [Name], here is the free 15-point website checker I built: https://marveldevelops.com/checklist - let me know which test caught something on your site!"',
   },
 ]
