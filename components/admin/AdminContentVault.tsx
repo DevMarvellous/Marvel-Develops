@@ -31,15 +31,17 @@ import {
 } from '@/lib/non-carousel-bank'
 import { NonCarouselVaultSection } from '@/components/admin/NonCarouselVaultSection'
 import { SingleVisualsVaultSection } from '@/components/admin/SingleVisualsVaultSection'
+import { BespokeVisualsVaultSection } from '@/components/admin/BespokeVisualsVaultSection'
 import { AdminInstallAppButton } from '@/components/admin/AdminPwaRegister'
 import { renderCarouselSlideSvg, type CarouselTemplate } from '@/lib/carousel-svg'
 import { singleVisualsBank } from '@/lib/single-visuals-bank'
+import { bespokeVisualsBank } from '@/lib/bespoke-visuals-bank'
 
 const STORAGE_KEY = 'marvel_content_vault_posted_v1'
 const CANVA_FOLDER_URL = 'https://www.canva.com/folder/FAHcqPaq6ds'
 const CAROUSEL_PAGE_SIZE = 8
 
-type VaultFormatTab = 'carousels' | 'single-visuals' | NonCarouselPlatform
+type VaultFormatTab = 'bespoke-png' | 'carousels' | 'single-visuals' | NonCarouselPlatform
 type CopyTab = 'instagram' | 'linkedin' | 'x' | 'video'
 
 /**
@@ -517,7 +519,7 @@ function PostVaultCard({
 }
 
 export function AdminContentVault() {
-  const [formatTab, setFormatTab] = useState<VaultFormatTab>('carousels')
+  const [formatTab, setFormatTab] = useState<VaultFormatTab>('bespoke-png')
   const [selectedBatch, setSelectedBatch] = useState<string>('All')
   const [selectedPillar, setSelectedPillar] = useState<'All' | ContentPillar>('All')
   const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
@@ -692,6 +694,18 @@ export function AdminContentVault() {
         <div className="flex w-full min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:pb-0">
           <button
             type="button"
+            onClick={() => setFormatTab('bespoke-png')}
+            className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-xs font-bold transition-colors sm:text-sm ${
+              formatTab === 'bespoke-png'
+                ? 'bg-royal-blue text-white shadow-xs'
+                : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
+            }`}
+          >
+            Bespoke PNGs ({bespokeVisualsBank.length})
+          </button>
+
+          <button
+            type="button"
             onClick={() => setFormatTab('carousels')}
             className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 font-sans text-xs font-bold transition-colors sm:text-sm ${
               formatTab === 'carousels'
@@ -699,7 +713,7 @@ export function AdminContentVault() {
                 : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
             }`}
           >
-            Carousels ({contentBank.length})
+            Legacy SVGs ({contentBank.length})
           </button>
 
           <button
@@ -734,7 +748,12 @@ export function AdminContentVault() {
         </div>
       </div>
 
-      {formatTab === 'carousels' ? (
+      {formatTab === 'bespoke-png' ? (
+        <BespokeVisualsVaultSection
+          postedIds={postedIds}
+          onTogglePosted={togglePosted}
+        />
+      ) : formatTab === 'carousels' ? (
         <>
           {/* Search, Batch & Pillar Filters */}
           <div className="min-w-0 space-y-3 rounded-2xl border border-border bg-white p-3.5 shadow-xs sm:rounded-3xl sm:p-5">
