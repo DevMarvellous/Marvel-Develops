@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { publishedProjects } from '@/lib/portfolio'
 import { getAllPosts } from '@/lib/blog'
+import { services } from '@/lib/services'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://marveldevelops.com'
@@ -62,6 +63,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
+  const serviceRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    ...services.map((service) => ({
+      url: `${baseUrl}/services/${service.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+  ]
+
   const projectRoutes: MetadataRoute.Sitemap = publishedProjects.map((p) => ({
     url: `${baseUrl}/work/${p.slug}`,
     lastModified: new Date(),
@@ -76,6 +87,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes]
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...blogRoutes]
 }
 

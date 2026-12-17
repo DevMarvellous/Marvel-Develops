@@ -3,16 +3,16 @@ import Image from 'next/image'
 import { Instagram, Facebook, Linkedin, Youtube } from 'lucide-react'
 
 const solutions = [
-  'High-Converting Web Systems',
-  'Mobile Applications',
-  'Automations & Workflows',
-  'Custom Management Systems',
-  'Tailored Business Software',
-  'AI Consulting & Integration',
+  { label: 'Website & Web Development', href: '/services/web-development' },
+  { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+  { label: 'Business Automation', href: '/services/business-automation' },
+  { label: 'Custom Software', href: '/services/custom-software-development' },
+  { label: 'AI Solutions & Integration', href: '/services/ai-solutions' },
+  { label: 'SEO & AI Search Visibility', href: '/services/seo' },
 ]
 
 const companyLinks = [
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Case Studies', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
@@ -26,11 +26,6 @@ const companyLinks = [
 
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/marveldevelops', icon: Linkedin },
-  { label: 'X', href: 'https://x.com/marveldevelops_', icon: ({ className }: { className?: string }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-    </svg>
-  )},
   { label: 'Instagram', href: 'https://instagram.com/marvel.develops', icon: Instagram },
   { label: 'Substack', href: 'https://marveldevelops.substack.com', icon: ({ className }: { className?: string }) => (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -80,10 +75,10 @@ export function Footer() {
             </h4>
             <ul className="space-y-3">
               {solutions.map((item) => (
-                <li key={item}>
-                  <span className="font-sans text-sm text-text-white-muted transition-all duration-200 hover:translate-x-1 hover:text-white inline-block">
-                    {item}
-                  </span>
+                <li key={item.href}>
+                  <Link href={item.href} className="font-sans text-sm text-text-white-muted transition-all duration-200 hover:translate-x-1 hover:text-white inline-block">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

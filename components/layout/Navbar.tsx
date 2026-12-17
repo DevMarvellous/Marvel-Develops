@@ -8,7 +8,7 @@ import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { href: '/#services', label: 'Services' },
+  { href: '/services', label: 'Services' },
   { href: '/work', label: 'Case Studies' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },

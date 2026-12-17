@@ -4,10 +4,10 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const stats = [
-  { value: '100%', label: 'You fully own your software & source code' },
-  { value: '0', label: 'Zero hidden fees or unexpected charges' },
-  { value: 'Weekly', label: 'Live updates so you see progress every week' },
-  { value: '30 Days', label: 'Free support & maintenance after launch' },
+  { value: 'Direct', label: 'Work with the person building your project' },
+  { value: 'Clear', label: 'Scope, deliverables and expectations agreed upfront' },
+  { value: 'Practical', label: 'Technology chosen around the actual problem' },
+  { value: 'Ongoing', label: 'Support options discussed before launch' },
 ]
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]

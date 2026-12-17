@@ -25,7 +25,7 @@ export function WorkTeaser() {
           >
             <SectionHeader
               number="02"
-              label="Case Studies"
+              label="Selected Work"
               headline={<>Real problems I&apos;ve<br />solved.</>}
             />
           </motion.div>
@@ -33,7 +33,7 @@ export function WorkTeaser() {
             href="/work"
             className="group mb-12 hidden items-center gap-2 font-sans text-sm font-semibold text-royal-blue lg:mb-16 lg:inline-flex"
           >
-            View all case studies
+            View all projects
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

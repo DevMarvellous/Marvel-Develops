@@ -10,7 +10,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 
 export const metadata: Metadata = {
   title: 'About — Marvellous Adepoju | Marvel Develops',
-  description: 'Marvellous Adepoju (Marvel Develops) — Software Developer & Architect building custom web apps, client portals, and automations for businesses.',
+  description: 'Marvellous Adepoju (Marvel Develops) — Software developer building websites, web applications and business systems.',
   keywords: 'Marvellous Adepoju, DevMarvellous, Marvel Develops, full stack software developer, system architect, custom web application development, n8n automation expert, Nigeria',
   alternates: {
     canonical: '/about',
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
 }
 
 const bio = [
-  "I'm Marvellous Adepoju — software developer, system architect behind Marvel Develops, and dual-trained in Computer Engineering and Business Administration.",
-  "Most software projects fail not because of bad code, but because of a disconnect between technology and actual business operations. My background bridges both worlds: designing high-throughput web applications, internal business management platforms, and automated operations that directly protect margins and scale revenue.",
-  "At Marvel Develops, I don't build bloated software or push unnecessary monthly database bills. I personally engineer, oversee, and deploy bespoke systems tailored to how your business actually runs — delivering speed, security, and measurable ROI from day one."
+  "I'm Marvellous Adepoju, the software developer behind Marvel Develops. I build websites, web applications and business systems.",
+  "I’m interested in the point where technology meets day-to-day business operations. That means understanding the process first, then choosing whether a website, an integration, an automation or a custom application is actually needed.",
+  "At Marvel Develops, I work directly with clients from project scoping through development and launch. I aim to keep the solution practical, explain the trade-offs clearly and build around the way the business needs to work."
 ]
 
 const focusAreas = [
@@ -51,7 +51,7 @@ export default function AboutPage() {
     url: 'https://marveldevelops.com/about',
     image: 'https://marveldevelops.com/founder.jpg',
     description:
-      'Marvellous Adepoju (Marvel Develops) is a full-stack software developer and system architect building custom web apps, portals, and automations for businesses worldwide.',
+      'Marvellous Adepoju is the software developer behind Marvel Develops, building websites, web applications and business systems.',
     knowsAbout: [
       'Full-Stack Web Development',
       'Next.js & React Applications',
@@ -65,7 +65,6 @@ export default function AboutPage() {
     sameAs: [
       'https://github.com/DevMarvellous',
       'https://www.linkedin.com/in/marveldevelops',
-      'https://x.com/marveldevelops_',
       'https://instagram.com/marvel.develops',
       'https://marveldevelops.substack.com',
       'https://facebook.com/marveldevelops',
