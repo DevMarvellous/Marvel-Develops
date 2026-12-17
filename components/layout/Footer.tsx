@@ -75,7 +75,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-3">
               {solutions.map((item) => (
-                <li key={item}>
+                <li key={item.href}>
                   <Link href={item.href} className="font-sans text-sm text-text-white-muted transition-all duration-200 hover:translate-x-1 hover:text-white inline-block">
                     {item.label}
                   </Link>
