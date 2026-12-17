@@ -34,6 +34,8 @@ export interface Project {
   featured?: boolean
   /** Set to false to hide from the site without deleting the entry. */
   published?: boolean
+  /** Distinguishes commissioned business work from independent demonstrations. */
+  projectType?: 'Client project' | 'Independent demonstration'
 }
 
 export const projects: Project[] = [
@@ -174,25 +176,26 @@ export const projects: Project[] = [
   },
   {
     slug: 'automated-business-workflows-n8n',
-    title: 'Automated Business Workflows — n8n',
+    title: 'Business Workflow Automation — n8n Demo',
     category: 'Automation & AI',
-    client: 'Internal Capability',
+    client: 'Independent build',
+    projectType: 'Independent demonstration',
     year: '2025–2026',
     summary:
-      'End-to-end business automation pipelines — lead capture, CRM syncing, invoice triggers, WhatsApp notifications, and multi-app webhooks — built to eliminate repetitive manual work.',
+      'An independent demonstration of connected business workflows — from lead capture and CRM updates to invoice reminders and team notifications.'
     overview:
-      'We design and deploy automated workflows using n8n that connect the tools businesses already use. From the moment a lead submits a form to the point an invoice is generated and a WhatsApp confirmation lands on their phone — every step runs on autopilot. These pipelines replace hours of manual admin with reliable, instant automation that scales with the business.',
+      'This demonstration shows how tools such as n8n can connect forms, CRMs, email, spreadsheets and messaging platforms. It illustrates possible workflows; the exact integrations and reliability requirements would be scoped around each business.'
     problem:
-      'Most small and mid-size businesses run on disconnected tools — a form builder here, a spreadsheet there, invoices in one app, customer messages in another. Staff spend hours every week copying data between systems, sending follow-up emails manually, and chasing status updates. As volume grows, things slip through the cracks: leads go cold, invoices are late, and no one has a clear view of what\'s happening.',
+      'Businesses often manage leads, customer records, invoices and notifications across separate tools. Re-entering information and following up manually can create delays and missed tasks.',
     solution:
-      'We build custom automation pipelines using n8n that wire everything together. A new form submission instantly creates a CRM entry, triggers a branded confirmation email, notifies the team on Slack or WhatsApp, and schedules a follow-up task — all without anyone lifting a finger. For operations teams, we automate invoice generation, payment reminders, status update notifications, and reporting dashboards that pull live data from multiple sources.',
+      'The example workflow connects a form submission to a CRM record, sends a confirmation, notifies a team channel and creates a follow-up task. Similar workflows can be adapted for invoice reminders, status updates and recurring reports, depending on the tools a business already uses.',
     highlights: [
       'Lead capture pipelines — form submission → CRM entry → email confirmation → team notification in seconds',
       'Invoice & payment automation — generate, send, and follow up on invoices without manual effort',
       'WhatsApp & Slack notifications — instant alerts for new orders, registrations, or status changes',
       'Multi-app webhooks — connect any combination of tools (Google Sheets, Notion, Airtable, Stripe, etc.)',
       'Scheduled workflows — recurring reports, data syncs, and cleanup tasks on autopilot',
-      'Zero-code handoff — clients get visual workflow maps they can understand and monitor',
+      'Workflow documentation designed to make the automation easier to understand and maintain',
     ],
     stack: ['n8n', 'Google Gemini', 'Slack', 'Webhooks', 'Zapier', 'HubSpot', 'WhatsApp API', 'Google Sheets'],
     image: '/work/n8n-automated-workflows.jpg',
