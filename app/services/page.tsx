@@ -24,7 +24,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad-mobile)] lg:px-[var(--container-pad-desktop)]">
           <header className="mb-14 max-w-3xl lg:mb-20">
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.12em] text-gold">What I build</p>
-            <h1 className="mb-5 font-display text-[clamp(34px,5vw,58px)]] font-bold leading-[1.06] tracking-tight text-text-dark">
+            <h1 className="mb-5 font-display text-[clamp(34px,5vw,58px)] font-bold leading-[1.06] tracking-tight text-text-dark">
               Technology that solves actual business problems.
             </h1>
             <p className="max-w-2xl font-sans text-lg leading-relaxed text-text-mid">
