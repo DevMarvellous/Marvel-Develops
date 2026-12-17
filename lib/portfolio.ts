@@ -182,7 +182,7 @@ export const projects: Project[] = [
     projectType: 'Independent demonstration',
     year: '2025–2026',
     summary:
-      'An independent demonstration of connected business workflows — from lead capture and CRM updates to invoice reminders and team notifications.'
+      'An independent demonstration of connected business workflows — from lead capture and CRM updates to invoice reminders and team notifications.',
     overview:
       'This demonstration shows how tools such as n8n can connect forms, CRMs, email, spreadsheets and messaging platforms. It illustrates possible workflows; the exact integrations and reliability requirements would be scoped around each business.'
     problem:
