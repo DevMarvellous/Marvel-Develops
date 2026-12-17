@@ -3,16 +3,16 @@ import Image from 'next/image'
 import { Instagram, Facebook, Linkedin, Youtube } from 'lucide-react'
 
 const solutions = [
-  'High-Converting Web Systems',
-  'Mobile Applications',
-  'Automations & Workflows',
-  'Custom Management Systems',
-  'Tailored Business Software',
-  'AI Consulting & Integration',
+  { label: 'Website & Web Development', href: '/services/web-development' },
+  { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+  { label: 'Business Automation', href: '/services/business-automation' },
+  { label: 'Custom Software', href: '/services/custom-software-development' },
+  { label: 'AI Solutions & Integration', href: '/services/ai-solutions' },
+  { label: 'SEO & AI Search Visibility', href: '/services/seo' },
 ]
 
 const companyLinks = [
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Case Studies', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
@@ -76,9 +76,9 @@ export function Footer() {
             <ul className="space-y-3">
               {solutions.map((item) => (
                 <li key={item}>
-                  <span className="font-sans text-sm text-text-white-muted transition-all duration-200 hover:translate-x-1 hover:text-white inline-block">
-                    {item}
-                  </span>
+                  <Link href={item.href} className="font-sans text-sm text-text-white-muted transition-all duration-200 hover:translate-x-1 hover:text-white inline-block">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
