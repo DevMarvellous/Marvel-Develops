@@ -46,13 +46,13 @@ export const projects: Project[] = [
     client: 'Fraogo',
     year: '2025–2026',
     summary:
-      'A full-stack business platform — customer portal, vendor marketplace, self-serve order tracking, and an 11-area admin suite — built for a multi-service logistics and procurement company.',
+      'A business operations platform bringing service requests, vendor hiring, order tracking, invoicing and admin work into one system.',
     overview:
-      'Fraogo runs logistics, procurement, and vendor services across Nigeria and internationally. We built the entire platform from scratch: six customer-facing service forms, a vendor marketplace where customers browse and hire vetted vendors directly, a self-serve tracking page so customers never have to call for a status update, and a full admin panel covering 11 operational areas — from live order management and vendor application review to an invoice generator that builds, saves, and emails branded PDFs directly to clients.',
+      'Built for a logistics and procurement business handling multiple service lines. The platform brings customer requests, a vendor marketplace, self-serve order tracking and internal operations into one place.',
     problem:
-      'Fraogo operates across multiple service lines — Nigeria procurement, international procurement, delivery, relocation logistics, bulk supply, and a vendor hire marketplace — all managed manually. Staff were handling every customer status enquiry by phone. Invoices were built by hand. Vendor applications had no formal review process, and there was no single view of the whole business. As order volume grew, the gaps became impossible to ignore.',
+      'The business handled procurement, delivery, relocation, bulk supply and vendor services across separate manual processes. Customer updates, invoices and vendor reviews required staff intervention, making daily operations harder to coordinate.',
     solution:
-      'We designed and built a complete business platform. On the customer side: six submission forms covering every service line, a vendor marketplace where customers can browse, filter, and hire vetted vendors directly, and a self-serve tracking page that shows a live order status timeline — reducing the need for customers to call staff for routine status updates.\n\nInside the business: a full admin panel with 11 management areas — procurement orders (Nigeria + international), logistics (delivery + relocation), bulk supply, vendor applications (with NIN document review), vendor hire requests, contact messages, a blog CMS with private contributor links for external writers, an invoice generator that builds, saves, prints, and emails branded PDFs with attachments, manual email compose for any customer from any order card, and in-panel admin password management.\n\nEight automated email triggers handle every stage of the customer and vendor journey — from order submission confirmations to vendor approval emails with a private dashboard magic link — with routine messages sent automatically.',
+      'Built a customer-facing portal with six service forms, a vendor marketplace and an order-tracking page. Added an admin workspace for order and vendor management, invoicing, content publishing and customer communication. Eight automated email triggers handle key customer and vendor updates.',
     highlights: [
       'Six customer-facing service forms — from local delivery to international procurement',
       'Vendor marketplace: NIN document review, public profiles, and direct hire by customers',
@@ -153,13 +153,13 @@ export const projects: Project[] = [
     client: 'Faadey Couture',
     year: '2026',
     summary:
-      'A high-end, mobile-first digital storefront, interactive continuous Lookbook, and private staff management portal engineered for an authentic Ondo bespoke fashion and footwear brand with worldwide delivery.',
+      'A mobile-first storefront and lookbook for a bespoke fashion brand, with WhatsApp enquiries and a simple staff publishing portal.',
     overview:
-      'Faadey Couture is a bespoke Nigerian native attire and footwear brand headquartered in Ondo City, crafting royal Aso-Oke, Senator wear, and handcrafted shoes for clients in Nigeria and the diaspora across the UK, US, and Canada. We designed and built a mobile-first digital experience from the ground up: an ultra-luxurious dark interface with 3px animated shifting gradients, touch-swipe sliders, an integrated dynamic Lookbook with instant zoom and direct WhatsApp order generation, a dedicated Chronicles news hub with full modal reading, and a lightweight, zero-database standalone PHP admin portal that allows staff to publish new lookbook photos and articles in under 10 seconds directly from their smartphones.',
+      'Faadey Couture is a bespoke fashion and footwear brand based in Ondo, serving customers in Nigeria and the diaspora. The site gives the brand a digital storefront, browsable lookbook, direct WhatsApp enquiry flow and a mobile-friendly way for staff to publish updates.',
     problem:
-      'The client had an abandoned, bloated WordPress installation with over 10,000 redundant files and slow load times, but no functional digital storefront to showcase their bespoke Aso-Oke, Senator wear, and handcrafted shoes to diaspora clients. Inquiries were handled manually on social media with no structured catalog or easy order flow. Furthermore, non-technical staff needed a simple, frictionless way to upload new custom creations and publish style articles directly from mobile phones without managing complex dashboards or risking server downtime.',
+      'The previous website was no longer serving as a useful storefront. Customers had no structured online lookbook or simple way to enquire about a specific design, while staff needed an easier way to publish new photos and articles from mobile devices.',
     solution:
-      'We replaced the bloated architecture with a lightning-fast, zero-database static frontend coupled with a self-contained native PHP admin system. On the public side: an auto-cycling multi-look hero fitting showcase, touch-swipe sliders for attire and footwear, an integrated dynamic Lookbook with category filter chips and tap-to-zoom Lightboxes, and 1-tap WhatsApp consultation buttons that automatically pre-fill the specific design title into the chat. For storytelling: Faadey Chronicles news hub with full modal reading and social sharing. On the admin side: a private mobile-first portal for 1-click photo uploads and article publishing directly from any smartphone with zero database overhead.',
+      'Built a responsive storefront with touch-friendly product sliders, a filterable lookbook, image zoom and WhatsApp enquiry links that include the selected design. Added a news section and a private mobile-first admin portal for uploading photos and publishing articles.',
     highlights: [
       'High-end luxury UI with animated 3px shifting gradient borders and responsive dark theme',
       'Mobile-first touch-swipe carousels for bespoke native attire and handcrafted footwear',
