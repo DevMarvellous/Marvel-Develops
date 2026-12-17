@@ -17,8 +17,8 @@ type Reason = {
 const reasons: Reason[] = [
   {
     icon: Shield,
-    title: 'Built directly by me, not outsourced.',
-    description: 'You work directly with Marvellous from day one — no middlemen, no miscommunication, and no handing your project off to a random junior.',
+    title: 'You work directly with the builder.',
+    description: 'You work directly with Marvellous from the first discussion through delivery. Questions, decisions and feedback go to the person doing the work.',
     animateFrom: { x: -60, opacity: 0 },
   },
   {
@@ -29,8 +29,8 @@ const reasons: Reason[] = [
   },
   {
     icon: Gauge,
-    title: 'Built fast to grow with your business.',
-    description: 'Clean, lightweight systems that load quickly on average phone data and stay reliable as your orders, staff, and traffic grow.',
+    title: 'Technology chosen for the actual job.',
+    description: 'I prioritise clear workflows, maintainable code and tools that fit the business — not complexity for its own sake.',
     animateFrom: { x: 60, opacity: 0 },
   },
 ]
@@ -103,8 +103,7 @@ export function WhyUs() {
               You talk directly to Marvellous &mdash; the person actually building your system.
             </h3>
             <p className="mt-2 max-w-2xl font-sans text-[15px] leading-relaxed text-text-mid">
-              No sales reps who disappear after you pay, and no passing your project to a random junior.
-              I scope it with you, build it cleanly, and stay accountable after launch.
+              You discuss the project with the person who will plan and build it. I stay involved from scoping through delivery, so decisions and feedback do not get lost between teams.
             </p>
           </div>
           <Link
