@@ -24,7 +24,7 @@ const reasons: Reason[] = [
   {
     icon: Infinity,
     title: 'Support beyond launch.',
-    description: 'If you need maintenance, updates or further improvements after launch, we can agree on a support arrangement that fits the project.'
+    description: 'If you need maintenance, updates or further improvements after launch, we can agree on a support arrangement that fits the project.',
     animateFrom: { y: 60, opacity: 0 },
   },
   {
