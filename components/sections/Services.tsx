@@ -2,42 +2,49 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { motion, useInView, useMotionValue, useSpring } from 'framer-motion'
+import Link from 'next/link'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Monitor, Smartphone, Zap, ClipboardList, Boxes, Sparkles } from 'lucide-react'
 
 const services = [
   {
     number: '01',
+    slug: 'web-development',
     title: 'High-Converting Web Systems',
     description: 'Fast, modern websites and web applications built to convert visitors into paying clients and capture leads automatically.',
     icon: Monitor,
   },
   {
     number: '02',
+    slug: 'mobile-app-development',
     title: 'Mobile Applications',
     description: 'Custom iOS and Android mobile apps designed to keep your customers connected and engaged directly with your business.',
     icon: Smartphone,
   },
   {
     number: '03',
+    slug: 'business-automation',
     title: 'Automations & Workflows',
     description: 'Cut out repetitive manual work with automated lead follow-ups, email notifications, status updates, and background tasks.',
     icon: Zap,
   },
   {
     number: '04',
+    slug: 'custom-software-development',
     title: 'Custom Management Systems',
     description: 'Tailor-made internal software to manage your daily operations — inventory, bookings, clients, staff, and records in one place.',
     icon: ClipboardList,
   },
   {
     number: '05',
+    slug: 'custom-software-development',
     title: 'Tailored Business Software',
     description: 'Bespoke tools designed around the exact way your business operates when standard off-the-shelf software falls short.',
     icon: Boxes,
   },
   {
     number: '06',
+    slug: 'ai-solutions',
     title: 'AI Consulting & Integration',
     description: 'Integrate custom AI chatbots, intelligent customer support agents, and AI workflow automations directly into your software.',
     icon: Sparkles,
@@ -77,6 +84,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
   const Icon = service.icon
 
   return (
+    <Link href={`/services/${service.slug}`} className="block">
     <motion.div
       ref={cardRef}
       initial={{ opacity: 0, y: 48, filter: 'blur(4px)' }}
@@ -86,7 +94,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, x, y, transformStyle: 'preserve-3d' }}
-      className="group relative cursor-default rounded-[var(--radius-card)] border border-border bg-white p-7 transition-all duration-400 hover:-translate-y-2 hover:border-royal-blue hover:shadow-[var(--shadow-hover)] active:scale-[0.98]"
+      className="group relative cursor-pointer rounded-[var(--radius-card)] border border-border bg-white p-7 transition-all duration-400 hover:-translate-y-2 hover:border-royal-blue hover:shadow-[var(--shadow-hover)] active:scale-[0.98]"
     >
       {/* Gold border trace on hover */}
       <div className="pointer-events-none absolute inset-0 rounded-[var(--radius-card)] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -103,6 +111,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
         </p>
         </div>
         </motion.div>
+    </Link>
 
   )
 }
