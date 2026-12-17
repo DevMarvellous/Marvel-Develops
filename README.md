@@ -1,53 +1,58 @@
-# Agency Landing Page — Boilerplate
-
-A reusable, single-page marketing site for an agency / service business. It ships
-with neutral placeholder branding (default fonts and colors) so you can drop in a
-new brand quickly. See **TASKS.md** for the full checklist of what to fill in.
-
-## ✨ What's included
-- Single-page layout: Hero, Services, Industries, Why Us, Value strip, Process, Contact, Footer
-- Animated section reveals (Framer Motion)
-- Contact form wired to **EmailJS**
-- On-site **AI assistant** widget (Google Gemini)
-- Floating WhatsApp button
-- Privacy policy page + custom 404
-- First-visit page loader
-
-## 🛠 Tech Stack
-- **Framework:** Next.js (App Router), React, TypeScript
-- **Styling:** Tailwind CSS v4 (brand tokens in `app/globals.css`)
-- **Animation:** Framer Motion
-- **UI primitives:** shadcn/ui (Radix) in `components/ui`
-- **Forms:** EmailJS
-- **AI:** Google Gemini (`@google/genai`)
-
-## 📦 Getting Started
-
-### Prerequisites
-- Node.js 18+
-- npm
-
-### Installation
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Create a `.env.local` file (see `.env.example`) and add your keys:
-   ```env
-   NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-   NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
-   NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
-   ```
-3. Run the dev server:
-   ```bash
-   npm run dev
-   ```
-
-## 🎨 Rebranding
-Start with **TASKS.md** — it lists every placeholder (company name, contact details,
-copy, colors, fonts, logo, AI prompt) and the exact file to edit.
-
-## 📄 License
-All rights reserved. © 2026 Your Company Name.
 # Marvel Develops
+
+Marvel Develops is the software development and digital solutions brand of Marvellous Adepoju. This repository contains the production website at [marveldevelops.com](https://marveldevelops.com).
+
+The site presents development services, selected work, resources, the Marvel Develops Academy, and tools that help prospective clients understand and plan digital projects.
+
+## What the website includes
+
+- Marketing pages for web development, custom software, automation, and AI integration services
+- Portfolio and individual project case studies
+- Blog, events, and educational resources
+- Contact and enquiry flows
+- AI-assisted project planning and on-site chat experiences
+- Marvel Develops Academy information and enrolment links
+- Administrative content tools
+
+## Technology
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Radix UI / shadcn-style UI primitives
+- Google Gemini integrations
+- Brevo-powered email workflows (where configured)
+- Vercel deployment
+
+For the exact dependency versions and available scripts, see `package.json`.
+
+## Local development
+
+Requirements: a current Node.js LTS release and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+## Environment configuration
+
+Copy `.env.example` to `.env.local` and provide the values required by the integrations you intend to run. Do not commit secrets or production credentials.
+
+Some features depend on external services and will not work locally until their credentials and provider-side permissions are configured. Check the relevant integration code and environment variable names before setting them up.
+
+## Quality checks
+
+Run the scripts defined in `package.json` before submitting changes. At minimum, verify the production build and address TypeScript or lint errors rather than suppressing them.
+
+## Deployment
+
+The production site is deployed on Vercel from the repository's main branch. Changes should be reviewed and validated before they are merged into `main`.
+
+## Ownership
+
+© 2026 Marvel Develops. All rights reserved.
