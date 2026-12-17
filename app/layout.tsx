@@ -49,7 +49,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    creator: '@marveldevelops_',
     title: 'Marvellous Adepoju (Marvel Develops) — Websites, Client Portals & Automations',
     description: 'Marvellous Adepoju (Marvel Develops) builds fast business websites, custom client portals, web apps, and n8n/AI workflow automations for companies worldwide.',
     images: ['/og-image.png'],
@@ -86,7 +85,6 @@ export default function RootLayout({
   const sameAsProfiles = [
     'https://github.com/DevMarvellous',
     'https://www.linkedin.com/in/marveldevelops',
-    'https://x.com/marveldevelops_',
     'https://instagram.com/marvel.develops',
     'https://marveldevelops.substack.com',
     'https://facebook.com/marveldevelops',
