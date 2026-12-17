@@ -34,7 +34,7 @@ export interface Project {
   featured?: boolean
   /** Set to false to hide from the site without deleting the entry. */
   published?: boolean
-  /** Distinguishes commissioned business work from independent demonstrations. */
+  /** Distinguishes work completed for a business from an independent demonstration. */
   projectType?: 'Client project' | 'Independent demonstration'
 }
 
