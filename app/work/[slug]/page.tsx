@@ -77,6 +77,8 @@ export default async function CaseStudyPage({
             <span>{project.client}</span>
             <span>&middot;</span>
             <span>{project.year}</span>
+            <span>&middot;</span>
+            <span>{project.projectType ?? 'Client project'}</span>
           </div>
 
           <h1 className="mb-5 font-display text-[clamp(28px,4.5vw,46px)] font-bold leading-[1.1] tracking-tight text-text-dark">
