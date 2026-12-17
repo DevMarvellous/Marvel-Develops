@@ -184,7 +184,7 @@ export const projects: Project[] = [
     summary:
       'An independent demonstration of connected business workflows — from lead capture and CRM updates to invoice reminders and team notifications.',
     overview:
-      'This demonstration shows how tools such as n8n can connect forms, CRMs, email, spreadsheets and messaging platforms. It illustrates possible workflows; the exact integrations and reliability requirements would be scoped around each business.'
+      'This demonstration shows how tools such as n8n can connect forms, CRMs, email, spreadsheets and messaging platforms. It illustrates possible workflows; the exact integrations and reliability requirements would be scoped around each business.',
     problem:
       'Businesses often manage leads, customer records, invoices and notifications across separate tools. Re-entering information and following up manually can create delays and missed tasks.',
     solution:
