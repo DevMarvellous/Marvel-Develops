@@ -50,7 +50,7 @@ export const projects: Project[] = [
     problem:
       'Fraogo operates across multiple service lines — Nigeria procurement, international procurement, delivery, relocation logistics, bulk supply, and a vendor hire marketplace — all managed manually. Staff were handling every customer status enquiry by phone. Invoices were built by hand. Vendor applications had no formal review process, and there was no single view of the whole business. As order volume grew, the gaps became impossible to ignore.',
     solution:
-      'We designed and built a complete business platform. On the customer side: six submission forms covering every service line, a vendor marketplace where customers can browse, filter, and hire vetted vendors directly, and a self-serve tracking page that shows a live order status timeline — eliminating status calls to staff entirely.\n\nInside the business: a full admin panel with 11 management areas — procurement orders (Nigeria + international), logistics (delivery + relocation), bulk supply, vendor applications (with NIN document review), vendor hire requests, contact messages, a blog CMS with private contributor links for external writers, an invoice generator that builds, saves, prints, and emails branded PDFs with attachments, manual email compose for any customer from any order card, and in-panel admin password management.\n\nEight automated email triggers handle every stage of the customer and vendor journey — from order submission confirmations to vendor approval emails with a private dashboard magic link — with zero manual sending required.',
+      'We designed and built a complete business platform. On the customer side: six submission forms covering every service line, a vendor marketplace where customers can browse, filter, and hire vetted vendors directly, and a self-serve tracking page that shows a live order status timeline — reducing the need for customers to call staff for routine status updates.\n\nInside the business: a full admin panel with 11 management areas — procurement orders (Nigeria + international), logistics (delivery + relocation), bulk supply, vendor applications (with NIN document review), vendor hire requests, contact messages, a blog CMS with private contributor links for external writers, an invoice generator that builds, saves, prints, and emails branded PDFs with attachments, manual email compose for any customer from any order card, and in-panel admin password management.\n\nEight automated email triggers handle every stage of the customer and vendor journey — from order submission confirmations to vendor approval emails with a private dashboard magic link — with routine messages sent automatically.',
     highlights: [
       'Six customer-facing service forms — from local delivery to international procurement',
       'Vendor marketplace: NIN document review, public profiles, and direct hire by customers',
@@ -93,7 +93,8 @@ export const projects: Project[] = [
     stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Google Gemini', 'TipTap', 'Vercel'],
     image: '/work/brandsor.png',
     liveUrl: 'https://brandsor.xyz',
-    featured: true,
+    featured: false,
+    published: false,
   },
   {
     slug: 'rael-real-estate-tech',
@@ -131,7 +132,7 @@ export const projects: Project[] = [
     problem:
       'The Harvester church had no dedicated digital footprint. Visitors looking for service times, location, or information about the community had nowhere to go online — everything relied on word of mouth and social media posts that easily got buried. They needed a custom web platform that could clearly communicate their mission and serve as a welcoming digital home for new visitors.',
     solution:
-      'We developed a lightning-fast custom website using a modern frontend architecture built on Native HTML5, CSS3, and JavaScript. We designed a highly responsive, mobile-first interface that drastically improved their online visibility and local SEO. This digital home makes it effortless for visitors to find service times and contact the administration, establishing a highly professional and reliable web presence for the church community.',
+      'We developed a fast custom website using a modern frontend architecture built on Native HTML5, CSS3, and JavaScript. We designed a highly responsive, mobile-first interface that provides a clearer online destination for service information and enquiries. This digital home makes it effortless for visitors to find service times and contact the administration, establishing a highly professional and reliable web presence for the church community.',
     highlights: [
       'Clean, distinctive design that reflects the character of the community',
       'Fast, mobile-first build — works perfectly on any device',
