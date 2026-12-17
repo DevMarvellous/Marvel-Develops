@@ -5,14 +5,12 @@ import { motion, useInView } from 'framer-motion'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Shield, Infinity, Gauge, BadgeCheck, ArrowRight, type LucideIcon } from 'lucide-react'
+import { Shield, Infinity, Gauge, ArrowRight, type LucideIcon } from 'lucide-react'
 
 type Reason = {
   icon: LucideIcon
   title: string
   description: string
-  // Optional guarantee badge shown on the card.
-  guarantee?: string
   animateFrom: { x?: number; y?: number; opacity: number }
 }
 
@@ -25,9 +23,8 @@ const reasons: Reason[] = [
   },
   {
     icon: Infinity,
-    title: '30 Days of free support after launch.',
-    description: 'I don\'t disappear the moment your site goes live. I stay with you for a full month to fix any rough edges and make sure your team runs smoothly.',
-    guarantee: '30 Days post-launch support included',
+    title: 'Support beyond launch.',
+    description: 'If you need maintenance, updates or further improvements after launch, we can agree on a support arrangement that fits the project.'
     animateFrom: { y: 60, opacity: 0 },
   },
   {
@@ -78,14 +75,6 @@ export function WhyUs() {
                 <p className="font-sans text-[15px] leading-relaxed text-text-mid">
                   {reason.description}
                 </p>
-                {reason.guarantee && (
-                  <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5">
-                    <BadgeCheck className="h-4 w-4 shrink-0 text-gold" />
-                    <span className="font-sans text-[13px] font-semibold text-text-dark">
-                      {reason.guarantee}
-                    </span>
-                  </div>
-                )}
               </motion.div>
             )
           })}
