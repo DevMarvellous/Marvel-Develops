@@ -224,7 +224,7 @@ export function AdLandingClient() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="mb-10 text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold">
-              What We Fix
+              What I Fix
             </p>
             <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-navy-deep sm:text-3xl">
               Turn messy manual admin into a clean system you own.

@@ -123,11 +123,11 @@ export default async function CaseStudyPage({
                 <p className="font-sans text-[16px] leading-relaxed text-text-mid">{project.problem}</p>
               </section>
               <section>
-                <h2 className="mb-3 font-display text-xl font-bold text-text-dark">What we built</h2>
+                <h2 className="mb-3 font-display text-xl font-bold text-text-dark">What I built</h2>
                 <p className="font-sans text-[16px] leading-relaxed text-text-mid">{project.solution}</p>
               </section>
               <section>
-                <h2 className="mb-4 font-display text-xl font-bold text-text-dark">Key things we delivered</h2>
+                <h2 className="mb-4 font-display text-xl font-bold text-text-dark">Key things I delivered</h2>
                 <ul className="space-y-3">
                   {project.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-3">
@@ -175,7 +175,7 @@ export default async function CaseStudyPage({
               Want something like this built?
             </h2>
             <p className="mx-auto mb-6 max-w-md font-sans text-text-mid">
-              Tell us about your project and we&apos;ll show you how we&apos;d approach it.
+              Tell me about your project and I&apos;ll show you how I&apos;d approach it.
             </p>
             <Link
               href="/#contact"

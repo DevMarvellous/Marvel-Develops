@@ -151,13 +151,12 @@ export default async function BlogPostPage({
       url: 'https://marveldevelops.com/about',
     },
     publisher: {
-      '@type': 'Organization',
-      name: 'Marvel Develops',
+      '@type': 'Person',
+      '@id': 'https://marveldevelops.com/#marvellous',
+      name: 'Marvellous Adepoju',
+      alternateName: 'Marvel Develops',
       url: 'https://marveldevelops.com',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://marveldevelops.com/brand-logo.svg',
-      },
+      image: 'https://marveldevelops.com/founder.jpg',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -246,7 +245,7 @@ export default async function BlogPostPage({
                 <div className="flex items-center gap-2.5">
                   <Sparkles className="h-4 w-4 text-gold flex-shrink-0" />
                   <p className="font-sans text-xs font-medium text-navy-deep sm:text-sm">
-                    This article breaks down the software system behind our live client project:
+                    This article breaks down the software system behind a live client project I built:
                   </p>
                 </div>
                 <Link

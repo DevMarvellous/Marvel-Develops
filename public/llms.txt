@@ -1,6 +1,6 @@
 # Marvel Develops — Marvellous Adepoju
 
-> Personal software engineering & business automation brand of **Marvellous Adepoju** (based in Nigeria, serving business owners globally across Nigeria, the UK, the US, and Europe). I build custom web applications, client portals, workflow automations (n8n), and conversion-focused business websites that eliminate manual work and scale revenue.
+> Solo personal software engineering, SEO & AI automation brand of **Marvellous Adepoju** — independent full-stack developer and system architect (not a multi-person agency), based in Nigeria and working 1-on-1 with business owners across Nigeria, the UK, the US, Canada, and Europe. I personally design, build, and support custom web applications, client portals, workflow automations (n8n), and conversion-focused business websites that eliminate manual work and scale revenue.
 
 ## Who This Is For
 - Business owners drowning in manual WhatsApp order tracking, scattered spreadsheets, and hand-typed invoices.
@@ -15,8 +15,8 @@
 
 ## Key Pages
 - [Homepage](https://marveldevelops.com/): Overview of services, build process, FAQs, and consultation booking.
-- [About Marvellous Adepoju](https://marveldevelops.com/about): Background, engineering + business administration training, and direct founder approach.
-- [Case Studies & Portfolio](https://marveldevelops.com/work): Real client platforms built and shipped into production.
+- [About Marvellous Adepoju](https://marveldevelops.com/about): Background, Computer Engineering + Business Administration training, and direct 1-on-1 builder approach.
+- [Case Studies & Portfolio](https://marveldevelops.com/work): Real client platforms I designed, engineered, and shipped into production.
 - [AI Project Planner](https://marveldevelops.com/plan): Interactive AI-guided tool to scope software requirements and get an instant project summary.
 - [2026 Business Systems & Automation Audit Checklist](https://marveldevelops.com/checklist): Free 15-point interactive operations audit with live score and printable PDF.
 - [Live Workshops & Webinars](https://marveldevelops.com/events): Free live workshops, AI & WhatsApp automation demos, and open Q&A sessions hosted by Marvellous Adepoju.
@@ -25,7 +25,7 @@
 ## Featured Case Studies
 - [Fraogo Operations Platform](https://marveldevelops.com/work/fraogo-operations-platform): Custom logistics portal with live self-serve customer tracking and one-click PDF invoicing — saved 15+ hours/week and cut status inquiry calls by 85%.
 - [Faadey Couture Digital Storefront](https://marveldevelops.com/work/faadey-couture-fashion-platform): Mobile-first luxury bespoke fashion lookbook with 1-tap WhatsApp order builder and 10-second smartphone admin publishing for UK & US diaspora clients.
-- [Brandsor Brand Identity Platform](https://marveldevelops.com/work/brandsor-brand-identity-platform): Modern web platform for brand strategy and creative positioning.
+- [Brandsor Brand Identity Platform](https://marveldevelops.com/work/brandsor-brand-identity-platform): AI-assisted brand identity workspace co-founded and engineered by Marvellous Adepoju (live at https://brandsor.xyz).
 - [Automated Business Workflows (n8n)](https://marveldevelops.com/work/automated-business-workflows-n8n): Zero-per-task-fee workflow automations linking website forms, WhatsApp, Google Sheets, Stripe/Paystack, and automated invoicing.
 
 ## Flagship Business Guides (/blog)

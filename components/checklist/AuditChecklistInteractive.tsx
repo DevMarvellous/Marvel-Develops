@@ -272,7 +272,7 @@ export function AuditChecklistInteractive() {
           Want help fixing your lowest-scoring areas?
         </h2>
         <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-text-white-muted sm:text-base">
-          You don’t need to overhaul your entire business overnight. Pick the 2 or 3 unchecked items above costing you the most hours — we can map out a practical fix on a free 15-minute consultation.
+          You don’t need to overhaul your entire business overnight. Pick the 2 or 3 unchecked items above costing you the most hours — I can map out a practical fix with you on a free 15-minute consultation.
         </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">

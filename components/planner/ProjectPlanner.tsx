@@ -62,7 +62,7 @@ export function ProjectPlanner() {
     } catch {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: `I'm having trouble right now. Chat the team directly: ${CONTACT_LINK}` },
+        { role: 'assistant', content: `I'm having trouble right now. Chat with Marvellous directly: ${CONTACT_LINK}` },
       ])
     } finally {
       setIsLoading(false)
@@ -126,7 +126,7 @@ export function ProjectPlanner() {
         </div>
         <h3 className="mb-2 font-display text-2xl font-bold text-text-dark">Project Brief Received!</h3>
         <p className="mb-1 font-sans text-text-mid">Marvellous Adepoju will review your plan and respond within 24 hours.</p>
-        <p className="mb-8 font-sans text-sm text-text-muted">A copy of your brief has been emailed to our system.</p>
+        <p className="mb-8 font-sans text-sm text-text-muted">A copy of your brief has been sent to my inbox.</p>
         
         <div className="flex flex-col items-center gap-3 sm:flex-row">
           <a
@@ -336,14 +336,14 @@ export function ProjectPlanner() {
 
             <div className="relative mb-6 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-border" /></div>
-              <span className="relative bg-white px-3 font-sans text-xs uppercase tracking-wider text-text-muted font-semibold">Or send to our email system</span>
+              <span className="relative bg-white px-3 font-sans text-xs uppercase tracking-wider text-text-muted font-semibold">Or send directly by email</span>
             </div>
 
             {/* Email form */}
             {submitState === 'error' && (
               <div className="mb-4 rounded-xl bg-red-50 p-4 font-sans text-sm text-red-600">
                 Something went wrong. Please{' '}
-                <a href="mailto:marveldevelops@gmail.com" className="font-semibold underline">email us directly</a>.
+                <a href="mailto:marveldevelops@gmail.com" className="font-semibold underline">email me directly</a>.
               </div>
             )}
 

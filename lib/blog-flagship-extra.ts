@@ -26,7 +26,7 @@ export const flagshipExtraPosts: BlogPost[] = [
     toc: [
       { id: 'the-diaspora-fashion-opportunity', title: 'The Global Diaspora Fashion Market' },
       { id: 'the-instagram-dm-bottleneck', title: 'Why Selling Only Through DMs Caps Your Growth' },
-      { id: 'the-faadey-solution', title: 'What We Built for Faadey Couture' },
+      { id: 'the-faadey-solution', title: 'What I Built for Faadey Couture' },
       { id: 'the-results', title: 'The Commercial Takeaway for Brands' },
     ],
     sections: [
@@ -47,7 +47,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         id: 'the-instagram-dm-bottleneck',
         heading: 'Why Selling Only Through Instagram DMs Caps Your Growth',
         paragraphs: [
-          'Before working with Marvel Develops, Faadey Couture had an older WordPress website cluttered with heavy plugins that loaded slowly on mobile phones. Most customer inquiries had to be handled manually inside Instagram DMs.',
+          'Before working with me at Marvel Develops, Faadey Couture had an older WordPress website cluttered with heavy plugins that loaded slowly on mobile phones. Most customer inquiries had to be handled manually inside Instagram DMs.',
           'Clients could not browse curated collections cleanly by style or fabric, and staff spent hours resending the same photos, sizing instructions, and bank details to every single person who messaged.',
         ],
         callout: {
@@ -58,9 +58,9 @@ export const flagshipExtraPosts: BlogPost[] = [
       },
       {
         id: 'the-faadey-solution',
-        heading: 'What We Built: Luxury Lookbook + 1-Tap Consultation Flow',
+        heading: 'What I Built: Luxury Lookbook + 1-Tap Consultation Flow',
         paragraphs: [
-          'We replaced the sluggish website with a fast, mobile-first digital storefront tailored specifically for high-value bespoke buyers:',
+          'I replaced the sluggish website with a fast, mobile-first digital storefront tailored specifically for high-value bespoke buyers:',
         ],
         bulletPoints: [
           '**Touch-Swipe Digital Lookbook**: Clients browse luxury collections smoothly with instant category filters and tap-to-zoom outfit photography.',
@@ -122,7 +122,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         id: 'the-automation-system',
         heading: 'The 3-Step Automated Inspection Funnel',
         paragraphs: [
-          'Instead of booking inspections loosely over phone calls and sticky notes, we built an automated booking flow directly into the company website:',
+          'Instead of booking inspections loosely over phone calls and sticky notes, I built an automated booking flow directly into the company website:',
         ],
         bulletPoints: [
           '**1. 3-Question Pre-Qualification**: Before picking a viewing slot, the prospect confirms their target move-in timeline, budget range, and preferred property type.',
@@ -308,7 +308,7 @@ export const flagshipExtraPosts: BlogPost[] = [
         heading: 'When It Makes Sense to Upgrade',
         paragraphs: [
           'If your average client deal is high enough that winning just **one** extra client pays for a custom intake portal or website upgrade, staying on generic forms is costing you far more than it saves.',
-          'Look at our own `/plan` AI Project Planner as an example — instead of a boring questionnaire, visitors get an interactive experience that clarifies their project and delivers an instant summary.',
+          'Look at my own `/plan` AI Project Planner as an example — instead of a boring questionnaire, visitors get an interactive experience that clarifies their project and delivers an instant summary.',
         ],
       },
     ],

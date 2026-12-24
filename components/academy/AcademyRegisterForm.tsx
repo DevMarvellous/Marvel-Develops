@@ -86,12 +86,12 @@ export function AcademyRegisterForm() {
 
       setSubmitted(true)
       toast.success("You're registered!", {
-        description: "Redirecting you to our WhatsApp group in 30 seconds...",
+        description: "Redirecting you to the official WhatsApp cohort group in 30 seconds...",
         duration: 6000,
       })
     } catch {
       toast.error('Something went wrong', {
-        description: "Please try again or message us directly on WhatsApp.",
+        description: "Please try again or message me directly on WhatsApp.",
       })
     } finally {
       setIsSubmitting(false)
@@ -118,7 +118,7 @@ export function AcademyRegisterForm() {
           <SectionHeader
             label="Reserve Your Spot"
             headline={<>Secure your spot.</>}
-            subtext="Fill in your details and join our WhatsApp group for updates."
+            subtext="Fill in your details and join the WhatsApp cohort group for updates."
             centered
           />
         </motion.div>
@@ -136,7 +136,7 @@ export function AcademyRegisterForm() {
               </div>
               <h3 className="font-display text-2xl font-bold text-text-dark">You&apos;re Registered!</h3>
               <p className="font-sans text-[15px] leading-relaxed text-text-mid">
-                We&apos;ve received your details. You will be automatically redirected to our official WhatsApp group in{' '}
+                I&apos;ve received your details. You will be automatically redirected to the official WhatsApp cohort group in{' '}
                 <span className="font-mono font-bold text-royal-blue">{countdown}s</span> to complete your onboarding.
               </p>
 
@@ -260,7 +260,7 @@ export function AcademyRegisterForm() {
                     name="message"
                     rows={3}
                     maxLength={2000}
-                    placeholder="Any questions or things we should know?"
+                    placeholder="Any questions or things I should know?"
                     value={form.message}
                     onChange={handleChange}
                     className={`${inputClass} resize-none`}

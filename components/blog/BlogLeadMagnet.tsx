@@ -78,7 +78,7 @@ export function BlogLeadMagnet({ variant = 'card' }: BlogLeadMagnetProps) {
               Your Checklist Is on Its Way!
             </h3>
             <p className="mx-auto mt-3 max-w-lg font-sans text-sm leading-relaxed text-text-white-muted md:text-base">
-              We just sent a copy of <strong>The 2026 Business Systems &amp; Automation Audit Checklist</strong> directly to <span className="text-white font-semibold">{email}</span>.
+              I just sent a copy of <strong>The 2026 Business Systems &amp; Automation Audit Checklist</strong> directly to <span className="text-white font-semibold">{email}</span>.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
@@ -94,7 +94,7 @@ export function BlogLeadMagnet({ variant = 'card' }: BlogLeadMagnetProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-sans text-sm font-semibold text-white transition-all hover:bg-white/20"
               >
-                <span>Join Us on Substack</span>
+                <span>Read My Substack</span>
               </a>
             </div>
           </div>
@@ -111,7 +111,7 @@ export function BlogLeadMagnet({ variant = 'card' }: BlogLeadMagnetProps) {
               </h3>
 
               <p className="mt-3 font-sans text-sm leading-relaxed text-text-white-muted md:text-base">
-                Discover the exact tasks draining your team&apos;s hours each week and get our step-by-step roadmap to automate inquiries, invoices, and tracking in 30 days.
+                Discover the exact tasks draining your team&apos;s hours each week and get my step-by-step roadmap to automate inquiries, invoices, and tracking in 30 days.
               </p>
 
               <ul className="mt-5 space-y-2.5 font-sans text-xs text-text-white-muted md:text-sm">

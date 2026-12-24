@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     }
     console.error('Planner route error:', error)
     return NextResponse.json(
-      { done: false, reply: `Something went wrong on my end. You can reach the team directly at wa.me/2349030891731` },
+      { done: false, reply: `Something went wrong on my end. You can reach Marvellous directly at wa.me/2349030891731` },
       { status: 200 }
     )
   }

@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const values = [
-  'Senior Engineers',
+  'Direct 1-on-1 Build',
   '2-Week Sprints',
   'Transparent Pricing',
   'Post-Launch Support',

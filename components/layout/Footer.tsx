@@ -89,10 +89,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Company Column */}
+          {/* Explore Column */}
           <div>
             <h4 className="mb-6 flex items-center gap-2 font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-gold">
-              <span className="text-gold">&#9670;</span> Company
+              <span className="text-gold">&#9670;</span> Explore
             </h4>
             <ul className="space-y-3">
               {companyLinks.map((link) => (

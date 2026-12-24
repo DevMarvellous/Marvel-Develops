@@ -9,7 +9,7 @@ import { ArrowRight, CheckCircle2, Gift, Sparkles, MessageCircle, Check, Loader2
 const perks = [
   'Full-custom web software or workflow automation built specifically for your business.',
   'Zero development fee — 100% free build phase.',
-  'Direct 1-on-1 collaboration with Lead Architect Marvellous Adepoju.',
+  'Direct 1-on-1 collaboration with Marvellous Adepoju.',
   'Dedicated deployment & launch support.',
 ]
 
@@ -71,7 +71,7 @@ export default function SpecialPage() {
             </div>
 
             <h1 className="mx-auto mb-6 max-w-4xl font-display text-[clamp(32px,5.5vw,56px)] font-bold leading-[1.1] tracking-tight">
-              We&apos;re Building <span className="text-gradient">10 Custom Softwares</span> For 10 Businesses &mdash; 100% Free.
+              I&apos;m Building <span className="text-gradient">10 Custom Softwares</span> For 10 Businesses &mdash; 100% Free.
             </h1>
 
             <p className="mx-auto mb-10 max-w-2xl font-sans text-lg text-white/70 leading-relaxed">
@@ -106,13 +106,13 @@ export default function SpecialPage() {
               <div>
                 <SectionHeader
                   label="The Initiative"
-                  headline="Why are we giving away free custom software?"
+                  headline="Why am I giving away free custom software?"
                 />
                 <p className="mb-6 font-sans text-lg leading-relaxed text-text-mid">
                   As an independent software builder growing the Marvel Develops brand, real-world case studies and video reviews from active business owners are worth more than traditional advertising.
                 </p>
                 <p className="mb-8 font-sans text-lg leading-relaxed text-text-mid">
-                  We are taking 10 selected businesses through a full software engineering sprint. We design, build, and deploy your web app, booking system, or automation workflow without charging any dev fee. In return, all we ask is an honest video review and permission to feature your case study on our website &amp; social channels.
+                  I am taking 10 selected businesses through a full software engineering sprint. I design, build, and deploy your web app, booking system, or automation workflow without charging any dev fee. In return, all I ask is an honest video review and permission to feature your case study on my website &amp; social channels.
                 </p>
                 
                 <div className="space-y-4">
@@ -133,7 +133,7 @@ export default function SpecialPage() {
                       <Check className="h-8 w-8 text-gold" />
                     </div>
                     <h3 className="mb-2 font-sans text-2xl font-bold text-text-dark">Application Received!</h3>
-                    <p className="mb-6 font-sans text-text-mid">Lead Architect Marvellous Adepoju will review your details. Next step: Schedule your 15-minute call to review project eligibility.</p>
+                    <p className="mb-6 font-sans text-text-mid">I will review your details shortly. Next step: Schedule your 15-minute call to review project eligibility.</p>
                     
                     <div className="flex flex-col gap-3 w-full">
                       <a
@@ -162,12 +162,12 @@ export default function SpecialPage() {
                         Spot Application
                       </div>
                       <h3 className="font-display text-2xl font-bold text-text-dark">Claim 1 of 10 Free Spots</h3>
-                      <p className="mt-1 font-sans text-sm text-text-mid">Fill out this quick form and Lead Architect Marvellous Adepoju will get back to you within 24 hours.</p>
+                      <p className="mt-1 font-sans text-sm text-text-mid">Fill out this quick form and I will get back to you within 24 hours.</p>
                     </div>
 
                     {formState === 'error' && (
                       <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-600">
-                        Something went wrong. Please chat us on WhatsApp or try again.
+                        Something went wrong. Please message me on WhatsApp or try again.
                       </div>
                     )}
 

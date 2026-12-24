@@ -42,7 +42,7 @@ export function AcademyEnrollmentCTA() {
           <SectionHeader
             label="Enrollment & Instant Access"
             headline={<>Secure your spot in the next cohort.</>}
-            subtext="Enroll securely via Selar for instant access, or speak directly with our course consultant."
+            subtext="Enroll securely via Selar for instant access, or chat directly with me on WhatsApp if you have questions."
             centered
           />
         </motion.div>
@@ -114,7 +114,7 @@ export function AcademyEnrollmentCTA() {
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-royal-blue/30 bg-royal-blue/5 px-7 py-3.5 font-sans text-[15px] font-semibold text-royal-blue transition-all duration-200 hover:border-royal-blue hover:bg-royal-blue/10 active:scale-[0.98]"
                 >
                   <MessageCircle className="h-5 w-5 text-royal-blue" />
-                  <span>Chat with Course Consultant</span>
+                  <span>Ask Marvellous on WhatsApp</span>
                 </a>
 
                 {/* 3. Community Group Link */}

@@ -107,7 +107,7 @@ export function Contact() {
                   <MessageCircle className="h-5 w-5 text-whatsapp" />
                 </div>
                 <div>
-                  <p className="font-sans text-sm text-text-white-muted">Chat with us on WhatsApp</p>
+                  <p className="font-sans text-sm text-text-white-muted">Chat with me on WhatsApp</p>
                   <p className="font-sans text-base font-medium text-white transition-colors group-hover:text-whatsapp">
                     +234 903 089 1731
                   </p>
@@ -122,7 +122,7 @@ export function Contact() {
                   <Phone className="h-5 w-5 text-gold" />
                 </div>
                 <div>
-                  <p className="font-sans text-sm text-text-white-muted">Call us directly</p>
+                  <p className="font-sans text-sm text-text-white-muted">Call me directly</p>
                   <p className="font-sans text-base font-medium text-white transition-colors group-hover:text-gold">
                     +234 903 089 1731
                   </p>
@@ -137,7 +137,7 @@ export function Contact() {
                   <Mail className="h-5 w-5 text-royal-blue-soft" />
                 </div>
                 <div>
-                  <p className="font-sans text-sm text-text-white-muted">Send us an email</p>
+                  <p className="font-sans text-sm text-text-white-muted">Send me an email</p>
                   <p className="break-all font-sans text-base font-medium text-white transition-colors group-hover:text-royal-blue-soft">
                     marveldevelops@gmail.com
                   </p>
@@ -161,14 +161,14 @@ export function Contact() {
                       <Check className="h-8 w-8 text-gold" />
                     </div>
                     <h3 className="mb-2 font-sans text-xl font-bold text-text-dark">Message received!</h3>
-                    <p className="mb-4 font-sans text-text-mid">{"We'll get back to you within 24 hours."}</p>
+                    <p className="mb-4 font-sans text-text-mid">{"I'll get back to you within 24 hours."}</p>
                     <a
                       href="https://wa.me/2349030891731"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-sans text-sm font-semibold text-whatsapp hover:underline"
                     >
-                      Or chat us directly &rarr;
+                      Or chat with me directly &rarr;
                     </a>
                   </div>
                 ) : (
@@ -179,7 +179,7 @@ export function Contact() {
                       <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-600">
                         Something went wrong. Please{' '}
                         <a href="mailto:marveldevelops@gmail.com" className="underline">
-                          email us directly
+                          email me directly
                         </a>
                         .
                       </div>
@@ -292,7 +292,7 @@ export function Contact() {
                       </div>
 
                       <div>
-                        <label htmlFor="message" className="sr-only">Tell us about your project</label>
+                        <label htmlFor="message" className="sr-only">Tell me about your project</label>
                         <textarea
                           id="message"
                           name="message"
@@ -322,7 +322,7 @@ export function Contact() {
                         )}
                       </button>
                       <p className="mt-3 text-center font-sans text-xs text-text-muted">
-                        🔒 100% Confidential. We sign NDAs upon request before discussing project details.
+                        🔒 100% Confidential. I sign NDAs upon request before discussing project details.
                       </p>
                     </form>
                   </>

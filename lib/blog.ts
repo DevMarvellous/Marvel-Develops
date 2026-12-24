@@ -79,7 +79,7 @@ const baseBlogPosts: BlogPost[] = [
     slug: 'how-we-engineered-11-area-operations-platform-logistics',
     title: 'How a Custom Web Portal Cut 15+ Hours of Weekly Manual Work for a Logistics Firm',
     excerpt:
-      'How we replaced messy WhatsApp order updates and manual paper invoices with a custom operations portal — cutting customer inquiry calls by 85% and automating tracking in real time.',
+      'How I replaced messy WhatsApp order updates and manual paper invoices with a custom operations portal — cutting customer inquiry calls by 85% and automating tracking in real time.',
     category: 'Case Breakdown',
     publishedAt: '2026-11-24',
     readTime: '5 min read',
@@ -89,11 +89,11 @@ const baseBlogPosts: BlogPost[] = [
     tags: ['Case Study', 'Business Automation', 'Logistics', 'Web App', 'Operations'],
     author: defaultAuthor,
     metaDescription:
-      'Learn how Marvel Develops built Fraogo: a custom business operations portal with self-service tracking, one-click invoicing, and automated customer updates.',
+      'Learn how Marvellous Adepoju (Marvel Develops) built Fraogo: a custom business operations portal with self-service tracking, one-click invoicing, and automated customer updates.',
     relatedCaseStudySlug: 'fraogo-operations-platform',
     toc: [
       { id: 'the-problem-manual-chaos', title: 'The Problem: WhatsApp & Spreadsheet Overload' },
-      { id: 'what-we-built', title: 'What We Built: The 3 Core Tools' },
+      { id: 'what-we-built', title: 'What I Built: The 3 Core Tools' },
       { id: 'automating-customer-updates', title: 'Automating Customer Status Emails' },
       { id: 'real-business-results', title: 'The Real Business Results' },
     ],
@@ -118,9 +118,9 @@ const baseBlogPosts: BlogPost[] = [
       },
       {
         id: 'what-we-built',
-        heading: 'What We Built: A Single Simple System',
+        heading: 'What I Built: A Single Simple System',
         paragraphs: [
-          'Instead of paying for expensive monthly software that does not fit the business, we built a custom web portal designed specifically for how Fraogo operates:',
+          'Instead of paying for expensive monthly software that does not fit the business, I built a custom web portal designed specifically for how Fraogo operates:',
         ],
         bulletPoints: [
           '**Self-Service Customer Tracking**: Customers simply enter their tracking code on the website to see live progress stages without needing to call.',
@@ -269,7 +269,7 @@ const baseBlogPosts: BlogPost[] = [
         id: 'the-6-week-plan',
         heading: 'The 6-Week Launch Roadmap',
         paragraphs: [
-          'When we build MVPs at Marvel Develops, we focus strictly on what is needed to launch and collect payments:',
+          'When I build MVPs at Marvel Develops, I focus strictly on what is needed to launch and collect payments:',
         ],
         bulletPoints: [
           '**Weeks 1–2: Database & Core Logic** — Setting up secure user logins and the core calculation or workflow engine.',
@@ -351,7 +351,7 @@ const baseBlogPosts: BlogPost[] = [
         id: '5-tasks-to-automate',
         heading: '5 High-Impact Tasks You Can Automate This Month',
         paragraphs: [
-          'Here are five common bottlenecks we automate for growing businesses:',
+          'Here are five common bottlenecks I automate for growing businesses:',
         ],
         bulletPoints: [
           '**1. Instant Lead Alerts & CRM Sync**: When someone fills out your contact form, their details instantly populate your Google Sheet or CRM, and your team gets an instant alert on Slack or WhatsApp with a 1-tap call button.',
@@ -370,11 +370,11 @@ const baseBlogPosts: BlogPost[] = [
         id: 'how-n8n-works',
         heading: 'How Modern Automation Works in Simple Terms',
         paragraphs: [
-          'You do not need to rewrite your entire technology setup. We use **n8n**, a modern workflow automation engine that acts like digital glue between the tools you already use.',
+          'You do not need to rewrite your entire technology setup. I use **n8n**, a modern workflow automation engine that acts like digital glue between the tools you already use.',
           'Think of it like an electric circuit: when an "event" happens in one app (e.g. a new form submission), it triggers a series of instant actions across all your other tools automatically. Best of all, you own and control the workflows completely.',
         ],
         callout: {
-          title: 'Why We Prefer n8n Over Zapier',
+          title: 'Why I Prefer n8n Over Zapier',
           text: 'Zapier charges higher fees every time your transaction volume increases. With self-hosted n8n, you can run hundreds of thousands of automated tasks without escalating monthly costs.',
           type: 'insight',
         },
@@ -527,7 +527,7 @@ const baseBlogPosts: BlogPost[] = [
         heading: 'Where Traditional Agencies Overcharge',
         paragraphs: [
           'Traditional agencies charge high prices because of heavy overhead: account executives, project managers, junior developer training, and expensive office leases.',
-          'When you work with a lean, specialized engineering team, you get senior-level architecture without paying for an agency corporate payroll. Modern tools like Next.js and Tailwind allow experienced developers to ship in weeks what used to take 6 months.',
+          'When you work directly with an experienced solo developer instead of a bloated agency, you get senior-level architecture without paying for a corporate payroll. Modern tools like Next.js and Tailwind make it possible to ship in weeks what used to take 6 months.',
         ],
         callout: {
           title: 'Watch Out for the "Hourly Billing" Trap',

@@ -6,7 +6,7 @@ import { Calendar, MessageCircle, ShieldCheck, Sparkles, Zap, CheckCircle2 } fro
 
 export const metadata: Metadata = {
   title: 'AI Project Planner — Marvel Develops',
-  description: 'Use our AI Project Planner to define requirements, tech stack, and scope for your custom software, real estate system, hotel booking, or automation idea.',
+  description: 'Use the Marvel Develops AI Project Planner to define requirements, tech stack, and scope for your custom software, real estate system, hotel booking, or automation idea.',
   alternates: {
     canonical: '/plan',
   },
@@ -36,7 +36,7 @@ export default function PlanPage() {
               Not sure what you need? Let&apos;s structure it.
             </h1>
             <p className="mt-2 text-base leading-relaxed text-text-mid">
-              Pick a focus chip or tell us your business goal. Our AI will structure your requirements and recommend a clean tech architecture.
+              Pick a focus chip or tell me your business goal. The AI planner will structure your requirements and recommend a clean tech architecture.
             </p>
           </header>
 
@@ -93,7 +93,7 @@ export default function PlanPage() {
               <div className="rounded-2xl border border-border/80 bg-white p-5 sm:p-6 shadow-sm">
                 <h3 className="mb-3 font-display text-base font-bold text-text-dark flex items-center gap-2">
                   <ShieldCheck className="h-5 w-5 text-gold" />
-                  Our Client Commitments
+                  My Client Commitments
                 </h3>
                 <ul className="space-y-2.5">
                   <li className="flex items-center gap-2 font-sans text-xs text-text-mid font-medium">
@@ -114,7 +114,7 @@ export default function PlanPage() {
               {/* Direct Booking Card */}
               <div className="rounded-2xl border border-royal-blue/20 bg-royal-blue/5 p-5 sm:p-6 text-center md:col-span-3 xl:col-span-1">
                 <p className="font-sans text-sm font-bold text-text-dark">Prefer to talk directly right now?</p>
-                <p className="mt-1 font-sans text-xs text-text-mid mb-4">Skip the planner and speak directly with Lead Architect Marvellous Adepoju.</p>
+                <p className="mt-1 font-sans text-xs text-text-mid mb-4">Skip the planner and speak directly with Marvellous Adepoju.</p>
                 
                 <div className="flex flex-col sm:flex-row xl:flex-col gap-2.5 justify-center">
                   <a

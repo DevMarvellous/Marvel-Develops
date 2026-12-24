@@ -6,7 +6,7 @@ import { Sparkles, X, Send, Loader2 } from 'lucide-react'
 import type { Message } from '@/lib/types'
 
 const ASSISTANT_NAME = 'Marvel AI'
-const OPENING_MESSAGE = `Hey! I'm the Marvel Develops AI assistant. I can walk you through what we build, how we work, or help you figure out what your project needs. What's on your mind?`
+const OPENING_MESSAGE = `Hey! I'm Marvellous's AI assistant at Marvel Develops. I can walk you through what Marvellous builds, how he works, or help you figure out what your project needs. What's on your mind?`
 
 const CONTACT_LINK = 'https://wa.me/2349030891731'
 
@@ -14,11 +14,11 @@ const MAX_MESSAGES = 20
 
 interface AssistantChatProps {
   /** Which page the visitor is on — used to direct the AI's context.
-   *  Defaults to 'agency' (main site). Pass 'academy' on the Academy page. */
-  pageContext?: 'agency' | 'academy'
+   *  Defaults to 'main' (main site). Pass 'academy' on the Academy page. */
+  pageContext?: 'main' | 'agency' | 'academy'
 }
 
-export function AssistantChat({ pageContext = 'agency' }: AssistantChatProps) {
+export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
@@ -51,7 +51,7 @@ export function AssistantChat({ pageContext = 'agency' }: AssistantChatProps) {
     if (messageCount >= MAX_MESSAGES) {
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: `I've hit my limit for now! Chat the team directly: ${CONTACT_LINK}`
+        content: `I've hit my limit for now! Chat with Marvellous directly: ${CONTACT_LINK}`
       }])
       return
     }
@@ -71,7 +71,7 @@ export function AssistantChat({ pageContext = 'agency' }: AssistantChatProps) {
     } catch {
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: `Oops, I'm having trouble connecting. Chat the team directly: ${CONTACT_LINK}`
+        content: `Oops, I'm having trouble connecting. Chat with Marvellous directly: ${CONTACT_LINK}`
       }])
     } finally {
       setIsLoading(false)

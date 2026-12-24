@@ -34,7 +34,7 @@ export function Industries() {
           <SectionHeader
             number="02"
             label="Industries"
-            headline={<>We speak your<br />industry&apos;s language.</>}
+            headline={<>I speak your<br />industry&apos;s language.</>}
           />
         </motion.div>
 

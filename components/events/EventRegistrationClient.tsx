@@ -157,7 +157,7 @@ export function EventRegistrationClient() {
                     {isWaitlist ? "You're on the Priority List!" : 'Your Seat Is Reserved!'}
                   </h2>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-text-muted">
-                    We&apos;ve saved your spot under{' '}
+                    I&apos;ve saved your spot under{' '}
                     <strong className="text-navy-deep">{email}</strong>. You&apos;ll be the first to
                     get the join link and session notes.
                   </p>
@@ -314,7 +314,7 @@ export function EventRegistrationClient() {
             Session Agenda
           </p>
           <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-navy-deep sm:text-3xl">
-            What we&apos;ll cover live (zero fluff, real screens).
+            What I&apos;ll cover live (zero fluff, real screens).
           </h2>
         </div>
 
@@ -362,7 +362,7 @@ export function EventRegistrationClient() {
             </p>
             <p className="mt-2 font-sans text-sm text-text-muted">
               If you already have a software or automation bottleneck you want fixed this month, you
-              can book a free 15-minute consultation or try our interactive audit right now.
+              can book a free 15-minute consultation or try my interactive audit right now.
             </p>
             <div className="mt-5 flex flex-col gap-2.5">
               <Link
@@ -376,7 +376,7 @@ export function EventRegistrationClient() {
                 href="/blog"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 font-sans text-xs font-semibold text-navy-deep hover:border-royal-blue"
               >
-                Read Our 10 Business Guides
+                Read My 10 Business Guides
               </Link>
             </div>
           </div>

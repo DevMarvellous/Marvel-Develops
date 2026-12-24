@@ -16,7 +16,7 @@ const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const faqs = [
   {
     q: 'Do I need any coding experience before starting?',
-    a: 'None at all. The programme is designed specifically for beginners — we start from the very basics and build up from there. If you can use a browser, you can start.',
+    a: 'None at all. The programme is designed specifically for beginners — I start from the very basics and build up from there. If you can use a browser, you can start.',
   },
   {
     q: 'Does my child need a laptop?',
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: 'What if I miss a class?',
-    a: 'All sessions are recorded. If you miss one, you can watch the recording and catch up before the next class. We will also have group support so you can ask questions between sessions.',
+    a: 'All sessions are recorded. If you miss one, you can watch the recording and catch up before the next class. You also get WhatsApp group support so you can ask me questions between sessions.',
   },
   {
     q: 'What happens if I want a refund?',
@@ -59,7 +59,7 @@ export function AcademyFAQ() {
           <SectionHeader
             label="FAQ"
             headline={<>Questions,<br />answered.</>}
-            subtext="Still unsure? Send a message on WhatsApp — we reply fast."
+            subtext="Still unsure? Send me a message on WhatsApp — I reply fast."
           />
         </motion.div>
 

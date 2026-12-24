@@ -18,7 +18,7 @@ export function ArticleCTA({ variant = 'banner' }: ArticleCTAProps) {
           <span>Have a system bottleneck in your business?</span>
         </div>
         <p className="mt-2 font-sans text-sm text-text-dark">
-          We build custom web systems, management portals, and workflow automations that eliminate manual work.
+          I build custom web systems, management portals, and workflow automations that eliminate manual work.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
@@ -55,7 +55,7 @@ export function ArticleCTA({ variant = 'banner' }: ArticleCTAProps) {
         </h3>
 
         <p className="mt-4 font-sans text-sm leading-relaxed text-text-white-muted md:text-base">
-          Whether you need an order tracking portal, automated customer invoicing, or a fast-shipped SaaS MVP, we build clean software that saves your team time and helps your business scale.
+          Whether you need an order tracking portal, automated customer invoicing, or a fast-shipped SaaS MVP, I build clean software that saves your team time and helps your business scale.
         </p>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">

@@ -13,27 +13,27 @@ import {
 const faqs = [
   {
     q: 'How much does a project cost?',
-    a: 'It depends on what you need, but we keep it clear. After a quick chat we give you an honest price up front — no surprises and no confusing line items.',
+    a: 'It depends on what you need, but I keep it clear. After a quick chat I give you an honest price up front — no surprises and no confusing line items.',
   },
   {
     q: 'How long does it take to build?',
-    a: 'Smaller projects often take a few weeks; bigger ones take longer. Either way, we share progress regularly so you always know where things stand.',
+    a: 'Smaller projects often take a few weeks; bigger ones take longer. Either way, I share progress regularly so you always know where things stand.',
   },
   {
     q: 'Do I own what you build?',
-    a: 'Yes, completely. Whatever we build belongs to you — you will never be locked in or dependent on us to keep it running.',
+    a: 'Yes, completely. Whatever I build belongs to you — you will never be locked in or dependent on me to keep it running.',
   },
   {
     q: 'What happens after launch?',
-    a: 'We do not disappear. We help you fix issues, make improvements, and keep things running — for as long as you need us.',
+    a: 'I do not disappear. I help you fix issues, make improvements, and keep things running — for as long as you need me.',
   },
   {
     q: 'Can you improve software I already have?',
-    a: 'Absolutely. We can build something new, improve what you already have, or work alongside your existing team — whatever helps most.',
+    a: 'Absolutely. I can build something new, improve what you already have, or work alongside your existing team — whatever helps most.',
   },
   {
     q: "I'm not sure what I need yet. Can you still help?",
-    a: "That is completely fine — most people start there. Tell us the problem you are facing and we will help you figure out the right solution. Just reach out.",
+    a: "That is completely fine — most people start there. Tell me the problem you are facing and I will help you figure out the right solution. Just reach out.",
   },
 ]
 
@@ -72,7 +72,7 @@ export function FAQ() {
             number="05"
             label="FAQ"
             headline={<>Questions,<br />answered.</>}
-            subtext="The things people ask us most. Still unsure? Send a message — we reply fast."
+            subtext="The things people ask me most. Still unsure? Send a message — I reply fast."
           />
         </motion.div>
 

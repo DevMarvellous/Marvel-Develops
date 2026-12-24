@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "261116-110727-arduino-blink",
+			"path": "../../PlatformIO/Projects/261116-110727-arduino-blink"
+		}
+	],
+	"settings": {}
+}

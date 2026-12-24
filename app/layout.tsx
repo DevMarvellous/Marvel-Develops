@@ -104,6 +104,7 @@ export default function RootLayout({
         name: 'Marvel Develops',
         alternateName: ['Marvellous Adepoju', 'DevMarvellous'],
         description: 'Official website of Marvellous Adepoju (Marvel Develops) — custom business websites, client portals, and AI workflow automations.',
+        mainEntity: { '@id': 'https://marveldevelops.com/#marvellous' },
         publisher: { '@id': 'https://marveldevelops.com/#marvellous' },
       },
       {
@@ -112,10 +113,17 @@ export default function RootLayout({
         name: 'Marvellous Adepoju',
         alternateName: ['Marvel Develops', 'DevMarvellous'],
         jobTitle: 'Full-Stack Software Developer & System Architect',
+        description:
+          'Independent full-stack software developer and system architect operating under his personal brand Marvel Develops, building custom websites, client portals, and AI/n8n workflow automations for businesses worldwide.',
         url: 'https://marveldevelops.com/about',
         image: 'https://marveldevelops.com/founder.jpg',
         email: 'mailto:marveldevelops@gmail.com',
-        worksFor: { '@id': 'https://marveldevelops.com/#brand' },
+        telephone: '+2349030891731',
+        affiliation: {
+          '@type': 'Organization',
+          name: 'Brandsor',
+          url: 'https://brandsor.xyz',
+        },
         knowsAbout: [
           'Full-Stack Web Development',
           'Next.js & React Applications',
@@ -133,7 +141,8 @@ export default function RootLayout({
         alternateName: ['Marvellous Adepoju', 'DevMarvellous'],
         image: 'https://marveldevelops.com/og-image.png',
         logo: 'https://marveldevelops.com/brand-logo.svg',
-        description: 'Marvel Develops is the personal software engineering & automation brand of Marvellous Adepoju — building fast websites, client portals, and automated business workflows worldwide.',
+        description:
+          'Personal software engineering, SEO & AI automation practice of Marvellous Adepoju — solo developer, not an agency.',
         url: 'https://marveldevelops.com',
         telephone: '+2349030891731',
         email: 'marveldevelops@gmail.com',

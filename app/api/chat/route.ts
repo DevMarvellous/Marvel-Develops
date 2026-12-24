@@ -12,7 +12,7 @@ const chatMessageSchema = z.object({
 const chatRequestSchema = z.object({
   message: z.string().min(1, 'Message is required').max(1500, 'Message cannot exceed 1,500 characters'),
   history: z.array(chatMessageSchema).max(25, 'History exceeds limit').optional().default([]),
-  pageContext: z.enum(['agency', 'academy']).optional().default('agency'),
+  pageContext: z.enum(['main', 'agency', 'academy']).optional().default('main'),
 })
 
 export async function POST(request: Request) {

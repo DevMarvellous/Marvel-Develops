@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <div className="prose prose-lg max-w-none">
             <section className="mb-10">
               <h2 className="mb-4 font-serif text-2xl font-bold text-text-dark">
-                Who We Are
+                Who I Am
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
                 Marvel Develops is the personal software development and automation brand of Marvellous Adepoju, based in Nigeria.
@@ -39,10 +39,10 @@ export default function PrivacyPage() {
 
             <section className="mb-10">
               <h2 className="mb-4 font-serif text-2xl font-bold text-text-dark">
-                What Data We Collect
+                What Data I Collect
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
-                When you submit our contact form, we collect:
+                When you submit a form on this website, I collect:
               </p>
               <ul className="mt-4 space-y-2 font-sans text-text-mid">
                 <li className="flex items-start gap-2">
@@ -74,10 +74,10 @@ export default function PrivacyPage() {
 
             <section className="mb-10">
               <h2 className="mb-4 font-serif text-2xl font-bold text-text-dark">
-                How We Use Your Data
+                How I Use Your Data
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
-                We use the information you provide solely to:
+                I use the information you provide solely to:
               </p>
               <ul className="mt-4 space-y-2 font-sans text-text-mid">
                 <li className="flex items-start gap-2">
@@ -104,12 +104,12 @@ export default function PrivacyPage() {
                 Data Sharing
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
-                <strong className="text-text-dark">We do not sell your data to third parties.</strong> Your information 
-                is only used internally to respond to your inquiry and provide our services.
+                <strong className="text-text-dark">I do not sell your data to third parties.</strong> Your information 
+                is only used internally to respond to your inquiry and provide my services.
               </p>
               <p className="mt-4 font-sans leading-relaxed text-text-mid">
-                We may use third-party services (like email providers) to communicate with you, 
-                but your data is never shared for marketing purposes.
+                I may use trusted third-party services (like transactional email providers) to communicate with you, 
+                but your data is never shared or sold for third-party marketing purposes.
               </p>
             </section>
 
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
                 AI Assistant
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
-                Our website includes an AI assistant, powered by Google Gemini.
+                This website includes an AI assistant, powered by Google Gemini.
                 Conversations with the assistant are not stored permanently and are only used to provide
                 helpful responses during your session.
               </p>
@@ -150,7 +150,7 @@ export default function PrivacyPage() {
                 </li>
               </ul>
               <p className="mt-4 font-sans leading-relaxed text-text-mid">
-                To exercise these rights, contact us at{' '}
+                To exercise these rights, contact me at{' '}
                 <a href="mailto:marveldevelops@gmail.com" className="text-royal-blue hover:underline">
                   marveldevelops@gmail.com
                 </a>
@@ -168,10 +168,10 @@ export default function PrivacyPage() {
 
             <section className="mb-10">
               <h2 className="mb-4 font-serif text-2xl font-bold text-text-dark">
-                Contact Us
+                Contact Me
               </h2>
               <p className="font-sans leading-relaxed text-text-mid">
-                If you have any questions about this privacy policy, please contact us:
+                If you have any questions about this privacy policy, please contact me:
               </p>
               <ul className="mt-4 space-y-2 font-sans text-text-mid">
                 <li className="flex items-start gap-2">

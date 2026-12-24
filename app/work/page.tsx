@@ -8,13 +8,13 @@ import { publishedProjects as projects } from '@/lib/portfolio'
 
 export const metadata: Metadata = {
   title: 'Case Studies — Marvel Develops',
-  description: 'Selected software engineering projects built by Marvel Develops — custom web applications, mobile apps, and SaaS platforms.',
+  description: 'Selected software engineering projects built by Marvellous Adepoju (Marvel Develops) — custom web applications, client portals, and automated workflows.',
   alternates: {
     canonical: '/work',
   },
   openGraph: {
     title: 'Case Studies & Portfolio | Marvel Develops',
-    description: 'Selected software engineering projects built by Marvel Develops — custom web applications, mobile apps, and SaaS platforms.',
+    description: 'Selected software engineering projects built by Marvellous Adepoju (Marvel Develops) — custom web applications, client portals, and automated workflows.',
     url: 'https://marveldevelops.com/work',
   },
 }
@@ -30,10 +30,10 @@ export default function WorkPage() {
               Case Studies
             </p>
             <h1 className="mb-5 font-display text-[clamp(30px,5vw,50px)] font-bold leading-[1.08] tracking-tight text-text-dark">
-              Real problems we&apos;ve solved.
+              Real problems I&apos;ve solved.
             </h1>
             <p className="font-sans text-lg leading-relaxed text-text-mid">
-              A selection of products we&apos;ve designed and built end to end. Each one
+              A selection of products I&apos;ve designed and built end to end. Each one
               started as a real business problem.
             </p>
           </header>

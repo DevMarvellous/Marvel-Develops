@@ -9,25 +9,25 @@ const steps = [
     number: '01',
     title: 'Understand',
     duration: '1–2 weeks',
-    description: 'We get to know your business and the problem you want solved — before any work begins.',
+    description: 'I get to know your business and the problem you want solved — before any work begins.',
   },
   {
     number: '02',
     title: 'Plan & Design',
     duration: '1–2 weeks',
-    description: "We map out how it'll look and work, and you approve it before we build anything.",
+    description: "I map out how it'll look and work, and you approve it before I build anything.",
   },
   {
     number: '03',
     title: 'Build',
     duration: 'a few weeks',
-    description: 'We build your software step by step and show you progress along the way — no surprises.',
+    description: 'I build your software step by step and show you progress along the way — no surprises.',
   },
   {
     number: '04',
     title: 'Launch & Support',
     duration: 'ongoing',
-    description: "We launch it, show your team how to use it, and stick around to help afterwards.",
+    description: "I launch it, show you and your team how to use it, and stick around to help afterwards.",
   },
 ]
 
@@ -60,7 +60,7 @@ export function Process() {
             number="04"
             label="Process"
             headline={<>From idea to<br />live product.</>}
-            subtext="We keep it simple, clear, and fast."
+            subtext="I keep it simple, clear, and fast."
           />
         </motion.div>
 

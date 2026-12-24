@@ -36,7 +36,7 @@ export function AcademyFinalCTA() {
             Ready to start building?
           </h2>
           <p className="mb-10 mx-auto max-w-lg font-sans text-lg leading-relaxed text-white/65">
-            Our next cohort is forming now. Reserve your spot today and get started with the foundations before seats fill up.
+            The next cohort is forming now. Reserve your spot today and get started with the foundations before seats fill up.
           </p>
 
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">

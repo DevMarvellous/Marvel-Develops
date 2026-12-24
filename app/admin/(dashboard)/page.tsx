@@ -5,6 +5,7 @@ import { AdminBlogQueueManager } from '@/components/admin/AdminBlogQueueManager'
 import { AdminMediaUploader } from '@/components/admin/AdminMediaUploader'
 import { AdminIndexNowCard } from '@/components/admin/AdminIndexNowCard'
 import { AdminSystemHealthCard } from '@/components/admin/AdminSystemHealthCard'
+import { AdminLaunchActionChecklist } from '@/components/admin/AdminLaunchActionChecklist'
 import { GEMINI_DEFAULT_MODEL } from '@/lib/server/gemini'
 import { getEmailConfigStatus } from '@/lib/server/email'
 import { Mail, Sparkles } from 'lucide-react'
@@ -53,6 +54,9 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Money-First Execution Checklist (Outreach, 3 Free Tools & DM Lead Magnets) */}
+      <AdminLaunchActionChecklist />
 
       {/* Live AI, Email & Pixel Health Check */}
       <AdminSystemHealthCard initialHealth={initialHealth} />

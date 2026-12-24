@@ -11,7 +11,7 @@ const items = [
   {
     icon: Video,
     title: 'Live Online Classes',
-    description: 'Join real-time sessions where we build together and you can ask questions as we code.',
+    description: 'Join real-time sessions where we build together live and you can ask me questions as I code.',
     animateFrom: { x: -40, opacity: 0 },
   },
   {
@@ -49,7 +49,7 @@ export function AcademyFormatAndSupport() {
           <SectionHeader
             label="Format & Support"
             headline={<>How the training<br />is delivered.</>}
-            subtext="We ensure you have everything you need to succeed, from live instruction to community support and practical feedback."
+            subtext="I make sure you have everything you need to succeed, from live instruction to community support and practical feedback on your code."
           />
         </motion.div>
 

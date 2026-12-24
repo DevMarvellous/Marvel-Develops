@@ -128,8 +128,8 @@ export function Services() {
           <SectionHeader
             number="01"
             label="Services"
-            headline={<>What we do<br />for our clients.</>}
-            subtext="From everyday tools to complete systems, we build software that makes your business easier to run."
+            headline={<>What I do<br />for my clients.</>}
+            subtext="From everyday tools to complete systems, I build software that makes your business easier to run."
           />
         </motion.div>
 

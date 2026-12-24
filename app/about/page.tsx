@@ -43,15 +43,15 @@ export default function AboutPage() {
     name: 'Marvellous Adepoju',
     alternateName: ['Marvel Develops', 'DevMarvellous'],
     jobTitle: 'Full-Stack Software Developer & System Architect',
-    worksFor: {
+    affiliation: {
       '@type': 'Organization',
-      name: 'Marvel Develops',
-      url: 'https://marveldevelops.com',
+      name: 'Brandsor',
+      url: 'https://brandsor.xyz',
     },
     url: 'https://marveldevelops.com/about',
     image: 'https://marveldevelops.com/founder.jpg',
     description:
-      'Marvellous Adepoju (Marvel Develops) is a full-stack software developer and system architect building custom web apps, portals, and automations for businesses worldwide.',
+      'Marvellous Adepoju is an independent full-stack software developer and system architect operating under his personal brand Marvel Develops — building custom web apps, client portals, and AI/n8n automations for businesses worldwide.',
     knowsAbout: [
       'Full-Stack Web Development',
       'Next.js & React Applications',

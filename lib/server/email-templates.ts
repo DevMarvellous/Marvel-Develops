@@ -73,17 +73,16 @@ export function customerFollowUpEmail(data: EmailSubmissionData): { subject: str
     html: `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0F172A;">
         <p>Hi ${escapeHtml(data.fullName.split(' ')[0])},</p>
-        <p>Thanks for telling us about your project — we've got it, and a real
-        person from the Marvel Develops team will get back to you within 24 hours.</p>
-        <p style="color:#64748B;font-size:13px;margin-bottom:4px;">What you told us:</p>
+        <p>Thanks for telling me about your project — I've received your details, and I will personally review them and get back to you within 24 hours.</p>
+        <p style="color:#64748B;font-size:13px;margin-bottom:4px;">What you shared:</p>
         <p style="font-size:14px;white-space:pre-wrap;">${escapeHtml(data.message)}</p>
-        <p>Want to talk sooner? Chat with us directly on WhatsApp:</p>
+        <p>Want to talk sooner? Chat with me directly on WhatsApp:</p>
         <p>
           <a href="https://wa.me/2349030891731" style="color:#4F46E5;font-weight:600;">
             wa.me/2349030891731
           </a>
         </p>
-        <p style="color:#64748B;font-size:13px;">— The Marvel Develops team</p>
+        <p style="color:#64748B;font-size:13px;">— Marvellous Adepoju<br />Marvel Develops · marveldevelops.com</p>
       </div>
     `,
   }
@@ -162,7 +161,7 @@ export function academyConfirmationEmail(
         <!-- Body -->
         <div style="border:1px solid #E5E7EB;border-top:none;border-radius:0 0 16px 16px;padding:32px;">
           <p style="margin:0 0 16px;">Hi ${firstName},</p>
-          <p style="margin:0 0 16px;line-height:1.6;">You're in — we've received your registration for <strong>Marvel Develops Academy</strong>. We'll be in touch shortly with everything you need to know before your cohort starts.</p>
+          <p style="margin:0 0 16px;line-height:1.6;">You're in — I've received your registration for <strong>Marvel Develops Academy</strong>. I'll be in touch shortly with everything you need to know before your cohort starts.</p>
 
           <!-- What you signed up for -->
           <div style="background:#F4F4F6;border-radius:12px;padding:20px;margin:20px 0;">
@@ -199,16 +198,16 @@ export function academyConfirmationEmail(
             <li style="font-size:14px;line-height:1.7;color:#374151;">Full refund available if you withdraw before the end of week 2.</li>
           </ul>
 
-          <p style="margin:0 0 16px;line-height:1.6;">Join our official WhatsApp group for updates, or message us directly if you have any questions:</p>
+          <p style="margin:0 0 16px;line-height:1.6;">Join the official WhatsApp cohort group for updates, or message me directly if you have any questions:</p>
 
           <!-- WhatsApp CTAs -->
           <div style="text-align:center;margin:24px 0;">
             <a href="${ACADEMY_WHATSAPP_GROUP_URL}" style="display:inline-block;background:#25D366;color:#ffffff;font-weight:700;font-size:15px;padding:14px 28px;border-radius:9999px;text-decoration:none;margin-bottom:10px;">Join WhatsApp Group</a>
             <br />
-            <a href="https://wa.me/2349030891731?text=Hi%2C%20I%20just%20registered%20for%20Marvel%20Develops%20Academy" style="display:inline-block;background:#F1F5F9;color:#0F172A;font-weight:600;font-size:14px;padding:10px 24px;border-radius:9999px;text-decoration:none;margin-top:6px;">Message Direct on WhatsApp</a>
+            <a href="https://wa.me/2349030891731?text=Hi%2C%20I%20just%20registered%20for%20Marvel%20Develops%20Academy" style="display:inline-block;background:#F1F5F9;color:#0F172A;font-weight:600;font-size:14px;padding:10px 24px;border-radius:9999px;text-decoration:none;margin-top:6px;">Message Marvellous on WhatsApp</a>
           </div>
 
-          <p style="margin:24px 0 0;font-size:13px;color:#9CA3AF;">— The Marvel Develops team<br />marveldevelops.com/academy</p>
+          <p style="margin:24px 0 0;font-size:13px;color:#9CA3AF;">— Marvellous Adepoju<br />Marvel Develops Academy · marveldevelops.com/academy</p>
         </div>
 
       </div>
@@ -239,7 +238,7 @@ export function leadMagnetDeliveryEmail(data: { fullName: string; email: string 
 
         <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:24px;margin:24px 0;text-align:center;">
           <h3 style="margin:0 0 8px 0;font-size:18px;color:#0F172A;">Your Automation Checklist is Ready</h3>
-          <p style="margin:0 0 16px 0;color:#64748B;font-size:14px;">Instant access to our step-by-step audit, scope guide, and automation blueprints.</p>
+          <p style="margin:0 0 16px 0;color:#64748B;font-size:14px;">Instant access to my step-by-step audit, scope guide, and automation blueprints.</p>
           <a href="https://marveldevelops.com/checklist" style="display:inline-block;background:#2563EB;color:#ffffff;padding:12px 28px;border-radius:9999px;font-weight:700;text-decoration:none;font-size:14px;">
             Open Interactive Checklist &amp; PDF &rarr;
           </a>

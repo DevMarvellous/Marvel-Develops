@@ -47,7 +47,7 @@ export const featuredEvent: FeaturedEventConfig = {
     {
       title: 'Inside Real Client Portals (Fraogo & Faadey)',
       description:
-        'A transparent behind-the-scenes tour of real systems we built — how self-serve tracking and 1-click PDF invoicing cut support calls by up to 85%.',
+        'A transparent behind-the-scenes tour of real systems I built — how self-serve tracking and 1-click PDF invoicing cut support calls by up to 85%.',
     },
     {
       title: 'Live Business Bottleneck Q&A',
