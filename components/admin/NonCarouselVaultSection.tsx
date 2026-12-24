@@ -12,6 +12,10 @@ import {
   Sparkles,
   ListChecks,
   BarChart2,
+  Eye,
+  EyeOff,
+  Trash2,
+  RotateCcw,
 } from 'lucide-react'
 import {
   PLATFORM_PLAYBOOKS,
@@ -25,7 +29,12 @@ interface NonCarouselVaultSectionProps {
   platform: NonCarouselPlatform
   items: NonCarouselItem[]
   postedIds: Record<string, boolean>
+  hiddenIds: Record<string, boolean>
+  deletedIds: Record<string, boolean>
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
+  onRestoreAll: (bucket: 'hidden' | 'deleted', ids: string[]) => void
 }
 
 function buildCopyPayload(item: NonCarouselItem, variant: 'primary' | 'threads'): string {
@@ -65,11 +74,19 @@ function buildCopyPayload(item: NonCarouselItem, variant: 'primary' | 'threads')
 function NonCarouselCard({
   item,
   isPosted,
+  isHidden,
+  isDeleted,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
 }: {
   item: NonCarouselItem
   isPosted: boolean
+  isHidden: boolean
+  isDeleted: boolean
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
 }) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const [activeVersion, setActiveVersion] = useState<'primary' | 'threads'>('primary')
@@ -110,18 +127,52 @@ function NonCarouselCard({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onTogglePosted(item.id)}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-sans text-xs font-bold transition-colors ${
-            isPosted
-              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-              : 'border border-border bg-white text-navy-deep hover:border-emerald-500 hover:text-emerald-700'
-          }`}
-        >
-          {isPosted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
-          {isPosted ? 'Posted ✓' : 'Mark Posted'}
-        </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {!isDeleted && (
+            <button
+              type="button"
+              onClick={() => onTogglePosted(item.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-sans text-xs font-bold transition-colors ${
+                isPosted
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'border border-border bg-white text-navy-deep hover:border-emerald-500 hover:text-emerald-700'
+              }`}
+            >
+              {isPosted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
+              {isPosted ? 'Posted ✓' : 'Mark Posted'}
+            </button>
+          )}
+
+          {!isDeleted && (
+            <button
+              type="button"
+              onClick={() => onToggleHidden(item.id)}
+              title={isHidden ? 'Unhide this idea' : 'Hide this idea'}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-sans text-xs font-semibold transition-colors ${
+                isHidden
+                  ? 'bg-amber-500 text-white hover:bg-amber-600'
+                  : 'border border-border bg-white text-text-mid hover:border-amber-500 hover:text-amber-700'
+              }`}
+            >
+              {isHidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+              {isHidden ? 'Unhide' : 'Hide'}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onToggleDeleted(item.id)}
+            title={isDeleted ? 'Restore idea' : 'Delete idea'}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-sans text-xs font-semibold transition-colors ${
+              isDeleted
+                ? 'bg-royal-blue text-white hover:bg-royal-blue-dark'
+                : 'border border-border bg-white text-text-mid hover:border-red-500 hover:text-red-600'
+            }`}
+          >
+            {isDeleted ? <RotateCcw className="h-3.5 w-3.5" /> : <Trash2 className="h-3.5 w-3.5" />}
+            {isDeleted ? 'Restore' : 'Delete'}
+          </button>
+        </div>
       </div>
 
       {/* Main Card Body */}
@@ -320,18 +371,6 @@ function NonCarouselCard({
           </div>
         )}
 
-        {/* Cover Photo Idea for Full Substack Articles */}
-        {item.coverImageIdea && (
-          <div className="min-w-0 rounded-2xl border border-indigo-200/80 bg-indigo-50/50 p-3.5">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-800">
-              Suggested Cover Photo
-            </span>
-            <p className="mt-1 break-words font-sans text-xs leading-relaxed text-navy-deep/90">
-              {item.coverImageIdea}
-            </p>
-          </div>
-        )}
-
         {/* Tactical Tip Footer */}
         <p className="border-t border-border/60 pt-2.5 font-sans text-xs text-text-muted">
           <strong className="font-semibold text-navy-deep">Tip: </strong>
@@ -346,12 +385,17 @@ export function NonCarouselVaultSection({
   platform,
   items,
   postedIds,
+  hiddenIds,
+  deletedIds,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
+  onRestoreAll,
 }: NonCarouselVaultSectionProps) {
   const playbook = PLATFORM_PLAYBOOKS[platform]
   const [playbookOpen, setPlaybookOpen] = useState(false)
   const [selectedFormat, setSelectedFormat] = useState<string>('All')
-  const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted' | 'hidden' | 'deleted'>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
@@ -368,28 +412,49 @@ export function NonCarouselVaultSection({
     setVisibleCount(PAGE_SIZE)
   }, [selectedFormat, statusFilter, searchQuery])
 
+  const hiddenCount = useMemo(
+    () => items.filter((item) => Boolean(hiddenIds[item.id]) && !deletedIds[item.id]).length,
+    [items, hiddenIds, deletedIds]
+  )
+  const deletedCount = useMemo(
+    () => items.filter((item) => Boolean(deletedIds[item.id])).length,
+    [items, deletedIds]
+  )
+
+  const scopedForFormatCounts = useMemo(() => {
+    return items.filter((item) => {
+      if (statusFilter === 'hidden') return Boolean(hiddenIds[item.id]) && !deletedIds[item.id]
+      if (statusFilter === 'deleted') return Boolean(deletedIds[item.id])
+      return !hiddenIds[item.id] && !deletedIds[item.id]
+    })
+  }, [items, statusFilter, hiddenIds, deletedIds])
+
   const formatOptions = useMemo(
     () => ['All', ...Array.from(new Set(items.map((item) => item.formatLabel)))],
     [items]
   )
 
   const formatCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: items.length }
-    for (const item of items) {
+    const counts: Record<string, number> = { All: scopedForFormatCounts.length }
+    for (const item of scopedForFormatCounts) {
       counts[item.formatLabel] = (counts[item.formatLabel] || 0) + 1
     }
     return counts
-  }, [items])
+  }, [scopedForFormatCounts])
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
     return items.filter((item) => {
       const matchesFormat = selectedFormat === 'All' || item.formatLabel === selectedFormat
       const isPosted = Boolean(postedIds[item.id])
+      const isHidden = Boolean(hiddenIds[item.id]) && !deletedIds[item.id]
+      const isDeleted = Boolean(deletedIds[item.id])
       const matchesStatus =
-        statusFilter === 'all' ||
-        (statusFilter === 'ready' && !isPosted) ||
-        (statusFilter === 'posted' && isPosted)
+        (statusFilter === 'all' && !isHidden && !isDeleted) ||
+        (statusFilter === 'ready' && !isHidden && !isDeleted && !isPosted) ||
+        (statusFilter === 'posted' && !isHidden && !isDeleted && isPosted) ||
+        (statusFilter === 'hidden' && isHidden) ||
+        (statusFilter === 'deleted' && isDeleted)
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -398,7 +463,7 @@ export function NonCarouselVaultSection({
         item.formatLabel.toLowerCase().includes(q)
       return matchesFormat && matchesStatus && matchesSearch
     })
-  }, [items, selectedFormat, statusFilter, searchQuery, postedIds])
+  }, [items, selectedFormat, statusFilter, searchQuery, postedIds, hiddenIds, deletedIds])
 
   const visibleItems = filteredItems.slice(0, visibleCount)
   const remainingCount = Math.max(0, filteredItems.length - visibleItems.length)
@@ -482,19 +547,31 @@ export function NonCarouselVaultSection({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
-              {(['all', 'ready', 'posted'] as const).map((st) => (
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
+              {(
+                [
+                  { id: 'all', label: 'All' },
+                  { id: 'ready', label: 'Ready' },
+                  { id: 'posted', label: 'Posted' },
+                  { id: 'hidden', label: `Hidden (${hiddenCount})` },
+                  { id: 'deleted', label: `Deleted (${deletedCount})` },
+                ] as const
+              ).map((st) => (
                 <button
-                  key={st}
+                  key={st.id}
                   type="button"
-                  onClick={() => setStatusFilter(st)}
-                  className={`rounded-full px-3 py-1 font-sans text-xs font-semibold capitalize transition-colors ${
-                    statusFilter === st
-                      ? 'bg-navy-deep text-white'
+                  onClick={() => setStatusFilter(st.id)}
+                  className={`rounded-full px-3 py-1 font-sans text-xs font-semibold transition-colors ${
+                    statusFilter === st.id
+                      ? st.id === 'deleted'
+                        ? 'bg-red-600 text-white'
+                        : st.id === 'hidden'
+                        ? 'bg-amber-600 text-white'
+                        : 'bg-navy-deep text-white'
                       : 'text-text-mid hover:text-navy-deep'
                   }`}
                 >
-                  {st}
+                  {st.label}
                 </button>
               ))}
             </div>
@@ -521,6 +598,27 @@ export function NonCarouselVaultSection({
             </button>
           ))}
         </div>
+
+        {(statusFilter === 'hidden' || statusFilter === 'deleted') && filteredItems.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs">
+            <span className="font-sans font-medium text-navy-deep">
+              Viewing {filteredItems.length} {statusFilter} {playbook.shortLabel} item{filteredItems.length === 1 ? '' : 's'}. Unhide or restore anytime.
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                onRestoreAll(
+                  statusFilter,
+                  filteredItems.map((i) => i.id)
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-full bg-navy-deep px-3 py-1 font-sans text-xs font-bold text-white hover:bg-royal-blue"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              {statusFilter === 'hidden' ? 'Unhide All Shown' : 'Restore All Shown'}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Cards Grid */}
@@ -531,7 +629,11 @@ export function NonCarouselVaultSection({
               key={item.id}
               item={item}
               isPosted={Boolean(postedIds[item.id])}
+              isHidden={Boolean(hiddenIds[item.id]) && !deletedIds[item.id]}
+              isDeleted={Boolean(deletedIds[item.id])}
               onTogglePosted={onTogglePosted}
+              onToggleHidden={onToggleHidden}
+              onToggleDeleted={onToggleDeleted}
             />
           ))}
 

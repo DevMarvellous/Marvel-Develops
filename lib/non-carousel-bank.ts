@@ -20,6 +20,8 @@ export {
 } from '@/lib/funnel-content-pack'
 export { videoShortsPack } from '@/lib/video-shorts-pack'
 export { youtubeLongformPack } from '@/lib/youtube-longform-pack'
+export { techVideoShortsPack } from '@/lib/tech-videos-shorts'
+export { techVideoLongformPack } from '@/lib/tech-videos-longform'
 export { socialVolumeX, socialVolumeLinkedin } from '@/lib/social-volume-pack'
 
 import type { NonCarouselItem, NonCarouselPlatform } from '@/lib/non-carousel-types'
@@ -45,6 +47,8 @@ import {
 } from '@/lib/funnel-content-pack'
 import { videoShortsPack } from '@/lib/video-shorts-pack'
 import { youtubeLongformPack } from '@/lib/youtube-longform-pack'
+import { techVideoShortsPack } from '@/lib/tech-videos-shorts'
+import { techVideoLongformPack } from '@/lib/tech-videos-longform'
 import { socialVolumeX, socialVolumeLinkedin } from '@/lib/social-volume-pack'
 
 export const substackPersonalPosts: NonCarouselItem[] = [
@@ -57,9 +61,11 @@ export const substackPersonalPosts: NonCarouselItem[] = [
 ]
 
 export const nonCarouselBank: NonCarouselItem[] = [
+  ...techVideoShortsPack,
   ...videoShortsPack,
   ...funnelVideoScripts,
   ...humanVideoScripts,
+  ...techVideoLongformPack,
   ...youtubeLongformPack,
   ...socialVolumeX,
   ...funnelXThreadsPosts,

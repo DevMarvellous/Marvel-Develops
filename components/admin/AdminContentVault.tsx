@@ -16,6 +16,10 @@ import {
   Loader2,
   FolderOpen,
   Search,
+  Eye,
+  EyeOff,
+  Trash2,
+  RotateCcw,
 } from 'lucide-react'
 import {
   contentBank,
@@ -38,11 +42,14 @@ import { singleVisualsBank } from '@/lib/single-visuals-bank'
 import { bespokeVisualsBank } from '@/lib/bespoke-visuals-bank'
 
 const STORAGE_KEY = 'marvel_content_vault_posted_v1'
+const HIDDEN_STORAGE_KEY = 'marvel_content_vault_hidden_v1'
+const DELETED_STORAGE_KEY = 'marvel_content_vault_deleted_v1'
 const CANVA_FOLDER_URL = 'https://www.canva.com/folder/FAHcqPaq6ds'
 const CAROUSEL_PAGE_SIZE = 8
 
 type VaultFormatTab = 'bespoke-png' | 'carousels' | 'single-visuals' | NonCarouselPlatform
 type CopyTab = 'instagram' | 'linkedin' | 'x' | 'video'
+type VaultStatusFilter = 'all' | 'ready' | 'posted' | 'hidden' | 'deleted'
 
 /**
  * Converts a 1080x1350 SVG string into a crisp 1080x1350 PNG Blob natively in the browser.
@@ -100,11 +107,19 @@ function triggerDownload(blob: Blob, filename: string) {
 function PostVaultCard({
   post,
   isPosted,
+  isHidden,
+  isDeleted,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
 }: {
   post: ContentPost
   isPosted: boolean
+  isHidden: boolean
+  isDeleted: boolean
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
   const [template, setTemplate] = useState<CarouselTemplate>(post.defaultTemplate || 'editorial')
@@ -264,18 +279,52 @@ function PostVaultCard({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onTogglePosted(post.id)}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-bold transition-colors ${
-            isPosted
-              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-              : 'border border-border bg-white text-navy-deep hover:border-emerald-500 hover:text-emerald-700'
-          }`}
-        >
-          {isPosted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
-          {isPosted ? 'Posted ✓' : 'Mark Posted'}
-        </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {!isDeleted && (
+            <button
+              type="button"
+              onClick={() => onTogglePosted(post.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-bold transition-colors ${
+                isPosted
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'border border-border bg-white text-navy-deep hover:border-emerald-500 hover:text-emerald-700'
+              }`}
+            >
+              {isPosted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
+              {isPosted ? 'Posted ✓' : 'Mark Posted'}
+            </button>
+          )}
+
+          {!isDeleted && (
+            <button
+              type="button"
+              onClick={() => onToggleHidden(post.id)}
+              title={isHidden ? 'Unhide this item' : 'Hide this item'}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
+                isHidden
+                  ? 'bg-amber-500 text-white hover:bg-amber-600'
+                  : 'border border-border bg-white text-text-mid hover:border-amber-500 hover:text-amber-700'
+              }`}
+            >
+              {isHidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+              {isHidden ? 'Unhide' : 'Hide'}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onToggleDeleted(post.id)}
+            title={isDeleted ? 'Restore from deleted' : 'Delete item'}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
+              isDeleted
+                ? 'bg-royal-blue text-white hover:bg-royal-blue-dark'
+                : 'border border-border bg-white text-text-mid hover:border-red-500 hover:text-red-600'
+            }`}
+          >
+            {isDeleted ? <RotateCcw className="h-3.5 w-3.5" /> : <Trash2 className="h-3.5 w-3.5" />}
+            {isDeleted ? 'Restore' : 'Delete'}
+          </button>
+        </div>
       </div>
 
       {/* Main Split: Left Slide Carousel Preview | Right Copy & Scripts */}
@@ -522,15 +571,21 @@ export function AdminContentVault() {
   const [formatTab, setFormatTab] = useState<VaultFormatTab>('bespoke-png')
   const [selectedBatch, setSelectedBatch] = useState<string>('All')
   const [selectedPillar, setSelectedPillar] = useState<'All' | ContentPillar>('All')
-  const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
+  const [statusFilter, setStatusFilter] = useState<VaultStatusFilter>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(CAROUSEL_PAGE_SIZE)
   const [postedIds, setPostedIds] = useState<Record<string, boolean>>({})
+  const [hiddenIds, setHiddenIds] = useState<Record<string, boolean>>({})
+  const [deletedIds, setDeletedIds] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) setPostedIds(JSON.parse(saved))
+      const savedHidden = localStorage.getItem(HIDDEN_STORAGE_KEY)
+      if (savedHidden) setHiddenIds(JSON.parse(savedHidden))
+      const savedDeleted = localStorage.getItem(DELETED_STORAGE_KEY)
+      if (savedDeleted) setDeletedIds(JSON.parse(savedDeleted))
     } catch {
       // Ignore storage read errors
     }
@@ -540,16 +595,76 @@ export function AdminContentVault() {
     setVisibleCount(CAROUSEL_PAGE_SIZE)
   }, [selectedBatch, selectedPillar, statusFilter, searchQuery])
 
+  const persistMap = (key: string, value: Record<string, boolean>) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      // Ignore storage write errors
+    }
+  }
+
   const togglePosted = (id: string) => {
     setPostedIds((prev) => {
       const next = { ...prev, [id]: !prev[id] }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // Ignore storage write errors
-      }
+      persistMap(STORAGE_KEY, next)
       return next
     })
+  }
+
+  const toggleHidden = (id: string) => {
+    setHiddenIds((prev) => {
+      const nextVal = !prev[id]
+      const next = { ...prev }
+      if (nextVal) next[id] = true
+      else delete next[id]
+      persistMap(HIDDEN_STORAGE_KEY, next)
+      return next
+    })
+    setDeletedIds((prev) => {
+      if (!prev[id]) return prev
+      const next = { ...prev }
+      delete next[id]
+      persistMap(DELETED_STORAGE_KEY, next)
+      return next
+    })
+  }
+
+  const toggleDeleted = (id: string) => {
+    setDeletedIds((prev) => {
+      const nextVal = !prev[id]
+      const next = { ...prev }
+      if (nextVal) next[id] = true
+      else delete next[id]
+      persistMap(DELETED_STORAGE_KEY, next)
+      return next
+    })
+    setHiddenIds((prev) => {
+      if (!prev[id]) return prev
+      const next = { ...prev }
+      delete next[id]
+      persistMap(HIDDEN_STORAGE_KEY, next)
+      return next
+    })
+  }
+
+  const restoreIdsFrom = (bucket: 'hidden' | 'deleted', ids: string[]) => {
+    if (ids.length === 0) return
+    const idSet = new Set(ids)
+    if (bucket === 'hidden') {
+      setHiddenIds((prev) => {
+        const next = { ...prev }
+        idSet.forEach((id) => delete next[id])
+        persistMap(HIDDEN_STORAGE_KEY, next)
+        return next
+      })
+    } else {
+      setDeletedIds((prev) => {
+        const next = { ...prev }
+        idSet.forEach((id) => delete next[id])
+        persistMap(DELETED_STORAGE_KEY, next)
+        return next
+      })
+    }
   }
 
   const orderedBatchNames = useMemo(
@@ -558,25 +673,33 @@ export function AdminContentVault() {
   )
   const batches = useMemo(() => ['All', ...orderedBatchNames], [orderedBatchNames])
 
+  const carouselScopedForCounts = useMemo(() => {
+    return contentBank.filter((p) => {
+      if (statusFilter === 'hidden') return Boolean(hiddenIds[p.id]) && !deletedIds[p.id]
+      if (statusFilter === 'deleted') return Boolean(deletedIds[p.id])
+      return !hiddenIds[p.id] && !deletedIds[p.id]
+    })
+  }, [statusFilter, hiddenIds, deletedIds])
+
   const batchCounts = useMemo(() => {
-    const map: Record<string, number> = { All: contentBank.length }
-    for (const p of contentBank) {
+    const map: Record<string, number> = { All: carouselScopedForCounts.length }
+    for (const p of carouselScopedForCounts) {
       map[p.batch] = (map[p.batch] || 0) + 1
     }
     return map
-  }, [])
+  }, [carouselScopedForCounts])
 
   const pillarCounts = useMemo(() => {
     const scope =
       selectedBatch === 'All'
-        ? contentBank
-        : contentBank.filter((p) => p.batch === selectedBatch)
+        ? carouselScopedForCounts
+        : carouselScopedForCounts.filter((p) => p.batch === selectedBatch)
     const map: Record<string, number> = { All: scope.length }
     for (const p of scope) {
       map[p.pillar] = (map[p.pillar] || 0) + 1
     }
     return map
-  }, [selectedBatch])
+  }, [selectedBatch, carouselScopedForCounts])
 
   const platformCounts = useMemo(() => {
     const counts: Record<NonCarouselPlatform, number> = {
@@ -589,19 +712,53 @@ export function AdminContentVault() {
       'beehiiv-digest': 0,
     }
     for (const item of nonCarouselBank) {
-      counts[item.platform] += 1
+      if (!hiddenIds[item.id] && !deletedIds[item.id]) {
+        counts[item.platform] += 1
+      }
     }
     return counts
-  }, [])
+  }, [hiddenIds, deletedIds])
+
+  const activeBespokeCount = useMemo(
+    () => bespokeVisualsBank.filter((item) => !hiddenIds[item.id] && !deletedIds[item.id]).length,
+    [hiddenIds, deletedIds]
+  )
+  const activeCarouselCount = useMemo(
+    () => contentBank.filter((p) => !hiddenIds[p.id] && !deletedIds[p.id]).length,
+    [hiddenIds, deletedIds]
+  )
+  const activeSingleCount = useMemo(
+    () => singleVisualsBank.filter((item) => !hiddenIds[item.id] && !deletedIds[item.id]).length,
+    [hiddenIds, deletedIds]
+  )
+
+  const carouselHiddenCount = useMemo(
+    () => contentBank.filter((p) => Boolean(hiddenIds[p.id]) && !deletedIds[p.id]).length,
+    [hiddenIds, deletedIds]
+  )
+  const carouselDeletedCount = useMemo(
+    () => contentBank.filter((p) => Boolean(deletedIds[p.id])).length,
+    [deletedIds]
+  )
 
   const activeItemsIds = useMemo(() => {
+    if (formatTab === 'bespoke-png') return bespokeVisualsBank.map((item) => item.id)
     if (formatTab === 'carousels') return contentBank.map((p) => p.id)
     if (formatTab === 'single-visuals') return singleVisualsBank.map((item) => item.id)
     return nonCarouselBank.filter((item) => item.platform === formatTab).map((item) => item.id)
   }, [formatTab])
 
-  const activePostedCount = activeItemsIds.filter((id) => postedIds[id]).length
-  const activeReadyCount = activeItemsIds.length - activePostedCount
+  const activeTabHiddenCount = activeItemsIds.filter((id) => hiddenIds[id] && !deletedIds[id]).length
+  const activeTabDeletedCount = activeItemsIds.filter((id) => deletedIds[id]).length
+  const activeVisibleTabIds = activeItemsIds.filter((id) => !hiddenIds[id] && !deletedIds[id])
+  const activePostedCount = activeVisibleTabIds.filter((id) => postedIds[id]).length
+  const activeReadyCount = activeVisibleTabIds.length - activePostedCount
+
+  const totalVisiblePieces =
+    activeBespokeCount +
+    activeCarouselCount +
+    activeSingleCount +
+    Object.values(platformCounts).reduce((sum, n) => sum + n, 0)
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -609,10 +766,14 @@ export function AdminContentVault() {
       const matchesBatch = selectedBatch === 'All' || post.batch === selectedBatch
       const matchesPillar = selectedPillar === 'All' || post.pillar === selectedPillar
       const isPosted = Boolean(postedIds[post.id])
+      const isHidden = Boolean(hiddenIds[post.id]) && !deletedIds[post.id]
+      const isDeleted = Boolean(deletedIds[post.id])
       const matchesStatus =
-        statusFilter === 'all' ||
-        (statusFilter === 'ready' && !isPosted) ||
-        (statusFilter === 'posted' && isPosted)
+        (statusFilter === 'all' && !isHidden && !isDeleted) ||
+        (statusFilter === 'ready' && !isHidden && !isDeleted && !isPosted) ||
+        (statusFilter === 'posted' && !isHidden && !isDeleted && isPosted) ||
+        (statusFilter === 'hidden' && isHidden) ||
+        (statusFilter === 'deleted' && isDeleted)
       const matchesSearch =
         !q ||
         post.title.toLowerCase().includes(q) ||
@@ -621,7 +782,7 @@ export function AdminContentVault() {
         post.batch.toLowerCase().includes(q)
       return matchesBatch && matchesPillar && matchesStatus && matchesSearch
     })
-  }, [selectedBatch, selectedPillar, statusFilter, searchQuery, postedIds])
+  }, [selectedBatch, selectedPillar, statusFilter, searchQuery, postedIds, hiddenIds, deletedIds])
 
   const visiblePosts = useMemo(
     () => filteredPosts.slice(0, visibleCount),
@@ -652,7 +813,7 @@ export function AdminContentVault() {
           <div className="min-w-0">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-gold/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-gold">
               <Smartphone className="h-3.5 w-3.5" />
-              Daily Posting Hub · {contentBank.length + singleVisualsBank.length + nonCarouselBank.length} Total Pieces
+              Daily Posting Hub · {totalVisiblePieces} Active Pieces
             </span>
             <h1 className="mt-2.5 font-display text-xl font-black tracking-tight sm:mt-3 sm:text-3xl">
               Marvel Develops Content Vault
@@ -664,13 +825,23 @@ export function AdminContentVault() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2.5 sm:flex-col sm:items-end">
-            <div className="flex items-center gap-2 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span className="rounded-full bg-royal-blue/25 px-3 py-1 font-bold text-blue-200">
                 {activeReadyCount} Ready
               </span>
               <span className="rounded-full bg-emerald-500/20 px-3 py-1 font-bold text-emerald-300">
                 {activePostedCount} Posted
               </span>
+              {activeTabHiddenCount > 0 && (
+                <span className="rounded-full bg-amber-500/20 px-3 py-1 font-bold text-amber-300">
+                  {activeTabHiddenCount} Hidden
+                </span>
+              )}
+              {activeTabDeletedCount > 0 && (
+                <span className="rounded-full bg-red-500/20 px-3 py-1 font-bold text-red-300">
+                  {activeTabDeletedCount} Deleted
+                </span>
+              )}
             </div>
             <div className="flex flex-wrap items-center justify-end gap-2">
               <AdminInstallAppButton />
@@ -701,7 +872,7 @@ export function AdminContentVault() {
                 : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
             }`}
           >
-            Bespoke PNGs ({bespokeVisualsBank.length})
+            Bespoke PNGs ({activeBespokeCount})
           </button>
 
           <button
@@ -713,7 +884,7 @@ export function AdminContentVault() {
                 : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
             }`}
           >
-            Legacy SVGs ({contentBank.length})
+            Legacy SVGs ({activeCarouselCount})
           </button>
 
           <button
@@ -725,7 +896,7 @@ export function AdminContentVault() {
                 : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
             }`}
           >
-            Single Visuals ({singleVisualsBank.length})
+            Single Visuals ({activeSingleCount})
           </button>
 
           {PLATFORM_ORDER.map((platformId) => {
@@ -751,7 +922,12 @@ export function AdminContentVault() {
       {formatTab === 'bespoke-png' ? (
         <BespokeVisualsVaultSection
           postedIds={postedIds}
+          hiddenIds={hiddenIds}
+          deletedIds={deletedIds}
           onTogglePosted={togglePosted}
+          onToggleHidden={toggleHidden}
+          onToggleDeleted={toggleDeleted}
+          onRestoreAll={(bucket, ids) => restoreIdsFrom(bucket, ids)}
         />
       ) : formatTab === 'carousels' ? (
         <>
@@ -787,17 +963,31 @@ export function AdminContentVault() {
                   ))}
                 </div>
 
-                <div className="flex w-fit shrink-0 items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
-                  {(['all', 'ready', 'posted'] as const).map((st) => (
+                <div className="flex w-fit max-w-full shrink-0 flex-wrap items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
+                  {(
+                    [
+                      { id: 'all', label: 'All' },
+                      { id: 'ready', label: 'Ready' },
+                      { id: 'posted', label: 'Posted' },
+                      { id: 'hidden', label: `Hidden (${carouselHiddenCount})` },
+                      { id: 'deleted', label: `Deleted (${carouselDeletedCount})` },
+                    ] as const
+                  ).map((st) => (
                     <button
-                      key={st}
+                      key={st.id}
                       type="button"
-                      onClick={() => setStatusFilter(st)}
-                      className={`rounded-full px-3 py-1 font-sans text-xs font-semibold capitalize transition-colors ${
-                        statusFilter === st ? 'bg-navy-deep text-white' : 'text-text-mid hover:text-navy-deep'
+                      onClick={() => setStatusFilter(st.id)}
+                      className={`rounded-full px-3 py-1 font-sans text-xs font-semibold transition-colors ${
+                        statusFilter === st.id
+                          ? st.id === 'deleted'
+                            ? 'bg-red-600 text-white'
+                            : st.id === 'hidden'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-navy-deep text-white'
+                          : 'text-text-mid hover:text-navy-deep'
                       }`}
                     >
-                      {st}
+                      {st.label}
                     </button>
                   ))}
                 </div>
@@ -826,6 +1016,27 @@ export function AdminContentVault() {
                 Showing {visiblePosts.length} of {filteredPosts.length} carousels
               </span>
             </div>
+
+            {(statusFilter === 'hidden' || statusFilter === 'deleted') && filteredPosts.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs">
+                <span className="font-sans font-medium text-navy-deep">
+                  Viewing {filteredPosts.length} {statusFilter} carousel{filteredPosts.length === 1 ? '' : 's'}. You can bring any of them back anytime.
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    restoreIdsFrom(
+                      statusFilter,
+                      filteredPosts.map((p) => p.id)
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-navy-deep px-3 py-1 font-sans text-xs font-bold text-white hover:bg-royal-blue"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  {statusFilter === 'hidden' ? 'Unhide All Shown' : 'Restore All Shown'}
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Grouped Batch Sections */}
@@ -848,7 +1059,11 @@ export function AdminContentVault() {
                         key={post.id}
                         post={post}
                         isPosted={Boolean(postedIds[post.id])}
+                        isHidden={Boolean(hiddenIds[post.id]) && !deletedIds[post.id]}
+                        isDeleted={Boolean(deletedIds[post.id])}
                         onTogglePosted={togglePosted}
+                        onToggleHidden={toggleHidden}
+                        onToggleDeleted={toggleDeleted}
                       />
                     ))}
                   </div>
@@ -887,14 +1102,24 @@ export function AdminContentVault() {
         <SingleVisualsVaultSection
           items={singleVisualsBank}
           postedIds={postedIds}
+          hiddenIds={hiddenIds}
+          deletedIds={deletedIds}
           onTogglePosted={togglePosted}
+          onToggleHidden={toggleHidden}
+          onToggleDeleted={toggleDeleted}
+          onRestoreAll={(bucket, ids) => restoreIdsFrom(bucket, ids)}
         />
       ) : (
         <NonCarouselVaultSection
           platform={formatTab}
           items={activeNonCarouselItems}
           postedIds={postedIds}
+          hiddenIds={hiddenIds}
+          deletedIds={deletedIds}
           onTogglePosted={togglePosted}
+          onToggleHidden={toggleHidden}
+          onToggleDeleted={toggleDeleted}
+          onRestoreAll={(bucket, ids) => restoreIdsFrom(bucket, ids)}
         />
       )}
     </div>

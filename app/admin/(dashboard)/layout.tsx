@@ -47,6 +47,12 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
             >
               📱 Content Vault
             </Link>
+            <Link
+              href="/admin/invoices"
+              className="flex-1 rounded-full border border-border bg-[#F8FAFC] px-3.5 py-1.5 text-center font-sans text-xs font-bold text-navy-deep transition-colors hover:border-royal-blue hover:text-royal-blue sm:flex-initial sm:text-sm"
+            >
+              🧾 Invoices &amp; PDF
+            </Link>
           </nav>
         </div>
       </header>

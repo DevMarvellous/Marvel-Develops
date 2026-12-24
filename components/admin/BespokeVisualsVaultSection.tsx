@@ -11,6 +11,10 @@ import {
   Circle,
   Images,
   Image as ImageIcon,
+  Eye,
+  EyeOff,
+  Trash2,
+  RotateCcw,
 } from 'lucide-react'
 import {
   bespokeVisualsBank,
@@ -30,11 +34,19 @@ function downloadUrl(url: string, filename: string) {
 function BespokeVisualCard({
   item,
   isPosted,
+  isHidden,
+  isDeleted,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
 }: {
   item: BespokeVisualItem
   isPosted: boolean
+  isHidden: boolean
+  isDeleted: boolean
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
 }) {
   const [slideIdx, setSlideIdx] = useState(0)
   const [copied, setCopied] = useState(false)
@@ -167,27 +179,59 @@ function BespokeVisualCard({
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onTogglePosted(item.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-sans text-xs font-semibold transition-colors ${
-                  isPosted
-                    ? 'bg-emerald-600 text-white'
-                    : 'border border-border bg-white text-text-mid hover:border-navy-deep hover:text-navy-deep'
-                }`}
-              >
-                {isPosted ? (
-                  <>
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Posted
-                  </>
-                ) : (
-                  <>
-                    <Circle className="h-3.5 w-3.5" />
-                    Mark Posted
-                  </>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {!isDeleted && (
+                  <button
+                    type="button"
+                    onClick={() => onTogglePosted(item.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-sans text-xs font-semibold transition-colors ${
+                      isPosted
+                        ? 'bg-emerald-600 text-white'
+                        : 'border border-border bg-white text-text-mid hover:border-navy-deep hover:text-navy-deep'
+                    }`}
+                  >
+                    {isPosted ? (
+                      <>
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        Posted
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="h-3.5 w-3.5" />
+                        Mark Posted
+                      </>
+                    )}
+                  </button>
                 )}
-              </button>
+
+                {!isDeleted && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleHidden(item.id)}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-sans text-xs font-semibold transition-colors ${
+                      isHidden
+                        ? 'bg-amber-500 text-white hover:bg-amber-600'
+                        : 'border border-border bg-white text-text-mid hover:border-amber-500 hover:text-amber-700'
+                    }`}
+                  >
+                    {isHidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                    {isHidden ? 'Unhide' : 'Hide'}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onToggleDeleted(item.id)}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-sans text-xs font-semibold transition-colors ${
+                    isDeleted
+                      ? 'bg-royal-blue text-white hover:bg-royal-blue-dark'
+                      : 'border border-border bg-white text-text-mid hover:border-red-500 hover:text-red-600'
+                  }`}
+                >
+                  {isDeleted ? <RotateCcw className="h-3.5 w-3.5" /> : <Trash2 className="h-3.5 w-3.5" />}
+                  {isDeleted ? 'Restore' : 'Delete'}
+                </button>
+              </div>
             </div>
 
             <div>
@@ -252,66 +296,165 @@ function BespokeVisualCard({
 
 export function BespokeVisualsVaultSection({
   postedIds,
+  hiddenIds,
+  deletedIds,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
+  onRestoreAll,
 }: {
   postedIds: Record<string, boolean>
+  hiddenIds: Record<string, boolean>
+  deletedIds: Record<string, boolean>
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
+  onRestoreAll: (bucket: 'hidden' | 'deleted', ids: string[]) => void
 }) {
   const [kindFilter, setKindFilter] = useState<'all' | BespokeVisualKind>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted' | 'hidden' | 'deleted'>('all')
+
+  const hiddenCount = useMemo(
+    () => bespokeVisualsBank.filter((i) => Boolean(hiddenIds[i.id]) && !deletedIds[i.id]).length,
+    [hiddenIds, deletedIds]
+  )
+  const deletedCount = useMemo(
+    () => bespokeVisualsBank.filter((i) => Boolean(deletedIds[i.id])).length,
+    [deletedIds]
+  )
 
   const filtered = useMemo(() => {
-    if (kindFilter === 'all') return bespokeVisualsBank
-    return bespokeVisualsBank.filter((item) => item.kind === kindFilter)
-  }, [kindFilter])
+    return bespokeVisualsBank.filter((item) => {
+      const matchesKind = kindFilter === 'all' || item.kind === kindFilter
+      const isPosted = Boolean(postedIds[item.id])
+      const isHidden = Boolean(hiddenIds[item.id]) && !deletedIds[item.id]
+      const isDeleted = Boolean(deletedIds[item.id])
+      const matchesStatus =
+        (statusFilter === 'all' && !isHidden && !isDeleted) ||
+        (statusFilter === 'ready' && !isHidden && !isDeleted && !isPosted) ||
+        (statusFilter === 'posted' && !isHidden && !isDeleted && isPosted) ||
+        (statusFilter === 'hidden' && isHidden) ||
+        (statusFilter === 'deleted' && isDeleted)
+      return matchesKind && matchesStatus
+    })
+  }, [kindFilter, statusFilter, postedIds, hiddenIds, deletedIds])
 
-  const carouselCount = bespokeVisualsBank.filter((i) => i.kind === 'carousel').length
-  const singleCount = bespokeVisualsBank.filter((i) => i.kind === 'single').length
-  const totalPngs = bespokeVisualsBank.reduce((sum, item) => sum + item.slides.length, 0)
+  const activePool = useMemo(
+    () => bespokeVisualsBank.filter((i) => !hiddenIds[i.id] && !deletedIds[i.id]),
+    [hiddenIds, deletedIds]
+  )
+  const carouselCount = activePool.filter((i) => i.kind === 'carousel').length
+  const singleCount = activePool.filter((i) => i.kind === 'single').length
+  const totalPngs = activePool.reduce((sum, item) => sum + item.slides.length, 0)
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:rounded-3xl sm:p-5">
-        <div>
-          <h2 className="font-display text-lg font-bold text-navy-deep sm:text-xl">
-            Bespoke PNG Studio ({totalPngs} Full-Res 1080×1350 PNGs)
-          </h2>
-          <p className="mt-0.5 font-sans text-xs text-text-mid sm:text-sm">
-            Print-sharp native PNG exports — zero SVG blur, zero repetitive templates, 100% honest copy.
-          </p>
+      <div className="space-y-3 rounded-2xl border border-border bg-white p-4 sm:rounded-3xl sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-lg font-bold text-navy-deep sm:text-xl">
+              Bespoke PNG Studio ({totalPngs} Full-Res 1080×1350 PNGs)
+            </h2>
+            <p className="mt-0.5 font-sans text-xs text-text-mid sm:text-sm">
+              Print-sharp native PNG exports — zero SVG blur, zero repetitive templates, 100% honest copy.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { id: 'all' as const, label: `All (${activePool.length})` },
+              { id: 'carousel' as const, label: `5-Slide Carousels (${carouselCount})` },
+              { id: 'single' as const, label: `1-Image Posts (${singleCount})` },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setKindFilter(tab.id)}
+                className={`rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition-colors ${
+                  kindFilter === tab.id
+                    ? 'bg-navy-deep text-white'
+                    : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {[
-            { id: 'all' as const, label: `All (${bespokeVisualsBank.length})` },
-            { id: 'carousel' as const, label: `5-Slide Carousels (${carouselCount})` },
-            { id: 'single' as const, label: `1-Image Posts (${singleCount})` },
-          ].map((tab) => (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3">
+          <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
+            {(
+              [
+                { id: 'all', label: 'All' },
+                { id: 'ready', label: 'Ready' },
+                { id: 'posted', label: 'Posted' },
+                { id: 'hidden', label: `Hidden (${hiddenCount})` },
+                { id: 'deleted', label: `Deleted (${deletedCount})` },
+              ] as const
+            ).map((st) => (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => setStatusFilter(st.id)}
+                className={`rounded-full px-3 py-1 font-sans text-xs font-semibold transition-colors ${
+                  statusFilter === st.id
+                    ? st.id === 'deleted'
+                      ? 'bg-red-600 text-white'
+                      : st.id === 'hidden'
+                      ? 'bg-amber-600 text-white'
+                      : 'bg-navy-deep text-white'
+                    : 'text-text-mid hover:text-navy-deep'
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+
+          {(statusFilter === 'hidden' || statusFilter === 'deleted') && filtered.length > 0 && (
             <button
-              key={tab.id}
               type="button"
-              onClick={() => setKindFilter(tab.id)}
-              className={`rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition-colors ${
-                kindFilter === tab.id
-                  ? 'bg-navy-deep text-white'
-                  : 'border border-border bg-[#F8FAFC] text-text-mid hover:text-navy-deep'
-              }`}
+              onClick={() =>
+                onRestoreAll(
+                  statusFilter,
+                  filtered.map((i) => i.id)
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-full bg-navy-deep px-3 py-1 font-sans text-xs font-bold text-white hover:bg-royal-blue"
             >
-              {tab.label}
+              <RotateCcw className="h-3.5 w-3.5" />
+              {statusFilter === 'hidden' ? 'Unhide All Shown' : 'Restore All Shown'}
             </button>
+          )}
+        </div>
+      </div>
+
+      {filtered.length > 0 ? (
+        <div className="space-y-6">
+          {filtered.map((item) => (
+            <BespokeVisualCard
+              key={item.id}
+              item={item}
+              isPosted={Boolean(postedIds[item.id])}
+              isHidden={Boolean(hiddenIds[item.id]) && !deletedIds[item.id]}
+              isDeleted={Boolean(deletedIds[item.id])}
+              onTogglePosted={onTogglePosted}
+              onToggleHidden={onToggleHidden}
+              onToggleDeleted={onToggleDeleted}
+            />
           ))}
         </div>
-      </div>
-
-      <div className="space-y-6">
-        {filtered.map((item) => (
-          <BespokeVisualCard
-            key={item.id}
-            item={item}
-            isPosted={Boolean(postedIds[item.id])}
-            onTogglePosted={onTogglePosted}
-          />
-        ))}
-      </div>
+      ) : (
+        <div className="rounded-2xl border border-dashed border-border bg-white p-10 text-center sm:rounded-3xl">
+          <p className="font-display text-lg font-bold text-navy-deep">
+            No bespoke PNGs in this view
+          </p>
+          <p className="mt-1 font-sans text-sm text-text-muted">
+            Switch status or format filters above to view your active, hidden, or deleted visuals.
+          </p>
+        </div>
+      )}
     </div>
   )
 }

@@ -11,6 +11,10 @@ import {
   Loader2,
   BookOpen,
   Image as ImageIcon,
+  Eye,
+  EyeOff,
+  Trash2,
+  RotateCcw,
 } from 'lucide-react'
 import {
   getSingleVisualDimensions,
@@ -42,7 +46,12 @@ const LAYOUT_LABELS: Record<SingleVisualLayout, string> = {
 interface SingleVisualsVaultSectionProps {
   items: SingleVisualItem[]
   postedIds: Record<string, boolean>
+  hiddenIds: Record<string, boolean>
+  deletedIds: Record<string, boolean>
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
+  onRestoreAll: (bucket: 'hidden' | 'deleted', ids: string[]) => void
 }
 
 async function svgToExactPngBlob(
@@ -102,11 +111,19 @@ function triggerDownload(blob: Blob, filename: string) {
 function SingleVisualCard({
   item,
   isPosted,
+  isHidden,
+  isDeleted,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
 }: {
   item: SingleVisualItem
   isPosted: boolean
+  isHidden: boolean
+  isDeleted: boolean
   onTogglePosted: (id: string) => void
+  onToggleHidden: (id: string) => void
+  onToggleDeleted: (id: string) => void
 }) {
   const [theme, setTheme] = useState<SingleVisualTheme>(item.defaultTheme)
   const [copied, setCopied] = useState(false)
@@ -179,18 +196,50 @@ function SingleVisualCard({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onTogglePosted(item.id)}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-bold transition-colors ${
-            isPosted
-              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-              : 'border border-border bg-white text-navy-deep hover:border-emerald-500 hover:text-emerald-700'
-          }`}
-        >
-          {isPosted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
-          {isPosted ? 'Posted ✓' : 'Mark Posted'}
-        </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {!isDeleted && (
+            <button
+              type="button"
+              onClick={() => onTogglePosted(item.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-bold transition-colors ${
+                isPosted
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'border border-border bg-white text-navy-deep hover:border-emerald-500 hover:text-emerald-700'
+              }`}
+            >
+              {isPosted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
+              {isPosted ? 'Posted ✓' : 'Mark Posted'}
+            </button>
+          )}
+
+          {!isDeleted && (
+            <button
+              type="button"
+              onClick={() => onToggleHidden(item.id)}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold transition-colors ${
+                isHidden
+                  ? 'bg-amber-500 text-white hover:bg-amber-600'
+                  : 'border border-border bg-white text-text-mid hover:border-amber-500 hover:text-amber-700'
+              }`}
+            >
+              {isHidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+              {isHidden ? 'Unhide' : 'Hide'}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onToggleDeleted(item.id)}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold transition-colors ${
+              isDeleted
+                ? 'bg-royal-blue text-white hover:bg-royal-blue-dark'
+                : 'border border-border bg-white text-text-mid hover:border-red-500 hover:text-red-600'
+            }`}
+          >
+            {isDeleted ? <RotateCcw className="h-3.5 w-3.5" /> : <Trash2 className="h-3.5 w-3.5" />}
+            {isDeleted ? 'Restore' : 'Delete'}
+          </button>
+        </div>
       </div>
 
       {/* Main Split: Left Live SVG Preview + Theme & Download | Right Caption & Metadata */}
@@ -319,10 +368,15 @@ function SingleVisualCard({
 export function SingleVisualsVaultSection({
   items,
   postedIds,
+  hiddenIds,
+  deletedIds,
   onTogglePosted,
+  onToggleHidden,
+  onToggleDeleted,
+  onRestoreAll,
 }: SingleVisualsVaultSectionProps) {
   const [formatFilter, setFormatFilter] = useState<'all' | SingleVisualFormat>('all')
-  const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted'>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'posted' | 'hidden' | 'deleted'>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
@@ -330,13 +384,27 @@ export function SingleVisualsVaultSection({
     setVisibleCount(PAGE_SIZE)
   }, [formatFilter, statusFilter, searchQuery])
 
+  const hiddenCount = useMemo(
+    () => items.filter((item) => Boolean(hiddenIds[item.id]) && !deletedIds[item.id]).length,
+    [items, hiddenIds, deletedIds]
+  )
+  const deletedCount = useMemo(
+    () => items.filter((item) => Boolean(deletedIds[item.id])).length,
+    [items, deletedIds]
+  )
+
+  const activePool = useMemo(
+    () => items.filter((item) => !hiddenIds[item.id] && !deletedIds[item.id]),
+    [items, hiddenIds, deletedIds]
+  )
+
   const substackCount = useMemo(
-    () => items.filter((item) => item.format === 'substack-inline').length,
-    [items]
+    () => activePool.filter((item) => item.format === 'substack-inline').length,
+    [activePool]
   )
   const linkedinCount = useMemo(
-    () => items.filter((item) => item.format === 'linkedin-single').length,
-    [items]
+    () => activePool.filter((item) => item.format === 'linkedin-single').length,
+    [activePool]
   )
 
   const filteredItems = useMemo(() => {
@@ -344,10 +412,14 @@ export function SingleVisualsVaultSection({
     return items.filter((item) => {
       const matchesFormat = formatFilter === 'all' || item.format === formatFilter
       const isPosted = Boolean(postedIds[item.id])
+      const isHidden = Boolean(hiddenIds[item.id]) && !deletedIds[item.id]
+      const isDeleted = Boolean(deletedIds[item.id])
       const matchesStatus =
-        statusFilter === 'all' ||
-        (statusFilter === 'ready' && !isPosted) ||
-        (statusFilter === 'posted' && isPosted)
+        (statusFilter === 'all' && !isHidden && !isDeleted) ||
+        (statusFilter === 'ready' && !isHidden && !isDeleted && !isPosted) ||
+        (statusFilter === 'posted' && !isHidden && !isDeleted && isPosted) ||
+        (statusFilter === 'hidden' && isHidden) ||
+        (statusFilter === 'deleted' && isDeleted)
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -357,7 +429,7 @@ export function SingleVisualsVaultSection({
         (item.linkedArticleTitle && item.linkedArticleTitle.toLowerCase().includes(q))
       return matchesFormat && matchesStatus && matchesSearch
     })
-  }, [items, formatFilter, statusFilter, searchQuery, postedIds])
+  }, [items, formatFilter, statusFilter, searchQuery, postedIds, hiddenIds, deletedIds])
 
   const visibleItems = filteredItems.slice(0, visibleCount)
   const remainingCount = Math.max(0, filteredItems.length - visibleItems.length)
@@ -394,19 +466,31 @@ export function SingleVisualsVaultSection({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
-              {(['all', 'ready', 'posted'] as const).map((st) => (
+            <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-[#F8FAFC] p-1">
+              {(
+                [
+                  { id: 'all', label: 'All' },
+                  { id: 'ready', label: 'Ready' },
+                  { id: 'posted', label: 'Posted' },
+                  { id: 'hidden', label: `Hidden (${hiddenCount})` },
+                  { id: 'deleted', label: `Deleted (${deletedCount})` },
+                ] as const
+              ).map((st) => (
                 <button
-                  key={st}
+                  key={st.id}
                   type="button"
-                  onClick={() => setStatusFilter(st)}
-                  className={`rounded-full px-3 py-1 font-sans text-xs font-semibold capitalize transition-colors ${
-                    statusFilter === st
-                      ? 'bg-navy-deep text-white'
+                  onClick={() => setStatusFilter(st.id)}
+                  className={`rounded-full px-3 py-1 font-sans text-xs font-semibold transition-colors ${
+                    statusFilter === st.id
+                      ? st.id === 'deleted'
+                        ? 'bg-red-600 text-white'
+                        : st.id === 'hidden'
+                        ? 'bg-amber-600 text-white'
+                        : 'bg-navy-deep text-white'
                       : 'text-text-mid hover:text-navy-deep'
                   }`}
                 >
-                  {st}
+                  {st.label}
                 </button>
               ))}
             </div>
@@ -421,7 +505,7 @@ export function SingleVisualsVaultSection({
         <div className="flex w-full min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto border-t border-border/70 pt-3 pb-0.5 sm:flex-wrap">
           {(
             [
-              { id: 'all', label: `All (${items.length})` },
+              { id: 'all', label: `All (${activePool.length})` },
               { id: 'substack-inline', label: `Substack Inline · 1200x675 (${substackCount})` },
               { id: 'linkedin-single', label: `LinkedIn & Social · 1080x1350 (${linkedinCount})` },
             ] as const
@@ -440,6 +524,27 @@ export function SingleVisualsVaultSection({
             </button>
           ))}
         </div>
+
+        {(statusFilter === 'hidden' || statusFilter === 'deleted') && filteredItems.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs">
+            <span className="font-sans font-medium text-navy-deep">
+              Viewing {filteredItems.length} {statusFilter} visual{filteredItems.length === 1 ? '' : 's'}. Unhide or restore anytime.
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                onRestoreAll(
+                  statusFilter,
+                  filteredItems.map((i) => i.id)
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-full bg-navy-deep px-3 py-1 font-sans text-xs font-bold text-white hover:bg-royal-blue"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              {statusFilter === 'hidden' ? 'Unhide All Shown' : 'Restore All Shown'}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Visual Cards List */}
@@ -450,7 +555,11 @@ export function SingleVisualsVaultSection({
               key={item.id}
               item={item}
               isPosted={Boolean(postedIds[item.id])}
+              isHidden={Boolean(hiddenIds[item.id]) && !deletedIds[item.id]}
+              isDeleted={Boolean(deletedIds[item.id])}
               onTogglePosted={onTogglePosted}
+              onToggleHidden={onToggleHidden}
+              onToggleDeleted={onToggleDeleted}
             />
           ))}
 
