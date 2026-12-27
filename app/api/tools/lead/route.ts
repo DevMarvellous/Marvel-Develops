@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     }
 
     // 2. Non-blocking notification to Marvellous so every warm tool lead arrives in inbox
-    const adminTo = (process.env.ADMIN_NOTIFICATION_EMAIL || 'marveldevelops@gmail.com').trim()
+    const adminTo = (process.env.ADMIN_NOTIFICATION_EMAIL || 'marvel@marveldevelops.com').trim()
     try {
       await sendTransactionalEmail({
         to: adminTo,

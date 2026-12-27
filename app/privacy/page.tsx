@@ -33,7 +33,7 @@ export default function PrivacyPage() {
                 I design and build custom software — web apps, client portals, and workflow automations — for businesses worldwide.
               </p>
               <p className="mt-4 font-sans leading-relaxed text-text-mid">
-                <strong className="text-text-dark">Contact:</strong> marveldevelops@gmail.com
+                <strong className="text-text-dark">Contact:</strong> marvel@marveldevelops.com
               </p>
             </section>
 
@@ -151,8 +151,8 @@ export default function PrivacyPage() {
               </ul>
               <p className="mt-4 font-sans leading-relaxed text-text-mid">
                 To exercise these rights, contact me at{' '}
-                <a href="mailto:marveldevelops@gmail.com" className="text-royal-blue hover:underline">
-                  marveldevelops@gmail.com
+                <a href="mailto:marvel@marveldevelops.com" className="text-royal-blue hover:underline">
+                  marvel@marveldevelops.com
                 </a>
               </p>
             </section>
@@ -176,7 +176,7 @@ export default function PrivacyPage() {
               <ul className="mt-4 space-y-2 font-sans text-text-mid">
                 <li className="flex items-start gap-2">
                   <span className="text-gold">&#9670;</span>
-                  Email: marveldevelops@gmail.com
+                  Email: marvel@marveldevelops.com
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-gold">&#9670;</span>

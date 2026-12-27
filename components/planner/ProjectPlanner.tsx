@@ -343,7 +343,7 @@ export function ProjectPlanner() {
             {submitState === 'error' && (
               <div className="mb-4 rounded-xl bg-red-50 p-4 font-sans text-sm text-red-600">
                 Something went wrong. Please{' '}
-                <a href="mailto:marveldevelops@gmail.com" className="font-semibold underline">email me directly</a>.
+                <a href="mailto:marvel@marveldevelops.com" className="font-semibold underline">email me directly</a>.
               </div>
             )}
 

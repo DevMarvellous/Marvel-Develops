@@ -71,7 +71,7 @@ const DEFAULT_SENDER: SenderSettings = {
   brandName: 'Marvel Develops',
   ownerName: 'Marvellous Adepoju',
   tagline: 'Software Engineering · Conversion Websites · SEO & AI Automation',
-  email: 'marveldevelops@gmail.com',
+  email: 'marvel@marveldevelops.com',
   phone: '+234 903 089 1731',
   website: 'https://marveldevelops.com',
   location: 'Nigeria · Remote Worldwide',

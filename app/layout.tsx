@@ -117,7 +117,7 @@ export default function RootLayout({
           'Independent full-stack software developer and system architect operating under his personal brand Marvel Develops, building custom websites, client portals, and AI/n8n workflow automations for businesses worldwide.',
         url: 'https://marveldevelops.com/about',
         image: 'https://marveldevelops.com/founder.jpg',
-        email: 'mailto:marveldevelops@gmail.com',
+        email: 'mailto:marvel@marveldevelops.com',
         telephone: '+2349030891731',
         affiliation: {
           '@type': 'Organization',
@@ -145,7 +145,7 @@ export default function RootLayout({
           'Personal software engineering, SEO & AI automation practice of Marvellous Adepoju — solo developer, not an agency.',
         url: 'https://marveldevelops.com',
         telephone: '+2349030891731',
-        email: 'marveldevelops@gmail.com',
+        email: 'marvel@marveldevelops.com',
         address: {
           '@type': 'PostalAddress',
           addressCountry: 'NG',

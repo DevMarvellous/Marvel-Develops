@@ -109,7 +109,7 @@ export default function AcademyLayout({
               WhatsApp
             </a>
             <a
-              href="mailto:marveldevelops@gmail.com"
+              href="mailto:marvel@marveldevelops.com"
               className="hover:text-gold transition-colors"
             >
               Email

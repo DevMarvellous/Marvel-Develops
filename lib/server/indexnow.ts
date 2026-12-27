@@ -1,5 +1,6 @@
 import { publishedProjects } from '@/lib/portfolio'
 import { getAllPosts } from '@/lib/blog'
+import { MARVEL_FREE_GIFTS } from '@/lib/free-gifts-data'
 
 export const SITE_HOST = 'marveldevelops.com'
 export const SITE_ORIGIN = `https://${SITE_HOST}`
@@ -25,6 +26,7 @@ export function getAllIndexableUrls(): string[] {
     `${SITE_ORIGIN}/about`,
     `${SITE_ORIGIN}/blog`,
     `${SITE_ORIGIN}/tools`,
+    `${SITE_ORIGIN}/free`,
     `${SITE_ORIGIN}/wrapped`,
     `${SITE_ORIGIN}/tools/invoice-generator`,
     `${SITE_ORIGIN}/tools/website-grader`,
@@ -36,10 +38,11 @@ export function getAllIndexableUrls(): string[] {
     `${SITE_ORIGIN}/events`,
   ]
 
+  const giftUrls = MARVEL_FREE_GIFTS.map((g) => `${SITE_ORIGIN}/free/${g.slug}`)
   const projectUrls = publishedProjects.map((p) => `${SITE_ORIGIN}/work/${p.slug}`)
   const blogUrls = getAllPosts().map((p) => `${SITE_ORIGIN}/blog/${p.slug}`)
 
-  return Array.from(new Set([...staticUrls, ...projectUrls, ...blogUrls]))
+  return Array.from(new Set([...staticUrls, ...giftUrls, ...projectUrls, ...blogUrls]))
 }
 
 export interface IndexNowResult {

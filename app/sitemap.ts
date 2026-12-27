@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { publishedProjects } from '@/lib/portfolio'
 import { getAllPosts } from '@/lib/blog'
+import { MARVEL_FREE_GIFTS } from '@/lib/free-gifts-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://marveldevelops.com'
@@ -61,6 +62,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/free`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/wrapped`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
@@ -106,6 +113,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes]
+  const freeGiftRoutes: MetadataRoute.Sitemap = MARVEL_FREE_GIFTS.map((gift) => ({
+    url: `${baseUrl}/free/${gift.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }))
+
+  return [...staticRoutes, ...freeGiftRoutes, ...projectRoutes, ...blogRoutes]
 }
 

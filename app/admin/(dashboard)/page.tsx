@@ -50,7 +50,7 @@ export default async function AdminDashboardPage() {
           </div>
           <div>
             <div className="font-semibold text-navy-deep">Leads Routed Directly</div>
-            <div className="text-text-muted">marveldevelops@gmail.com</div>
+            <div className="text-text-muted">marvel@marveldevelops.com</div>
           </div>
         </div>
       </div>

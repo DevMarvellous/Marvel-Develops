@@ -7,9 +7,9 @@ import {
   type EmailSubmissionData,
 } from '@/lib/server/email-templates'
 
-const DEFAULT_FROM_ADDRESS = 'hello@marveldevelops.com'
+const DEFAULT_FROM_ADDRESS = 'marvel@marveldevelops.com'
 const DEFAULT_FROM_HEADER = `Marvel Develops <${DEFAULT_FROM_ADDRESS}>`
-const DEFAULT_NOTIFICATION_EMAIL = 'marveldevelops@gmail.com'
+const DEFAULT_NOTIFICATION_EMAIL = 'marvel@marveldevelops.com'
 
 export interface EmailConfigStatus {
   provider: 'resend' | 'brevo' | 'none'

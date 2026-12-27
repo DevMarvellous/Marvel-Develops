@@ -15,6 +15,7 @@ const companyLinks = [
   { label: 'Services', href: '/#services' },
   { label: 'Case Studies', href: '/work' },
   { label: 'Free Tools', href: '/tools' },
+  { label: 'Free Downloads', href: '/free' },
   { label: 'LinkedIn Wrapped', href: '/wrapped' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
@@ -68,7 +69,7 @@ export function Footer() {
             </Link>
             <div className="space-y-2 font-sans text-sm text-text-white-muted">
               <p>marveldevelops.com</p>
-              <p>marveldevelops@gmail.com</p>
+              <p>marvel@marveldevelops.com</p>
               <p>+234 903 089 1731</p>
               <p>Ede, Osun State, Nigeria</p>
             </div>

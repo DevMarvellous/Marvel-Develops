@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     message: sanitizeText(data.message),
   }
 
-  const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'marveldevelops@gmail.com'
+  const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'marvel@marveldevelops.com'
 
   try {
     const adminTemplate = academyRegistrationEmail(cleanData)

@@ -130,7 +130,7 @@ export function Contact() {
               </a>
 
               <a
-                href="mailto:marveldevelops@gmail.com"
+                href="mailto:marvel@marveldevelops.com"
                 className="group flex items-start gap-4 rounded-xl p-4 transition-colors hover:bg-white/5"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-royal-blue/30">
@@ -139,7 +139,7 @@ export function Contact() {
                 <div>
                   <p className="font-sans text-sm text-text-white-muted">Send me an email</p>
                   <p className="break-all font-sans text-base font-medium text-white transition-colors group-hover:text-royal-blue-soft">
-                    marveldevelops@gmail.com
+                    marvel@marveldevelops.com
                   </p>
                 </div>
               </a>
@@ -178,7 +178,7 @@ export function Contact() {
                     {formState === 'error' && (
                       <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-600">
                         Something went wrong. Please{' '}
-                        <a href="mailto:marveldevelops@gmail.com" className="underline">
+                        <a href="mailto:marvel@marveldevelops.com" className="underline">
                           email me directly
                         </a>
                         .

@@ -172,7 +172,7 @@ export function AdminSystemHealthCard({ initialHealth }: { initialHealth: Initia
           {initialHealth.email.usingSandboxFrom && (
             <p className="mt-2 inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-1 font-sans text-[11px] font-semibold text-amber-900">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-              Sandbox sender cannot email visitors. Set EMAIL_FROM to hello@marveldevelops.com.
+              Sandbox sender cannot email visitors. Set EMAIL_FROM to marvel@marveldevelops.com.
             </p>
           )}
         </div>
