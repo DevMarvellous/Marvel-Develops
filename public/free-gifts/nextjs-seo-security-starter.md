@@ -1,10 +1,10 @@
-# Next.js Production Security, SEO & AI-Search Starter Pack
-> Extracted directly from the live production codebase of **Marvel Develops** (`https://marveldevelops.com`) — zero fluff, copy-paste ready.
+ # Website Security, SEO & AI-Search Starter Pack (Any Language / Stack)
+> Extracted directly from the live production codebase of **Marvel Develops** (`https://marveldevelops.com`) — works on **any** website (HTML, WordPress, PHP, Laravel, Django, React, Next.js, or Cloudflare Pages).
 
 ---
 
-## 1. Enterprise HTTP Security Headers (`next.config.mjs`)
-Add this inside `nextConfig` to harden any Next.js site (clickjacking, MIME sniffing, HSTS, camera/mic lockout):
+## 1. Enterprise HTTP Security Headers (Any Host or Framework)
+Apply these response headers via Cloudflare Transform Rules, Nginx, Apache, Vercel, or Next.js (`next.config.mjs`) to block clickjacking, MIME sniffing, and downgrade attacks:
 
 ```js
 async headers() {
