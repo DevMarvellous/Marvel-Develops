@@ -10,7 +10,7 @@ import { Menu, X } from 'lucide-react'
 const navLinks = [
   { href: '/#services', label: 'Services' },
   { href: '/work', label: 'Case Studies' },
-  { href: '/about', label: 'About' },
+  { href: '/tools', label: 'Free Tools' },
   { href: '/blog', label: 'Blog' },
   { href: '/academy', label: 'Academy' },
   { href: '/plan', label: '✨ AI Planner' },

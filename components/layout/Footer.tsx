@@ -14,10 +14,11 @@ const solutions = [
 const companyLinks = [
   { label: 'Services', href: '/#services' },
   { label: 'Case Studies', href: '/work' },
+  { label: 'Free Tools', href: '/tools' },
+  { label: 'LinkedIn Wrapped', href: '/wrapped' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Events & Webinars', href: '/events' },
-  { label: '10 Free Softwares', href: '/special' },
   { label: 'Academy', href: '/academy' },
   { label: 'Plan My Project', href: '/plan' },
   { label: 'Contact', href: '/#contact' },

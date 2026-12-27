@@ -17,6 +17,7 @@
 - [Homepage](https://marveldevelops.com/): Overview of services, build process, FAQs, and consultation booking.
 - [About Marvellous Adepoju](https://marveldevelops.com/about): Background, Computer Engineering + Business Administration training, and direct 1-on-1 builder approach.
 - [Case Studies & Portfolio](https://marveldevelops.com/work): Real client platforms I designed, engineered, and shipped into production.
+- [Free Business & Creator Tools](https://marveldevelops.com/tools): Free LinkedIn Wrapped generator (`/wrapped`), Invoice & Receipt PDF Studio (`/tools/invoice-generator`), Website SEO & AI-Search Grader (`/tools/website-grader`), and AI LinkedIn Profile Optimizer (`/tools/linkedin-optimizer`).
 - [AI Project Planner](https://marveldevelops.com/plan): Interactive AI-guided tool to scope software requirements and get an instant project summary.
 - [2026 Business Systems & Automation Audit Checklist](https://marveldevelops.com/checklist): Free 15-point interactive operations audit with live score and printable PDF.
 - [Live Workshops & Webinars](https://marveldevelops.com/events): Free live workshops, AI & WhatsApp automation demos, and open Q&A sessions hosted by Marvellous Adepoju.

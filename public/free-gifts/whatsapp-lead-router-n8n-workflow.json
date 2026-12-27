@@ -1,0 +1,89 @@
+{
+  "name": "Marvel Develops — Instant Website Lead Router (Webhook -> Sheet -> Email Alert)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "marvel-lead-capture",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-lead-in",
+      "name": "Website Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "f1", "name": "fullName", "value": "={{ $json.body.name || 'Unknown Lead' }}", "type": "string" },
+            { "id": "f2", "name": "email", "value": "={{ $json.body.email || '' }}", "type": "string" },
+            { "id": "f3", "name": "service", "value": "={{ $json.body.service || 'General Inquiry' }}", "type": "string" },
+            { "id": "f4", "name": "message", "value": "={{ $json.body.message || '' }}", "type": "string" },
+            { "id": "f5", "name": "receivedAt", "value": "={{ $now.toISO() }}", "type": "string" }
+          ]
+        }
+      },
+      "id": "normalize-fields",
+      "name": "Normalize Lead Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Leads", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.receivedAt }}",
+            "Name": "={{ $json.fullName }}",
+            "Email": "={{ $json.email }}",
+            "Service": "={{ $json.service }}",
+            "Notes": "={{ $json.message }}",
+            "Status": "New"
+          }
+        }
+      },
+      "id": "append-crm-sheet",
+      "name": "Log Lead to Google Sheets CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [740, 220]
+    },
+    {
+      "parameters": {
+        "fromEmail": "hello@yourdomain.com",
+        "toEmail": "={{ $json.email }}",
+        "subject": "Got your inquiry — next steps",
+        "text": "Hi {{ $json.fullName }},\n\nThanks for reaching out about {{ $json.service }}. I received your details and will reply personally within 24 hours.\n\nBest,\nYour Name"
+      },
+      "id": "send-instant-reply",
+      "name": "Send Instant Auto-Confirmation",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [740, 400]
+    }
+  ],
+  "connections": {
+    "Website Form Webhook": {
+      "main": [[{ "node": "Normalize Lead Fields", "type": "main", "index": 0 }]]
+    },
+    "Normalize Lead Fields": {
+      "main": [
+        [
+          { "node": "Log Lead to Google Sheets CRM", "type": "main", "index": 0 },
+          { "node": "Send Instant Auto-Confirmation", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Import into n8n (Workflows -> Import from File). Connect your Google Sheets & SMTP/Resend credentials, then point your website contact form to the Webhook URL. Built by Marvellous Adepoju (https://marveldevelops.com)."
+  }
+}
