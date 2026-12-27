@@ -91,7 +91,7 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
       {isMounted && (
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 border-royal-blue bg-royal-blue text-white shadow-[0_4px_20px_rgba(79,70,229,0.40)] transition-transform hover:scale-105"
+          className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-royal-blue bg-royal-blue text-white shadow-[0_6px_24px_rgba(79,70,229,0.45)] transition-transform hover:scale-105"
           whileTap={{ scale: 0.95 }}
           aria-label={isOpen ? 'Close chat' : `Open chat with ${ASSISTANT_NAME}`}
         >
@@ -101,7 +101,7 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
             <img
               src="/marvel-ai-pixel.jpg"
               alt="Marvel AI"
-              className="h-full w-full object-cover"
+              className="h-full w-full scale-[1.35] object-cover object-[50%_26%]"
               style={{ imageRendering: 'pixelated' }}
             />
           )}
@@ -131,11 +131,11 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
 
             {/* Header */}
             <div className="flex items-center gap-3 bg-gold px-4 py-3 shadow-sm">
-              <div className="h-10 w-10 overflow-hidden rounded-full border border-navy/20 bg-navy/10 shrink-0">
+              <div className="h-11 w-11 overflow-hidden rounded-full border border-navy/20 bg-navy/10 shrink-0">
                 <img
                   src="/marvel-ai-pixel.jpg"
                   alt="Marvel AI"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full scale-[1.35] object-cover object-[50%_26%]"
                   style={{ imageRendering: 'pixelated' }}
                 />
               </div>
