@@ -6,164 +6,109 @@ import {
   Upload,
   Download,
   Film,
-  Sparkles,
   Image as ImageIcon,
-  ChevronDown,
+  ExternalLink,
   Check,
   Send,
   ArrowUpRight,
-  RefreshCw,
 } from 'lucide-react'
 import {
   DEMO_WRAPPED_DATA,
   parseLinkedInExportFile,
-  type LinkedInWrappedData,
 } from '@/lib/tools/linkedin-export-parser'
 
-type ThemeId = 'indigo' | 'obsidian' | 'paper' | 'emerald' | 'violet'
-type CardFormat = 'portrait' | 'square'
-
-interface CardTheme {
-  id: ThemeId
+interface PresetColor {
+  id: string
   name: string
-  bgStart: string
-  bgEnd: string
-  glowA: string
-  glowB: string
-  panelBg: string
-  panelBorder: string
-  inkPrimary: string
-  inkMuted: string
-  accent: string
-  accentText: string
-  swatch: string
+  hex: string
 }
 
-const THEMES: CardTheme[] = [
-  {
-    id: 'indigo',
-    name: 'Midnight Indigo',
-    bgStart: '#0B1120',
-    bgEnd: '#1E1B4B',
-    glowA: 'rgba(124, 58, 237, 0.42)',
-    glowB: 'rgba(79, 70, 229, 0.35)',
-    panelBg: 'rgba(255, 255, 255, 0.06)',
-    panelBorder: 'rgba(255, 255, 255, 0.14)',
-    inkPrimary: '#FFFFFF',
-    inkMuted: '#CBD5E1',
-    accent: '#F59E0B',
-    accentText: '#0F172A',
-    swatch: '#4F46E5',
-  },
-  {
-    id: 'obsidian',
-    name: 'Obsidian Gold',
-    bgStart: '#09090B',
-    bgEnd: '#18181B',
-    glowA: 'rgba(242, 169, 0, 0.34)',
-    glowB: 'rgba(255, 180, 0, 0.18)',
-    panelBg: 'rgba(255, 255, 255, 0.055)',
-    panelBorder: 'rgba(242, 169, 0, 0.28)',
-    inkPrimary: '#FFFFFF',
-    inkMuted: '#D4D4D8',
-    accent: '#F2A900',
-    accentText: '#09090B',
-    swatch: '#F2A900',
-  },
-  {
-    id: 'paper',
-    name: 'Editorial Paper',
-    bgStart: '#F8FAFC',
-    bgEnd: '#EEF2FF',
-    glowA: 'rgba(79, 70, 229, 0.14)',
-    glowB: 'rgba(245, 158, 11, 0.14)',
-    panelBg: 'rgba(255, 255, 255, 0.88)',
-    panelBorder: 'rgba(15, 23, 42, 0.10)',
-    inkPrimary: '#0F172A',
-    inkMuted: '#475569',
-    accent: '#4F46E5',
-    accentText: '#FFFFFF',
-    swatch: '#E2E8F0',
-  },
-  {
-    id: 'emerald',
-    name: 'Emerald Studio',
-    bgStart: '#022C22',
-    bgEnd: '#0F172A',
-    glowA: 'rgba(16, 185, 129, 0.35)',
-    glowB: 'rgba(52, 211, 153, 0.16)',
-    panelBg: 'rgba(255, 255, 255, 0.06)',
-    panelBorder: 'rgba(52, 211, 153, 0.24)',
-    inkPrimary: '#FFFFFF',
-    inkMuted: '#A7F3D0',
-    accent: '#34D399',
-    accentText: '#022C22',
-    swatch: '#10B981',
-  },
-  {
-    id: 'violet',
-    name: 'Royal Violet',
-    bgStart: '#170B2B',
-    bgEnd: '#2E1065',
-    glowA: 'rgba(168, 85, 247, 0.42)',
-    glowB: 'rgba(56, 189, 248, 0.22)',
-    panelBg: 'rgba(255, 255, 255, 0.07)',
-    panelBorder: 'rgba(216, 180, 254, 0.24)',
-    inkPrimary: '#FFFFFF',
-    inkMuted: '#DDD6FE',
-    accent: '#38BDF8',
-    accentText: '#0F172A',
-    swatch: '#9333EA',
-  },
+const PRESET_COLORS: PresetColor[] = [
+  { id: 'purple', name: 'Purple', hex: '#7C3AED' },
+  { id: 'blue', name: 'Blue', hex: '#2563EB' },
+  { id: 'cyan', name: 'Cyan', hex: '#0891B2' },
+  { id: 'green', name: 'Emerald', hex: '#059669' },
+  { id: 'gold', name: 'Gold', hex: '#CA8A04' },
+  { id: 'orange', name: 'Orange', hex: '#EA580C' },
+  { id: 'red', name: 'Red', hex: '#DC2626' },
+  { id: 'pink', name: 'Pink', hex: '#DB2777' },
+  { id: 'silver', name: 'Silver', hex: '#737373' },
 ]
 
-function formatCompact(n: number): string {
-  if (!Number.isFinite(n)) return '0'
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
-  if (n >= 10_000) return `${(n / 1_000).toFixed(1)}K`
-  return n.toLocaleString('en-US')
+interface StatItem {
+  value: string
+  label: string
 }
 
-function drawRoundedRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  const radius = Math.min(r, w / 2, h / 2)
-  ctx.beginPath()
-  ctx.moveTo(x + radius, y)
-  ctx.arcTo(x + w, y, x + w, y + h, radius)
-  ctx.arcTo(x + w, y + h, x, y + h, radius)
-  ctx.arcTo(x, y + h, x, y, radius)
-  ctx.arcTo(x, y, x + w, y, radius)
-  ctx.closePath()
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '')
+  const normalized =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : clean
+  const num = parseInt(normalized, 16)
+  if (Number.isNaN(num)) return [124, 58, 237]
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255]
+}
+
+function lightenRgb([r, g, b]: [number, number, number], amount: number): string {
+  const nr = Math.min(255, Math.round(r + (255 - r) * amount))
+  const ng = Math.min(255, Math.round(g + (255 - g) * amount))
+  const nb = Math.min(255, Math.round(b + (255 - b) * amount))
+  return `rgb(${nr}, ${ng}, ${nb})`
+}
+
+function formatCompactNum(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return '0'
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
+  if (n >= 10_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, '')}K`
+  return Math.round(n).toLocaleString('en-US')
+}
+
+function parseNumericDisplay(raw: string): { num: number; suffix: string; hasDecimal: boolean } {
+  const cleaned = raw.trim().replace(/,/g, '')
+  const match = cleaned.match(/^([0-9]*\.?[0-9]+)\s*([KMB+%]*)$/i)
+  if (!match) return { num: 0, suffix: '', hasDecimal: false }
+  return {
+    num: parseFloat(match[1]) || 0,
+    suffix: match[2] || '',
+    hasDecimal: match[1].includes('.'),
+  }
 }
 
 export function LinkedInWrappedClient() {
-  const [data, setData] = useState<LinkedInWrappedData>(DEMO_WRAPPED_DATA)
-  const [displayName, setDisplayName] = useState('Your Name')
-  const [tagline, setTagline] = useState('Founder · Builder · Creator')
-  const [cardTitle, setCardTitle] = useState('LINKEDIN WRAPPED')
-  const [themeId, setThemeId] = useState<ThemeId>('indigo')
-  const [format, setFormat] = useState<CardFormat>('portrait')
+  const [accentHex, setAccentHex] = useState('#7C3AED')
+  const [displayName, setDisplayName] = useState('Marvellous Adepoju')
+  const [dateRangeLabel, setDateRangeLabel] = useState('JAN 1 TO DEC 27')
+  const [yearTag, setYearTag] = useState('2026')
+  const [showWatermark, setShowWatermark] = useState(true)
+  const [isManualExpanded, setIsManualExpanded] = useState(false)
+  const [hasUserData, setHasUserData] = useState(false)
+
+  // Photo state + crop controls
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null)
+  const [photoZoom, setPhotoZoom] = useState(1)
+  const [photoPanY, setPhotoPanY] = useState(0)
 
-  // Stat visibility toggles
-  const [showEngagements, setShowEngagements] = useState(true)
-  const [showFollowers, setShowFollowers] = useState(true)
-  const [showTopDay, setShowTopDay] = useState(true)
-  const [showChart, setShowChart] = useState(true)
+  // 4 floating poster stats (editable directly or populated from LinkedIn export)
+  const [stats, setStats] = useState<StatItem[]>([
+    { value: formatCompactNum(DEMO_WRAPPED_DATA.totalImpressions), label: 'Impressions' },
+    { value: formatCompactNum(DEMO_WRAPPED_DATA.newFollowers), label: 'New followers' },
+    { value: formatCompactNum(DEMO_WRAPPED_DATA.totalEngagements), label: 'Engagements' },
+    { value: `${DEMO_WRAPPED_DATA.engagementRate}%`, label: 'Engagement rate' },
+  ])
 
-  const [parseStatus, setParseStatus] = useState<string>(DEMO_WRAPPED_DATA.sourceSummary)
+  const [parseMessage, setParseMessage] = useState<string | null>(null)
   const [parseError, setParseError] = useState<string | null>(null)
-  const [showGuide, setShowGuide] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
+
   const [exportingVideo, setExportingVideo] = useState(false)
   const [videoNotice, setVideoNotice] = useState<string | null>(null)
 
-  // Optional growth audit lead box
+  // Optional growth note lead box
   const [leadName, setLeadName] = useState('')
   const [leadEmail, setLeadEmail] = useState('')
   const [honeypot, setHoneypot] = useState('')
@@ -173,325 +118,321 @@ export function LinkedInWrappedClient() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const photoImgRef = useRef<HTMLImageElement | null>(null)
+  const rafRef = useRef<number>(0)
 
-  const theme = THEMES.find((t) => t.id === themeId) ?? THEMES[0]
-  const canvasW = 1080
-  const canvasH = format === 'portrait' ? 1350 : 1080
-
-  const renderCardToCanvas = useCallback(
-    (progress = 1) => {
+  const drawPoster = useCallback(
+    (phase = 0, reveal = 1) => {
       const canvas = canvasRef.current
       if (!canvas) return
       const ctx = canvas.getContext('2d')
       if (!ctx) return
 
-      const W = canvasW
-      const H = canvasH
+      const W = 1080
+      const H = 1350
       if (canvas.width !== W) canvas.width = W
       if (canvas.height !== H) canvas.height = H
 
-      const ease = 1 - Math.pow(1 - Math.min(1, Math.max(0, progress)), 3)
+      const rgb = hexToRgb(accentHex)
+      const [r, g, b] = rgb
+      const softTint = lightenRgb(rgb, 0.58)
+      const brightTint = lightenRgb(rgb, 0.78)
 
-      // 1. Background gradient
-      const bgGrad = ctx.createLinearGradient(0, 0, W, H)
-      bgGrad.addColorStop(0, theme.bgStart)
-      bgGrad.addColorStop(1, theme.bgEnd)
-      ctx.fillStyle = bgGrad
+      const ease = 1 - Math.pow(1 - Math.min(1, Math.max(0, reveal)), 3)
+
+      // 1. Deep Obsidian / Tinted Midnight Base
+      const base = ctx.createLinearGradient(0, 0, 0, H)
+      base.addColorStop(0, `rgb(${Math.round(r * 0.08)}, ${Math.round(g * 0.06)}, ${Math.round(b * 0.14)})`)
+      base.addColorStop(0.55, '#07060B')
+      base.addColorStop(1, '#040307')
+      ctx.fillStyle = base
       ctx.fillRect(0, 0, W, H)
 
-      // Ambient studio radial glows
-      const glow1 = ctx.createRadialGradient(W * 0.85, H * 0.15, 20, W * 0.85, H * 0.15, 520)
-      glow1.addColorStop(0, theme.glowA)
-      glow1.addColorStop(1, 'rgba(0,0,0,0)')
-      ctx.fillStyle = glow1
+      // 2. Ambient Upper Aurora Glow
+      const aura = ctx.createRadialGradient(W * 0.5, 290, 40, W * 0.5, 290, 620)
+      aura.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.58)`)
+      aura.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, 0.18)`)
+      aura.addColorStop(1, 'rgba(0, 0, 0, 0)')
+      ctx.fillStyle = aura
       ctx.fillRect(0, 0, W, H)
 
-      const glow2 = ctx.createRadialGradient(W * 0.15, H * 0.85, 20, W * 0.15, H * 0.85, 480)
-      glow2.addColorStop(0, theme.glowB)
-      glow2.addColorStop(1, 'rgba(0,0,0,0)')
-      ctx.fillStyle = glow2
-      ctx.fillRect(0, 0, W, H)
-
-      // Subtle dot grid
-      ctx.fillStyle =
-        theme.id === 'paper' ? 'rgba(15, 23, 42, 0.055)' : 'rgba(255, 255, 255, 0.055)'
-      for (let gx = 48; gx < W; gx += 48) {
-        for (let gy = 48; gy < H; gy += 48) {
-          ctx.beginPath()
-          ctx.arc(gx, gy, 1.5, 0, Math.PI * 2)
-          ctx.fill()
-        }
-      }
-
-      const pad = 72
-      const contentW = W - pad * 2
-      const isPortrait = format === 'portrait'
-
-      // 2. Top Header: Badge + Exact Date Range Pill
+      // 3. Undulating Luminous Neon Ribbon Waves (top half behind avatar & title)
       ctx.save()
-      ctx.font = '700 22px "JetBrains Mono", monospace'
-      const dateText = data.dateRangeLabel || 'Custom Period'
-      const dateW = ctx.measureText(dateText).width + 44
-      drawRoundedRect(ctx, pad, 66, dateW, 46, 23)
-      ctx.fillStyle = theme.panelBg
-      ctx.fill()
-      ctx.lineWidth = 1.5
-      ctx.strokeStyle = theme.panelBorder
-      ctx.stroke()
-      ctx.fillStyle = theme.accent
-      ctx.fillText(dateText, pad + 22, 97)
+      for (let wIdx = 0; wIdx < 3; wIdx++) {
+        const yBase = 165 + wIdx * 105
+        const amp = 48 + wIdx * 14
+        const freq = 0.0042 + wIdx * 0.0007
+        const speed = phase * (1 + wIdx * 0.35)
 
-      // Top-right Title tag
-      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif'
-      ctx.fillStyle = theme.inkMuted
-      ctx.textAlign = 'right'
-      ctx.fillText(cardTitle.toUpperCase(), W - pad, 97)
-      ctx.textAlign = 'left'
+        ctx.beginPath()
+        ctx.moveTo(-40, yBase + Math.sin(speed) * amp)
+        for (let x = -40; x <= W + 40; x += 24) {
+          const y =
+            yBase +
+            Math.sin(x * freq + speed + wIdx * 1.4) * amp +
+            Math.cos(x * freq * 0.5 - speed * 0.7) * 22
+          ctx.lineTo(x, y)
+        }
+        ctx.lineTo(W + 40, yBase + 220)
+        ctx.lineTo(-40, yBase + 220)
+        ctx.closePath()
+
+        const ribbonGrad = ctx.createLinearGradient(0, yBase - amp, W, yBase + 160)
+        ribbonGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.05 + wIdx * 0.03})`)
+        ribbonGrad.addColorStop(0.5, `rgba(${Math.min(255, r + 40)}, ${Math.min(255, g + 35)}, ${Math.min(255, b + 45)}, ${0.28 - wIdx * 0.05})`)
+        ribbonGrad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0.04)`)
+        ctx.fillStyle = ribbonGrad
+        ctx.fill()
+
+        // Crisp luminous top edge line on each wave
+        ctx.beginPath()
+        for (let x = -40; x <= W + 40; x += 20) {
+          const y =
+            yBase +
+            Math.sin(x * freq + speed + wIdx * 1.4) * amp +
+            Math.cos(x * freq * 0.5 - speed * 0.7) * 22
+          if (x === -40) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
+        }
+        ctx.strokeStyle = `rgba(${Math.min(255, r + 85)}, ${Math.min(255, g + 75)}, ${Math.min(255, b + 95)}, ${0.42 - wIdx * 0.09})`
+        ctx.lineWidth = 2.5
+        ctx.stroke()
+      }
       ctx.restore()
 
-      // 3. Profile Identity Row (Photo + Name + Tagline)
-      const profileY = isPortrait ? 160 : 142
-      const avatarSize = isPortrait ? 132 : 112
+      // Lower subtle glow behind floating numerals
+      const lowerGlow = ctx.createRadialGradient(W * 0.5, 980, 30, W * 0.5, 980, 520)
+      lowerGlow.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.16)`)
+      lowerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)')
+      ctx.fillStyle = lowerGlow
+      ctx.fillRect(0, 0, W, H)
+
+      // 4. Centered Circular Portrait with Crisp White + Accent Gradient Ring
+      const cx = W / 2
+      const cy = 265
+      const avatarR = 132
+
+      // Outer luminous halo
+      ctx.save()
+      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.75)`
+      ctx.shadowBlur = 46
+      const ringGrad = ctx.createLinearGradient(cx - avatarR, cy - avatarR, cx + avatarR, cy + avatarR)
+      ringGrad.addColorStop(0, '#FFFFFF')
+      ringGrad.addColorStop(0.5, softTint)
+      ringGrad.addColorStop(1, accentHex)
+      ctx.beginPath()
+      ctx.arc(cx, cy, avatarR + 12, 0, Math.PI * 2)
+      ctx.fillStyle = ringGrad
+      ctx.fill()
+      ctx.restore()
+
+      // White crisp inner rim
+      ctx.beginPath()
+      ctx.arc(cx, cy, avatarR + 5, 0, Math.PI * 2)
+      ctx.fillStyle = '#FFFFFF'
+      ctx.fill()
+
+      // Photo or clean placeholder circle
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(cx, cy, avatarR, 0, Math.PI * 2)
+      ctx.clip()
 
       if (photoImgRef.current) {
         const img = photoImgRef.current
-        ctx.save()
-        drawRoundedRect(ctx, pad, profileY, avatarSize, avatarSize, 32)
-        ctx.clip()
-        // Cover-crop center/top
-        const imgRatio = img.width / img.height
-        let sx = 0
-        let sy = 0
-        let sw = img.width
-        let sh = img.height
-        if (imgRatio > 1) {
-          sw = img.height
-          sx = (img.width - sw) / 2
-        } else {
-          sh = img.width
-          sy = Math.max(0, (img.height - sh) * 0.2)
-        }
-        ctx.drawImage(img, sx, sy, sw, sh, pad, profileY, avatarSize, avatarSize)
-        ctx.restore()
-
-        // Crisp accent ring around photo
-        drawRoundedRect(ctx, pad, profileY, avatarSize, avatarSize, 32)
-        ctx.lineWidth = 3
-        ctx.strokeStyle = theme.accent
-        ctx.stroke()
+        const baseScale = Math.max((avatarR * 2) / img.width, (avatarR * 2) / img.height)
+        const scale = baseScale * photoZoom
+        const drawW = img.width * scale
+        const drawH = img.height * scale
+        const offsetX = cx - drawW / 2
+        const offsetY = cy - drawH / 2 + photoPanY * (avatarR * 0.65)
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH)
       } else {
-        drawRoundedRect(ctx, pad, profileY, avatarSize, avatarSize, 32)
-        ctx.fillStyle = theme.panelBg
-        ctx.fill()
-        ctx.lineWidth = 2
-        ctx.strokeStyle = theme.accent
-        ctx.stroke()
+        const phGrad = ctx.createLinearGradient(cx - avatarR, cy - avatarR, cx + avatarR, cy + avatarR)
+        phGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.85)`)
+        phGrad.addColorStop(1, '#18142B')
+        ctx.fillStyle = phGrad
+        ctx.fillRect(cx - avatarR, cy - avatarR, avatarR * 2, avatarR * 2)
 
         const initials = displayName
           .split(/\s+/)
           .filter(Boolean)
           .slice(0, 2)
           .map((w) => w[0]?.toUpperCase() || '')
-          .join('') || 'IN'
-        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif'
-        ctx.fillStyle = theme.accent
+          .join('')
+        ctx.font = '800 68px "Inter", sans-serif'
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'
         ctx.textAlign = 'center'
-        ctx.fillText(initials, pad + avatarSize / 2, profileY + avatarSize / 2 + 16)
-        ctx.textAlign = 'left'
+        ctx.textBaseline = 'middle'
+        ctx.fillText(initials || 'YOU', cx, cy + 4)
       }
+      ctx.restore()
 
-      const textX = pad + avatarSize + 30
-      ctx.font = `800 ${isPortrait ? 52 : 44}px "Plus Jakarta Sans", sans-serif`
-      ctx.fillStyle = theme.inkPrimary
-      ctx.fillText(displayName.slice(0, 28), textX, profileY + (isPortrait ? 58 : 48))
+      // 5. Editorial Title Lockup: Bold "LinkedIn" + Italic Serif "Wrapped"
+      ctx.save()
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'alphabetic'
 
-      ctx.font = `500 ${isPortrait ? 26 : 23}px "Inter", sans-serif`
-      ctx.fillStyle = theme.inkMuted
-      ctx.fillText(tagline.slice(0, 44), textX, profileY + (isPortrait ? 102 : 88))
+      ctx.font = '900 108px "Inter", sans-serif'
+      const liWidth = ctx.measureText('LinkedIn ').width
+      ctx.font = 'italic 400 124px "Instrument Serif", Georgia, serif'
+      const wrWidth = ctx.measureText('Wrapped').width
+      const totalTitleW = liWidth + wrWidth
+      const titleStartX = cx - totalTitleW / 2
+      const titleY = 556
 
-      // 4. Hero Metric Panel (Total Impressions)
-      const heroY = isPortrait ? 344 : 292
-      const heroH = isPortrait ? 250 : 210
-      drawRoundedRect(ctx, pad, heroY, contentW, heroH, 32)
-      ctx.fillStyle = theme.panelBg
+      ctx.textAlign = 'left'
+      ctx.font = '900 108px "Inter", sans-serif'
+      ctx.fillStyle = '#FFFFFF'
+      ctx.fillText('LinkedIn ', titleStartX, titleY)
+
+      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.65)`
+      ctx.shadowBlur = 28
+      ctx.font = 'italic 400 124px "Instrument Serif", Georgia, serif'
+      ctx.fillStyle = brightTint
+      ctx.fillText('Wrapped', titleStartX + liWidth, titleY + 2)
+      ctx.restore()
+
+      // 6. Monospace Year Pill: >_ MY 2026
+      const pillLabel = `>_  MY ${yearTag || '2026'}`
+      ctx.save()
+      ctx.font = '700 26px "JetBrains Mono", monospace'
+      const pw = ctx.measureText(pillLabel).width + 54
+      const ph = 52
+      const px = cx - pw / 2
+      const py = 594
+      ctx.beginPath()
+      ctx.roundRect(px, py, pw, ph, 14)
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.22)`
       ctx.fill()
-      ctx.lineWidth = 1.5
-      ctx.strokeStyle = theme.panelBorder
+      ctx.lineWidth = 1.6
+      ctx.strokeStyle = `rgba(${Math.min(255, r + 60)}, ${Math.min(255, g + 50)}, ${Math.min(255, b + 65)}, 0.55)`
       ctx.stroke()
 
-      ctx.font = '700 22px "JetBrains Mono", monospace'
-      ctx.fillStyle = theme.accent
-      ctx.fillText('TOTAL IMPRESSIONS', pad + 40, heroY + 58)
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillStyle = brightTint
+      ctx.fillText(pillLabel, cx, py + ph / 2 + 1)
+      ctx.restore()
 
-      const animatedImp = Math.round(data.totalImpressions * ease)
-      ctx.font = `900 ${isPortrait ? 116 : 96}px "Plus Jakarta Sans", sans-serif`
-      ctx.fillStyle = theme.inkPrimary
-      ctx.fillText(animatedImp.toLocaleString('en-US'), pad + 38, heroY + (isPortrait ? 182 : 154))
+      // 7. Pure Editorial 2x2 Floating Stat Grid (ZERO BOXES OR BORDERS!)
+      const colLeftX = W * 0.27
+      const colRightX = W * 0.73
+      const rowTopY = 815
+      const rowBotY = 1045
 
-      if (data.membersReached > 0) {
-        ctx.font = '600 24px "Inter", sans-serif'
-        ctx.fillStyle = theme.inkMuted
-        ctx.fillText(
-          `${formatCompact(Math.round(data.membersReached * ease))} unique members reached`,
-          pad + 40,
-          heroY + (isPortrait ? 224 : 188)
-        )
-      }
+      const coords = [
+        [colLeftX, rowTopY],
+        [colRightX, rowTopY],
+        [colLeftX, rowBotY],
+        [colRightX, rowBotY],
+      ]
 
-      // 5. Secondary Stat Cards Grid
-      const statCards: { label: string; value: string; sub?: string }[] = []
-      if (showEngagements) {
-        statCards.push({
-          label: 'ENGAGEMENTS',
-          value: formatCompact(Math.round(data.totalEngagements * ease)),
-          sub: data.engagementRate > 0 ? `${data.engagementRate}% eng. rate` : undefined,
-        })
-      }
-      if (showFollowers) {
-        statCards.push({
-          label: 'NEW FOLLOWERS',
-          value: `+${formatCompact(Math.round(data.newFollowers * ease))}`,
-          sub: data.activeDays > 0 ? `${data.activeDays} active days` : undefined,
-        })
-      }
-      if (showTopDay) {
-        statCards.push({
-          label: data.topPostImpressions > 0 ? 'TOP POST' : 'PEAK DAY',
-          value: formatCompact(
-            Math.round(
-              (data.topPostImpressions > 0 ? data.topPostImpressions : data.bestDayImpressions) *
-                ease
-            )
-          ),
-          sub: data.topPostDate || data.bestDayLabel || data.bestMonthLabel,
-        })
-      }
-
-      const gridY = heroY + heroH + 26
-      const gridH = isPortrait ? 205 : 178
-      if (statCards.length > 0) {
-        const gap = 22
-        const cardW = (contentW - gap * (statCards.length - 1)) / statCards.length
-        statCards.forEach((sc, idx) => {
-          const cx = pad + idx * (cardW + gap)
-          drawRoundedRect(ctx, cx, gridY, cardW, gridH, 26)
-          ctx.fillStyle = theme.panelBg
-          ctx.fill()
-          ctx.lineWidth = 1.5
-          ctx.strokeStyle = theme.panelBorder
-          ctx.stroke()
-
-          ctx.font = '700 18px "JetBrains Mono", monospace'
-          ctx.fillStyle = theme.inkMuted
-          ctx.fillText(sc.label, cx + 28, gridY + 48)
-
-          ctx.font = `800 ${statCards.length === 3 ? 52 : 62}px "Plus Jakarta Sans", sans-serif`
-          ctx.fillStyle = theme.inkPrimary
-          ctx.fillText(sc.value, cx + 28, gridY + (isPortrait ? 124 : 112))
-
-          if (sc.sub) {
-            ctx.font = '600 20px "Inter", sans-serif'
-            ctx.fillStyle = theme.accent
-            ctx.fillText(sc.sub.slice(0, 22), cx + 28, gridY + (isPortrait ? 168 : 150))
-          }
-        })
-      }
-
-      // 6. Monthly Momentum Bar Chart
-      const chartY = gridY + (statCards.length > 0 ? gridH + 28 : 0)
-      const footerY = H - 72
-      const chartH = footerY - chartY - 36
-
-      if (showChart && data.monthlySeries.length > 0 && chartH > 150) {
-        drawRoundedRect(ctx, pad, chartY, contentW, chartH, 28)
-        ctx.fillStyle = theme.panelBg
-        ctx.fill()
-        ctx.lineWidth = 1.5
-        ctx.strokeStyle = theme.panelBorder
-        ctx.stroke()
-
-        ctx.font = '700 20px "JetBrains Mono", monospace'
-        ctx.fillStyle = theme.inkMuted
-        ctx.fillText('IMPRESSIONS MOMENTUM', pad + 34, chartY + 48)
-
-        if (data.bestMonthLabel) {
-          ctx.textAlign = 'right'
-          ctx.fillStyle = theme.accent
-          ctx.fillText(`PEAK: ${data.bestMonthLabel.toUpperCase()}`, W - pad - 34, chartY + 48)
-          ctx.textAlign = 'left'
+      stats.slice(0, 4).forEach((stat, idx) => {
+        const [sx, sy] = coords[idx]
+        const parsed = parseNumericDisplay(stat.value)
+        let displayVal = stat.value || '0'
+        if (reveal < 1 && parsed.num > 0) {
+          const cur = parsed.num * ease
+          displayVal = parsed.hasDecimal
+            ? `${cur.toFixed(1)}${parsed.suffix}`
+            : `${Math.round(cur).toLocaleString('en-US')}${parsed.suffix}`
         }
 
-        const bars = data.monthlySeries
-        const maxVal = Math.max(...bars.map((b) => b.impressions), 1)
-        const innerPadX = 44
-        const barAreaW = contentW - innerPadX * 2
-        const barGap = 18
-        const barW = (barAreaW - barGap * (bars.length - 1)) / bars.length
-        const maxBarH = chartH - 128
-        const baseY = chartY + chartH - 54
+        ctx.save()
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'alphabetic'
 
-        bars.forEach((b, idx) => {
-          const bx = pad + innerPadX + idx * (barW + barGap)
-          const ratio = b.impressions / maxVal
-          const bh = Math.max(14, maxBarH * ratio * ease)
-          const by = baseY - bh
-          const isPeak = b.impressions === maxVal
+        // Subtle numeral vertical gradient tint
+        const numGrad = ctx.createLinearGradient(sx, sy - 95, sx, sy + 10)
+        numGrad.addColorStop(0, '#FFFFFF')
+        numGrad.addColorStop(0.55, brightTint)
+        numGrad.addColorStop(1, softTint)
 
-          drawRoundedRect(ctx, bx, by, barW, bh, 12)
-          ctx.fillStyle = isPeak
-            ? theme.accent
-            : theme.id === 'paper'
-            ? 'rgba(79, 70, 229, 0.25)'
-            : 'rgba(255, 255, 255, 0.22)'
-          ctx.fill()
+        ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.45)`
+        ctx.shadowBlur = 24
+        ctx.font = '900 108px "Inter", sans-serif'
+        ctx.fillStyle = numGrad
+        ctx.fillText(displayVal, sx, sy)
 
-          ctx.font = '600 18px "JetBrains Mono", monospace'
-          ctx.fillStyle = isPeak ? theme.accent : theme.inkMuted
-          ctx.textAlign = 'center'
-          ctx.fillText(b.label, bx + barW / 2, baseY + 30)
-          ctx.textAlign = 'left'
-        })
-      }
+        ctx.shadowBlur = 0
+        ctx.font = '600 28px "Inter", sans-serif'
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)'
+        ctx.fillText(stat.label || '', sx, sy + 48)
+        ctx.restore()
+      })
 
-      // 7. Subtle Shareable Footer Watermark
-      ctx.font = '600 21px "JetBrains Mono", monospace'
-      ctx.fillStyle = theme.inkMuted
-      ctx.fillText('marveldevelops.com/wrapped', pad, H - 36)
+      // Hairline divider before footer strip
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)'
+      ctx.lineWidth = 1.5
+      ctx.beginPath()
+      ctx.moveTo(86, 1185)
+      ctx.lineTo(W - 86, 1185)
+      ctx.stroke()
 
-      ctx.textAlign = 'right'
-      ctx.fillStyle = theme.accent
-      ctx.fillText('BUILT BY MARVEL DEVELOPS', W - pad, H - 36)
+      // 8. Poster Footer Strip (Name left · Exact Date Range right · Optional watermark bottom)
+      ctx.save()
+      ctx.textBaseline = 'alphabetic'
+      ctx.font = '700 30px "Inter", sans-serif'
+      ctx.fillStyle = '#FFFFFF'
       ctx.textAlign = 'left'
+      ctx.fillText(displayName || 'Your Name', 86, 1244)
+
+      ctx.font = '700 24px "JetBrains Mono", monospace'
+      ctx.fillStyle = brightTint
+      ctx.textAlign = 'right'
+      ctx.fillText((dateRangeLabel || 'CUSTOM PERIOD').toUpperCase(), W - 86, 1242)
+
+      if (showWatermark) {
+        ctx.textAlign = 'center'
+        ctx.font = '500 21px "JetBrains Mono", monospace'
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.50)'
+        ctx.fillText('Make yours at marveldevelops.com/wrapped', W / 2, 1304)
+      }
+      ctx.restore()
     },
-    [
-      canvasW,
-      canvasH,
-      theme,
-      format,
-      data,
-      cardTitle,
-      displayName,
-      tagline,
-      showEngagements,
-      showFollowers,
-      showTopDay,
-      showChart,
-    ]
+    [accentHex, displayName, dateRangeLabel, yearTag, showWatermark, stats, photoZoom, photoPanY]
   )
 
+  // Gentle live ribbon breathing animation on the preview canvas
   useEffect(() => {
-    renderCardToCanvas(1)
-  }, [renderCardToCanvas, photoDataUrl])
+    let start = performance.now()
+    const loop = (now: number) => {
+      const elapsed = (now - start) / 1000
+      drawPoster(elapsed * 0.65, 1)
+      rafRef.current = requestAnimationFrame(loop)
+    }
+    rafRef.current = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(rafRef.current)
+  }, [drawPoster, photoDataUrl])
 
   const handleExportUpload = async (file: File | null) => {
     if (!file) return
     setParseError(null)
+    setParseMessage(null)
     try {
       const parsed = await parseLinkedInExportFile(file)
-      setData(parsed)
-      setParseStatus(parsed.sourceSummary)
+      const rangeUpper = parsed.dateRangeLabel
+        .replace(/\s*–\s*/g, ' TO ')
+        .replace(/,\s*\d{4}/g, '')
+        .toUpperCase()
+      const yrMatch = parsed.dateRangeLabel.match(/\b(20\d{2})\b/g)
+      if (yrMatch && yrMatch.length > 0) setYearTag(yrMatch[yrMatch.length - 1])
+      setDateRangeLabel(rangeUpper || 'CUSTOM PERIOD')
+
+      setStats([
+        { value: formatCompactNum(parsed.totalImpressions), label: 'Impressions' },
+        { value: formatCompactNum(parsed.newFollowers), label: 'New followers' },
+        { value: formatCompactNum(parsed.totalEngagements), label: 'Engagements' },
+        {
+          value: parsed.activeDays > 0 ? String(parsed.activeDays) : `${parsed.engagementRate}%`,
+          label: parsed.activeDays > 0 ? 'Active days' : 'Engagement rate',
+        },
+      ])
+      setHasUserData(true)
+      setIsManualExpanded(true)
+      setParseMessage(`Loaded "${file.name}" (${parsed.dateRangeLabel}) right in your browser.`)
     } catch (err) {
-      setParseError(err instanceof Error ? err.message : 'Could not parse that file.')
+      setParseError(err instanceof Error ? err.message : 'Could not read that file.')
     }
   }
 
@@ -499,25 +440,27 @@ export function LinkedInWrappedClient() {
     if (!file) return
     const reader = new FileReader()
     reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : null
-      if (!result) return
+      const res = typeof reader.result === 'string' ? reader.result : null
+      if (!res) return
       const img = new window.Image()
       img.onload = () => {
         photoImgRef.current = img
-        setPhotoDataUrl(result)
+        setPhotoDataUrl(res)
+        setPhotoZoom(1)
+        setPhotoPanY(0)
       }
-      img.src = result
+      img.src = res
     }
     reader.readAsDataURL(file)
   }
 
   const handleDownloadPng = () => {
-    renderCardToCanvas(1)
+    drawPoster(0.8, 1)
     const canvas = canvasRef.current
     if (!canvas) return
     const link = document.createElement('a')
-    const safeName = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'linkedin'
-    link.download = `${safeName}-linkedin-wrapped.png`
+    const slug = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'linkedin'
+    link.download = `${slug}-linkedin-wrapped.png`
     link.href = canvas.toDataURL('image/png', 1.0)
     link.click()
   }
@@ -525,12 +468,11 @@ export function LinkedInWrappedClient() {
   const handleDownloadMovingCard = async () => {
     const canvas = canvasRef.current
     if (!canvas || typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-      setVideoNotice('Moving video export is supported in Chrome, Edge & Firefox. Use HD PNG on this browser.')
+      setVideoNotice('Moving card export works best in Chrome, Edge & Firefox. Download the PNG image on this browser.')
       return
     }
     setVideoNotice(null)
     setExportingVideo(true)
-
     try {
       const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
         ? 'video/webm;codecs=vp9'
@@ -538,19 +480,17 @@ export function LinkedInWrappedClient() {
       const stream = canvas.captureStream(30)
       const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6_000_000 })
       const chunks: BlobPart[] = []
-
       recorder.ondataavailable = (e) => {
         if (e.data.size > 0) chunks.push(e.data)
       }
-
-      const donePromise = new Promise<void>((resolve) => {
+      const done = new Promise<void>((resolve) => {
         recorder.onstop = () => {
           const blob = new Blob(chunks, { type: mimeType })
           const url = URL.createObjectURL(blob)
           const a = document.createElement('a')
-          const safeName = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'linkedin'
+          const slug = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'linkedin'
           a.href = url
-          a.download = `${safeName}-linkedin-wrapped.webm`
+          a.download = `${slug}-linkedin-wrapped.webm`
           a.click()
           setTimeout(() => URL.revokeObjectURL(url), 4000)
           resolve()
@@ -558,28 +498,30 @@ export function LinkedInWrappedClient() {
       })
 
       recorder.start()
-      const durationMs = 3600
       const startTime = performance.now()
-
-      const animateFrame = (now: number) => {
+      const totalMs = 3600
+      const step = (now: number) => {
         const elapsed = now - startTime
-        const t = Math.min(1, elapsed / 1800)
-        renderCardToCanvas(t)
-        if (elapsed < durationMs) {
-          requestAnimationFrame(animateFrame)
+        const t = Math.min(1, elapsed / 1700)
+        drawPoster((elapsed / 1000) * 1.1, t)
+        if (elapsed < totalMs) {
+          requestAnimationFrame(step)
         } else {
-          renderCardToCanvas(1)
           recorder.stop()
         }
       }
-      requestAnimationFrame(animateFrame)
-      await donePromise
+      requestAnimationFrame(step)
+      await done
     } catch {
-      setVideoNotice('Could not record video on this browser—use the HD PNG button instead.')
+      setVideoNotice('Could not render moving card here—please use Download as an image (.png).')
     } finally {
       setExportingVideo(false)
-      renderCardToCanvas(1)
     }
+  }
+
+  const updateStat = (index: number, field: keyof StatItem, val: string) => {
+    setStats((prev) => prev.map((s, i) => (i === index ? { ...s, [field]: val } : s)))
+    setHasUserData(true)
   }
 
   const handleLeadSubmit = async (e: React.FormEvent) => {
@@ -598,56 +540,93 @@ export function LinkedInWrappedClient() {
           name: leadName.trim() || displayName,
           email: leadEmail.trim(),
           tool: 'LinkedIn Wrapped',
-          note: `Period: ${data.dateRangeLabel} | Impressions: ${data.totalImpressions} | Followers: +${data.newFollowers}`,
+          note: `Range: ${dateRangeLabel} | ${stats.map((s) => `${s.label}: ${s.value}`).join(', ')}`,
           honeypot,
         }),
       })
-      const json = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setLeadError(json.error || 'Could not submit right now.')
+        const j = await res.json().catch(() => ({}))
+        setLeadError(j.error || 'Could not send right now.')
       } else {
         setLeadSent(true)
       }
     } catch {
-      setLeadError('Network error. Please try again.')
+      setLeadError('Network error—please try again.')
     } finally {
       setLeadSending(false)
     }
   }
 
+  const [ar, ag, ab] = hexToRgb(accentHex)
+
   return (
-    <div className="space-y-12">
-      {/* Main Studio Grid */}
-      <div className="grid gap-8 lg:grid-cols-12 items-start">
-        {/* Left Controls */}
-        <div className="lg:col-span-5 space-y-6">
-          {/* Step 1: Upload Export */}
-          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-extrabold text-navy-deep">
-                1. Upload LinkedIn Export
+    <div className="space-y-16">
+      {/* Exact 2-Column Editorial Layout: Steps Left · Sticky Glowing Poster Right */}
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,608px)_440px] lg:gap-16 items-start justify-between">
+        {/* LEFT COLUMN: Steps 01–04 */}
+        <div className="space-y-5">
+          {/* Step 01 */}
+          <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-4">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[13px] font-bold tracking-[0.14em] text-[#6D28D9]">
+                01
+              </span>
+              <h2 className="font-sans text-[22px] font-extrabold tracking-[-0.025em] text-[#111111]">
+                Export your LinkedIn data
               </h2>
-              <button
-                type="button"
-                onClick={() => {
-                  setData(DEMO_WRAPPED_DATA)
-                  setParseStatus(DEMO_WRAPPED_DATA.sourceSummary)
-                  setParseError(null)
-                }}
-                className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 font-sans text-xs font-semibold text-text-mid hover:border-royal-blue hover:text-royal-blue"
-              >
-                <RefreshCw className="h-3 w-3" />
-                Demo Data
-              </button>
             </div>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-royal-blue/30 bg-royal-blue-soft/45 p-5 text-center transition-colors hover:border-royal-blue">
-              <Upload className="h-6 w-6 text-royal-blue" />
-              <span className="font-sans text-sm font-bold text-navy-deep">
-                Drop LinkedIn Analytics (.xlsx or .csv)
+            <ol className="space-y-2 text-[15px] leading-relaxed text-[#4A4845] list-decimal list-inside">
+              <li>Open your LinkedIn analytics on a desktop computer.</li>
+              <li>Pick <strong>any date range</strong> you want (90 days, 365 days, or custom).</li>
+              <li>Click <strong>Export</strong> in the top-right to save your Excel file.</li>
+            </ol>
+
+            <a
+              href="https://www.linkedin.com/analytics/creator/content/?metricType=IMPRESSIONS&timeRange=past_365_days"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DEDAD3] bg-white px-4 py-2.5 text-sm font-semibold text-[#111111] transition-colors hover:border-[#6D28D9] hover:text-[#6D28D9]"
+            >
+              Open my LinkedIn analytics
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+
+          {/* Step 02 */}
+          <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-4">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[13px] font-bold tracking-[0.14em] text-[#6D28D9]">
+                02
               </span>
-              <span className="font-sans text-xs text-text-mid">
-                Any date range works (7, 28, 90, 365 days) · 100% private in browser
+              <h2 className="font-sans text-[22px] font-extrabold tracking-[-0.025em] text-[#111111]">
+                Upload the file
+              </h2>
+            </div>
+
+            <label
+              onDragOver={(e) => {
+                e.preventDefault()
+                setIsDragging(true)
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault()
+                setIsDragging(false)
+                handleExportUpload(e.dataTransfer.files?.[0] ?? null)
+              }}
+              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border-[1.6px] border-dashed px-5 py-7 text-center transition-colors ${
+                isDragging
+                  ? 'border-[#6D28D9] bg-[#F1EBFF]'
+                  : 'border-[#B79DF3] bg-[#FAF8FF] hover:border-[#6D28D9]'
+              }`}
+            >
+              <Upload className="h-6 w-6 text-[#6D28D9]" />
+              <span className="text-[15px] font-bold text-[#111111]">
+                Choose your Excel file or drop it here
+              </span>
+              <span className="text-[13px] text-[#5B5854]">
+                Starts with <code className="font-mono text-xs">AggregateAnalytics</code> (.xlsx or .csv)
               </span>
               <input
                 type="file"
@@ -657,328 +636,300 @@ export function LinkedInWrappedClient() {
               />
             </label>
 
+            {parseMessage && (
+              <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800">
+                {parseMessage}
+              </p>
+            )}
             {parseError && (
-              <p className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2 text-xs font-medium text-red-700">
+              <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
                 {parseError}
               </p>
             )}
-            <p className="font-sans text-xs leading-relaxed text-text-mid">{parseStatus}</p>
 
-            <button
-              type="button"
-              onClick={() => setShowGuide((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl border border-border bg-gray-white px-3.5 py-2.5 text-left font-sans text-xs font-bold text-navy-deep"
-            >
-              <span>How to export from LinkedIn (30 seconds)</span>
-              <ChevronDown
-                className={`h-4 w-4 transition-transform ${showGuide ? 'rotate-180' : ''}`}
-              />
-            </button>
-            {showGuide && (
-              <ol className="space-y-1.5 rounded-xl bg-gray-white p-3.5 font-sans text-xs text-text-mid list-decimal list-inside">
-                <li>Open LinkedIn on desktop and click <strong>Analytics</strong> under your profile.</li>
-                <li>Click <strong>Post impressions</strong>, pick any date range you want (e.g. Past 90 or 365 days).</li>
-                <li>Click <strong>Export</strong> at the top-right to download your <code>.xlsx</code> file, then drop it above.</li>
-              </ol>
-            )}
-          </div>
-
-          {/* Step 2: Profile & Photo */}
-          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm space-y-4">
-            <h2 className="font-display text-lg font-extrabold text-navy-deep">
-              2. Customize Your Identity &amp; Numbers
-            </h2>
-
-            <div className="flex items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-gray-white px-4 py-2 font-sans text-xs font-bold text-navy-deep hover:border-royal-blue">
-                <ImageIcon className="h-4 w-4 text-royal-blue" />
-                {photoDataUrl ? 'Change Photo' : 'Upload Your Photo'}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => handlePhotoUpload(e.target.files?.[0] ?? null)}
-                />
-              </label>
-              {photoDataUrl && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    photoImgRef.current = null
-                    setPhotoDataUrl(null)
-                  }}
-                  className="text-xs font-semibold text-text-muted hover:text-red-600"
-                >
-                  Remove
-                </button>
-              )}
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1">
-                <label className="block text-xs font-semibold text-text-mid">Your Name</label>
-                <input
-                  type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 text-sm text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="block text-xs font-semibold text-text-mid">
-                  Date Range Label
-                </label>
-                <input
-                  type="text"
-                  value={data.dateRangeLabel}
-                  onChange={(e) => setData((p) => ({ ...p, dateRangeLabel: e.target.value }))}
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 text-sm text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1">
-                <label className="block text-xs font-semibold text-text-mid">
-                  Role / Headline
-                </label>
-                <input
-                  type="text"
-                  value={tagline}
-                  onChange={(e) => setTagline(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 text-sm text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="block text-xs font-semibold text-text-mid">Card Title</label>
-                <input
-                  type="text"
-                  value={cardTitle}
-                  onChange={(e) => setCardTitle(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 text-sm text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Editable Core Numbers */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-text-mid">Impressions</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={data.totalImpressions}
-                  onChange={(e) =>
-                    setData((p) => ({ ...p, totalImpressions: Number(e.target.value) || 0 }))
-                  }
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 font-mono text-xs text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-text-mid">Engagements</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={data.totalEngagements}
-                  onChange={(e) =>
-                    setData((p) => ({ ...p, totalEngagements: Number(e.target.value) || 0 }))
-                  }
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 font-mono text-xs text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-text-mid">
-                  New Followers
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  value={data.newFollowers}
-                  onChange={(e) =>
-                    setData((p) => ({ ...p, newFollowers: Number(e.target.value) || 0 }))
-                  }
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 font-mono text-xs text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="block text-[11px] font-semibold text-text-mid">
-                  Top Post Impressions
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  value={data.topPostImpressions}
-                  onChange={(e) =>
-                    setData((p) => ({ ...p, topPostImpressions: Number(e.target.value) || 0 }))
-                  }
-                  className="w-full rounded-xl border border-border bg-gray-white px-3 py-2 font-mono text-xs text-navy-deep focus:border-royal-blue focus:outline-none"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Step 3: Theme, Format & Toggles */}
-          <div className="rounded-3xl border border-border bg-white p-6 shadow-sm space-y-4">
-            <h2 className="font-display text-lg font-extrabold text-navy-deep">
-              3. Theme &amp; Layout
-            </h2>
-
-            <div className="flex flex-wrap gap-2">
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setThemeId(t.id)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
-                    themeId === t.id
-                      ? 'border-navy-deep bg-navy-deep text-white'
-                      : 'border-border bg-gray-white text-text-dark hover:border-royal-blue'
-                  }`}
-                >
-                  <span
-                    className="h-3 w-3 rounded-full border border-black/15"
-                    style={{ backgroundColor: t.swatch }}
-                  />
-                  {t.name}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setFormat('portrait')}
-                className={`flex-1 rounded-xl border px-3 py-2 text-xs font-bold ${
-                  format === 'portrait'
-                    ? 'border-royal-blue bg-royal-blue-soft text-royal-blue'
-                    : 'border-border bg-gray-white text-text-mid'
-                }`}
-              >
-                4:5 Portrait (LinkedIn Feed)
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormat('square')}
-                className={`flex-1 rounded-xl border px-3 py-2 text-xs font-bold ${
-                  format === 'square'
-                    ? 'border-royal-blue bg-royal-blue-soft text-royal-blue'
-                    : 'border-border bg-gray-white text-text-mid'
-                }`}
-              >
-                1:1 Square
-              </button>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              {[
-                { label: 'Engagements', on: showEngagements, toggle: () => setShowEngagements((v) => !v) },
-                { label: 'Followers', on: showFollowers, toggle: () => setShowFollowers((v) => !v) },
-                { label: 'Top Post', on: showTopDay, toggle: () => setShowTopDay((v) => !v) },
-                { label: 'Momentum Chart', on: showChart, toggle: () => setShowChart((v) => !v) },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={item.toggle}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border ${
-                    item.on
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                      : 'border-border bg-gray-white text-text-muted'
-                  }`}
-                >
-                  <Check className={`h-3 w-3 ${item.on ? 'opacity-100' : 'opacity-25'}`} />
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Live Preview + Export Actions */}
-        <div className="lg:col-span-7 space-y-5 lg:sticky lg:top-24">
-          <div className="rounded-3xl border border-border bg-white p-4 sm:p-6 shadow-md space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-text-mid">
-                <Sparkles className="h-3.5 w-3.5 text-royal-blue" />
-                Live HD Preview ({canvasW} × {canvasH}px)
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <span className="text-[#6B6863]">
+                Runs right in your browser. Never sent or saved anywhere.
               </span>
+              <button
+                type="button"
+                onClick={() => setIsManualExpanded((v) => !v)}
+                className="font-semibold text-[#6D28D9] underline underline-offset-4 hover:opacity-80"
+              >
+                {isManualExpanded ? 'Hide customizer' : 'No file? Type your numbers in by hand'}
+              </button>
+            </div>
+          </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleDownloadPng}
-                  className="inline-flex items-center gap-2 rounded-full bg-royal-blue px-5 py-2.5 font-sans text-sm font-bold text-white shadow-sm transition-colors hover:bg-royal-blue-dark"
-                >
-                  <Download className="h-4 w-4" />
-                  Download HD PNG
-                </button>
-                <button
-                  type="button"
-                  disabled={exportingVideo}
-                  onClick={handleDownloadMovingCard}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-navy-deep px-4 py-2.5 font-sans text-xs sm:text-sm font-bold text-white transition-colors hover:bg-slate-800 disabled:opacity-60"
-                >
-                  <Film className="h-4 w-4 text-gold" />
-                  {exportingVideo ? 'Rendering Video...' : 'Moving Card (.webm)'}
-                </button>
+          {/* Step 03: Make It Yours */}
+          {isManualExpanded && (
+            <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-5">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[13px] font-bold tracking-[0.14em] text-[#6D28D9]">
+                  03
+                </span>
+                <h2 className="font-sans text-[22px] font-extrabold tracking-[-0.025em] text-[#111111]">
+                  Make it yours
+                </h2>
               </div>
+
+              {/* 9 Circular Swatches + Custom Color Picker */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6863]">
+                  Color Theme
+                </label>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {PRESET_COLORS.map((c) => {
+                    const active = accentHex.toLowerCase() === c.hex.toLowerCase()
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        title={c.name}
+                        onClick={() => setAccentHex(c.hex)}
+                        className={`h-8 w-8 rounded-full transition-transform ${
+                          active
+                            ? 'scale-110 ring-2 ring-[#111111] ring-offset-2'
+                            : 'hover:scale-105'
+                        }`}
+                        style={{ backgroundColor: c.hex }}
+                      />
+                    )
+                  })}
+                  <label
+                    title="Pick any custom color"
+                    className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#DEDAD3] overflow-hidden"
+                    style={{
+                      background:
+                        'conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444)',
+                    }}
+                  >
+                    <input
+                      type="color"
+                      value={accentHex}
+                      onChange={(e) => setAccentHex(e.target.value)}
+                      className="h-10 w-10 cursor-pointer opacity-0"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Name + Date Range */}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <label className="block text-xs font-semibold text-[#4A4845]">Your name</label>
+                  <input
+                    type="text"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="First and last name"
+                    className="w-full rounded-xl border border-[#DEDAD3] bg-[#FBFAF8] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#6D28D9] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="block text-xs font-semibold text-[#4A4845]">Date range</label>
+                  <input
+                    type="text"
+                    value={dateRangeLabel}
+                    onChange={(e) => setDateRangeLabel(e.target.value)}
+                    placeholder="JAN 1 TO DEC 27"
+                    className="w-full rounded-xl border border-[#DEDAD3] bg-[#FBFAF8] px-3.5 py-2.5 font-mono text-xs uppercase text-[#111111] focus:border-[#6D28D9] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Photo Upload + Crop Sliders */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DEDAD3] bg-white px-4 py-2.5 text-sm font-semibold text-[#111111] hover:border-[#6D28D9]">
+                    <ImageIcon className="h-4 w-4 text-[#6D28D9]" />
+                    {photoDataUrl ? 'Change photo' : 'Add your photo'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => handlePhotoUpload(e.target.files?.[0] ?? null)}
+                    />
+                  </label>
+                  {photoDataUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        photoImgRef.current = null
+                        setPhotoDataUrl(null)
+                      }}
+                      className="text-xs font-semibold text-[#6B6863] hover:text-red-600"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+
+                {photoDataUrl && (
+                  <div className="grid gap-3 sm:grid-cols-2 rounded-xl bg-[#FBFAF8] border border-[#E7E4DF] p-3">
+                    <label className="space-y-1 text-xs font-medium text-[#4A4845]">
+                      <span>Zoom</span>
+                      <input
+                        type="range"
+                        min={1}
+                        max={2.2}
+                        step={0.05}
+                        value={photoZoom}
+                        onChange={(e) => setPhotoZoom(parseFloat(e.target.value))}
+                        className="w-full accent-[#6D28D9]"
+                      />
+                    </label>
+                    <label className="space-y-1 text-xs font-medium text-[#4A4845]">
+                      <span>Vertical position</span>
+                      <input
+                        type="range"
+                        min={-1}
+                        max={1}
+                        step={0.05}
+                        value={photoPanY}
+                        onChange={(e) => setPhotoPanY(parseFloat(e.target.value))}
+                        className="w-full accent-[#6D28D9]"
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+
+              {/* 2x2 Editable Numbers & Labels */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6863]">
+                  Your four numbers
+                </label>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {stats.map((st, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[#E7E4DF] bg-[#FBFAF8] p-2.5 space-y-1.5"
+                    >
+                      <input
+                        type="text"
+                        value={st.value}
+                        onChange={(e) => updateStat(idx, 'value', e.target.value)}
+                        placeholder="e.g. 248K"
+                        className="w-full rounded-lg border border-[#DEDAD3] bg-white px-2.5 py-1.5 font-sans text-sm font-extrabold text-[#111111] focus:border-[#6D28D9] focus:outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={st.label}
+                        onChange={(e) => updateStat(idx, 'label', e.target.value)}
+                        placeholder="Label"
+                        className="w-full rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-xs font-medium text-[#4A4845] focus:border-[#DEDAD3] focus:bg-white focus:outline-none"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Attribution Checkbox */}
+              <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-[#4A4845]">
+                <input
+                  type="checkbox"
+                  checked={showWatermark}
+                  onChange={(e) => setShowWatermark(e.target.checked)}
+                  className="h-4 w-4 rounded accent-[#6D28D9]"
+                />
+                <span>Show the link at the bottom so others can make theirs</span>
+              </label>
+            </div>
+          )}
+
+          {/* Step 04: Download & Post */}
+          <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-4">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[13px] font-bold tracking-[0.14em] text-[#6D28D9]">
+                04
+              </span>
+              <h2 className="font-sans text-[22px] font-extrabold tracking-[-0.025em] text-[#111111]">
+                Download and post it
+              </h2>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                disabled={exportingVideo}
+                onClick={handleDownloadMovingCard}
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-opacity hover:opacity-95 disabled:opacity-60"
+                style={{ backgroundColor: accentHex }}
+              >
+                <Film className="h-4 w-4" />
+                {exportingVideo ? 'Rendering moving card...' : 'Download the moving card'}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadPng}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DEDAD3] bg-white px-5 py-3.5 text-sm font-semibold text-[#111111] transition-colors hover:border-[#111111]"
+              >
+                <Download className="h-4 w-4" />
+                Download as an image
+              </button>
             </div>
 
             {videoNotice && (
-              <p className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs text-amber-900">
+              <p className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-900">
                 {videoNotice}
               </p>
             )}
-
-            <div className="flex justify-center rounded-2xl bg-slate-900/5 p-3 sm:p-5">
-              <canvas
-                ref={canvasRef}
-                className="w-full max-w-[460px] rounded-2xl shadow-2xl border border-black/10"
-                style={{ aspectRatio: `${canvasW} / ${canvasH}` }}
-              />
-            </div>
           </div>
+        </div>
+
+        {/* RIGHT COLUMN: Sticky Glowing 1080x1350 Poster Canvas */}
+        <div className="lg:sticky lg:top-20 space-y-3">
+          <div
+            className="overflow-hidden rounded-[20px] transition-shadow duration-300"
+            style={{
+              boxShadow: `0 30px 60px -24px rgba(${ar}, ${ag}, ${ab}, 0.48)`,
+            }}
+          >
+            <canvas
+              ref={canvasRef}
+              className="block w-full h-auto"
+              style={{ aspectRatio: '1080 / 1350' }}
+            />
+          </div>
+          <p className="text-center text-[13px] font-medium text-[#6B6863]">
+            {hasUserData
+              ? 'Live preview — ready to download in 1080 × 1350 (4:5 LinkedIn portrait).'
+              : 'Example preview — upload your Excel file or click "Type your numbers in by hand".'}
+          </p>
         </div>
       </div>
 
-      {/* Optional Lead Capture / Growth Audit Card */}
-      <div className="rounded-3xl bg-navy-deep p-7 sm:p-10 text-white grid gap-8 lg:grid-cols-12 items-center">
-        <div className="lg:col-span-6 space-y-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 border border-gold/30 px-3 py-1 font-mono text-xs font-bold text-gold">
-            Free Bonus · Optional
-          </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight">
-            Turn your LinkedIn impressions into booked clients.
-          </h2>
-          <p className="font-sans text-sm sm:text-base text-white/75 leading-relaxed">
-            Want a quick personal note from me on turning your LinkedIn traffic into a high-converting
-            website or automated inquiry funnel? Drop your email below.
+      {/* Subtle Optional Newsletter / Growth CTA */}
+      <div className="rounded-[24px] border border-[#E7E4DF] bg-white p-7 sm:p-9 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.06)] grid gap-6 lg:grid-cols-12 items-center">
+        <div className="lg:col-span-6 space-y-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#6D28D9]">
+            Built by Marvellous Adepoju
           </p>
-          <Link
-            href="/tools/linkedin-optimizer"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-gold hover:text-white transition-colors pt-1"
-          >
-            Also try my free AI LinkedIn Profile Optimizer
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          <h3 className="font-sans text-2xl font-black tracking-tight text-[#111111]">
+            Want those LinkedIn views to turn into real clients?
+          </h3>
+          <p className="text-sm leading-relaxed text-[#4A4845]">
+            Drop your email for practical website, SEO, and AI-automation notes—or jump straight to
+            my{' '}
+            <Link href="/tools/linkedin-optimizer" className="font-semibold text-[#6D28D9] underline">
+              AI LinkedIn Profile Optimizer
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="lg:col-span-6">
           {leadSent ? (
-            <div className="rounded-2xl border border-gold/35 bg-white/10 p-6 space-y-2">
-              <p className="font-display text-lg font-bold text-white">You&apos;re in!</p>
-              <p className="font-sans text-sm text-white/80">
-                I received your note—I&apos;ll send over tailored ideas shortly.
-              </p>
+            <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">
+              <Check className="h-5 w-5 text-emerald-600 shrink-0" />
+              <span>Thanks! You&apos;re on the list.</span>
             </div>
           ) : (
-            <form
-              onSubmit={handleLeadSubmit}
-              className="rounded-2xl border border-white/15 bg-white/5 p-5 space-y-3.5"
-            >
+            <form onSubmit={handleLeadSubmit} className="flex flex-col sm:flex-row gap-2.5">
               <input
                 type="text"
-                name="hp_wrapped"
+                name="hp_wr"
                 tabIndex={-1}
                 autoComplete="off"
                 value={honeypot}
@@ -986,34 +937,42 @@ export function LinkedInWrappedClient() {
                 className="hidden"
                 aria-hidden="true"
               />
-              <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  value={leadName}
-                  onChange={(e) => setLeadName(e.target.value)}
-                  placeholder="First Name"
-                  className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-gold focus:outline-none"
-                />
-                <input
-                  type="email"
-                  required
-                  value={leadEmail}
-                  onChange={(e) => setLeadEmail(e.target.value)}
-                  placeholder="Your Email *"
-                  className="w-full rounded-xl border border-white/15 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-gold focus:outline-none"
-                />
-              </div>
-              {leadError && <p className="text-xs text-red-400">{leadError}</p>}
+              <input
+                type="text"
+                value={leadName}
+                onChange={(e) => setLeadName(e.target.value)}
+                placeholder="First name"
+                className="sm:w-36 rounded-xl border border-[#DEDAD3] bg-[#FBFAF8] px-3.5 py-3 text-sm text-[#111111] focus:border-[#6D28D9] focus:bg-white focus:outline-none"
+              />
+              <input
+                type="email"
+                required
+                value={leadEmail}
+                onChange={(e) => setLeadEmail(e.target.value)}
+                placeholder="you@domain.com"
+                className="flex-1 rounded-xl border border-[#DEDAD3] bg-[#FBFAF8] px-3.5 py-3 text-sm text-[#111111] focus:border-[#6D28D9] focus:bg-white focus:outline-none"
+              />
               <button
                 type="submit"
                 disabled={leadSending}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 font-sans text-sm font-bold text-navy-deep hover:bg-gold-light disabled:opacity-60"
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#111111] px-5 py-3 text-sm font-bold text-white hover:bg-[#6D28D9] transition-colors disabled:opacity-60"
               >
                 <Send className="h-4 w-4" />
-                {leadSending ? 'Sending...' : 'Send Me Growth Ideas'}
+                {leadSending ? 'Sending...' : 'Join'}
               </button>
+              {leadError && <p className="text-xs text-red-600">{leadError}</p>}
             </form>
           )}
+          <div className="mt-3 flex flex-wrap gap-4 text-xs font-semibold text-[#6B6863]">
+            <Link href="/tools" className="inline-flex items-center gap-1 hover:text-[#6D28D9]">
+              More Free Tools
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link href="/#contact" className="inline-flex items-center gap-1 hover:text-[#6D28D9]">
+              Work With Marvellous
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
