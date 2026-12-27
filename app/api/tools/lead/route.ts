@@ -56,7 +56,8 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Non-blocking notification to Marvellous + Google Sheets sync
+    // 2. Sync to Google Sheets automatically; skip admin alert email for high-volume LinkedIn Wrapped
+    // signups so Resend's 100/day free tier gives you 100 full Wrapped signups/day instead of 50.
     const visitorLocation = getVisitorLocation(request)
     await syncLeadToGoogleSheet({
       brand: 'Marvel Develops',
@@ -66,27 +67,31 @@ export async function POST(request: Request) {
       location: visitorLocation,
       note,
     })
+
     const adminTo = (process.env.ADMIN_NOTIFICATION_EMAIL || 'marvel@marveldevelops.com').trim()
-    try {
-      await sendTransactionalEmail({
-        to: adminTo,
-        replyTo: email,
-        subject: `[Marvel Develops Tool Lead] ${tool} — ${name}`,
-        html: `
-          <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0F172A;">
-            <h2 style="margin:0 0 12px;">New Free Tool Signup</h2>
-            <p style="margin:0 0 6px;"><strong>Tool:</strong> ${tool}</p>
-            <p style="margin:0 0 6px;"><strong>Name:</strong> ${name}</p>
-            <p style="margin:0 0 6px;"><strong>Email:</strong> ${email}</p>
-            <p style="margin:0 0 12px;"><strong>Location:</strong> ${visitorLocation}</p>
-            ${note ? `<pre style="white-space:pre-wrap;background:#F4F4F6;border:1px solid #E5E7EB;padding:14px;border-radius:10px;font-family:sans-serif;font-size:13px;line-height:1.5;">${note}</pre>` : ''}
-            <p style="margin-top:14px;font-size:12px;color:#64748B;">Resend Audience sync: ${addedToResendContacts ? 'Saved' : 'Not configured yet (set RESEND_AUDIENCE_ID in Vercel)'}</p>
-          </div>
-        `,
-      })
-    } catch (err) {
-      // Never block the user's on-screen unlock if SMTP/Resend env vars aren't configured yet
-      console.warn('Tool lead admin notify skipped (non-fatal):', err)
+    const isWrappedTool = tool.toLowerCase().includes('wrapped')
+    if (!isWrappedTool) {
+      try {
+        await sendTransactionalEmail({
+          to: adminTo,
+          replyTo: email,
+          subject: `[Marvel Develops Tool Lead] ${tool} — ${name}`,
+          html: `
+            <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0F172A;">
+              <h2 style="margin:0 0 12px;">New Free Tool Signup</h2>
+              <p style="margin:0 0 6px;"><strong>Tool:</strong> ${tool}</p>
+              <p style="margin:0 0 6px;"><strong>Name:</strong> ${name}</p>
+              <p style="margin:0 0 6px;"><strong>Email:</strong> ${email}</p>
+              <p style="margin:0 0 12px;"><strong>Location:</strong> ${visitorLocation}</p>
+              ${note ? `<pre style="white-space:pre-wrap;background:#F4F4F6;border:1px solid #E5E7EB;padding:14px;border-radius:10px;font-family:sans-serif;font-size:13px;line-height:1.5;">${note}</pre>` : ''}
+              <p style="margin-top:14px;font-size:12px;color:#64748B;">Resend Audience sync: ${addedToResendContacts ? 'Saved' : 'Not configured yet (set RESEND_AUDIENCE_ID in Vercel)'}</p>
+            </div>
+          `,
+        })
+      } catch (err) {
+        // Never block the user's on-screen unlock if SMTP/Resend env vars aren't configured yet
+        console.warn('Tool lead admin notify skipped (non-fatal):', err)
+      }
     }
 
     // 3. Clean, spam-safe scenario-aware confirmation email to the visitor (1 transactional reply)
