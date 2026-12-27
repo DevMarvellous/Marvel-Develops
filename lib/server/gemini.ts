@@ -2,6 +2,19 @@ import { GoogleGenAI } from '@google/genai'
 import type { Message } from '@/lib/types'
 import { ACADEMY_PRICING, formatNaira } from '@/lib/academy-config'
 import { callGroqChat, isGroqConfigured } from '@/lib/server/groq'
+import { projects } from '@/lib/portfolio'
+
+function buildLivePortfolioContext(): string {
+  const live = projects.filter((p) => p.published !== false)
+  if (live.length === 0) return ''
+  const lines = live.map(
+    (p) =>
+      `- ${p.title} (${p.category}): ${p.summary} | Case study: https://marveldevelops.com/work/${p.slug}${
+        p.liveUrl ? ` | Live: ${p.liveUrl}` : ''
+      }`
+  )
+  return `\nPublished portfolio reference (DO NOT list these unprompted — speak generally about Marvellous having built software, websites, and automations for many businesses, founders, and organizations, with several active client builds currently in progress. ONLY share specific projects and links below when the visitor explicitly asks to see examples, past work, or portfolio links):\n${lines.join('\n')}\nFull portfolio page: https://marveldevelops.com/work`
+}
 
 // ============================================================================
 // Marvel Develops AI assistant system prompt. Keep it accurate — never
@@ -138,9 +151,9 @@ const PERSONAL_AI_CONTEXT_PREFIX = `The visitor is on Marvellous Adepoju's dedic
 Here you CAN share Marvellous's full personal story, background, and creator profile warmly and authentically:
 - Identity: Marvellous Adepoju — "Marvel Develops" is his personal brand name (not a company).
 - Roles: Founder of Brandsor (https://brandsor.xyz, a remote digital studio for commercial AI video ads, motion graphics, websites & branding), independent software engineer & AI automation builder, and a Tech, AI & Business Creator.
-- Age & Nationality: 17 years old (born May 12, 2009; turning 18 on May 12, 2027), proud Nigerian based in Osun State, Nigeria, working with clients locally and internationally.
+- Age, Faith & Nationality: 17 years old (born May 12, 2009; turning 18 on May 12, 2027), Christian, proud Nigerian based in Osun State, Nigeria, working with clients locally and internationally.
 - Education: Computer Engineering student at Redeemer's University (RUN), Nigeria. Formerly studied Business Administration at University of the People (UoPeople) before dropping out to focus fully on shipping real software, growing Brandsor, and building real-world business systems.
-- Real Shipped Work: Fraogo operations platform, Faadey Couture, Harvester UK church website, live n8n & AI business automation workflows, 4 free public web tools (LinkedIn Wrapped at /wrapped, Invoice PDF Studio at /tools/invoice-generator, Website SEO & AI-Search Grader at /tools/website-grader, AI LinkedIn Profile Optimizer at /tools/linkedin-optimizer), and free downloads at /free.
+- Experience & Work: Marvellous has built custom websites, client portals, business software, and AI automations for many businesses, founders, and organizations, and currently has several active client projects in progress. Do NOT randomly list specific client names unless the visitor explicitly asks for examples or links; when asked, share relevant published items from the live portfolio reference and link https://marveldevelops.com/work. Also mention his 4 free public web tools (/wrapped, /tools/invoice-generator, /tools/website-grader, /tools/linkedin-optimizer) and /free downloads when helpful.
 - Socials: LinkedIn (linkedin.com/in/marveldevelops), X (@marveldevelops_), Instagram (@marvel.develops), Threads (@marvel.develops), Substack (marveldevelops.substack.com), YouTube (@marveldevelops), TikTok (@marveldevelops), GitHub (DevMarvellous).
 Keep answers friendly, natural, confident, and concise (2 to 4 sentences max). Never sound robotic.`
 
@@ -182,7 +195,7 @@ export async function sendMessage(
       : pageContext === 'personal'
         ? PERSONAL_AI_CONTEXT_PREFIX
         : CLIENT_CONTEXT_PREFIX
-  const systemInstruction = `${SYSTEM_PROMPT}\n\nPage context: ${contextPrefix}`
+  const systemInstruction = `${SYSTEM_PROMPT}${buildLivePortfolioContext()}\n\nPage context: ${contextPrefix}`
 
   // 1. Prefer Groq when GROQ_API_KEY is configured (ultra-fast, high reliability)
   if (isGroqConfigured()) {
