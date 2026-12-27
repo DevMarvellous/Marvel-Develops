@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { sendAdminNotification, scheduleCustomerFollowUp } from '@/lib/server/email'
 import { getClientIp, isRateLimited } from '@/lib/server/rate-limit'
+import { getVisitorLocation, syncLeadToGoogleSheet } from '@/lib/server/sheets-sync'
 
 // Sanitize inputs by stripping dangerous HTML tags to prevent HTML injection into email templates
 function sanitizeText(input: string | undefined): string {
@@ -68,6 +69,14 @@ export async function POST(request: Request) {
     await Promise.all([
       sendAdminNotification(emailData),
       scheduleCustomerFollowUp(emailData),
+      syncLeadToGoogleSheet({
+        brand: 'Marvel Develops',
+        name: emailData.fullName,
+        email: emailData.email,
+        source: `Contact Form (${emailData.service || 'General'})`,
+        location: getVisitorLocation(request),
+        note: `${emailData.businessName ? `Business: ${emailData.businessName} | ` : ''}WhatsApp: ${emailData.whatsapp} | ${emailData.message}`,
+      }),
     ])
 
     return NextResponse.json({ ok: true })

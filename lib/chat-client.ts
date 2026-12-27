@@ -3,7 +3,7 @@ import type { Message } from '@/lib/types'
 export async function sendChatMessage(
   history: Message[],
   userMessage: string,
-  pageContext: 'main' | 'agency' | 'academy' = 'main'
+  pageContext: 'main' | 'agency' | 'academy' | 'personal' = 'main'
 ): Promise<string> {
   const res = await fetch('/api/chat', {
     method: 'POST',

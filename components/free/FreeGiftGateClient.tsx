@@ -6,7 +6,6 @@ import { CheckCircle2, Download, Lock, Sparkles, ArrowUpRight } from 'lucide-rea
 import type { FreeGiftItem } from '@/lib/free-gifts-data'
 
 export function FreeGiftGateClient({ gift }: { gift: FreeGiftItem }) {
-  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -35,7 +34,7 @@ export function FreeGiftGateClient({ gift }: { gift: FreeGiftItem }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name.trim() || 'Subscriber',
+          name: 'Subscriber',
           email: email.trim(),
           tool: `Free Gift: ${gift.title} (${gift.dmKeyword})`,
           note: `Downloaded ${gift.downloadFilename}`,
@@ -179,19 +178,12 @@ export function FreeGiftGateClient({ gift }: { gift: FreeGiftItem }) {
 
             <div className="space-y-3">
               <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="First Name"
-                className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:border-gold focus:outline-none"
-              />
-              <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your Best Email *"
-                className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:border-gold focus:outline-none"
+                placeholder="Enter your email to download *"
+                className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3.5 text-sm text-white placeholder:text-white/45 focus:border-gold focus:outline-none"
               />
             </div>
 

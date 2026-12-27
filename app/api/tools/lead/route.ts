@@ -2,27 +2,9 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { getClientIp, isRateLimited, sanitizeText } from '@/lib/server/rate-limit'
 import { sendTransactionalEmail } from '@/lib/server/email'
+import { getVisitorLocation, syncLeadToGoogleSheet } from '@/lib/server/sheets-sync'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-function getVisitorLocation(request: Request): string {
-  const country =
-    request.headers.get('x-vercel-ip-country') ||
-    request.headers.get('cf-ipcountry') ||
-    ''
-  const rawCity = request.headers.get('x-vercel-ip-city') || ''
-  let city = ''
-  if (rawCity) {
-    try {
-      city = decodeURIComponent(rawCity)
-    } catch {
-      city = rawCity
-    }
-  }
-  const region = request.headers.get('x-vercel-ip-country-region') || ''
-  const parts = [city, region, country].filter((p) => p && p !== 'unknown')
-  return parts.length > 0 ? parts.join(', ') : 'Unknown (local or VPN)'
-}
 
 export async function POST(request: Request) {
   try {
@@ -74,30 +56,16 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Non-blocking notification to Marvellous so every warm tool lead arrives in inbox
+    // 2. Non-blocking notification to Marvellous + Google Sheets sync
     const visitorLocation = getVisitorLocation(request)
-
-    // Optional Google Sheets Apps Script webhook sync (free permanent spreadsheet storage)
-    const sheetsWebhook = process.env.GOOGLE_SHEETS_LEADS_WEBHOOK_URL?.trim()
-    if (sheetsWebhook) {
-      try {
-        await fetch(sheetsWebhook, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            brand: 'Marvel Develops',
-            timestamp: new Date().toISOString(),
-            name,
-            email,
-            source: tool,
-            location: visitorLocation,
-            note,
-          }),
-        })
-      } catch (sheetErr) {
-        console.warn('Google Sheets webhook sync skipped (non-fatal):', sheetErr)
-      }
-    }
+    await syncLeadToGoogleSheet({
+      brand: 'Marvel Develops',
+      name,
+      email,
+      source: tool,
+      location: visitorLocation,
+      note,
+    })
     const adminTo = (process.env.ADMIN_NOTIFICATION_EMAIL || 'marvel@marveldevelops.com').trim()
     try {
       await sendTransactionalEmail({

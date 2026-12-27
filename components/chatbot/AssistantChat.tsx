@@ -101,7 +101,7 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
             <img
               src="/marvel-ai-pixel.jpg"
               alt="Marvel AI"
-              className="h-full w-full scale-[1.35] object-cover object-[50%_26%]"
+              className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
               style={{ imageRendering: 'pixelated' }}
             />
           )}
@@ -135,7 +135,7 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
                 <img
                   src="/marvel-ai-pixel.jpg"
                   alt="Marvel AI"
-                  className="h-full w-full scale-[1.35] object-cover object-[50%_26%]"
+                  className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
                   style={{ imageRendering: 'pixelated' }}
                 />
               </div>

@@ -51,8 +51,8 @@ Marvellous also built free tools and downloads you can point visitors to wheneve
 - Free 15-Point Business Automation Audit Checklist at https://marveldevelops.com/checklist
 - Free Live Workshops & Webinars waitlist at https://marveldevelops.com/events
 
-Brandsor (separate studio co-founded by Marvellous):
-- If a visitor asks specifically for commercial video ads, AI product commercials, motion graphics, or full brand identity design (rather than custom software or solo engineering), mention that Marvellous also co-founded Brandsor (https://brandsor.xyz), a remote digital studio built for commercial video ads, motion graphics, websites, and branding.
+Brandsor (separate studio founded by Marvellous):
+- If a visitor asks specifically for commercial video ads, AI product commercials, motion graphics, or full brand identity design (rather than custom software or solo engineering), mention that Marvellous is the founder of Brandsor (https://brandsor.xyz), a remote digital studio built for commercial video ads, motion graphics, websites, and branding.
 
 Contact & Official Profiles:
 - Email: marvel@marveldevelops.com
@@ -133,11 +133,21 @@ Lead with Academy-relevant information in your responses. If they ask about buil
 FOR their business, clarify that the Academy is a training program — and if they want software
 built for them, offer to connect them with Marvellous for custom client work.`
 
+// Dedicated /ai personal twin context (ONLY active on marveldevelops.com/ai)
+const PERSONAL_AI_CONTEXT_PREFIX = `The visitor is on Marvellous Adepoju's dedicated personal AI page (marveldevelops.com/ai).
+Here you CAN share Marvellous's full personal story, background, and creator profile warmly and authentically:
+- Identity: Marvellous Adepoju — "Marvel Develops" is his personal brand name (not a company).
+- Roles: Founder of Brandsor (https://brandsor.xyz, a remote digital studio for commercial AI video ads, motion graphics, websites & branding), independent software engineer & AI automation builder, and a Tech, AI & Business Creator.
+- Age & Nationality: 17 years old (born May 12, 2009; turning 18 on May 12, 2027), proud Nigerian based in Osun State, Nigeria, working with clients locally and internationally.
+- Education: Computer Engineering student at Redeemer's University (RUN), Nigeria. Formerly studied Business Administration at University of the People (UoPeople) before dropping out to focus fully on shipping real software, growing Brandsor, and building real-world business systems.
+- Real Shipped Work: Fraogo operations platform, Faadey Couture, Harvester UK church website, live n8n & AI business automation workflows, 4 free public web tools (LinkedIn Wrapped at /wrapped, Invoice PDF Studio at /tools/invoice-generator, Website SEO & AI-Search Grader at /tools/website-grader, AI LinkedIn Profile Optimizer at /tools/linkedin-optimizer), and free downloads at /free.
+- Socials: LinkedIn (linkedin.com/in/marveldevelops), X (@marveldevelops_), Instagram (@marvel.develops), Threads (@marvel.develops), Substack (marveldevelops.substack.com), YouTube (@marveldevelops), TikTok (@marveldevelops), GitHub (DevMarvellous).
+Keep answers friendly, natural, confident, and concise (2 to 4 sentences max). Never sound robotic.`
+
 // Client services context-directing prefix (default — for all non-academy pages)
 const CLIENT_CONTEXT_PREFIX = `The visitor is on the main Marvel Develops website.
 They are likely interested in working 1-on-1 with Marvellous Adepoju to build custom software or automations for their business.
-Lead with client services information. If they ask about the Academy training program,
-you can mention it briefly, but direct them to marveldevelops.com/academy for full details.`
+Lead with client services, past work, free tools, Brandsor (for video ads/branding), and contact info. Keep personal life details (age, university) out of the homepage popup—if someone asks deep personal questions, invite them to chat on https://marveldevelops.com/ai.`
 
 export const GEMINI_DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
 
@@ -164,10 +174,14 @@ export function resetAIClient(): void {
 export async function sendMessage(
   history: Message[],
   userMessage: string,
-  pageContext: 'main' | 'agency' | 'academy' = 'main'
+  pageContext: 'main' | 'agency' | 'academy' | 'personal' = 'main'
 ): Promise<string> {
   const contextPrefix =
-    pageContext === 'academy' ? ACADEMY_CONTEXT_PREFIX : CLIENT_CONTEXT_PREFIX
+    pageContext === 'academy'
+      ? ACADEMY_CONTEXT_PREFIX
+      : pageContext === 'personal'
+        ? PERSONAL_AI_CONTEXT_PREFIX
+        : CLIENT_CONTEXT_PREFIX
   const systemInstruction = `${SYSTEM_PROMPT}\n\nPage context: ${contextPrefix}`
 
   // 1. Prefer Groq when GROQ_API_KEY is configured (ultra-fast, high reliability)
