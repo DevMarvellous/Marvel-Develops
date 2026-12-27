@@ -1,5 +1,6 @@
 import type { Message, PlannerSummary } from '@/lib/types'
 import { GEMINI_DEFAULT_MODEL, getAIClient } from '@/lib/server/gemini'
+import { callGroqChat, isGroqConfigured } from '@/lib/server/groq'
 
 // ============================================================================
 // AI Project Planner system prompt. Unlike Otto (general Q&A), this assistant
@@ -64,7 +65,47 @@ export interface PlannerResult {
   summary?: PlannerSummary
 }
 
+function parsePlannerOutput(text: string): PlannerResult {
+  const readyIdx = text.indexOf('PLAN_READY')
+  if (readyIdx !== -1 && readyIdx <= 40) {
+    let jsonText = text.slice(readyIdx + 'PLAN_READY'.length).trim()
+    jsonText = jsonText
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim()
+    try {
+      const summary = JSON.parse(jsonText) as PlannerSummary
+      return { done: true, summary }
+    } catch (parseError) {
+      console.error('Failed to parse planner summary JSON:', parseError, jsonText)
+    }
+  }
+  return { done: false, reply: text }
+}
+
 export async function sendPlannerMessage(history: Message[], userMessage: string): Promise<PlannerResult> {
+  // 1. Prefer Groq when GROQ_API_KEY is configured
+  if (isGroqConfigured()) {
+    try {
+      const text = await callGroqChat({
+        messages: [
+          { role: 'system', content: PLANNER_SYSTEM_PROMPT },
+          ...history.map((msg) => ({
+            role: (msg.role === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
+            content: msg.content,
+          })),
+          { role: 'user', content: userMessage },
+        ],
+        temperature: 0.4,
+        maxTokens: 700,
+      })
+      if (text) return parsePlannerOutput(text.trim())
+    } catch (groqErr) {
+      console.warn('Groq planner failed, falling back to Gemini:', groqErr)
+    }
+  }
+
+  // 2. Fallback to Google Gemini
   try {
     const ai = getAIClient()
 
@@ -82,23 +123,7 @@ export async function sendPlannerMessage(history: Message[], userMessage: string
     const result = await chat.sendMessage({ message: userMessage })
     const text = (result.text || '').trim()
 
-    const readyIdx = text.indexOf('PLAN_READY')
-    if (readyIdx !== -1 && readyIdx <= 40) {
-      let jsonText = text.slice(readyIdx + 'PLAN_READY'.length).trim()
-      jsonText = jsonText
-        .replace(/^```(?:json)?\s*/i, '')
-        .replace(/\s*```$/i, '')
-        .trim()
-      try {
-        const summary = JSON.parse(jsonText) as PlannerSummary
-        return { done: true, summary }
-      } catch (parseError) {
-        console.error('Failed to parse planner summary JSON:', parseError, jsonText)
-        // Fall through and treat it as a normal reply rather than failing the request.
-      }
-    }
-
-    return { done: false, reply: text }
+    return parsePlannerOutput(text)
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : String(error)
     console.error('Planner API Error (raw):', msg)

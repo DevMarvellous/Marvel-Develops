@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai'
 import type { Message } from '@/lib/types'
 import { ACADEMY_PRICING, formatNaira } from '@/lib/academy-config'
+import { callGroqChat, isGroqConfigured } from '@/lib/server/groq'
 
 // ============================================================================
 // Marvel Develops AI assistant system prompt. Keep it accurate — never
@@ -152,16 +153,39 @@ export async function sendMessage(
   userMessage: string,
   pageContext: 'main' | 'agency' | 'academy' = 'main'
 ): Promise<string> {
+  const contextPrefix =
+    pageContext === 'academy' ? ACADEMY_CONTEXT_PREFIX : CLIENT_CONTEXT_PREFIX
+  const systemInstruction = `${SYSTEM_PROMPT}\n\nPage context: ${contextPrefix}`
+
+  // 1. Prefer Groq when GROQ_API_KEY is configured (ultra-fast, high reliability)
+  if (isGroqConfigured()) {
+    try {
+      const reply = await callGroqChat({
+        messages: [
+          { role: 'system', content: systemInstruction },
+          ...history.map((msg) => ({
+            role: (msg.role === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
+            content: msg.content,
+          })),
+          { role: 'user', content: userMessage },
+        ],
+        temperature: 0.45,
+        maxTokens: 600,
+      })
+      if (reply) return reply
+    } catch (groqErr) {
+      console.warn('Groq chat failed, falling back to Gemini:', groqErr)
+    }
+  }
+
+  // 2. Automatic fallback to Google Gemini
   try {
     const ai = getAIClient()
-
-    const contextPrefix =
-      pageContext === 'academy' ? ACADEMY_CONTEXT_PREFIX : CLIENT_CONTEXT_PREFIX
 
     const chat = ai.chats.create({
       model: GEMINI_DEFAULT_MODEL,
       config: {
-        systemInstruction: `${SYSTEM_PROMPT}\n\nPage context: ${contextPrefix}`,
+        systemInstruction,
       },
       history: history.map(msg => ({
         role: msg.role === 'user' ? 'user' : 'model',

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
 import { getClientIp, isRateLimited, sanitizeText } from '@/lib/server/rate-limit'
 import { GEMINI_DEFAULT_MODEL } from '@/lib/server/gemini'
+import { callGroqChat, isGroqConfigured } from '@/lib/server/groq'
 
 export interface LinkedInOptimizerResult {
   overallScore: number
@@ -59,7 +60,8 @@ export async function POST(request: Request) {
     }
 
     const apiKey = process.env.GEMINI_API_KEY?.trim()
-    if (!apiKey) {
+    const hasGroq = isGroqConfigured()
+    if (!apiKey && !hasGroq) {
       return NextResponse.json(
         { error: 'AI optimizer is temporarily offline (missing API key configuration).' },
         { status: 503 }
@@ -95,6 +97,43 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: 'Please paste your Headline / About section, or upload your LinkedIn Save-to-PDF export.' },
         { status: 400 }
+      )
+    }
+
+    // 1. For pasted text: try Groq first (ultra-fast, reliable JSON mode)
+    if (!pdfBase64 && hasGroq) {
+      try {
+        const userPrompt = `Analyze this LinkedIn profile:\n\nCurrent Headline:\n${
+          headline || '(Not provided)'
+        }\n\nCurrent About Section:\n${
+          about || '(Not provided)'
+        }\n\nTarget Audience: ${targetAudience}\nPrimary Goal: ${goal}`
+
+        const groqRaw = await callGroqChat({
+          messages: [
+            { role: 'system', content: OPTIMIZER_SYSTEM_PROMPT },
+            { role: 'user', content: userPrompt },
+          ],
+          temperature: 0.45,
+          jsonMode: true,
+          maxTokens: 1600,
+        })
+        const cleaned = groqRaw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim()
+        const parsed = JSON.parse(cleaned) as LinkedInOptimizerResult
+        return NextResponse.json(parsed)
+      } catch (groqErr) {
+        console.warn('Groq optimizer failed, falling back to Gemini:', groqErr)
+        if (!apiKey) {
+          throw groqErr
+        }
+      }
+    }
+
+    // 2. PDF uploads (or fallback when Groq fails): use Google Gemini natively
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: 'PDF analysis requires GEMINI_API_KEY. Try pasting your Headline & About text instead!' },
+        { status: 503 }
       )
     }
 
