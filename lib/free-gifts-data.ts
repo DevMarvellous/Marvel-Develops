@@ -121,6 +121,24 @@ export const MARVEL_FREE_GIFTS: FreeGiftItem[] = [
     ],
     ctaNote: 'Want custom invoicing portals or WhatsApp payment reminders? Reach out directly.',
   },
+  {
+    slug: 'ai-website-chatbot-guide',
+    dmKeyword: 'CHATBOT',
+    badge: 'DM Keyword: CHATBOT',
+    title: 'How to Build a Zero-Cost AI Chatbot / Agent on Any Website',
+    shortDescription:
+      'Extracted straight from my live site: Groq-first inference, automatic Gemini fallback, IP rate-limiting, and strict system-prompt guardrails—for $0/month.',
+    formatLabel: 'Production Guide (.MD)',
+    readTime: '4-min setup',
+    downloadUrl: '/free-gifts/ai-website-chatbot-setup-guide.md',
+    downloadFilename: 'Marvel-Develops-Zero-Cost-AI-Chatbot-Guide.md',
+    highlights: [
+      'Real Groq + Gemini automatic fallback code (zero paid chatbot SaaS fees)',
+      'Exact IP rate-limit, HTML sanitizer & message-length security guardrails',
+      'Plain-English system prompt rules so your bot never hallucinates fake prices',
+    ],
+    ctaNote: 'Want a custom AI chatbot or WhatsApp lead agent built for your business? Reply or reach out directly.',
+  },
 ]
 
 export function getFreeGiftBySlug(slug: string): FreeGiftItem | undefined {

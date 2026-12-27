@@ -68,3 +68,40 @@ export async function callGroqChat({
     clearTimeout(timeout)
   }
 }
+
+export async function testGroqConnection(): Promise<{
+  ok: boolean
+  configured: boolean
+  model: string
+  message: string
+}> {
+  if (!isGroqConfigured()) {
+    return {
+      ok: false,
+      configured: false,
+      model: GROQ_DEFAULT_MODEL,
+      message: 'GROQ_API_KEY is not set in environment variables (.env.local / Vercel).',
+    }
+  }
+  try {
+    const reply = await callGroqChat({
+      messages: [{ role: 'user', content: 'Reply with OK' }],
+      temperature: 0,
+      maxTokens: 20,
+    })
+    return {
+      ok: true,
+      configured: true,
+      model: GROQ_DEFAULT_MODEL,
+      message: `Connected cleanly to Groq (${GROQ_DEFAULT_MODEL}) — reply: "${reply.slice(0, 40)}"`,
+    }
+  } catch (err: unknown) {
+    const raw = err instanceof Error ? err.message : String(err)
+    return {
+      ok: false,
+      configured: true,
+      model: GROQ_DEFAULT_MODEL,
+      message: `Groq error: ${raw.slice(0, 220)}`,
+    }
+  }
+}

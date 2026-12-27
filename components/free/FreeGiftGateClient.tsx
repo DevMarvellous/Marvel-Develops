@@ -123,12 +123,21 @@ export function FreeGiftGateClient({ gift }: { gift: FreeGiftItem }) {
               <p className="font-sans text-xs text-white/75 leading-relaxed">{gift.ctaNote}</p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://marveldevelops.substack.com"
+                  href="https://x.com/marveldevelops_"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-bold text-gold hover:text-white"
                 >
-                  Join My Weekly Substack
+                  Follow @marveldevelops_ on X
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="https://marveldevelops.substack.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-white/85 hover:text-white"
+                >
+                  Weekly Substack
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <Link

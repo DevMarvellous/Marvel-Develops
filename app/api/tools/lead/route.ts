@@ -78,6 +78,46 @@ export async function POST(request: Request) {
       console.warn('Tool lead admin notify skipped (non-fatal):', err)
     }
 
+    // 3. Clean, spam-safe scenario-aware confirmation email to the visitor (1 transactional reply)
+    try {
+      const lowerTool = tool.toLowerCase()
+      let userSubject = `Here is your resource from Marvel Develops`
+      let userIntro = `Thanks for trying <strong>${tool}</strong> on marveldevelops.com.`
+      let userNext = `If you ever want help building a fast website, custom client portal, or AI automation for your business, just hit Reply—this goes straight to my personal inbox.`
+
+      if (lowerTool.includes('free gift')) {
+        userSubject = `Your free download from Marvel Develops (${tool.replace(/^Free Gift:\s*/i, '')})`
+        userIntro = `Thanks for grabbing <strong>${tool.replace(/^Free Gift:\s*/i, '')}</strong>. You can revisit all free downloads anytime at <a href="https://marveldevelops.com/free" style="color:#4F46E5;">marveldevelops.com/free</a>.`
+      } else if (lowerTool.includes('wrapped')) {
+        userSubject = `Your LinkedIn Wrapped + next step — Marvellous Adepoju`
+        userIntro = `Thanks for using my LinkedIn Wrapped generator! Whenever you're ready to tighten your headline and About bio so those views turn into clients, try my free <a href="https://marveldevelops.com/tools/linkedin-optimizer" style="color:#4F46E5;">AI LinkedIn Profile Optimizer</a>.`
+      } else if (lowerTool.includes('website')) {
+        userSubject = `Your Website SEO & AI-Search starter files — Marvel Develops`
+        userIntro = `Thanks for scanning your site on marveldevelops.com! Your custom <code>llms.txt</code> and Schema starter files are unlocked on screen.`
+        userNext = `Want me to look at your site and tell you the top 2 fixes I would tackle first? Just reply to this email with your URL.`
+      } else if (lowerTool.includes('invoice')) {
+        userSubject = `Your 5 Polite Payment-Chaser Scripts — Marvel Develops`
+        userIntro = `Thanks for using the Free Invoice & Receipt PDF Studio! All 5 WhatsApp & email reminder scripts are unlocked on screen.`
+        userNext = `If you ever get tired of sending invoices and chasing payments manually, reply here—I build automated invoicing systems and client portals.`
+      }
+
+      await sendTransactionalEmail({
+        to: email,
+        replyTo: adminTo,
+        subject: userSubject,
+        html: `
+          <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0F172A;line-height:1.6;">
+            <p style="margin:0 0 12px;">Hi ${name},</p>
+            <p style="margin:0 0 12px;">${userIntro}</p>
+            <p style="margin:0 0 16px;">${userNext}</p>
+            <p style="margin:0;color:#475569;font-size:13px;">Best,<br/><strong>Marvellous Adepoju</strong><br/>Marvel Develops · <a href="https://marveldevelops.com" style="color:#4F46E5;">marveldevelops.com</a></p>
+          </div>
+        `,
+      })
+    } catch (confirmErr) {
+      console.warn('Visitor auto-confirmation skipped (non-fatal):', confirmErr)
+    }
+
     return NextResponse.json({ ok: true, saved: addedToResendContacts })
   } catch (err) {
     console.error('tools/lead error:', err)

@@ -14,6 +14,10 @@ import {
 import type { EmailConfigStatus } from '@/lib/server/email'
 
 export interface InitialSystemHealth {
+  groq: {
+    configured: boolean
+    model: string
+  }
   gemini: {
     configured: boolean
     model: string
@@ -23,14 +27,26 @@ export interface InitialSystemHealth {
 }
 
 export function AdminSystemHealthCard({ initialHealth }: { initialHealth: InitialSystemHealth }) {
+  const [testingGroq, setTestingGroq] = useState(false)
   const [testingGemini, setTestingGemini] = useState(false)
   const [testingEmail, setTestingEmail] = useState(false)
+  const [groqResult, setGroqResult] = useState<{ ok: boolean; message: string } | null>(null)
   const [geminiResult, setGeminiResult] = useState<{ ok: boolean; message: string } | null>(null)
   const [emailResult, setEmailResult] = useState<{ ok: boolean; message: string } | null>(null)
 
-  const handleTest = async (action: 'test-gemini' | 'test-email') => {
-    const setBusy = action === 'test-gemini' ? setTestingGemini : setTestingEmail
-    const setResult = action === 'test-gemini' ? setGeminiResult : setEmailResult
+  const handleTest = async (action: 'test-groq' | 'test-gemini' | 'test-email') => {
+    const setBusy =
+      action === 'test-groq'
+        ? setTestingGroq
+        : action === 'test-gemini'
+        ? setTestingGemini
+        : setTestingEmail
+    const setResult =
+      action === 'test-groq'
+        ? setGroqResult
+        : action === 'test-gemini'
+        ? setGeminiResult
+        : setEmailResult
 
     setBusy(true)
     setResult(null)
@@ -67,16 +83,35 @@ export function AdminSystemHealthCard({ initialHealth }: { initialHealth: Initia
             System Health Check
           </h2>
           <p className="font-sans text-sm text-text-muted">
-            Verify your Gemini AI key, Resend delivery, and Meta Pixel status in one click after updating keys.
+            Verify your Groq AI (Primary), Gemini (Fallback), Resend delivery, and Meta Pixel status in one click.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
+            onClick={() => handleTest('test-groq')}
+            disabled={testingGroq}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-navy-deep px-4 py-2.5 font-sans text-xs font-bold text-white shadow-xs transition-colors hover:bg-royal-blue disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+          >
+            {testingGroq ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Testing Groq...
+              </>
+            ) : (
+              <>
+                <Bot className="h-4 w-4" />
+                Test Groq AI
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={() => handleTest('test-gemini')}
             disabled={testingGemini}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-navy-deep px-4 py-2.5 font-sans text-xs font-bold text-white shadow-xs transition-colors hover:bg-royal-blue disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-4 py-2.5 font-sans text-xs font-bold text-navy-deep shadow-xs transition-colors hover:border-royal-blue hover:text-royal-blue disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
           >
             {testingGemini ? (
               <>
@@ -86,7 +121,7 @@ export function AdminSystemHealthCard({ initialHealth }: { initialHealth: Initia
             ) : (
               <>
                 <Bot className="h-4 w-4" />
-                Test Gemini AI
+                Test Gemini
               </>
             )}
           </button>
@@ -114,29 +149,34 @@ export function AdminSystemHealthCard({ initialHealth }: { initialHealth: Initia
 
       {/* 3 Status Tiles */}
       <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-        {/* Gemini AI */}
+        {/* AI Engine: Groq Primary + Gemini Fallback */}
         <div className="rounded-xl border border-border bg-[#F8FAFC] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-navy-deep">
               <Bot className="h-4 w-4 text-royal-blue" />
-              Gemini AI
+              AI Engine (Groq Primary)
             </span>
             <span
               className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
-                initialHealth.gemini.configured
+                initialHealth.groq.configured
                   ? 'bg-emerald-100 text-emerald-800'
+                  : initialHealth.gemini.configured
+                  ? 'bg-amber-100 text-amber-800'
                   : 'bg-red-100 text-red-700'
               }`}
             >
-              {initialHealth.gemini.configured ? 'Key Set' : 'Missing Key'}
+              {initialHealth.groq.configured
+                ? 'Groq Active'
+                : initialHealth.gemini.configured
+                ? 'Gemini Only'
+                : 'Missing Keys'}
             </span>
           </div>
-          <p className="mt-2 font-sans text-xs text-text-mid">
-            Powers <code className="font-mono text-navy-deep">/api/planner</code> &amp;{' '}
-            <code className="font-mono text-navy-deep">/api/chat</code>
+          <p className="mt-2 font-mono text-[11px] text-text-mid">
+            Primary: Groq ({initialHealth.groq.model})
           </p>
           <p className="mt-1 font-mono text-[11px] text-text-muted">
-            Model: {initialHealth.gemini.model}
+            Fallback: Gemini ({initialHealth.gemini.configured ? initialHealth.gemini.model : 'not set'})
           </p>
         </div>
 
@@ -205,8 +245,27 @@ export function AdminSystemHealthCard({ initialHealth }: { initialHealth: Initia
       </div>
 
       {/* Inline Diagnostic Outputs */}
-      {(geminiResult || emailResult) && (
+      {(groqResult || geminiResult || emailResult) && (
         <div className="mt-4 space-y-2.5">
+          {groqResult && (
+            <div
+              className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 font-sans text-sm ${
+                groqResult.ok
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                  : 'border-red-200 bg-red-50 text-red-800'
+              }`}
+            >
+              {groqResult.ok ? (
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              ) : (
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+              )}
+              <div>
+                <strong className="font-semibold">Groq Check: </strong>
+                <span>{groqResult.message}</span>
+              </div>
+            </div>
+          )}
           {geminiResult && (
             <div
               className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 font-sans text-sm ${

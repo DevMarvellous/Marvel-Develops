@@ -7,6 +7,7 @@ import { AdminIndexNowCard } from '@/components/admin/AdminIndexNowCard'
 import { AdminSystemHealthCard } from '@/components/admin/AdminSystemHealthCard'
 import { AdminLaunchActionChecklist } from '@/components/admin/AdminLaunchActionChecklist'
 import { GEMINI_DEFAULT_MODEL } from '@/lib/server/gemini'
+import { GROQ_DEFAULT_MODEL, isGroqConfigured } from '@/lib/server/groq'
 import { getEmailConfigStatus } from '@/lib/server/email'
 import { Mail, Sparkles } from 'lucide-react'
 
@@ -18,6 +19,10 @@ export default async function AdminDashboardPage() {
   const indexableUrls = getAllIndexableUrls()
   const keyLocation = getIndexNowKeyLocation()
   const initialHealth = {
+    groq: {
+      configured: isGroqConfigured(),
+      model: GROQ_DEFAULT_MODEL,
+    },
     gemini: {
       configured: Boolean(process.env.GEMINI_API_KEY?.trim()),
       model: GEMINI_DEFAULT_MODEL,
