@@ -85,6 +85,42 @@ export const MARVEL_FREE_GIFTS: FreeGiftItem[] = [
     ],
     ctaNote: 'Need a sharp personal brand site or visual system to match? Reach out directly.',
   },
+  {
+    slug: 'nextjs-seo-security-starter',
+    dmKeyword: 'STARTER',
+    badge: 'DM Keyword: STARTER',
+    title: 'Next.js Production Security, SEO & AI-Search Starter Pack',
+    shortDescription:
+      'Extracted straight from my live production sites: hardened HTTP security headers, AI-crawler robots.ts, zero-database rate limiter, and XSS sanitizer.',
+    formatLabel: 'Production Code (.MD)',
+    readTime: '3-min setup',
+    downloadUrl: '/free-gifts/nextjs-seo-security-starter.md',
+    downloadFilename: 'Marvel-Develops-NextJS-SEO-Security-Starter.md',
+    highlights: [
+      'Real next.config.mjs security headers (HSTS, X-Frame-Options, nosniff, Permissions-Policy)',
+      'AI-crawler friendly app/robots.ts (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot)',
+      'Zero-Redis sliding-window IP rate limiter + HTML tag sanitizer ready to drop in',
+    ],
+    ctaNote: 'Test your finished site live with my free Website SEO & AI-Search Grader.',
+  },
+  {
+    slug: 'n8n-invoice-chaser',
+    dmKeyword: 'INVOICES',
+    badge: 'DM Keyword: INVOICES',
+    title: 'Importable n8n Automated Invoice & 3-Day Chaser Workflow',
+    shortDescription:
+      'A real 1-click importable n8n workflow that checks Google Sheets daily at 9AM, filters invoices overdue 3+ days, and emails a polite follow-up automatically.',
+    formatLabel: 'Importable n8n .JSON',
+    readTime: '4-min import',
+    downloadUrl: '/free-gifts/n8n-invoice-payment-chaser.json',
+    downloadFilename: 'marvel-develops-n8n-invoice-chaser.json',
+    highlights: [
+      'Valid n8n JSON graph: Daily Schedule -> Google Sheets Filter -> Overdue >= 3d IF -> Email',
+      'Zero manual chasing and zero Zapier per-task fees',
+      'Pairs directly with the free Invoice & Receipt PDF Studio (/tools/invoice-generator)',
+    ],
+    ctaNote: 'Want custom invoicing portals or WhatsApp payment reminders? Reach out directly.',
+  },
 ]
 
 export function getFreeGiftBySlug(slug: string): FreeGiftItem | undefined {

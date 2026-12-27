@@ -1,0 +1,77 @@
+{
+  "name": "Marvel Develops — Automated Invoice Reminder (Due-Date Checker -> Polite Email)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 9 * * *" }]
+        }
+      },
+      "id": "daily-9am-trigger",
+      "name": "Daily 9AM Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "documentId": { "__rl": true, "value": "REPLACE_WITH_INVOICES_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Invoices", "mode": "name" },
+        "filtersUI": {
+          "values": [{ "lookupColumn": "Status", "lookupValue": "Unpaid" }]
+        }
+      },
+      "id": "read-unpaid-invoices",
+      "name": "Read Unpaid Invoices",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ Math.floor((Date.now() - new Date($json.DueDate).getTime()) / 86400000) }}",
+              "operation": "largerEqual",
+              "value2": 3
+            }
+          ]
+        }
+      },
+      "id": "filter-overdue-3days",
+      "name": "Overdue >= 3 Days?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "marvel@yourdomain.com",
+        "toEmail": "={{ $json.ClientEmail }}",
+        "subject": "Quick check-in: Invoice #{{ $json.InvoiceNumber }}",
+        "text": "Hi {{ $json.ClientName }},\n\nHope your week is going smoothly! Just following up on Invoice #{{ $json.InvoiceNumber }} ({{ $json.Amount }}), which was due on {{ $json.DueDate }}.\n\nTotally understand things get busy—let me know what day this week works to settle so I can update my records.\n\nBest,\nYour Name"
+      },
+      "id": "send-polite-reminder",
+      "name": "Send Polite Reminder Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [960, 260]
+    }
+  ],
+  "connections": {
+    "Daily 9AM Check": {
+      "main": [[{ "node": "Read Unpaid Invoices", "type": "main", "index": 0 }]]
+    },
+    "Read Unpaid Invoices": {
+      "main": [[{ "node": "Overdue >= 3 Days?", "type": "main", "index": 0 }]]
+    },
+    "Overdue >= 3 Days?": {
+      "main": [[{ "node": "Send Polite Reminder Email", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Import into n8n (Workflows -> Import from File). Connect a Google Sheet with columns: InvoiceNumber, ClientName, ClientEmail, Amount, DueDate (YYYY-MM-DD), Status ('Unpaid' / 'Paid'). Built by Marvellous Adepoju (https://marveldevelops.com)."
+  }
+}
