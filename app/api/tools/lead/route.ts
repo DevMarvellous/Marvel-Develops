@@ -76,6 +76,28 @@ export async function POST(request: Request) {
 
     // 2. Non-blocking notification to Marvellous so every warm tool lead arrives in inbox
     const visitorLocation = getVisitorLocation(request)
+
+    // Optional Google Sheets Apps Script webhook sync (free permanent spreadsheet storage)
+    const sheetsWebhook = process.env.GOOGLE_SHEETS_LEADS_WEBHOOK_URL?.trim()
+    if (sheetsWebhook) {
+      try {
+        await fetch(sheetsWebhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            brand: 'Marvel Develops',
+            timestamp: new Date().toISOString(),
+            name,
+            email,
+            source: tool,
+            location: visitorLocation,
+            note,
+          }),
+        })
+      } catch (sheetErr) {
+        console.warn('Google Sheets webhook sync skipped (non-fatal):', sheetErr)
+      }
+    }
     const adminTo = (process.env.ADMIN_NOTIFICATION_EMAIL || 'marvel@marveldevelops.com').trim()
     try {
       await sendTransactionalEmail({

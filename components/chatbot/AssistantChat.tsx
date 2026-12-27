@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Sparkles, X, Send, Loader2 } from 'lucide-react'
+import { X, Send, Loader2 } from 'lucide-react'
 import type { Message } from '@/lib/types'
 
 const ASSISTANT_NAME = 'Marvel AI'
@@ -91,14 +91,19 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
       {isMounted && (
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-royal-blue text-white shadow-[0_4px_20px_rgba(79,70,229,0.40)] transition-transform hover:scale-105"
+          className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 border-royal-blue bg-royal-blue text-white shadow-[0_4px_20px_rgba(79,70,229,0.40)] transition-transform hover:scale-105"
           whileTap={{ scale: 0.95 }}
           aria-label={isOpen ? 'Close chat' : `Open chat with ${ASSISTANT_NAME}`}
         >
           {isOpen ? (
             <X className="h-6 w-6" />
           ) : (
-            <Sparkles className="h-6 w-6 fill-white" />
+            <img
+              src="/marvel-ai-pixel.jpg"
+              alt="Marvel AI"
+              className="h-full w-full object-cover"
+              style={{ imageRendering: 'pixelated' }}
+            />
           )}
         </motion.button>
       )}
@@ -126,8 +131,13 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
 
             {/* Header */}
             <div className="flex items-center gap-3 bg-gold px-4 py-3 shadow-sm">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy/10">
-                <Sparkles className="h-5 w-5 fill-navy text-navy" />
+              <div className="h-10 w-10 overflow-hidden rounded-full border border-navy/20 bg-navy/10 shrink-0">
+                <img
+                  src="/marvel-ai-pixel.jpg"
+                  alt="Marvel AI"
+                  className="h-full w-full object-cover"
+                  style={{ imageRendering: 'pixelated' }}
+                />
               </div>
               <div>
                 <p className="font-sans text-[15px] font-bold text-navy">Ask AI</p>
