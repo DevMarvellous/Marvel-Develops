@@ -151,8 +151,8 @@ export function LinkedInWrappedClient() {
 
   const [exportingVideo, setExportingVideo] = useState(false)
   const [videoNotice, setVideoNotice] = useState<string | null>(null)
-  const [videoUnlocked, setVideoUnlocked] = useState(false)
-  const [showUnlockBox, setShowUnlockBox] = useState(false)
+  const [downloadsUnlocked, setDownloadsUnlocked] = useState(false)
+  const [pendingAction, setPendingAction] = useState<'video' | 'image' | null>(null)
   const [unlockEmail, setUnlockEmail] = useState('')
   const [unlockSending, setUnlockSending] = useState(false)
   const [unlockError, setUnlockError] = useState<string | null>(null)
@@ -173,7 +173,7 @@ export function LinkedInWrappedClient() {
   useEffect(() => {
     try {
       if (localStorage.getItem('md_wrapped_video_unlocked_v1') === '1') {
-        setVideoUnlocked(true)
+        setDownloadsUnlocked(true)
       }
     } catch {
       // ignore storage errors
@@ -529,7 +529,7 @@ export function LinkedInWrappedClient() {
     reader.readAsDataURL(file)
   }
 
-  const handleDownloadPng = () => {
+  const runPngDownload = () => {
     drawPoster(0.8, 1)
     const canvas = canvasRef.current
     if (!canvas) return
@@ -538,6 +538,14 @@ export function LinkedInWrappedClient() {
     link.download = `${slug}-linkedin-wrapped.png`
     link.href = canvas.toDataURL('image/png', 1.0)
     link.click()
+  }
+
+  const handleDownloadPng = () => {
+    if (downloadsUnlocked) {
+      runPngDownload()
+    } else {
+      setPendingAction('image')
+    }
   }
 
   const runVideoAnimationDownload = async () => {
@@ -657,14 +665,14 @@ export function LinkedInWrappedClient() {
   }
 
   const handleDownloadVideoAnimation = () => {
-    if (videoUnlocked) {
+    if (downloadsUnlocked) {
       void runVideoAnimationDownload()
     } else {
-      setShowUnlockBox(true)
+      setPendingAction('video')
     }
   }
 
-  const handleUnlockVideoSubmit = async (e: React.FormEvent) => {
+  const handleUnlockSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setUnlockError(null)
     const cleanEmail = unlockEmail.trim()
@@ -672,6 +680,7 @@ export function LinkedInWrappedClient() {
       setUnlockError('Please enter a valid email address.')
       return
     }
+    const actionToRun = pendingAction || 'image'
     setUnlockSending(true)
     try {
       const res = await fetch('/api/tools/lead', {
@@ -680,7 +689,10 @@ export function LinkedInWrappedClient() {
         body: JSON.stringify({
           name: displayName || 'LinkedIn Creator',
           email: cleanEmail,
-          tool: 'LinkedIn Wrapped Video Animation',
+          tool:
+            actionToRun === 'video'
+              ? 'LinkedIn Wrapped (Video Animation)'
+              : 'LinkedIn Wrapped (HD Image)',
           note: `Range: ${dateRangeLabel} | ${stats.map((s) => `${s.label}: ${s.value}`).join(', ')}`,
           honeypot,
         }),
@@ -695,9 +707,13 @@ export function LinkedInWrappedClient() {
       } catch {
         // ignore
       }
-      setVideoUnlocked(true)
-      setShowUnlockBox(false)
-      void runVideoAnimationDownload()
+      setDownloadsUnlocked(true)
+      setPendingAction(null)
+      if (actionToRun === 'video') {
+        void runVideoAnimationDownload()
+      } else {
+        runPngDownload()
+      }
     } catch {
       setUnlockError('Network error. Please try again.')
     } finally {
@@ -1073,7 +1089,7 @@ export function LinkedInWrappedClient() {
                 <Film className="h-4 w-4" />
                 {exportingVideo
                   ? 'Rendering video animation...'
-                  : videoUnlocked
+                  : downloadsUnlocked
                     ? 'Download Video Animation'
                     : 'Unlock Free Video Animation'}
               </button>
@@ -1083,17 +1099,17 @@ export function LinkedInWrappedClient() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DEDAD3] bg-white px-5 py-3.5 text-sm font-semibold text-[#111111] transition-colors hover:border-[#111111]"
               >
                 <Download className="h-4 w-4" />
-                Download as an image
+                {downloadsUnlocked ? 'Download as an image' : 'Unlock HD Image'}
               </button>
             </div>
 
-            {showUnlockBox && !videoUnlocked && (
+            {pendingAction && !downloadsUnlocked && (
               <form
-                onSubmit={handleUnlockVideoSubmit}
+                onSubmit={handleUnlockSubmit}
                 className="rounded-xl border border-[#B79DF3] bg-[#FAF8FF] p-4 space-y-2.5"
               >
                 <p className="text-xs font-bold text-[#111111]">
-                  Enter your email to unlock unlimited free Video Animation downloads:
+                  Enter your email once to unlock free unlimited HD Image &amp; Video Animation downloads:
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
