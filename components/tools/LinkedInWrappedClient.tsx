@@ -14,8 +14,43 @@ import {
 } from 'lucide-react'
 import {
   DEMO_WRAPPED_DATA,
+  type LinkedInWrappedData,
   parseLinkedInExportFile,
 } from '@/lib/tools/linkedin-export-parser'
+
+type MetricKey =
+  | 'impressions'
+  | 'newFollowers'
+  | 'totalFollowers'
+  | 'engagements'
+  | 'activeDays'
+  | 'membersReached'
+  | 'engagementRate'
+  | 'topPost'
+
+interface MetricOption {
+  key: MetricKey
+  label: string
+  getValue: (d: LinkedInWrappedData) => string
+}
+
+const METRIC_OPTIONS: MetricOption[] = [
+  { key: 'impressions', label: 'Impressions', getValue: (d) => formatCompactNum(d.totalImpressions) },
+  { key: 'newFollowers', label: 'New followers', getValue: (d) => formatCompactNum(d.newFollowers) },
+  { key: 'totalFollowers', label: 'Total followers', getValue: (d) => formatCompactNum(d.totalFollowers) },
+  { key: 'engagements', label: 'Engagements', getValue: (d) => formatCompactNum(d.totalEngagements) },
+  { key: 'activeDays', label: 'Active days', getValue: (d) => String(d.activeDays) },
+  { key: 'membersReached', label: 'Members reached', getValue: (d) => formatCompactNum(d.membersReached) },
+  { key: 'engagementRate', label: 'Engagement rate', getValue: (d) => `${d.engagementRate}%` },
+  { key: 'topPost', label: 'Top post reach', getValue: (d) => formatCompactNum(d.topPostImpressions) },
+]
+
+function buildStatsFromSelection(data: LinkedInWrappedData, keys: MetricKey[]): StatItem[] {
+  return keys.slice(0, 4).map((k) => {
+    const opt = METRIC_OPTIONS.find((m) => m.key === k) ?? METRIC_OPTIONS[0]
+    return { value: opt.getValue(data), label: opt.label }
+  })
+}
 
 interface PresetColor {
   id: string
@@ -82,11 +117,18 @@ function parseNumericDisplay(raw: string): { num: number; suffix: string; hasDec
 export function LinkedInWrappedClient() {
   const [accentHex, setAccentHex] = useState('#7C3AED')
   const [displayName, setDisplayName] = useState('Marvellous Adepoju')
+  const [nameTouched, setNameTouched] = useState(false)
   const [dateRangeLabel, setDateRangeLabel] = useState('JAN 1 TO DEC 27')
   const [yearTag, setYearTag] = useState('2026')
   const [showWatermark, setShowWatermark] = useState(true)
-  const [isManualExpanded, setIsManualExpanded] = useState(false)
   const [hasUserData, setHasUserData] = useState(false)
+  const [parsedData, setParsedData] = useState<LinkedInWrappedData>(DEMO_WRAPPED_DATA)
+  const [selectedMetrics, setSelectedMetrics] = useState<MetricKey[]>([
+    'impressions',
+    'newFollowers',
+    'engagements',
+    'activeDays',
+  ])
 
   // Photo state + crop controls
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null)
@@ -94,12 +136,14 @@ export function LinkedInWrappedClient() {
   const [photoPanY, setPhotoPanY] = useState(0)
 
   // 4 floating poster stats (editable directly or populated from LinkedIn export)
-  const [stats, setStats] = useState<StatItem[]>([
-    { value: formatCompactNum(DEMO_WRAPPED_DATA.totalImpressions), label: 'Impressions' },
-    { value: formatCompactNum(DEMO_WRAPPED_DATA.newFollowers), label: 'New followers' },
-    { value: formatCompactNum(DEMO_WRAPPED_DATA.totalEngagements), label: 'Engagements' },
-    { value: `${DEMO_WRAPPED_DATA.engagementRate}%`, label: 'Engagement rate' },
-  ])
+  const [stats, setStats] = useState<StatItem[]>(() =>
+    buildStatsFromSelection(DEMO_WRAPPED_DATA, [
+      'impressions',
+      'newFollowers',
+      'engagements',
+      'activeDays',
+    ])
+  )
 
   const [parseMessage, setParseMessage] = useState<string | null>(null)
   const [parseError, setParseError] = useState<string | null>(null)
@@ -107,6 +151,11 @@ export function LinkedInWrappedClient() {
 
   const [exportingVideo, setExportingVideo] = useState(false)
   const [videoNotice, setVideoNotice] = useState<string | null>(null)
+  const [videoUnlocked, setVideoUnlocked] = useState(false)
+  const [showUnlockBox, setShowUnlockBox] = useState(false)
+  const [unlockEmail, setUnlockEmail] = useState('')
+  const [unlockSending, setUnlockSending] = useState(false)
+  const [unlockError, setUnlockError] = useState<string | null>(null)
 
   // Optional growth note lead box
   const [leadName, setLeadName] = useState('')
@@ -119,6 +168,17 @@ export function LinkedInWrappedClient() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const photoImgRef = useRef<HTMLImageElement | null>(null)
   const rafRef = useRef<number>(0)
+  const isRecordingRef = useRef<boolean>(false)
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('md_wrapped_video_unlocked_v1') === '1') {
+        setVideoUnlocked(true)
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [])
 
   const drawPoster = useCallback(
     (phase = 0, reveal = 1) => {
@@ -393,17 +453,36 @@ export function LinkedInWrappedClient() {
     [accentHex, displayName, dateRangeLabel, yearTag, showWatermark, stats, photoZoom, photoPanY]
   )
 
-  // Gentle live ribbon breathing animation on the preview canvas
+  // Gentle live ribbon breathing animation on the preview canvas (pauses cleanly while recording video)
   useEffect(() => {
-    let start = performance.now()
+    const start = performance.now()
     const loop = (now: number) => {
-      const elapsed = (now - start) / 1000
-      drawPoster(elapsed * 0.65, 1)
+      if (!isRecordingRef.current) {
+        const elapsed = (now - start) / 1000
+        drawPoster(elapsed * 0.65, 1)
+      }
       rafRef.current = requestAnimationFrame(loop)
     }
     rafRef.current = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(rafRef.current)
   }, [drawPoster, photoDataUrl])
+
+  const handleToggleMetric = (key: MetricKey) => {
+    setSelectedMetrics((prev) => {
+      let next: MetricKey[]
+      if (prev.includes(key)) {
+        if (prev.length <= 1) return prev
+        next = prev.filter((k) => k !== key)
+      } else if (prev.length < 4) {
+        next = [...prev, key]
+      } else {
+        // Replace the 4th slot with the newly picked metric so selection always feels effortless
+        next = [...prev.slice(0, 3), key]
+      }
+      setStats(buildStatsFromSelection(parsedData, next))
+      return next
+    })
+  }
 
   const handleExportUpload = async (file: File | null) => {
     if (!file) return
@@ -411,6 +490,7 @@ export function LinkedInWrappedClient() {
     setParseMessage(null)
     try {
       const parsed = await parseLinkedInExportFile(file)
+      setParsedData(parsed)
       const rangeUpper = parsed.dateRangeLabel
         .replace(/\s*–\s*/g, ' TO ')
         .replace(/,\s*\d{4}/g, '')
@@ -419,17 +499,12 @@ export function LinkedInWrappedClient() {
       if (yrMatch && yrMatch.length > 0) setYearTag(yrMatch[yrMatch.length - 1])
       setDateRangeLabel(rangeUpper || 'CUSTOM PERIOD')
 
-      setStats([
-        { value: formatCompactNum(parsed.totalImpressions), label: 'Impressions' },
-        { value: formatCompactNum(parsed.newFollowers), label: 'New followers' },
-        { value: formatCompactNum(parsed.totalEngagements), label: 'Engagements' },
-        {
-          value: parsed.activeDays > 0 ? String(parsed.activeDays) : `${parsed.engagementRate}%`,
-          label: parsed.activeDays > 0 ? 'Active days' : 'Engagement rate',
-        },
-      ])
+      if (parsed.inferredHandle && !nameTouched) {
+        setDisplayName(`@${parsed.inferredHandle}`)
+      }
+
+      setStats(buildStatsFromSelection(parsed, selectedMetrics))
       setHasUserData(true)
-      setIsManualExpanded(true)
       setParseMessage(`Loaded "${file.name}" (${parsed.dateRangeLabel}) right in your browser.`)
     } catch (err) {
       setParseError(err instanceof Error ? err.message : 'Could not read that file.')
@@ -465,57 +540,168 @@ export function LinkedInWrappedClient() {
     link.click()
   }
 
-  const handleDownloadMovingCard = async () => {
-    const canvas = canvasRef.current
-    if (!canvas || typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-      setVideoNotice('Moving card export works best in Chrome, Edge & Firefox. Download the PNG image on this browser.')
+  const runVideoAnimationDownload = async () => {
+    const srcCanvas = canvasRef.current
+    if (!srcCanvas || typeof MediaRecorder === 'undefined') {
+      setVideoNotice('Video animation export is not supported on this browser. Please use Download as an image (.png).')
       return
     }
     setVideoNotice(null)
     setExportingVideo(true)
+    isRecordingRef.current = true
+
+    let stream: MediaStream | null = null
     try {
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-        ? 'video/webm;codecs=vp9'
-        : 'video/webm'
-      const stream = canvas.captureStream(30)
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6_000_000 })
+      // Dedicated 720x900 offscreen canvas (exact 4:5 portrait) so mobile & desktop encode smoothly with zero dropped frames
+      const recCanvas = document.createElement('canvas')
+      recCanvas.width = 720
+      recCanvas.height = 900
+      const recCtx = recCanvas.getContext('2d')
+      if (!recCtx || !recCanvas.captureStream) {
+        throw new Error('Canvas stream unavailable')
+      }
+
+      // Prefer native H.264 MP4 (plays on iPhone, Android, WhatsApp, LinkedIn & VLC), then VP8 WebM (far more compatible than VP9)
+      const candidates = [
+        'video/mp4;codecs=avc1.42E01E',
+        'video/mp4;codecs=avc1',
+        'video/mp4',
+        'video/webm;codecs=vp8',
+        'video/webm',
+      ]
+      const mimeType = candidates.find((c) => MediaRecorder.isTypeSupported(c)) || ''
+      const isMp4 = mimeType.includes('mp4')
+      const ext = isMp4 ? 'mp4' : 'webm'
+
+      stream = recCanvas.captureStream(30)
+      const videoTrack = stream.getVideoTracks()[0] as (MediaStreamTrack & { requestFrame?: () => void }) | undefined
+
+      const recorderOptions: MediaRecorderOptions = mimeType
+        ? { mimeType, videoBitsPerSecond: 3_000_000 }
+        : { videoBitsPerSecond: 3_000_000 }
+      const recorder = new MediaRecorder(stream, recorderOptions)
       const chunks: BlobPart[] = []
       recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data)
+        if (e.data && e.data.size > 0) chunks.push(e.data)
       }
-      const done = new Promise<void>((resolve) => {
+
+      const done = new Promise<Blob>((resolve, reject) => {
+        recorder.onerror = () => reject(new Error('Recorder error'))
         recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: mimeType })
-          const url = URL.createObjectURL(blob)
-          const a = document.createElement('a')
-          const slug = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'linkedin'
-          a.href = url
-          a.download = `${slug}-linkedin-wrapped.webm`
-          a.click()
-          setTimeout(() => URL.revokeObjectURL(url), 4000)
-          resolve()
+          const blob = new Blob(chunks, { type: mimeType || 'video/webm' })
+          resolve(blob)
         }
       })
 
-      recorder.start()
-      const startTime = performance.now()
-      const totalMs = 3600
-      const step = (now: number) => {
-        const elapsed = now - startTime
-        const t = Math.min(1, elapsed / 1700)
-        drawPoster((elapsed / 1000) * 1.1, t)
-        if (elapsed < totalMs) {
-          requestAnimationFrame(step)
-        } else {
-          recorder.stop()
+      const paintFrame = (phase: number, reveal: number) => {
+        drawPoster(phase, reveal)
+        recCtx.clearRect(0, 0, 720, 900)
+        recCtx.drawImage(srcCanvas, 0, 0, 720, 900)
+        if (videoTrack && typeof videoTrack.requestFrame === 'function') {
+          videoTrack.requestFrame()
         }
       }
-      requestAnimationFrame(step)
-      await done
+
+      // Paint first frame before starting recorder so frame 0 is never blank
+      paintFrame(0, 0.05)
+      // Use 200ms timeslice so chunks flush continuously and container headers stay valid
+      recorder.start(200)
+
+      const totalMs = 3600
+      const startTime = performance.now()
+      await new Promise<void>((resolve) => {
+        const step = (now: number) => {
+          const elapsed = now - startTime
+          const t = Math.min(1, elapsed / 1700)
+          paintFrame((elapsed / 1000) * 1.15, t)
+          if (elapsed < totalMs) {
+            requestAnimationFrame(step)
+          } else {
+            paintFrame((totalMs / 1000) * 1.15, 1)
+            resolve()
+          }
+        }
+        requestAnimationFrame(step)
+      })
+
+      if (recorder.state !== 'inactive') {
+        recorder.stop()
+      }
+      const blob = await done
+      if (blob.size < 5000) {
+        throw new Error('Generated video was empty')
+      }
+
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      const slug = displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'linkedin'
+      a.href = url
+      a.download = `${slug}-linkedin-wrapped.${ext}`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      setTimeout(() => URL.revokeObjectURL(url), 5000)
+
+      if (!isMp4) {
+        setVideoNotice('Downloaded as .webm (your browser does not support native MP4 recording). Plays smoothly in Chrome, Edge, LinkedIn desktop, and modern players.')
+      }
     } catch {
-      setVideoNotice('Could not render moving card here—please use Download as an image (.png).')
+      setVideoNotice('Could not render video animation on this device. Please use Download as an image (.png).')
     } finally {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop())
+      }
+      isRecordingRef.current = false
       setExportingVideo(false)
+    }
+  }
+
+  const handleDownloadVideoAnimation = () => {
+    if (videoUnlocked) {
+      void runVideoAnimationDownload()
+    } else {
+      setShowUnlockBox(true)
+    }
+  }
+
+  const handleUnlockVideoSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setUnlockError(null)
+    const cleanEmail = unlockEmail.trim()
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      setUnlockError('Please enter a valid email address.')
+      return
+    }
+    setUnlockSending(true)
+    try {
+      const res = await fetch('/api/tools/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: displayName || 'LinkedIn Creator',
+          email: cleanEmail,
+          tool: 'LinkedIn Wrapped Video Animation',
+          note: `Range: ${dateRangeLabel} | ${stats.map((s) => `${s.label}: ${s.value}`).join(', ')}`,
+          honeypot,
+        }),
+      })
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}))
+        setUnlockError(j.error || 'Could not unlock right now. Please try again.')
+        return
+      }
+      try {
+        localStorage.setItem('md_wrapped_video_unlocked_v1', '1')
+      } catch {
+        // ignore
+      }
+      setVideoUnlocked(true)
+      setShowUnlockBox(false)
+      void runVideoAnimationDownload()
+    } catch {
+      setUnlockError('Network error. Please try again.')
+    } finally {
+      setUnlockSending(false)
     }
   }
 
@@ -647,23 +833,13 @@ export function LinkedInWrappedClient() {
               </p>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-              <span className="text-[#6B6863]">
-                Runs right in your browser. Never sent or saved anywhere.
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsManualExpanded((v) => !v)}
-                className="font-semibold text-[#6D28D9] underline underline-offset-4 hover:opacity-80"
-              >
-                {isManualExpanded ? 'Hide customizer' : 'No file? Type your numbers in by hand'}
-              </button>
-            </div>
+            <p className="text-[13px] text-[#6B6863]">
+              Runs right in your browser. Never sent or saved anywhere — or edit any field below by hand.
+            </p>
           </div>
 
-          {/* Step 03: Make It Yours */}
-          {isManualExpanded && (
-            <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-5">
+          {/* Step 03: Make It Yours (Always visible so Name, Photo & 8-Stat Picker are effortless to find) */}
+          <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-5">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-[13px] font-bold tracking-[0.14em] text-[#6D28D9]">
                   03
@@ -717,11 +893,14 @@ export function LinkedInWrappedClient() {
               {/* Name + Date Range */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold text-[#4A4845]">Your name</label>
+                  <label className="block text-xs font-semibold text-[#4A4845]">Your name or @handle</label>
                   <input
                     type="text"
                     value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
+                    onChange={(e) => {
+                      setNameTouched(true)
+                      setDisplayName(e.target.value)
+                    }}
                     placeholder="First and last name"
                     className="w-full rounded-xl border border-[#DEDAD3] bg-[#FBFAF8] px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#6D28D9] focus:bg-white focus:outline-none"
                   />
@@ -740,10 +919,13 @@ export function LinkedInWrappedClient() {
 
               {/* Photo Upload + Crop Sliders */}
               <div className="space-y-3">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6863]">
+                  Profile Photo
+                </label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DEDAD3] bg-white px-4 py-2.5 text-sm font-semibold text-[#111111] hover:border-[#6D28D9]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DEDAD3] bg-[#FAF8FF] px-4 py-2.5 text-sm font-semibold text-[#111111] hover:border-[#6D28D9]">
                     <ImageIcon className="h-4 w-4 text-[#6D28D9]" />
-                    {photoDataUrl ? 'Change photo' : 'Add your photo'}
+                    {photoDataUrl ? 'Change profile photo' : 'Upload your profile photo'}
                     <input
                       type="file"
                       accept="image/*"
@@ -795,10 +977,42 @@ export function LinkedInWrappedClient() {
                 )}
               </div>
 
+              {/* Pick any 4 stats from 8 LinkedIn metrics */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6863]">
+                    Choose which 4 stats to show
+                  </label>
+                  <span className="font-mono text-[11px] font-bold text-[#6D28D9]">
+                    {selectedMetrics.length}/4 selected
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {METRIC_OPTIONS.map((opt) => {
+                    const active = selectedMetrics.includes(opt.key)
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => handleToggleMetric(opt.key)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          active
+                            ? 'border-[#6D28D9] bg-[#6D28D9] text-white'
+                            : 'border-[#DEDAD3] bg-[#FBFAF8] text-[#4A4845] hover:border-[#6D28D9] hover:text-[#111111]'
+                        }`}
+                      >
+                        {active && <Check className="h-3 w-3" />}
+                        <span>{opt.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
               {/* 2x2 Editable Numbers & Labels */}
               <div className="space-y-2">
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6863]">
-                  Your four numbers
+                  Fine-tune your 4 card slots
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {stats.map((st, idx) => (
@@ -836,7 +1050,6 @@ export function LinkedInWrappedClient() {
                 <span>Show the link at the bottom so others can make theirs</span>
               </label>
             </div>
-          )}
 
           {/* Step 04: Download & Post */}
           <div className="rounded-[20px] border border-[#E7E4DF] bg-white p-6 sm:p-7 shadow-[0_6px_24px_-12px_rgba(17,17,17,0.08)] space-y-4">
@@ -853,12 +1066,16 @@ export function LinkedInWrappedClient() {
               <button
                 type="button"
                 disabled={exportingVideo}
-                onClick={handleDownloadMovingCard}
+                onClick={handleDownloadVideoAnimation}
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-opacity hover:opacity-95 disabled:opacity-60"
                 style={{ backgroundColor: accentHex }}
               >
                 <Film className="h-4 w-4" />
-                {exportingVideo ? 'Rendering moving card...' : 'Download the moving card'}
+                {exportingVideo
+                  ? 'Rendering video animation...'
+                  : videoUnlocked
+                    ? 'Download Video Animation'
+                    : 'Unlock Free Video Animation'}
               </button>
               <button
                 type="button"
@@ -869,6 +1086,35 @@ export function LinkedInWrappedClient() {
                 Download as an image
               </button>
             </div>
+
+            {showUnlockBox && !videoUnlocked && (
+              <form
+                onSubmit={handleUnlockVideoSubmit}
+                className="rounded-xl border border-[#B79DF3] bg-[#FAF8FF] p-4 space-y-2.5"
+              >
+                <p className="text-xs font-bold text-[#111111]">
+                  Enter your email to unlock unlimited free Video Animation downloads:
+                </p>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={unlockEmail}
+                    onChange={(e) => setUnlockEmail(e.target.value)}
+                    placeholder="you@domain.com"
+                    className="flex-1 rounded-lg border border-[#DEDAD3] bg-white px-3 py-2 text-sm text-[#111111] focus:border-[#6D28D9] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={unlockSending}
+                    className="rounded-lg bg-[#111111] px-4 py-2 text-xs font-bold text-white hover:bg-[#6D28D9] transition-colors disabled:opacity-60"
+                  >
+                    {unlockSending ? 'Unlocking...' : 'Unlock & Download'}
+                  </button>
+                </div>
+                {unlockError && <p className="text-xs font-medium text-red-600">{unlockError}</p>}
+              </form>
+            )}
 
             {videoNotice && (
               <p className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-900">

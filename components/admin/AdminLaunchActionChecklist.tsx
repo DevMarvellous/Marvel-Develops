@@ -5,105 +5,63 @@ import { Check, CheckSquare, Plus, RotateCcw, Trash2 } from 'lucide-react'
 
 export interface MarvelActionTask {
   id: string
-  group:
-    | 'Pre-Outreach Foundations'
-    | '3 Public Free Web Tools'
-    | 'DM-Keyword Free Gifts'
-    | 'Case Studies & Sales'
-    | 'Custom'
+  group: 'Email & Brand Setup' | 'Outreach & Sales' | 'Content & Free Gifts' | 'Custom'
   label: string
   hint: string
 }
 
 const DEFAULT_TASKS: MarvelActionTask[] = [
-  // 1. Pre-Outreach Foundations
+  {
+    id: 'md-email-tester',
+    group: 'Email & Brand Setup',
+    label: 'Test marvel@marveldevelops.com and hello@brandsor.xyz on mail-tester.com',
+    hint: 'Send one plain test email from Hostinger Webmail and confirm a 9/10 or 10/10 score before sending cold emails.',
+  },
+  {
+    id: 'md-portraits-pixel-ai',
+    group: 'Email & Brand Setup',
+    label: 'Send 2 more personal photos and switch AI Chatbot icon to pixelated face',
+    hint: 'Add your 3 portraits to MarvelDevelops and replace the generic star icon in the AI widget with your pixel face.',
+  },
   {
     id: 'md-payments-crossborder',
-    group: 'Pre-Outreach Foundations',
-    label: 'Verify instant Naira (₦) + USD/GBP ($/£) payment links before outreach',
-    hint: 'Test Paystack/Flutterwave USD payment link, Selar USD, Grey/Geegpay, or Wise so foreign & local clients can pay 50% deposit in 60 seconds.',
+    group: 'Email & Brand Setup',
+    label: 'Verify instant Naira and USD/GBP payment links before outreach',
+    hint: 'Test Paystack/Flutterwave USD, Selar USD, Grey/Geegpay, or Wise so clients can pay 50% upfront in 60 seconds.',
   },
   {
-    id: 'md-scope-deposit-rule',
-    group: 'Pre-Outreach Foundations',
-    label: 'Lock 1-page scope summary + strict 50% upfront deposit workflow',
-    hint: 'Generate PDF invoice in /admin/invoices before starting any build; cap revisions clearly in writing.',
+    id: 'md-replace-brandsor-thumb',
+    group: 'Email & Brand Setup',
+    label: 'Replace public/work/brandsor.png with new obsidian-and-amber Brandsor screenshot',
+    hint: 'Update the portfolio thumbnail on marveldevelops.com to match the live brandsor.xyz redesign.',
   },
-  {
-    id: 'md-brand-kit-drive',
-    group: 'Pre-Outreach Foundations',
-    label: 'Bookmark Marvel Develops Brand Kit Drive folder on phone & laptop',
-    hint: 'Contains Marvel_Develops_Brand_And_AI_Visual_Context.md + your 2 reference portrait photos for Nano Banana & video prompts.',
-  },
-  {
-    id: 'md-park-hobby-projects',
-    group: 'Pre-Outreach Foundations',
-    label: 'Keep CampusLife & Game builds parked under Labs until 5+ new paid clients close',
-    hint: 'Keep marveldevelops.com 100% focused on business owners who pay for websites, client portals, SEO/GEO & AI automations.',
-  },
-
-  // 2. 3 High-ROI Public Free Web Tools
-  {
-    id: 'md-tool-invoice-gen',
-    group: '3 Public Free Web Tools',
-    label: 'Build Public Tool #1: Free Invoice & Receipt PDF Generator (/tools/invoice-generator)',
-    hint: 'No-login Naira/USD/GBP PDF invoice generator (reuse 80% of /admin/invoices) with bottom CTA pitching automated invoicing & client portals.',
-  },
-  {
-    id: 'md-tool-linkedin-grader',
-    group: '3 Public Free Web Tools',
-    label: 'Build Public Tool #2: LinkedIn Profile & Headline Grader (/tools/linkedin-grader)',
-    hint: 'Founders & consultants paste their headline + About bio -> instant score + sharper rewrite + CTA to hire Marvellous for a conversion website.',
-  },
-  {
-    id: 'md-tool-seo-geo-checker',
-    group: '3 Public Free Web Tools',
-    label: 'Build Public Tool #3: Website SEO & AI-Search (llms.txt) Readiness Checker (/tools/seo-checker)',
-    hint: 'Business owner pastes their URL -> checks title, meta description, OpenGraph, Schema & llms.txt -> turns failed checks into warm rebuild leads.',
-  },
-
-  // 3. Case Studies & Sales
   {
     id: 'md-case-studies-real',
-    group: 'Case Studies & Sales',
-    label: 'Polish top 3–4 real shipped builds as honest Problem -> Built -> Result case studies',
-    hint: 'Highlight Harvester (UK), Property Manager site, Consultant Client-Productivity Web App, and live n8n + AI Slack/WhatsApp workflows (zero more free full websites!).',
+    group: 'Outreach & Sales',
+    label: 'Polish top 3 real builds into Problem, Built, and Result case studies',
+    hint: 'Feature Harvester UK, Fraogo, and live n8n workflows. No more free full websites.',
   },
   {
-    id: 'md-outreach-audit-hook',
-    group: 'Case Studies & Sales',
-    label: 'Send 10 personalized LinkedIn/email mini-audits per day (log in Google Sheet CRM)',
-    hint: 'Never offer free 3-week builds—offer a 90-second specific fix note or 50%-off paid founding sprint with mandatory testimonial.',
-  },
-
-  // 4. "DM Keyword for Free Gift" Lead Magnets
-  {
-    id: 'md-gift-audit',
-    group: 'DM-Keyword Free Gifts',
-    label: 'Post & run DM Keyword #1 ("AUDIT") -> 15-Point Business Automation Checklist PDF',
-    hint: 'Send marveldevelops.com/checklist + printable PDF to business owners drowning in manual WhatsApp & spreadsheet admin.',
+    id: 'md-outreach-daily',
+    group: 'Outreach & Sales',
+    label: 'Send 10 personalized LinkedIn or plain-text cold emails per day',
+    hint: 'Log every prospect in your Google Sheet CRM. Zero links or attachments in Email 1.',
   },
   {
-    id: 'md-gift-n8n',
-    group: 'DM-Keyword Free Gifts',
-    label: 'Package DM Keyword #2 ("WORKFLOW") -> 5 Zero-Monthly-Fee n8n + AI Business Workflows PDF',
-    hint: 'Break down WhatsApp lead routing, auto-invoicing, inspection reminders, AI email triage & Slack enquiry bots in plain English.',
+    id: 'md-post-wrapped',
+    group: 'Content & Free Gifts',
+    label: 'Post your own LinkedIn Wrapped card and link marveldevelops.com/wrapped',
+    hint: 'Share your 7-day or 365-day stats to drive organic signups and tool leads.',
   },
   {
-    id: 'md-gift-geo',
-    group: 'DM-Keyword Free Gifts',
-    label: 'Package DM Keyword #3 ("SEARCH") -> 2027 Google + AI Search (ChatGPT/Perplexity) Website Kit',
-    hint: '1-page checklist + copy-paste llms.txt & Schema guide showing business owners how to show up in AI answers.',
-  },
-  {
-    id: 'md-gift-skills',
-    group: 'DM-Keyword Free Gifts',
-    label: 'Package DM Keyword #4 ("SKILLS") -> Curated AI Coding, UI & Video Skills Starter Pack',
-    hint: 'High-engagement LinkedIn/X giveaway for founders & builders—drives massive profile reach + Marvel Develops Academy leads.',
+    id: 'md-post-chatbot-gift',
+    group: 'Content & Free Gifts',
+    label: 'Post DM "CHATBOT" campaign for the free AI Website Chatbot guide',
+    hint: 'Send people to marveldevelops.com/free/ai-website-chatbot-guide to collect emails and X followers.',
   },
 ]
 
-const STORAGE_CHECKED_KEY = 'md_admin_action_checked_v1'
+const STORAGE_CHECKED_KEY = 'md_admin_action_checked_v2'
 const STORAGE_CUSTOM_KEY = 'md_admin_action_custom_v1'
 
 export function AdminLaunchActionChecklist() {

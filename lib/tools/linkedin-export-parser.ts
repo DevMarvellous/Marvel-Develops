@@ -7,10 +7,12 @@ export interface MonthlyStat {
 
 export interface LinkedInWrappedData {
   dateRangeLabel: string
+  inferredHandle: string
   totalImpressions: number
   membersReached: number
   totalEngagements: number
   newFollowers: number
+  totalFollowers: number
   engagementRate: number
   topPostImpressions: number
   topPostDate: string
@@ -24,10 +26,12 @@ export interface LinkedInWrappedData {
 
 export const DEMO_WRAPPED_DATA: LinkedInWrappedData = {
   dateRangeLabel: 'Jan 1 – Dec 27, 2026',
+  inferredHandle: '',
   totalImpressions: 248650,
   membersReached: 112400,
   totalEngagements: 6420,
   newFollowers: 1840,
+  totalFollowers: 4053,
   engagementRate: 2.58,
   topPostImpressions: 34200,
   topPostDate: 'Nov 14, 2026',
@@ -223,10 +227,12 @@ function formatDateRange(start: Date, end: Date): string {
 
 function buildDataFromSheets(sheets: Map<string, string[][]>, fileName: string): LinkedInWrappedData {
   let discoveryDateRange = ''
+  let inferredHandle = ''
   let totalImpressions = 0
   let membersReached = 0
   let totalEngagements = 0
   let newFollowers = 0
+  let totalFollowers = 0
   let topPostImpressions = 0
   let topPostDate = ''
   let bestDayImpressions = 0
@@ -318,16 +324,21 @@ function buildDataFromSheets(sheets: Map<string, string[][]>, fileName: string):
       }
     }
 
-    // 3. TOP POSTS sheet
+    // 3. TOP POSTS / MOST RECENT POSTS sheet
     if (name.includes('TOP POST') || name.includes('POSTS')) {
       for (const row of rows) {
         for (let i = 0; i < row.length; i++) {
-          const val = parseNumber(row[i])
+          const cellStr = row[i] || ''
+          if (!inferredHandle && cellStr.includes('linkedin.com/posts/')) {
+            const m = cellStr.match(/linkedin\.com\/posts\/([a-zA-Z0-9-]+)_/i)
+            if (m && m[1]) inferredHandle = m[1]
+          }
+          const val = parseNumber(cellStr)
           const prevCell = (row[i - 1] || '').toLowerCase()
-          const isLikelyUrl = (row[i] || '').startsWith('http')
+          const isLikelyUrl = cellStr.startsWith('http')
           if (!isLikelyUrl && val > topPostImpressions && val < 50_000_000) {
             // Avoid accidentally capturing a 5-digit Excel serial date in date column
-            const maybeDate = parseExcelOrStringDate(row[i])
+            const maybeDate = parseExcelOrStringDate(cellStr)
             if (!maybeDate || prevCell.includes('http')) {
               topPostImpressions = val
               const rowDate = row.map((c) => parseExcelOrStringDate(c)).find(Boolean)
@@ -343,16 +354,26 @@ function buildDataFromSheets(sheets: Map<string, string[][]>, fileName: string):
 
     // 4. FOLLOWERS sheet
     if (name.includes('FOLLOWER')) {
+      // First grab "Total followers on MM/DD/YYYY | 4053" if present
+      for (const row of rows) {
+        const labelCell = (row[0] || '').toLowerCase()
+        if (labelCell.includes('total follower')) {
+          const totalVal = parseNumber(row[1])
+          if (totalVal > totalFollowers) totalFollowers = totalVal
+        }
+      }
+
+      // Find the daily table header row specifically matching "New followers" (skipping Row 1 "Total followers")
       let followerCol = -1
       let dateCol = 0
       const headerIdx = rows.findIndex((r) =>
-        r.some((cell) => /new follower|followers/i.test(cell || ''))
+        r.some((cell) => /new\s+follower/i.test(cell || ''))
       )
       if (headerIdx >= 0) {
         rows[headerIdx].forEach((cell, idx) => {
           const c = (cell || '').toLowerCase()
           if (c.includes('date')) dateCol = idx
-          if (c.includes('new follower')) followerCol = idx
+          if (/new\s+follower/i.test(c)) followerCol = idx
         })
 
         let sumFollowers = 0
@@ -401,10 +422,12 @@ function buildDataFromSheets(sheets: Map<string, string[][]>, fileName: string):
 
   return {
     dateRangeLabel,
+    inferredHandle,
     totalImpressions: Math.round(totalImpressions),
     membersReached: Math.round(membersReached),
     totalEngagements: Math.round(totalEngagements),
     newFollowers: Math.round(newFollowers),
+    totalFollowers: Math.round(totalFollowers),
     engagementRate,
     topPostImpressions: Math.round(topPostImpressions),
     topPostDate,

@@ -5,6 +5,25 @@ import { sendTransactionalEmail } from '@/lib/server/email'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+function getVisitorLocation(request: Request): string {
+  const country =
+    request.headers.get('x-vercel-ip-country') ||
+    request.headers.get('cf-ipcountry') ||
+    ''
+  const rawCity = request.headers.get('x-vercel-ip-city') || ''
+  let city = ''
+  if (rawCity) {
+    try {
+      city = decodeURIComponent(rawCity)
+    } catch {
+      city = rawCity
+    }
+  }
+  const region = request.headers.get('x-vercel-ip-country-region') || ''
+  const parts = [city, region, country].filter((p) => p && p !== 'unknown')
+  return parts.length > 0 ? parts.join(', ') : 'Unknown (local or VPN)'
+}
+
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request)
@@ -56,6 +75,7 @@ export async function POST(request: Request) {
     }
 
     // 2. Non-blocking notification to Marvellous so every warm tool lead arrives in inbox
+    const visitorLocation = getVisitorLocation(request)
     const adminTo = (process.env.ADMIN_NOTIFICATION_EMAIL || 'marvel@marveldevelops.com').trim()
     try {
       await sendTransactionalEmail({
@@ -67,7 +87,8 @@ export async function POST(request: Request) {
             <h2 style="margin:0 0 12px;">New Free Tool Signup</h2>
             <p style="margin:0 0 6px;"><strong>Tool:</strong> ${tool}</p>
             <p style="margin:0 0 6px;"><strong>Name:</strong> ${name}</p>
-            <p style="margin:0 0 12px;"><strong>Email:</strong> ${email}</p>
+            <p style="margin:0 0 6px;"><strong>Email:</strong> ${email}</p>
+            <p style="margin:0 0 12px;"><strong>Location:</strong> ${visitorLocation}</p>
             ${note ? `<pre style="white-space:pre-wrap;background:#F4F4F6;border:1px solid #E5E7EB;padding:14px;border-radius:10px;font-family:sans-serif;font-size:13px;line-height:1.5;">${note}</pre>` : ''}
             <p style="margin-top:14px;font-size:12px;color:#64748B;">Resend Audience sync: ${addedToResendContacts ? 'Saved' : 'Not configured yet (set RESEND_AUDIENCE_ID in Vercel)'}</p>
           </div>
