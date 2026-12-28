@@ -109,7 +109,7 @@ export function Contact() {
                 <div>
                   <p className="font-sans text-sm text-text-white-muted">Chat with me on WhatsApp</p>
                   <p className="font-sans text-base font-medium text-white transition-colors group-hover:text-whatsapp">
-                    +234 903 089 1731
+                    @marvel_develops
                   </p>
                 </div>
               </a>

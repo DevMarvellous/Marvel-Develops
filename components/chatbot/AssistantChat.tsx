@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Send, Loader2 } from 'lucide-react'
+import { ChatMessageContent } from '@/components/chatbot/ChatMessageContent'
 import type { Message } from '@/lib/types'
 
 const ASSISTANT_NAME = 'Marvel AI'
@@ -167,26 +168,12 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
                           : 'border border-gold/20 bg-gray-white text-text-dark shadow-sm'
                       }`}
                     >
-                      <p className="whitespace-pre-wrap font-sans text-[14px] leading-relaxed">
-                        {message.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
-                          if (!part.match(/^https?:\/\//)) return part
-                          const cleanUrl = part.replace(/[.,!?;:)\]]+$/, '')
-                          const trailing = part.slice(cleanUrl.length)
-                          return (
-                            <span key={i}>
-                              <a
-                                href={cleanUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="underline decoration-gold/50 underline-offset-2 hover:text-royal-blue transition-colors break-all"
-                              >
-                                {cleanUrl}
-                              </a>
-                              {trailing}
-                            </span>
-                          )
-                        })}
-                      </p>
+                      <div className="text-[14px]">
+                        <ChatMessageContent
+                          content={message.content}
+                          isUser={message.role === 'user'}
+                        />
+                      </div>
                     </div>
                   </div>
                 ))}

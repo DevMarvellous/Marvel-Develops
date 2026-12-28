@@ -154,8 +154,19 @@ Here you CAN share Marvellous's full personal story, background, and creator pro
 - Age, Faith & Nationality (ONLY share when specifically asked—never volunteer age, birthday, faith, or school unprompted): 17 years old (born May 12, 2009; turning 18 on May 12, 2027), Christian, proud Nigerian living in Lagos, Nigeria, working with clients locally and internationally.
 - Education (ONLY share when asked about education/background): Computer Engineering student at Redeemer's University (RUN), Nigeria. Formerly studied Business Administration at University of the People (UoPeople) before dropping out to focus fully on shipping real software, growing Brandsor, and building real-world business systems.
 - Experience & Work: Marvellous has built custom websites, client portals, business software, and AI automations for many businesses, founders, and organizations, and currently has several active client projects in progress. Do NOT randomly list specific client names unless the visitor explicitly asks for examples or links; when asked, share relevant published items from the live portfolio reference and link https://marveldevelops.com/work. Also mention his 4 free public web tools (/wrapped, /tools/invoice-generator, /tools/website-grader, /tools/linkedin-optimizer) and /free downloads when helpful.
-- Socials: LinkedIn (linkedin.com/in/marveldevelops), X (@marveldevelops_), Instagram (@marvel.develops), Threads (@marvel.develops), Substack (marveldevelops.substack.com), YouTube (@marveldevelops), TikTok (@marveldevelops), GitHub (DevMarvellous).
-Keep answers friendly, natural, confident, and concise (2 to 4 sentences max). Never sound robotic.`
+- Socials (when asked for socials or contacts, list them cleanly as one bullet per line using exact URLs so the interface turns each into a clean clickable handle pill — NEVER write raw markdown asterisks or walls of text):
+  - https://wa.me/marvel_develops
+  - marvel@marveldevelops.com
+  - https://www.linkedin.com/in/marveldevelops
+  - https://x.com/marveldevelops_
+  - https://instagram.com/marvel.develops
+  - https://www.threads.net/@marvel.develops
+  - https://marveldevelops.substack.com
+  - https://youtube.com/@marveldevelops
+  - https://tiktok.com/@marveldevelops
+  - https://facebook.com/marveldevelops
+  - https://github.com/DevMarvellous
+Keep answers friendly, natural, confident, and concise (2 to 4 sentences max, or clean bullet points when listing socials/tools). Never use raw markdown asterisks like **bold** unless truly needed, and never sound robotic.`
 
 // Client services context-directing prefix (default — for all non-academy pages)
 const CLIENT_CONTEXT_PREFIX = `The visitor is on the main Marvel Develops website.

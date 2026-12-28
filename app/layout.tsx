@@ -88,6 +88,7 @@ export default function RootLayout({
     'https://www.linkedin.com/in/marveldevelops',
     'https://x.com/marveldevelops_',
     'https://instagram.com/marvel.develops',
+    'https://www.threads.net/@marvel.develops',
     'https://marveldevelops.substack.com',
     'https://facebook.com/marveldevelops',
     'https://youtube.com/@marveldevelops',

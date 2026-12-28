@@ -36,7 +36,7 @@ export default function PersonalAiPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gray-white pt-24 sm:pt-28 pb-12 px-3 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-gray-white pt-20 sm:pt-24 pb-6 sm:pb-10 px-2.5 sm:px-6 lg:px-8">
         <PersonalAiChatClient />
       </main>
       <Footer />

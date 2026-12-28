@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Send, Loader2, ArrowUpRight, Sparkles } from 'lucide-react'
+import { Send, Loader2, ArrowUpRight, RotateCcw } from 'lucide-react'
+import { ChatMessageContent } from '@/components/chatbot/ChatMessageContent'
 import type { Message } from '@/lib/types'
 
 const STARTER_PROMPTS = [
@@ -33,6 +34,12 @@ export function PersonalAiChatClient() {
     }
   }, [messages, isLoading])
 
+  const resetChat = () => {
+    setMessages([{ role: 'assistant', content: OPENING_MESSAGE }])
+    setMessageCount(0)
+    setInput('')
+  }
+
   const sendText = async (text: string) => {
     const trimmed = text.trim()
     if (!trimmed || isLoading) return
@@ -43,7 +50,7 @@ export function PersonalAiChatClient() {
         {
           role: 'assistant',
           content:
-            'We hit the chat limit for this session! Reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/marvel_develops.',
+            'We hit the chat limit for this session! Reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/marvel_develops',
         },
       ])
       return
@@ -65,7 +72,7 @@ export function PersonalAiChatClient() {
         {
           role: 'assistant',
           content:
-            'Oops, I had trouble connecting for a second. You can reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/marvel_develops.',
+            'Oops, I had trouble connecting for a second. You can reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/marvel_develops',
         },
       ])
     } finally {
@@ -80,106 +87,106 @@ export function PersonalAiChatClient() {
 
   return (
     <div className="mx-auto w-full max-w-5xl">
-      {/* Identity Header Card */}
-      <div className="mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl sm:rounded-3xl border border-border bg-white p-4 sm:p-6 shadow-sm">
-        <div className="flex items-center gap-3.5 sm:gap-5">
-          <div className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-full border-2 border-royal-blue bg-royal-blue shadow-md">
-            <img
-              src="/marvel-ai-pixel.jpg"
-              alt="Marvellous Adepoju Pixel Avatar"
-              className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
-              style={{ imageRendering: 'pixelated' }}
-            />
-          </div>
-          <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-royal-blue/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-royal-blue">
-              <Sparkles className="h-3 w-3" />
-              Personal AI Twin
+      {/* Unified App-Grade Chat Frame (Mobile-First, Clean Desktop Scale) */}
+      <div className="flex h-[calc(100dvh-104px)] sm:h-[calc(100dvh-136px)] min-h-[520px] max-h-[840px] flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-white shadow-[0_12px_40px_-14px_rgba(15,23,42,0.12)]">
+        {/* Compact Responsive Top Bar */}
+        <div className="flex items-center justify-between gap-3 border-b border-border bg-white px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="relative h-12 w-12 sm:h-16 sm:w-16 shrink-0">
+              <div className="h-full w-full overflow-hidden rounded-full border-2 border-royal-blue bg-royal-blue shadow-sm">
+                <img
+                  src="/marvel-ai-pixel.jpg"
+                  alt="Marvellous Adepoju Pixel Avatar"
+                  className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+              </div>
+              <span
+                className="absolute bottom-0 right-0 h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full border-2 border-white bg-emerald-500"
+                title="Online"
+              />
             </div>
-            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-black tracking-tight text-navy-deep">
-              Ask Marvel AI
-            </h1>
-            <p className="font-sans text-xs sm:text-sm text-text-mid">
-              Marvellous Adepoju · Founder of Brandsor · Tech, AI &amp; Business Creator
-            </p>
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-lg sm:text-2xl font-black tracking-tight text-navy-deep leading-tight">
+                Ask Marvel AI
+              </h1>
+              <p className="truncate font-sans text-xs sm:text-sm text-text-mid">
+                Marvellous Adepoju · Founder of Brandsor
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {messages.length > 1 && (
+              <button
+                type="button"
+                onClick={resetChat}
+                title="Start a new chat"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-gray-white text-text-mid transition-colors hover:border-royal-blue hover:text-royal-blue"
+                aria-label="Start new chat"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+            )}
+            <Link
+              href="/tools"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-border bg-gray-white px-3.5 py-2 font-sans text-xs font-semibold text-navy-deep transition-colors hover:border-royal-blue hover:text-royal-blue"
+            >
+              Free Tools
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <a
+              href="https://brandsor.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-navy-deep px-3 py-1.5 sm:px-3.5 sm:py-2 font-sans text-xs font-semibold text-white transition-colors hover:bg-royal-blue"
+            >
+              Brandsor
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Link
-            href="/tools"
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-gray-white px-4 py-2 font-sans text-xs font-semibold text-navy-deep hover:border-royal-blue hover:text-royal-blue"
-          >
-            Free Tools
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-          <a
-            href="https://brandsor.xyz"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full bg-navy-deep px-4 py-2 font-sans text-xs font-semibold text-white hover:bg-royal-blue"
-          >
-            Brandsor
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </div>
-
-      {/* Main Chat Container */}
-      <div className="flex h-[calc(100dvh-250px)] min-h-[460px] max-h-[760px] flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-white shadow-lg">
-        {/* Messages */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5">
-          {messages.map((message, idx) => (
-            <div
-              key={idx}
-              className={`flex items-end gap-3 ${
-                message.role === 'user' ? 'justify-end' : 'justify-start'
-              }`}
-            >
-              {message.role === 'assistant' && (
-                <div className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border-2 border-royal-blue/30 bg-royal-blue shadow-sm">
-                  <img
-                    src="/marvel-ai-pixel.jpg"
-                    alt="Marvel AI"
-                    className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
-                    style={{ imageRendering: 'pixelated' }}
-                  />
-                </div>
-              )}
+        {/* Messages Feed */}
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto bg-[#F8FAFC] px-3.5 py-4 sm:px-6 sm:py-6 space-y-4 sm:space-y-5"
+        >
+          {messages.map((message, idx) => {
+            const isUser = message.role === 'user'
+            return (
               <div
-                className={`max-w-[85%] sm:max-w-[78%] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 text-sm sm:text-[15px] leading-relaxed ${
-                  message.role === 'user'
-                    ? 'bg-royal-blue text-white'
-                    : 'border border-border bg-gray-white text-navy-deep'
+                key={idx}
+                className={`flex items-end gap-2.5 sm:gap-3 ${
+                  isUser ? 'justify-end' : 'justify-start'
                 }`}
               >
-                <p className="whitespace-pre-wrap font-sans">
-                  {message.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
-                    if (!part.match(/^https?:\/\//)) return part
-                    const cleanUrl = part.replace(/[.,!?;:)\]]+$/, '')
-                    const trailing = part.slice(cleanUrl.length)
-                    return (
-                      <span key={i}>
-                        <a
-                          href={cleanUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-gold/70 underline-offset-2 hover:text-royal-blue break-all"
-                        >
-                          {cleanUrl}
-                        </a>
-                        {trailing}
-                      </span>
-                    )
-                  })}
-                </p>
+                {!isUser && (
+                  <div className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full border-2 border-royal-blue/25 bg-royal-blue shadow-sm">
+                    <img
+                      src="/marvel-ai-pixel.jpg"
+                      alt="Marvel AI"
+                      className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
+                      style={{ imageRendering: 'pixelated' }}
+                    />
+                  </div>
+                )}
+                <div
+                  className={`max-w-[86%] sm:max-w-[76%] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 text-[14px] sm:text-[15px] ${
+                    isUser
+                      ? 'rounded-br-md bg-royal-blue text-white shadow-sm'
+                      : 'rounded-bl-md border border-border/80 bg-white text-navy-deep shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]'
+                  }`}
+                >
+                  <ChatMessageContent content={message.content} isUser={isUser} />
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
 
           {isLoading && (
-            <div className="flex items-center gap-3">
-              <div className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border-2 border-royal-blue/30 bg-royal-blue shadow-sm">
+            <div className="flex items-end gap-2.5 sm:gap-3">
+              <div className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full border-2 border-royal-blue/25 bg-royal-blue shadow-sm">
                 <img
                   src="/marvel-ai-pixel.jpg"
                   alt="Marvel AI"
@@ -187,14 +194,14 @@ export function PersonalAiChatClient() {
                   style={{ imageRendering: 'pixelated' }}
                 />
               </div>
-              <div className="flex items-center gap-1 rounded-2xl border border-border bg-gray-white px-4 py-3">
-                <span className="h-2 w-2 animate-bounce rounded-full bg-text-muted" />
+              <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-border/80 bg-white px-4 py-3.5 shadow-sm">
+                <span className="h-2 w-2 animate-bounce rounded-full bg-royal-blue/60" />
                 <span
-                  className="h-2 w-2 animate-bounce rounded-full bg-text-muted"
+                  className="h-2 w-2 animate-bounce rounded-full bg-royal-blue/60"
                   style={{ animationDelay: '150ms' }}
                 />
                 <span
-                  className="h-2 w-2 animate-bounce rounded-full bg-text-muted"
+                  className="h-2 w-2 animate-bounce rounded-full bg-royal-blue/60"
                   style={{ animationDelay: '300ms' }}
                 />
               </div>
@@ -202,17 +209,17 @@ export function PersonalAiChatClient() {
           )}
         </div>
 
-        {/* Starter Prompts */}
+        {/* Starter Chips (Horizontal scroll on mobile, clean wrap on desktop) */}
         {messages.length <= 2 && (
-          <div className="border-t border-border/60 bg-gray-white/60 px-4 py-3">
-            <div className="flex flex-wrap gap-2">
+          <div className="border-t border-border/70 bg-white px-3.5 py-2.5 sm:px-5">
+            <div className="flex gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible no-scrollbar">
               {STARTER_PROMPTS.map((q) => (
                 <button
                   key={q}
                   type="button"
                   disabled={isLoading}
                   onClick={() => void sendText(q)}
-                  className="rounded-full border border-border bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-navy-deep transition-colors hover:border-royal-blue hover:text-royal-blue disabled:opacity-50"
+                  className="shrink-0 rounded-full border border-border bg-gray-white px-3.5 py-1.5 font-sans text-xs font-semibold text-navy-deep transition-colors hover:border-royal-blue hover:bg-royal-blue/5 hover:text-royal-blue disabled:opacity-50"
                 >
                   {q}
                 </button>
@@ -221,27 +228,27 @@ export function PersonalAiChatClient() {
           </div>
         )}
 
-        {/* Input Bar */}
-        <form onSubmit={handleSubmit} className="border-t border-border bg-white p-3.5 sm:p-4">
-          <div className="flex items-center gap-2.5">
+        {/* Thumb-Friendly Bottom Input Bar (16px font prevents iOS Safari zoom!) */}
+        <form onSubmit={handleSubmit} className="border-t border-border bg-white p-3 sm:p-4">
+          <div className="flex items-center gap-2 rounded-2xl border border-border bg-[#F8FAFC] p-1.5 pl-3.5 focus-within:border-royal-blue focus-within:bg-white transition-colors">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about Marvellous, Brandsor, or his work..."
+              placeholder="Ask anything about Marvellous..."
               disabled={isLoading}
-              className="flex-1 rounded-xl border border-border bg-gray-white px-4 py-3 font-sans text-sm text-navy-deep placeholder:text-text-muted focus:border-royal-blue focus:bg-white focus:outline-none"
+              className="flex-1 bg-transparent py-2 font-sans text-[16px] sm:text-sm text-navy-deep placeholder:text-text-muted focus:outline-none"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-blue text-white transition-colors hover:bg-royal-blue-dark disabled:opacity-50"
+              className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-royal-blue text-white transition-colors hover:bg-royal-blue-dark disabled:opacity-45"
               aria-label="Send message"
             >
               {isLoading ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
+                <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
               ) : (
-                <Send className="h-5 w-5" />
+                <Send className="h-4 w-4 sm:h-5 sm:w-5" />
               )}
             </button>
           </div>
