@@ -8,6 +8,28 @@ export const metadata: Metadata = {
   description:
     'Chat with Marvel AI to learn about Marvellous Adepoju — Founder of Brandsor, independent software engineer, and Tech, AI & Business Creator.',
   alternates: { canonical: '/ai' },
+  openGraph: {
+    title: 'Ask Marvel AI — Marvellous Adepoju',
+    description:
+      'Chat with Marvellous Adepoju’s personal AI about his builds, Brandsor, free tools, and story.',
+    url: 'https://marveldevelops.com/ai',
+    type: 'website',
+    images: [
+      {
+        url: 'https://marveldevelops.com/og-ai.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ask Marvel AI — Marvellous Adepoju Personal AI Twin',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ask Marvel AI — Marvellous Adepoju',
+    description:
+      'Chat with Marvellous Adepoju’s personal AI about his builds, Brandsor, free tools, and story.',
+    images: ['https://marveldevelops.com/og-ai.png'],
+  },
 }
 
 export default function PersonalAiPage() {
