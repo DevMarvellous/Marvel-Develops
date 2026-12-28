@@ -127,7 +127,7 @@ export default function PlanPage() {
                     Book 15-Min Strategy Call
                   </a>
                   <a
-                    href="https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20discuss%20a%20software%20project"
+                    href="https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20discuss%20a%20software%20project"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 rounded-xl border border-whatsapp/30 bg-whatsapp/10 px-4 py-3 font-sans text-sm font-semibold text-whatsapp transition-colors hover:bg-whatsapp/20"

@@ -86,7 +86,7 @@ export function AcademyInstructor() {
             transition={{ duration: 0.7, ease, delay: 0.55 }}
           >
             <a
-              href="https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20know%20more%20about%20Marvel%20Develops%20Academy"
+              href="https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20know%20more%20about%20Marvel%20Develops%20Academy"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 font-sans text-base font-semibold text-white backdrop-blur transition-all duration-250 hover:border-white/40 hover:bg-white/10"

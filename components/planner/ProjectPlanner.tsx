@@ -7,7 +7,7 @@ import type { Message, PlannerSummary } from '@/lib/types'
 const OPENING_MESSAGE =
   "Hi! I'm the Marvel Develops Project Planner. Pick a quick-start focus below or tell me about your business idea — I'll help you structure a clear software plan."
 
-const CONTACT_LINK = 'https://wa.me/2349030891731'
+const CONTACT_LINK = 'https://wa.me/marvel_develops'
 const CALENDLY_LINK = process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/marvellousadepoju79/30min'
 
 const QUICK_START_CHIPS = [
@@ -115,7 +115,7 @@ export function ProjectPlanner() {
   const getWhatsAppBriefUrl = () => {
     if (!summary) return CONTACT_LINK
     const text = `Hi Marvellous! I used your AI Planner on Marvel Develops.\n\n*Industry:* ${summary.industry}\n*Service:* ${summary.serviceCategory}\n*Summary:* ${summary.fullSummary}\n\nI'd like to discuss building this!`
-    return `https://wa.me/2349030891731?text=${encodeURIComponent(text)}`
+    return `https://wa.me/marvel_develops?text=${encodeURIComponent(text)}`
   }
 
   if (submitState === 'success') {

@@ -28,7 +28,7 @@ export function EventRegistrationClient() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   const isWaitlist = featuredEvent.mode === 'waitlist'
-  const vipWhatsappUrl = `https://wa.me/2349030891731?text=${encodeURIComponent(
+  const vipWhatsappUrl = `https://wa.me/marvel_develops?text=${encodeURIComponent(
     featuredEvent.vipReminderWhatsappText
   )}`
 

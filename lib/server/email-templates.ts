@@ -78,8 +78,8 @@ export function customerFollowUpEmail(data: EmailSubmissionData): { subject: str
         <p style="font-size:14px;white-space:pre-wrap;">${escapeHtml(data.message)}</p>
         <p>Want to talk sooner? Chat with me directly on WhatsApp:</p>
         <p>
-          <a href="https://wa.me/2349030891731" style="color:#4F46E5;font-weight:600;">
-            wa.me/2349030891731
+          <a href="https://wa.me/marvel_develops" style="color:#4F46E5;font-weight:600;">
+            wa.me/marvel_develops
           </a>
         </p>
         <p style="color:#64748B;font-size:13px;">— Marvellous Adepoju<br />Marvel Develops · marveldevelops.com</p>
@@ -204,7 +204,7 @@ export function academyConfirmationEmail(
           <div style="text-align:center;margin:24px 0;">
             <a href="${ACADEMY_WHATSAPP_GROUP_URL}" style="display:inline-block;background:#25D366;color:#ffffff;font-weight:700;font-size:15px;padding:14px 28px;border-radius:9999px;text-decoration:none;margin-bottom:10px;">Join WhatsApp Group</a>
             <br />
-            <a href="https://wa.me/2349030891731?text=Hi%2C%20I%20just%20registered%20for%20Marvel%20Develops%20Academy" style="display:inline-block;background:#F1F5F9;color:#0F172A;font-weight:600;font-size:14px;padding:10px 24px;border-radius:9999px;text-decoration:none;margin-top:6px;">Message Marvellous on WhatsApp</a>
+            <a href="https://wa.me/marvel_develops?text=Hi%2C%20I%20just%20registered%20for%20Marvel%20Develops%20Academy" style="display:inline-block;background:#F1F5F9;color:#0F172A;font-weight:600;font-size:14px;padding:10px 24px;border-radius:9999px;text-decoration:none;margin-top:6px;">Message Marvellous on WhatsApp</a>
           </div>
 
           <p style="margin:24px 0 0;font-size:13px;color:#9CA3AF;">— Marvellous Adepoju<br />Marvel Develops Academy · marveldevelops.com/academy</p>
@@ -252,7 +252,7 @@ export function leadMagnetDeliveryEmail(data: { fullName: string; email: string 
         </ol>
 
         <p style="font-size:14px;color:#475569;background:#EFF6FF;border-left:4px solid #2563EB;padding:12px 16px;border-radius:6px;">
-          <strong>Need an expert second opinion?</strong> If you want Marvellous to personally review your current workflow and advise on what to automate first, reply directly to this email or chat on WhatsApp (<a href="https://wa.me/2349030891731" style="color:#2563EB;font-weight:600;">+234 903 089 1731</a>).
+          <strong>Need an expert second opinion?</strong> If you want Marvellous to personally review your current workflow and advise on what to automate first, reply directly to this email or chat on WhatsApp (<a href="https://wa.me/marvel_develops" style="color:#2563EB;font-weight:600;">+234 903 089 1731</a>).
         </p>
 
         <p style="color:#64748B;font-size:13px;margin-top:24px;">— Marvellous Adepoju<br />Marvel Develops<br />marveldevelops.com</p>

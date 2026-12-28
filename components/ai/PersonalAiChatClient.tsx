@@ -9,11 +9,12 @@ const STARTER_PROMPTS = [
   'Who is Marvellous Adepoju?',
   'Tell me about Brandsor',
   'What free tools has he built?',
+  'Share his socials & contacts',
   'How can I hire him for a project?',
 ]
 
 const OPENING_MESSAGE =
-  "Hey! I'm Marvel AI — Marvellous Adepoju's personal AI assistant. Ask me anything about who he is, his journey as a 17-year-old builder & founder of Brandsor, his free tools, or how to work with him."
+  "Hey! I'm Marvel AI — Marvellous Adepoju's personal AI assistant. Ask me anything about Marvellous, Brandsor, his free tools, or how to work with him."
 
 const MAX_MESSAGES = 25
 
@@ -42,7 +43,7 @@ export function PersonalAiChatClient() {
         {
           role: 'assistant',
           content:
-            'We hit the chat limit for this session! Reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/2349030891731.',
+            'We hit the chat limit for this session! Reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/marvel_develops.',
         },
       ])
       return
@@ -64,7 +65,7 @@ export function PersonalAiChatClient() {
         {
           role: 'assistant',
           content:
-            'Oops, I had trouble connecting for a second. You can reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/2349030891731.',
+            'Oops, I had trouble connecting for a second. You can reach Marvellous directly at marvel@marveldevelops.com or https://wa.me/marvel_develops.',
         },
       ])
     } finally {

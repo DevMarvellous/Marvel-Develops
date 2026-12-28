@@ -20,7 +20,7 @@ const CALENDLY_URL =
   process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/marvellousadepoju79/30min'
 
 const WHATSAPP_URL =
-  'https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%20saw%20your%20page%20and%20want%20to%20build%20a%20custom%20system%20or%20automate%20my%20business.'
+  'https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%20saw%20your%20page%20and%20want%20to%20build%20a%20custom%20system%20or%20automate%20my%20business.'
 
 const upgrades = [
   {

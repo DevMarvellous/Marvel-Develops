@@ -87,7 +87,7 @@ export default function SpecialPage() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%27m%20interested%20in%20the%2010%20free%20software%20initiative"
+                href="https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%27m%20interested%20in%20the%2010%20free%20software%20initiative"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 font-sans text-base font-semibold text-white backdrop-blur transition-all duration-250 hover:border-white/40 hover:bg-white/10"
@@ -145,7 +145,7 @@ export default function SpecialPage() {
                         📅 Schedule Call on Calendly &rarr;
                       </a>
                       <a
-                        href="https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%20just%20applied%20for%20the%20free%20software%20initiative"
+                        href="https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%20just%20applied%20for%20the%20free%20software%20initiative"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-sans text-sm font-semibold text-text-mid hover:text-royal-blue"

@@ -8,7 +8,7 @@ import type { Message } from '@/lib/types'
 const ASSISTANT_NAME = 'Marvel AI'
 const OPENING_MESSAGE = `Hey! I'm Marvellous's AI assistant at Marvel Develops. I can walk you through what Marvellous builds, how he works, or help you figure out what your project needs. What's on your mind?`
 
-const CONTACT_LINK = 'https://wa.me/2349030891731'
+const CONTACT_LINK = 'https://wa.me/marvel_develops'
 
 const MAX_MESSAGES = 20
 

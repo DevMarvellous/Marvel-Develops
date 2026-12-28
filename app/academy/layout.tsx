@@ -101,7 +101,7 @@ export default function AcademyLayout({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-sans text-sm text-white/40">
             <a
-              href="https://wa.me/2349030891731"
+              href="https://wa.me/marvel_develops"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-gold transition-colors"

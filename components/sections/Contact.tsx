@@ -98,7 +98,7 @@ export function Contact() {
             {/* Contact Channels */}
             <div className="mt-8 space-y-6">
               <a
-                href="https://wa.me/2349030891731"
+                href="https://wa.me/marvel_develops"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-start gap-4 rounded-xl p-4 transition-colors hover:bg-white/5"
@@ -163,7 +163,7 @@ export function Contact() {
                     <h3 className="mb-2 font-sans text-xl font-bold text-text-dark">Message received!</h3>
                     <p className="mb-4 font-sans text-text-mid">{"I'll get back to you within 24 hours."}</p>
                     <a
-                      href="https://wa.me/2349030891731"
+                      href="https://wa.me/marvel_develops"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-sans text-sm font-semibold text-whatsapp hover:underline"

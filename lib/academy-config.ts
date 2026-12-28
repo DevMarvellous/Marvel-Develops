@@ -20,7 +20,7 @@ export const ACADEMY_SELAR_URL = 'https://selar.co'
 
 // Direct Course Consultant WhatsApp line with pre-filled message
 export const ACADEMY_CONSULTANT_WHATSAPP_URL =
-  'https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%20have%20a%20few%20questions%20about%20the%20Marvel%20Develops%20Academy%20before%20enrolling.'
+  'https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%20have%20a%20few%20questions%20about%20the%20Marvel%20Develops%20Academy%20before%20enrolling.'
 
 export function formatNaira(amount: number): string {
   return `${ACADEMY_PRICING.currency}${amount.toLocaleString('en-NG')}`

@@ -137,7 +137,7 @@ export function Footer() {
               ))}
             </div>
             <a
-              href="https://wa.me/2349030891731"
+              href="https://wa.me/marvel_develops"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 py-3 text-whatsapp transition-opacity hover:opacity-80"

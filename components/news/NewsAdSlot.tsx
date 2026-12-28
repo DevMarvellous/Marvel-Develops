@@ -31,7 +31,7 @@ export function NewsAdSlot({ format = 'leaderboard', className = '' }: NewsAdSlo
         </p>
 
         <a
-          href="https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20inquire%20about%20booking%20a%20sponsor%20slot%20on%20Marvel%20Develops%20News."
+          href="https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20inquire%20about%20booking%20a%20sponsor%20slot%20on%20Marvel%20Develops%20News."
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-2 font-sans text-xs font-bold text-navy-deep transition-transform hover:scale-105"
@@ -68,7 +68,7 @@ export function NewsAdSlot({ format = 'leaderboard', className = '' }: NewsAdSlo
         </div>
 
         <a
-          href="https://wa.me/2349030891731?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20book%20a%20promotional%20banner%20on%20Marvel%20Develops%20News."
+          href="https://wa.me/marvel_develops?text=Hi%20Marvellous%2C%20I%27d%20like%20to%20book%20a%20promotional%20banner%20on%20Marvel%20Develops%20News."
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 rounded-full bg-navy-deep px-5 py-2 font-sans text-xs font-semibold text-white transition-all hover:bg-royal-blue"

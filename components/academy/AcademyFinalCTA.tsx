@@ -50,7 +50,7 @@ export function AcademyFinalCTA() {
             </button>
 
             <a
-              href="https://wa.me/2349030891731?text=Hi%2C%20I%27m%20interested%20in%20Marvel%20Develops%20Academy"
+              href="https://wa.me/marvel_develops?text=Hi%2C%20I%27m%20interested%20in%20Marvel%20Develops%20Academy"
               target="_blank"
               rel="noopener noreferrer"
               id="academy-final-whatsapp"
