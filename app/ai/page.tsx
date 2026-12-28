@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/layout/Navbar'
-import { Footer } from '@/components/layout/Footer'
 import { PersonalAiChatClient } from '@/components/ai/PersonalAiChatClient'
 
 export const metadata: Metadata = {
@@ -34,12 +33,11 @@ export const metadata: Metadata = {
 
 export default function PersonalAiPage() {
   return (
-    <>
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-gray-white overscroll-none">
       <Navbar />
-      <main className="min-h-screen bg-gray-white pt-20 sm:pt-24 pb-6 sm:pb-10 px-2.5 sm:px-6 lg:px-8">
+      <main className="flex-1 min-h-0 pt-[72px] sm:pt-[84px] pb-2 sm:pb-5 px-2 sm:px-6 lg:px-8 flex flex-col">
         <PersonalAiChatClient />
       </main>
-      <Footer />
-    </>
+    </div>
   )
 }

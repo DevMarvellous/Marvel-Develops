@@ -8,6 +8,7 @@ import type { Message } from '@/lib/types'
 
 const STARTER_PROMPTS = [
   'Who is Marvellous Adepoju?',
+  'His background, age & story',
   'Tell me about Brandsor',
   'What free tools has he built?',
   'Share his socials & contacts',
@@ -26,6 +27,7 @@ export function PersonalAiChatClient() {
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [messageCount, setMessageCount] = useState(0)
+  const [usedPrompts, setUsedPrompts] = useState<string[]>([])
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -37,12 +39,17 @@ export function PersonalAiChatClient() {
   const resetChat = () => {
     setMessages([{ role: 'assistant', content: OPENING_MESSAGE }])
     setMessageCount(0)
+    setUsedPrompts([])
     setInput('')
   }
 
-  const sendText = async (text: string) => {
+  const sendText = async (text: string, fromSuggestion?: string) => {
     const trimmed = text.trim()
     if (!trimmed || isLoading) return
+
+    if (fromSuggestion) {
+      setUsedPrompts((prev) => (prev.includes(fromSuggestion) ? prev : [...prev, fromSuggestion]))
+    }
 
     if (messageCount >= MAX_MESSAGES) {
       setMessages((prev) => [
@@ -85,10 +92,12 @@ export function PersonalAiChatClient() {
     void sendText(input)
   }
 
+  const remainingPrompts = STARTER_PROMPTS.filter((p) => !usedPrompts.includes(p))
+
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      {/* Unified App-Grade Chat Frame (Mobile-First, Clean Desktop Scale) */}
-      <div className="flex h-[calc(100dvh-104px)] sm:h-[calc(100dvh-136px)] min-h-[520px] max-h-[840px] flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-white shadow-[0_12px_40px_-14px_rgba(15,23,42,0.12)]">
+    <div className="mx-auto flex h-full w-full max-w-5xl flex-1 min-h-0 flex-col">
+      {/* Unified App-Grade Chat Frame (Zero double-scroll, fills 100% of remaining viewport) */}
+      <div className="flex flex-1 min-h-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-white shadow-[0_12px_40px_-14px_rgba(15,23,42,0.12)]">
         {/* Compact Responsive Top Bar */}
         <div className="flex items-center justify-between gap-3 border-b border-border bg-white px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -147,10 +156,10 @@ export function PersonalAiChatClient() {
           </div>
         </div>
 
-        {/* Messages Feed */}
+        {/* Messages Feed (overscroll-contain prevents page scroll-bleed on mobile) */}
         <div
           ref={scrollRef}
-          className="flex-1 overflow-y-auto bg-[#F8FAFC] px-3.5 py-4 sm:px-6 sm:py-6 space-y-4 sm:space-y-5"
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#F8FAFC] px-3.5 py-4 sm:px-6 sm:py-6 space-y-4 sm:space-y-5"
         >
           {messages.map((message, idx) => {
             const isUser = message.role === 'user'
@@ -209,16 +218,16 @@ export function PersonalAiChatClient() {
           )}
         </div>
 
-        {/* Starter Chips (Horizontal scroll on mobile, clean wrap on desktop) */}
-        {messages.length <= 2 && (
-          <div className="border-t border-border/70 bg-white px-3.5 py-2.5 sm:px-5">
-            <div className="flex gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible no-scrollbar">
-              {STARTER_PROMPTS.map((q) => (
+        {/* Persistent Unused Suggestion Chips (horizontal scroll on mobile, wrap on desktop) */}
+        {remainingPrompts.length > 0 && (
+          <div className="border-t border-border/70 bg-white px-3 py-2 sm:px-5 sm:py-2.5">
+            <div className="flex gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+              {remainingPrompts.map((q) => (
                 <button
                   key={q}
                   type="button"
                   disabled={isLoading}
-                  onClick={() => void sendText(q)}
+                  onClick={() => void sendText(q, q)}
                   className="shrink-0 rounded-full border border-border bg-gray-white px-3.5 py-1.5 font-sans text-xs font-semibold text-navy-deep transition-colors hover:border-royal-blue hover:bg-royal-blue/5 hover:text-royal-blue disabled:opacity-50"
                 >
                   {q}
