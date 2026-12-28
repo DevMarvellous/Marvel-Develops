@@ -168,19 +168,24 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
                       }`}
                     >
                       <p className="whitespace-pre-wrap font-sans text-[14px] leading-relaxed">
-                        {message.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
-                          part.match(/^https?:\/\//) ? (
-                            <a
-                              key={i}
-                              href={part}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="underline decoration-gold/50 underline-offset-2 hover:text-royal-blue transition-colors break-all"
-                            >
-                              {part}
-                            </a>
-                          ) : part
-                        )}
+                        {message.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
+                          if (!part.match(/^https?:\/\//)) return part
+                          const cleanUrl = part.replace(/[.,!?;:)\]]+$/, '')
+                          const trailing = part.slice(cleanUrl.length)
+                          return (
+                            <span key={i}>
+                              <a
+                                href={cleanUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-gold/50 underline-offset-2 hover:text-royal-blue transition-colors break-all"
+                              >
+                                {cleanUrl}
+                              </a>
+                              {trailing}
+                            </span>
+                          )
+                        })}
                       </p>
                     </div>
                   </div>

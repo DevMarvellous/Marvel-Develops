@@ -153,21 +153,24 @@ export function PersonalAiChatClient() {
                 }`}
               >
                 <p className="whitespace-pre-wrap font-sans">
-                  {message.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
-                    part.match(/^https?:\/\//) ? (
-                      <a
-                        key={i}
-                        href={part}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-gold/70 underline-offset-2 hover:text-royal-blue break-all"
-                      >
-                        {part}
-                      </a>
-                    ) : (
-                      part
+                  {message.content.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
+                    if (!part.match(/^https?:\/\//)) return part
+                    const cleanUrl = part.replace(/[.,!?;:)\]]+$/, '')
+                    const trailing = part.slice(cleanUrl.length)
+                    return (
+                      <span key={i}>
+                        <a
+                          href={cleanUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-gold/70 underline-offset-2 hover:text-royal-blue break-all"
+                        >
+                          {cleanUrl}
+                        </a>
+                        {trailing}
+                      </span>
                     )
-                  )}
+                  })}
                 </p>
               </div>
             </div>
