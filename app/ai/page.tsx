@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://marveldevelops.com/og-ai.png',
+        url: 'https://marveldevelops.com/og-ai.png?v=2',
         width: 1200,
         height: 630,
         alt: 'Ask Marvel AI — Marvellous Adepoju Personal AI Twin',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Ask Marvel AI — Marvellous Adepoju',
     description:
       'Chat with Marvellous Adepoju’s personal AI about his builds, Brandsor, free tools, and story.',
-    images: ['https://marveldevelops.com/og-ai.png'],
+    images: ['https://marveldevelops.com/og-ai.png?v=2'],
   },
 }
 
