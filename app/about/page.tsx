@@ -90,7 +90,18 @@ export default function AboutPage() {
         <section className="px-[var(--container-pad-mobile)] py-20 lg:px-[var(--container-pad-desktop)] lg:py-28">
           <div className="mx-auto max-w-[var(--container-max)]">
             <div className="grid gap-12 lg:grid-cols-[280px_1fr] lg:gap-20">
-              <SectionHeader label="Bio" headline="The short version." />
+              <div className="space-y-6">
+                <SectionHeader label="Bio" headline="The short version." />
+                <div className="relative aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-2xl border border-border bg-gray-white shadow-sm">
+                  <Image
+                    src="/founder-casual.jpg"
+                    alt="Marvellous Adepoju — Independent Software Engineer & Tech Creator"
+                    fill
+                    sizes="(max-width: 1024px) 260px, 280px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
               <div className="space-y-5 font-sans text-lg leading-relaxed text-text-mid">
                 {bio.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>

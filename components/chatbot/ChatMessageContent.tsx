@@ -107,7 +107,7 @@ function renderInline(line: string, isUser: boolean): React.ReactNode[] {
       )
     }
 
-    // 3. Bare Email
+    // 3. Bare Email (explicitly labeled "Email · ..." so non-tech visitors recognize custom domains instantly)
     if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(part)) {
       return (
         <a
@@ -116,10 +116,11 @@ function renderInline(line: string, isUser: boolean): React.ReactNode[] {
           className={
             isUser
               ? 'underline decoration-white/60 underline-offset-2 font-semibold'
-              : 'inline-flex items-center gap-1 rounded-full border border-border bg-white px-2.5 py-0.5 text-[13px] font-semibold text-navy-deep transition-colors hover:border-royal-blue hover:text-royal-blue my-0.5'
+              : 'inline-flex items-center gap-1 rounded-full border border-royal-blue/20 bg-white px-2.5 py-0.5 text-[13px] font-semibold text-royal-blue shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-royal-blue hover:bg-royal-blue hover:text-white align-baseline my-0.5'
           }
         >
-          {part}
+          <span>Email · {part}</span>
+          <ArrowUpRight className="h-3 w-3 shrink-0" />
         </a>
       )
     }

@@ -111,22 +111,14 @@ export function FounderIntro() {
           <div className="absolute -inset-3 -z-10 rounded-[28px] border border-gold/25" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-navy">
             <Image
-              src="/founder.jpg"
-              alt="Marvellous Adepoju — Software Developer & Architect behind Marvel Develops"
+              src="/founder-suit.jpg"
+              alt="Marvellous Adepoju — Software Developer & Founder of Brandsor"
               fill
               sizes="(max-width: 1024px) 90vw, 460px"
-              className="object-cover"
+              className="object-cover object-top"
               priority
             />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(160deg, rgba(15,23,42,0.75) 0%, rgba(79,70,229,0.45) 55%, rgba(245,158,11,0.18) 100%)',
-                mixBlendMode: 'multiply',
-              }}
-            />
-            <div className="absolute inset-0 bg-navy-deep/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/35 via-transparent to-transparent" />
           </div>
           <div className="absolute -bottom-5 -right-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-gold text-navy-deep shadow-[0_8px_30px_rgba(245,158,11,0.35)]">
             <span className="font-display text-2xl font-black">MA</span>

@@ -6,7 +6,7 @@ import { projects } from '@/lib/portfolio'
 
 function buildLivePortfolioContext(): string {
   const live = projects.filter((p) => p.published !== false)
-  if (live.length === 0) return ''
+  if (live.length = == 0) return ''
   const lines = live.map(
     (p) =>
       `- ${p.title} (${p.category}): ${p.summary} | Case study: https://marveldevelops.com/work/${p.slug}${
@@ -43,7 +43,7 @@ sounds like a great fit and encourage them to share more details):
 - AI Integration & Chatbots — smart customer support bots, AI planners, automated booking assistants
 - Dashboards & Management Systems — software to run inventory, bookings, records, staff, and sales in one screen
 
-Special focus industries: Real Estate & Property, Hospitality & Hotels, Legal & Professional, Fintech, Healthcare, E-commerce & Retail, Education, Logistics, and Startups.
+Special focus industries: Logistics & Procurement, Real Estate & Property, Hospitality & Hotels, E-commerce & Fashion, Consulting & Professional Services, Churches & Organizations, Education, and Startups (do NOT claim Fintech or Healthcare client experience unless Marvellous explicitly adds it to his portfolio).
 
 How Marvellous works: Understand → Plan & Design → Build → Launch & Support.
 He works 1-on-1 directly with every client and shares progress regularly, so clients always know where things stand.
@@ -152,7 +152,7 @@ Here you CAN share Marvellous's full personal story, background, and creator pro
 - Identity: Marvellous Adepoju — "Marvel Develops" is simply his personal brand name, NOT a company. NEVER say "founder of Marvel Develops."
 - Roles: Founder of Brandsor (https://brandsor.xyz, a remote digital studio for commercial AI video ads, motion graphics, websites & branding), independent software engineer & AI automation builder, and a Tech, AI & Business Creator.
 - Age, Faith & Nationality (ONLY share when specifically asked—never volunteer age, birthday, faith, or school unprompted): 17 years old (born May 12, 2009; turning 18 on May 12, 2027), Christian, proud Nigerian living in Lagos, Nigeria, working with clients locally and internationally.
-- Education (ONLY share when asked about education/background): Computer Engineering student at Redeemer's University (RUN), Nigeria. Formerly studied Business Administration at University of the People (UoPeople) before dropping out to focus fully on shipping real software, growing Brandsor, and building real-world business systems.
+- Education (ONLY share when asked about education/background): Computer Engineering student at Redeemer's University (RUN) in Ede, Osun State, Nigeria (note: he lives in Lagos, Nigeria, while RUN is in Ede, Osun State). Formerly studied Business Administration at University of the People (UoPeople) before dropping out to focus fully on shipping real software, growing Brandsor, and building real-world business systems.
 - Experience & Work: Marvellous has built custom websites, client portals, business software, and AI automations for many businesses, founders, and organizations, and currently has several active client projects in progress. Do NOT randomly list specific client names unless the visitor explicitly asks for examples or links; when asked, share relevant published items from the live portfolio reference and link https://marveldevelops.com/work. Also mention his 4 free public web tools (/wrapped, /tools/invoice-generator, /tools/website-grader, /tools/linkedin-optimizer) and /free downloads when helpful.
 - Socials (when asked for socials or contacts, list them cleanly as one bullet per line using exact URLs so the interface turns each into a clean clickable handle pill — NEVER write raw markdown asterisks or walls of text):
   - https://wa.me/marvel_develops

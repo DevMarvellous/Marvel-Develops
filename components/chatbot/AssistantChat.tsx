@@ -1,28 +1,37 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Send, Loader2 } from 'lucide-react'
+import { X, Send, Loader2, ArrowUpRight, RotateCcw } from 'lucide-react'
 import { ChatMessageContent } from '@/components/chatbot/ChatMessageContent'
 import type { Message } from '@/lib/types'
 
 const ASSISTANT_NAME = 'Marvel AI'
-const OPENING_MESSAGE = `Hey! I'm Marvellous's AI assistant at Marvel Develops. I can walk you through what Marvellous builds, how he works, or help you figure out what your project needs. What's on your mind?`
+const OPENING_MESSAGE =
+  "Hey! I'm Marvel AI — Marvellous's assistant. Ask me about what he builds, his free tools, Brandsor, or how to start a project."
 
 const CONTACT_LINK = 'https://wa.me/marvel_develops'
-
 const MAX_MESSAGES = 20
 
+const BUSINESS_PROMPTS = [
+  'What does Marvellous build?',
+  'Show me past work',
+  'Explore free tools',
+  'How do I hire him?',
+]
+
 interface AssistantChatProps {
-  /** Which page the visitor is on — used to direct the AI's context.
-   *  Defaults to 'main' (main site). Pass 'academy' on the Academy page. */
   pageContext?: 'main' | 'agency' | 'academy'
 }
 
 export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
+  const [usedPrompts, setUsedPrompts] = useState<string[]>([])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [messageCount, setMessageCount] = useState(0)
@@ -32,7 +41,6 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
     setIsMounted(true)
   }, [])
 
-  // Add opening message when chat opens for first time
   useEffect(() => {
     if (isOpen && messages.length === 0) {
       setMessages([{ role: 'assistant', content: OPENING_MESSAGE }])
@@ -43,37 +51,57 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight
     }
-  }, [messages])
+  }, [messages, isLoading])
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading) return
+  // Hide the floating widget on the dedicated /ai full-screen chat page
+  if (pathname === '/ai') {
+    return null
+  }
 
-    // Check rate limit
+  const resetChat = () => {
+    setMessages([{ role: 'assistant', content: OPENING_MESSAGE }])
+    setUsedPrompts([])
+    setMessageCount(0)
+    setInput('')
+  }
+
+  const sendText = async (text: string, fromSuggestion?: string) => {
+    const trimmed = text.trim()
+    if (!trimmed || isLoading) return
+
+    if (fromSuggestion) {
+      setUsedPrompts((prev) => (prev.includes(fromSuggestion) ? prev : [...prev, fromSuggestion]))
+    }
+
     if (messageCount >= MAX_MESSAGES) {
-      setMessages(prev => [...prev, {
-        role: 'assistant',
-        content: `I've hit my limit for now! Chat with Marvellous directly: ${CONTACT_LINK}`
-      }])
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: `I've hit my limit for now! Chat with Marvellous directly: ${CONTACT_LINK}`,
+        },
+      ])
       return
     }
 
-    const userMessage = input.trim()
     setInput('')
-    setMessages(prev => [...prev, { role: 'user', content: userMessage }])
+    const historySnapshot = messages
+    setMessages((prev) => [...prev, { role: 'user', content: trimmed }])
     setIsLoading(true)
-    setMessageCount(prev => prev + 1)
+    setMessageCount((prev) => prev + 1)
 
     try {
-      // Lazy-load the fetch wrapper so it's not in the initial page bundle.
-      // The actual AI SDK now lives only in the server route, never shipped to the browser.
       const { sendChatMessage } = await import('@/lib/chat-client')
-      const response = await sendChatMessage(messages, userMessage, pageContext)
-      setMessages(prev => [...prev, { role: 'assistant', content: response }])
+      const response = await sendChatMessage(historySnapshot, trimmed, pageContext)
+      setMessages((prev) => [...prev, { role: 'assistant', content: response }])
     } catch {
-      setMessages(prev => [...prev, {
-        role: 'assistant',
-        content: `Oops, I'm having trouble connecting. Chat with Marvellous directly: ${CONTACT_LINK}`
-      }])
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: `Oops, I'm having trouble connecting. Chat with Marvellous directly: ${CONTACT_LINK}`,
+        },
+      ])
     } finally {
       setIsLoading(false)
     }
@@ -82,12 +110,18 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
-      handleSend()
+      void sendText(input)
     }
   }
 
+  const remainingPrompts = BUSINESS_PROMPTS.filter((p) => !usedPrompts.includes(p))
+
   return (
-    <div className={`fixed right-6 z-50 transition-all duration-300 ${pageContext === 'academy' ? 'bottom-24 lg:bottom-6' : 'bottom-6'}`}>
+    <div
+      className={`fixed right-5 z-50 transition-all duration-300 ${
+        pageContext === 'academy' ? 'bottom-24 lg:bottom-6' : 'bottom-5'
+      }`}
+    >
       {/* Chat Button */}
       {isMounted && (
         <motion.button
@@ -109,7 +143,6 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
         </motion.button>
       )}
 
-
       {/* Tooltip (desktop only) */}
       {!isOpen && (
         <div className="absolute bottom-full right-0 mb-2 hidden whitespace-nowrap rounded-lg bg-navy px-3 py-2 font-sans text-[13px] text-white lg:block">
@@ -122,79 +155,125 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            initial={{ opacity: 0, scale: 0.85, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            exit={{ opacity: 0, scale: 0.85, y: 20 }}
             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             style={{ transformOrigin: 'bottom right' }}
-            className="absolute bottom-20 right-0 flex h-[70vh] w-[90vw] max-w-[340px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl lg:h-[480px]"
+            className="absolute bottom-20 right-0 flex h-[72dvh] max-h-[540px] w-[92vw] max-w-[380px] flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-2xl"
           >
-
             {/* Header */}
-            <div className="flex items-center gap-3 bg-gold px-4 py-3 shadow-sm">
-              <div className="h-11 w-11 overflow-hidden rounded-full border border-navy/20 bg-navy/10 shrink-0">
-                <img
-                  src="/marvel-ai-pixel.jpg"
-                  alt="Marvel AI"
-                  className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
-                  style={{ imageRendering: 'pixelated' }}
-                />
+            <div className="flex items-center gap-3 bg-navy-deep px-4 py-3.5 text-white">
+              <div className="relative h-11 w-11 shrink-0">
+                <div className="h-full w-full overflow-hidden rounded-full border-2 border-gold/80 bg-royal-blue">
+                  <img
+                    src="/marvel-ai-pixel.jpg"
+                    alt="Marvel AI"
+                    className="h-full w-full scale-[1.14] object-cover object-[50%_20%]"
+                    style={{ imageRendering: 'pixelated' }}
+                  />
+                </div>
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-navy-deep bg-emerald-400" />
               </div>
-              <div>
-                <p className="font-sans text-[15px] font-bold text-navy">Ask AI</p>
-                <p className="font-sans text-xs text-navy/70">Marvel Develops Assistant</p>
+              <div className="min-w-0">
+                <p className="font-sans text-[15px] font-bold leading-tight text-white">Marvel AI</p>
+                <p className="font-sans text-[11px] text-white/65">Business &amp; Project Assistant</p>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="ml-auto p-1 text-navy/50 transition-colors hover:text-navy"
-                aria-label="Close chat"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="ml-auto flex items-center gap-1.5">
+                <Link
+                  href="/ai"
+                  onClick={() => setIsOpen(false)}
+                  title="Open full personal AI page"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 font-sans text-[11px] font-semibold text-gold transition-colors hover:bg-white/20"
+                >
+                  Full AI
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+                {messages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={resetChat}
+                    className="rounded-full p-1.5 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                    aria-label="Reset chat"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="rounded-full p-1.5 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                  aria-label="Close chat"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             {/* Messages */}
-            <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4">
-              <div className="space-y-4">
-                {messages.map((message, index) => (
+            <div
+              ref={chatContainerRef}
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#F8FAFC] p-4 space-y-3.5"
+            >
+              {messages.map((message, index) => {
+                const isUser = message.role === 'user'
+                return (
                   <div
                     key={index}
-                    className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                    className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-2.5 ${
-                        message.role === 'user'
-                          ? 'bg-royal-blue text-white'
-                          : 'border border-gold/20 bg-gray-white text-text-dark shadow-sm'
+                      className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] ${
+                        isUser
+                          ? 'rounded-br-md bg-royal-blue text-white'
+                          : 'rounded-bl-md border border-border/80 bg-white text-navy-deep shadow-sm'
                       }`}
                     >
-                      <div className="text-[14px]">
-                        <ChatMessageContent
-                          content={message.content}
-                          isUser={message.role === 'user'}
-                        />
-                      </div>
+                      <ChatMessageContent content={message.content} isUser={isUser} />
                     </div>
                   </div>
-                ))}
+                )
+              })}
 
-                {/* Typing indicator */}
-                {isLoading && (
-                  <div className="flex justify-start">
-                    <div className="flex items-center gap-1 rounded-2xl bg-gray-white px-4 py-3">
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-text-muted" style={{ animationDelay: '0ms' }} />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-text-muted" style={{ animationDelay: '150ms' }} />
-                      <span className="h-2 w-2 animate-bounce rounded-full bg-text-muted" style={{ animationDelay: '300ms' }} />
-                    </div>
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="flex items-center gap-1.5 rounded-2xl border border-border/80 bg-white px-4 py-3 shadow-sm">
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-royal-blue/60" />
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-royal-blue/60"
+                      style={{ animationDelay: '150ms' }}
+                    />
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-royal-blue/60"
+                      style={{ animationDelay: '300ms' }}
+                    />
                   </div>
-                )}
-
-              </div>
+                </div>
+              )}
             </div>
 
+            {/* Unused Suggestion Chips */}
+            {remainingPrompts.length > 0 && (
+              <div className="border-t border-border/70 bg-white px-3 py-2">
+                <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+                  {remainingPrompts.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      disabled={isLoading}
+                      onClick={() => void sendText(q, q)}
+                      className="shrink-0 rounded-full border border-border bg-gray-white px-3 py-1 font-sans text-[11px] font-semibold text-navy-deep transition-colors hover:border-royal-blue hover:text-royal-blue disabled:opacity-50"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Input */}
-            <div className="border-t border-border p-3">
-              <div className="flex items-center gap-2">
+            <div className="border-t border-border bg-white p-3">
+              <div className="flex items-center gap-2 rounded-xl border border-border bg-[#F8FAFC] p-1 pl-3 focus-within:border-royal-blue focus-within:bg-white">
                 <input
                   type="text"
                   value={input}
@@ -202,18 +281,19 @@ export function AssistantChat({ pageContext = 'main' }: AssistantChatProps) {
                   onKeyDown={handleKeyDown}
                   placeholder="Ask a question..."
                   disabled={isLoading}
-                  className="flex-1 rounded-xl border border-border bg-gray-white px-4 py-2.5 font-sans text-[14px] text-text-dark placeholder:text-text-muted focus:border-royal-blue focus:outline-none"
+                  className="flex-1 bg-transparent py-1.5 font-sans text-[16px] sm:text-[14px] text-navy-deep placeholder:text-text-muted focus:outline-none"
                 />
                 <button
-                  onClick={handleSend}
+                  type="button"
+                  onClick={() => void sendText(input)}
                   disabled={!input.trim() || isLoading}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-royal-blue text-white transition-colors hover:bg-royal-blue-dark disabled:opacity-50"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-royal-blue text-white transition-colors hover:bg-royal-blue-dark disabled:opacity-45"
                   aria-label="Send message"
                 >
                   {isLoading ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Send className="h-5 w-5" />
+                    <Send className="h-4 w-4" />
                   )}
                 </button>
               </div>
