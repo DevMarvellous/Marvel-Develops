@@ -6,7 +6,7 @@ import { projects } from '@/lib/portfolio'
 
 function buildLivePortfolioContext(): string {
   const live = projects.filter((p) => p.published !== false)
-  if (live.length = == 0) return ''
+  if (live.length === 0) return ''
   const lines = live.map(
     (p) =>
       `- ${p.title} (${p.category}): ${p.summary} | Case study: https://marveldevelops.com/work/${p.slug}${

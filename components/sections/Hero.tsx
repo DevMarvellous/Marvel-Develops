@@ -72,7 +72,7 @@ export function Hero() {
 
         {/* Headline */}
         <h1 className="mb-7 max-w-4xl font-display text-[clamp(34px,6vw,60px)] font-bold leading-[1.08] tracking-tight">
-          {['Websites, client portals &', 'automations that stop', null].map((line, i) =>
+          {['Websites, apps & AI systems', null].map((line, i) =>
             line ? (
               <motion.span
                 key={i}
@@ -91,7 +91,7 @@ export function Hero() {
                 transition={{ duration: 0.8, ease, delay: 0.25 + i * 0.12 }}
                 className="block"
               >
-                <span className="text-gradient">manual chaos &amp; win clients.</span>
+                <span className="text-gradient">built to grow your business.</span>
               </motion.span>
             )
           )}
@@ -104,8 +104,8 @@ export function Hero() {
           transition={{ duration: 0.8, ease, delay: 0.7 }}
           className="mb-10 max-w-2xl font-sans text-lg font-normal leading-relaxed text-white/75"
         >
-          I build fast websites, custom tracking &amp; booking portals, and automated workflows
-          so your business stops losing leads to slow pages and scattered WhatsApp chats.
+          From high-converting business websites to custom booking, order, and AI automation
+          systems—built 1-on-1 so your business runs smoothly without you chasing every task.
         </motion.p>
 
         {/* CTAs */}
