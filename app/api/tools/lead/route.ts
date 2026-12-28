@@ -94,41 +94,36 @@ export async function POST(request: Request) {
       }
     }
 
-    // 3. Clean, spam-safe scenario-aware confirmation email to the visitor (1 transactional reply)
+    // 3. Clean, link-free plain human confirmation note (lands in Primary Inbox, not Promotions)
     try {
       const lowerTool = tool.toLowerCase()
-      let userSubject = `Here is your resource from Marvel Develops`
-      let userIntro = `Thanks for trying <strong>${tool}</strong> on marveldevelops.com.`
-      let userNext = `If you ever want help building a fast website, custom client portal, or AI automation for your business, just hit Reply—this goes straight to my personal inbox.`
+      let userSubject = `Thanks for stopping by`
+      let userBody = `Thanks for trying ${tool} on my site.`
+      let userNext = `If you ever want help building a fast website, client portal, or AI automation for your business, just reply to this email—it goes straight to my inbox.`
 
       if (lowerTool.includes('free gift')) {
-        userSubject = `Your free download from Marvel Develops (${tool.replace(/^Free Gift:\s*/i, '')})`
-        userIntro = `Thanks for grabbing <strong>${tool.replace(/^Free Gift:\s*/i, '')}</strong>. You can revisit all free downloads anytime at <a href="https://marveldevelops.com/free" style="color:#4F46E5;">marveldevelops.com/free</a>.`
+        const cleanGift = tool.replace(/^Free Gift:\s*/i, '')
+        userSubject = `Re: ${cleanGift}`
+        userBody = `Thanks for grabbing ${cleanGift}. Hope you find it practical.`
       } else if (lowerTool.includes('wrapped')) {
-        userSubject = `Your LinkedIn Wrapped + next step — Marvellous Adepoju`
-        userIntro = `Thanks for using my LinkedIn Wrapped generator! Whenever you're ready to tighten your headline and About bio so those views turn into clients, try my free <a href="https://marveldevelops.com/tools/linkedin-optimizer" style="color:#4F46E5;">AI LinkedIn Profile Optimizer</a>.`
+        userSubject = `Your LinkedIn Wrapped`
+        userBody = `Thanks for trying my LinkedIn Wrapped tool! Hope your card came out clean.`
+        userNext = `If you ever want help turning those LinkedIn views into real website or automation clients, just reply here—it goes straight to me.`
       } else if (lowerTool.includes('website')) {
-        userSubject = `Your Website SEO & AI-Search starter files — Marvel Develops`
-        userIntro = `Thanks for scanning your site on marveldevelops.com! Your custom <code>llms.txt</code> and Schema starter files are unlocked on screen.`
-        userNext = `Want me to look at your site and tell you the top 2 fixes I would tackle first? Just reply to this email with your URL.`
+        userSubject = `Your website check`
+        userBody = `Thanks for scanning your site on marveldevelops.com.`
+        userNext = `Want me to take a quick look and share the top 2 fixes I would tackle first? Just reply with your site link.`
       } else if (lowerTool.includes('invoice')) {
-        userSubject = `Your 5 Polite Payment-Chaser Scripts — Marvel Develops`
-        userIntro = `Thanks for using the Free Invoice & Receipt PDF Studio! All 5 WhatsApp & email reminder scripts are unlocked on screen.`
-        userNext = `If you ever get tired of sending invoices and chasing payments manually, reply here—I build automated invoicing systems and client portals.`
+        userSubject = `Your invoice tool`
+        userBody = `Thanks for using the invoice studio on marveldevelops.com.`
+        userNext = `If you ever want to automate your invoicing or build a custom client portal, just reply here.`
       }
 
       await sendTransactionalEmail({
         to: email,
         replyTo: adminTo,
         subject: userSubject,
-        html: `
-          <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#0F172A;line-height:1.6;">
-            <p style="margin:0 0 12px;">Hi ${name},</p>
-            <p style="margin:0 0 12px;">${userIntro}</p>
-            <p style="margin:0 0 16px;">${userNext}</p>
-            <p style="margin:0;color:#475569;font-size:13px;">Best,<br/><strong>Marvellous Adepoju</strong><br/>Marvel Develops · <a href="https://marveldevelops.com" style="color:#4F46E5;">marveldevelops.com</a></p>
-          </div>
-        `,
+        html: `<p>Hi ${name},</p><p>${userBody}</p><p>${userNext}</p><p>Best,<br/>Marvellous Adepoju</p>`,
       })
     } catch (confirmErr) {
       console.warn('Visitor auto-confirmation skipped (non-fatal):', confirmErr)
