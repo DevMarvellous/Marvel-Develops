@@ -139,6 +139,24 @@ export const MARVEL_FREE_GIFTS: FreeGiftItem[] = [
     ],
     ctaNote: 'Want a custom AI chatbot or WhatsApp lead agent built for your business? Reply or reach out directly.',
   },
+  {
+    slug: 'antigravity-agent-playbook',
+    dmKeyword: 'ANTIGRAVITY',
+    badge: 'DM Keyword: ANTIGRAVITY',
+    title: 'The Practical Antigravity Agent Playbook (Branded 5-Page PDF)',
+    shortDescription:
+      'A field-tested 5-page PDF guide to Google Antigravity across Desktop App, VS Code extension, CLI, Gemini Neon vs. Helium models, 5-layer customizations, and production GEMINI.md guardrails.',
+    formatLabel: 'Branded PDF (5 Pages)',
+    readTime: '5-min read',
+    downloadUrl: '/free-gifts/antigravity-agent-playbook.pdf',
+    downloadFilename: 'Marvel-Develops-Antigravity-Agent-Playbook.pdf',
+    highlights: [
+      'Exact breakdown of Antigravity App, VS Code/JetBrains extensions, agy CLI & Python SDK',
+      'How to pair Gemini Neon, Helium & /compact so you ship faster without burning quota',
+      'Copy-paste production GEMINI.md safety rules + 15-minute setup checklist',
+    ],
+    ctaNote: 'Want custom websites, web apps, or AI automations built 1-on-1? Reach out directly.',
+  },
 ]
 
 export function getFreeGiftBySlug(slug: string): FreeGiftItem | undefined {
