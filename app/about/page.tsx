@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import Script from 'next/script'
-import { Monitor, Smartphone, BarChart3, ClipboardList, ArrowRight } from 'lucide-react'
+import { Monitor, Smartphone, BarChart3, ClipboardList, ArrowRight, Award, ExternalLink } from 'lucide-react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { FounderIntro } from '@/components/about/FounderIntro'
@@ -35,6 +35,21 @@ const focusAreas = [
   { icon: BarChart3, label: 'AI Consulting & Integration', description: 'Integrating custom AI workflows directly into business tools.' },
 ]
 
+const credentials = [
+  {
+    title: 'Google Analytics Certification (GA4)',
+    issuer: 'Google Skillshop',
+    summary: 'Verified proficiency in Google Analytics 4 setup, conversion tracking, event attribution, and audience reporting.',
+    verifyUrl: 'https://www.credential.net/f7c9d6f8-2777-4ef1-a6df-2d36e6b2bfb4',
+  },
+  {
+    title: 'AI for Business Professionals',
+    issuer: 'HP LIFE',
+    summary: 'Practical application of artificial intelligence tools, workflow automation, and business productivity systems.',
+    verifyUrl: 'https://www.life-global.org/certificate/2771cdee-4ccc-40ae-9ffe-c008ecd83472',
+  },
+]
+
 export default function AboutPage() {
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -62,6 +77,16 @@ export default function AboutPage() {
       'Google Gemini AI Integrations',
       'Custom API Development',
     ],
+    hasCredential: credentials.map((c) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: c.title,
+      credentialCategory: 'certificate',
+      recognizedBy: {
+        '@type': 'Organization',
+        name: c.issuer,
+      },
+      url: c.verifyUrl,
+    })),
     sameAs: [
       'https://github.com/DevMarvellous',
       'https://www.linkedin.com/in/marveldevelops',
@@ -153,6 +178,54 @@ export default function AboutPage() {
                   </div>
                   <p className="mb-1.5 font-display text-base font-bold text-text-dark">{label}</p>
                   <p className="font-sans text-sm leading-relaxed text-text-mid">{description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Verified Credentials */}
+        <section className="px-[var(--container-pad-mobile)] py-20 lg:px-[var(--container-pad-desktop)] lg:py-24">
+          <div className="mx-auto max-w-[var(--container-max)]">
+            <SectionHeader
+              label="Credentials"
+              headline="Verified certifications."
+              centered
+            />
+            <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
+              {credentials.map((cert) => (
+                <div
+                  key={cert.title}
+                  className="flex flex-col justify-between rounded-[var(--radius-card)] border border-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal-blue hover:shadow-[var(--shadow-hover)]"
+                >
+                  <div>
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-royal-blue-soft text-royal-blue">
+                        <Award className="h-5 w-5" />
+                      </div>
+                      <span className="rounded-full border border-border bg-gray-white px-3 py-1 font-mono text-[11px] font-semibold text-text-mid">
+                        {cert.issuer}
+                      </span>
+                    </div>
+                    <h3 className="mb-2 font-display text-lg font-bold text-text-dark">
+                      {cert.title}
+                    </h3>
+                    <p className="font-sans text-sm leading-relaxed text-text-mid">
+                      {cert.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-border/70">
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-royal-blue transition-colors hover:text-navy-deep"
+                    >
+                      <span>Verify Credential</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>
