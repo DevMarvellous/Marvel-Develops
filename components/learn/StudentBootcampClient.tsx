@@ -13,6 +13,8 @@ import {
   Clock,
   ShieldCheck,
   Users,
+  FileDown,
+  Wallet,
 } from 'lucide-react'
 import { ACADEMY_WHATSAPP_GROUP_URL, ACADEMY_AI_VIDEO_GROUP_URL } from '@/lib/academy-config'
 
@@ -106,8 +108,87 @@ const FAQS = [
   },
 ]
 
+const CURRICULUM = {
+  web: {
+    label: 'Web Development',
+    pdfUrl: '/courses/web-dev-ai-automation-curriculum.pdf',
+    pdfLabel: 'Download Web & AI Curriculum PDF',
+    weeks: [
+      {
+        title: 'Week 1 · Foundations & Live Portfolio Site',
+        sessions: [
+          'Session 1 — Web Essentials: HTML, CSS, JS fundamentals + clean VS Code & GitHub setup',
+          'Session 2 — Mobile-First Design: Typography, spacing & responsive layouts built for phones first',
+          'Session 3 — Smart AI Coding & Launch: Debugging, reviewing code & deploying live on Vercel / GitHub Pages',
+        ],
+        project: 'Project #1: Your live personal portfolio site on a real URL with WhatsApp & email buttons.',
+      },
+      {
+        title: 'Week 2 · Client Business Website & SEO',
+        sessions: [
+          'Session 4 — Business Landing Page: Hero, offer, proof gallery, FAQ & mobile WhatsApp CTA',
+          'Session 5 — Speed & Basic SEO: Titles, meta descriptions, image optimization, OG cards & sitemap',
+          'Session 6 — LinkedIn Showcase & Pitch: Pinning live work to LinkedIn Featured + pitching local businesses',
+        ],
+        project: 'Project #2: Complete small-business website + 60-second LinkedIn walkthrough clip.',
+      },
+    ],
+  },
+  ai: {
+    label: 'AI Automation & Chatbots',
+    pdfUrl: '/courses/web-dev-ai-automation-curriculum.pdf',
+    pdfLabel: 'Download Web & AI Curriculum PDF',
+    weeks: [
+      {
+        title: 'Week 1 · Zero-Cost Lead & Email Automation',
+        sessions: [
+          'Session 1 — Automation Thinking: Triggers, webhooks, APIs in plain English & safe API key setup',
+          'Session 2 — Website-to-Google-Sheets CRM: Auto-logging leads with Google Apps Script (₦0/month)',
+          'Session 3 — Instant Primary-Inbox Emails: Automatic confirmation emails via Brevo / Resend free tiers',
+        ],
+        project: 'System #1: Working lead-capture flow logging into Google Sheets & replying in under 5 seconds.',
+      },
+      {
+        title: 'Week 2 · Custom AI Chatbots & Workflows',
+        sessions: [
+          'Session 4 — Free AI APIs & Prompt Control: Google Gemini & Groq free tiers with grounded business prompts',
+          'Session 5 — Live Website Chatbot Widget: Embedding a floating assistant with clickable WhatsApp links',
+          'Session 6 — Visual Workflows & Packaging: Intro to Make.com / n8n + demoing & pricing for local brands',
+        ],
+        project: 'System #2: Working custom AI chatbot live on a URL + 60-second LinkedIn demo clip.',
+      },
+    ],
+  },
+  video: {
+    label: 'AI Video Generation',
+    pdfUrl: '/courses/ai-video-generation-curriculum.pdf',
+    pdfLabel: 'Download AI Video Curriculum PDF',
+    weeks: [
+      {
+        title: 'Week 1 · Visual Direction & First Commercial Ad',
+        sessions: [
+          'Session 1 — 7-Part Prompt Formula: Subject, action, camera, lighting, style & fixing AI glitches',
+          'Session 2 — Start-Frame First Workflow: Creating crisp studio frames before Image-to-Video animation',
+          'Session 3 — Editing, Hooks & Sound Design: Cutting 3–4 clips into a 15s commercial with captions & SFX in CapCut/VN',
+        ],
+        project: 'Video #1: Finished 15-second realistic AI product commercial ad (9:16 vertical).',
+      },
+      {
+        title: 'Week 2 · AI UGC, Motion Styles & Client Gigs',
+        sessions: [
+          'Session 4 — Character Consistency & AI UGC: Keeping faces & brand colors consistent across cuts',
+          'Session 5 — 2D/3D & Long-Form Chaining: Kinetic text, product turntables & voiceover-first shot sheets',
+          'Session 6 — Portfolio & Small-Brand Pitch: Packaging 3 samples for LinkedIn/IG + pitching vendors simply',
+        ],
+        project: 'Videos #2 & #3: Creator-style AI UGC ad + Motion/3D showcase reel ready to post.',
+      },
+    ],
+  },
+} as const
+
 export function StudentBootcampClient() {
   const [selectedId, setSelectedId] = useState<'web' | 'ai' | 'video' | 'bundle'>('web')
+  const [curriculumTab, setCurriculumTab] = useState<'web' | 'ai' | 'video'>('web')
 
   const getWhatsAppEnrollUrl = (trackName: string, priceLabel: string) => {
     const msg = `Hi Marvellous! I want to register at the ${priceLabel} Early Bird price for the 2-Week ${trackName} Course. Please send payment details.`
@@ -243,7 +324,7 @@ export function StudentBootcampClient() {
                           </span>
                         </div>
                         <p className="mt-1 font-sans text-[11px] text-text-mid">
-                          {track.deviceNote} · Live classes + full recordings
+                          {track.deviceNote} · Live classes + recordings · $10 international
                         </p>
                       </div>
 
@@ -304,6 +385,90 @@ export function StudentBootcampClient() {
               >
                 <span>Grab All 3 for ₦22,000</span>
                 <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Full 2-Week Curriculum Breakdown + PDF Downloads */}
+        <section id="curriculum" className="px-5 py-16">
+          <div className="mx-auto max-w-5xl">
+            <div className="mb-8 text-center">
+              <h2 className="mb-2 font-display text-2xl font-extrabold text-navy-deep sm:text-3xl">
+                Full 2-Week Course Curriculum
+              </h2>
+              <p className="font-sans text-sm text-text-mid sm:text-base">
+                See exactly what you&apos;ll learn and build in every session — or download the PDF syllabus.
+              </p>
+            </div>
+
+            {/* Track Switcher Tabs */}
+            <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
+              {(['web', 'ai', 'video'] as const).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setCurriculumTab(key)}
+                  className={`rounded-full px-5 py-2.5 font-sans text-sm font-semibold transition-all ${
+                    curriculumTab === key
+                      ? 'bg-navy-deep text-white shadow-sm'
+                      : 'border border-border bg-white text-text-mid hover:border-royal-blue hover:text-royal-blue'
+                  }`}
+                >
+                  {CURRICULUM[key].label}
+                </button>
+              ))}
+            </div>
+
+            {/* Week 1 & Week 2 Cards */}
+            <div className="grid gap-6 md:grid-cols-2">
+              {CURRICULUM[curriculumTab].weeks.map((week) => (
+                <div
+                  key={week.title}
+                  className="flex flex-col justify-between rounded-2xl border border-border bg-gray-white/60 p-6"
+                >
+                  <div>
+                    <h3 className="mb-4 font-display text-lg font-bold text-navy-deep">
+                      {week.title}
+                    </h3>
+                    <ul className="mb-5 space-y-3">
+                      {week.sessions.map((session) => (
+                        <li key={session} className="flex items-start gap-2.5 font-sans text-sm leading-relaxed text-text-mid">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-royal-blue" />
+                          <span>{session}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-xl border border-royal-blue/20 bg-royal-blue-soft/70 p-3.5 font-sans text-xs font-semibold text-navy-deep">
+                    {week.project}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Downloadable PDF Syllabus Buttons + Simple Payment Bar */}
+            <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-border bg-white p-5 sm:flex-row sm:p-6">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <Wallet className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-display text-sm font-bold text-navy-deep sm:text-base">
+                    Easy Payment: Instant OPay / Bank Transfer (₦0 extra fee)
+                  </p>
+                  <p className="font-sans text-xs text-text-mid sm:text-sm">
+                    Tap any track above to message Marvellous on WhatsApp for instant OPay / bank transfer details (or $10 international card link).
+                  </p>
+                </div>
+              </div>
+              <a
+                href={CURRICULUM[curriculumTab].pdfUrl}
+                download
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-navy-deep/20 bg-gray-white px-5 py-2.5 font-sans text-xs font-bold text-navy-deep transition-colors hover:border-royal-blue hover:text-royal-blue sm:w-auto sm:text-sm"
+              >
+                <FileDown className="h-4 w-4" />
+                <span>{CURRICULUM[curriculumTab].pdfLabel}</span>
               </a>
             </div>
           </div>
