@@ -37,14 +37,23 @@ const focusAreas = [
 
 const credentials = [
   {
-    title: 'Google Analytics Certification (GA4)',
+    title: 'Google Analytics Certification (2026)',
     issuer: 'Google Skillshop',
-    summary: 'Verified proficiency in Google Analytics 4 setup, conversion tracking, event attribution, and audience reporting.',
+    validity: 'Valid Dec 2026 – Dec 2027',
+    summary: 'Verified proficiency in Google Analytics 4 setup, conversion tracking, attribution modeling, and data-driven reporting.',
     verifyUrl: 'https://www.credential.net/f7c9d6f8-2777-4ef1-a6df-2d36e6b2bfb4',
+  },
+  {
+    title: 'Inbound Marketing Certified',
+    issuer: 'HubSpot Academy',
+    validity: 'Verified Credential',
+    summary: 'Certified in inbound funnel architecture, lead capture strategy, buyer-journey mapping, and conversion optimization.',
+    verifyUrl: 'https://app-eu1.hubspot.com/academy/achievements/z4cyfphj/en/1/marvellous-adepoju/inbound-marketing-certified',
   },
   {
     title: 'AI for Business Professionals',
     issuer: 'HP LIFE',
+    validity: 'Verified Credential',
     summary: 'Practical application of artificial intelligence tools, workflow automation, and business productivity systems.',
     verifyUrl: 'https://www.life-global.org/certificate/2771cdee-4ccc-40ae-9ffe-c008ecd83472',
   },
@@ -192,7 +201,7 @@ export default function AboutPage() {
               headline="Verified certifications."
               centered
             />
-            <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
+            <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {credentials.map((cert) => (
                 <div
                   key={cert.title}
@@ -207,9 +216,12 @@ export default function AboutPage() {
                         {cert.issuer}
                       </span>
                     </div>
-                    <h3 className="mb-2 font-display text-lg font-bold text-text-dark">
+                    <h3 className="mb-1.5 font-display text-lg font-bold text-text-dark">
                       {cert.title}
                     </h3>
+                    <p className="mb-2.5 font-mono text-[11px] font-medium text-royal-blue">
+                      {cert.validity}
+                    </p>
                     <p className="font-sans text-sm leading-relaxed text-text-mid">
                       {cert.summary}
                     </p>
