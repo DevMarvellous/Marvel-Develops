@@ -15,6 +15,9 @@ export const ACADEMY_PRICING = {
 
 export const ACADEMY_WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/BWOseG8UqurKaBJRZUQatU?s=em&p=a&mlu=4&amv=2'
 
+// Group 2: Dedicated AI Video Generation Course WhatsApp Group
+export const ACADEMY_AI_VIDEO_GROUP_URL = 'https://chat.whatsapp.com/FFVOemey5Ff4Uq50rMYWdT?s=sh&p=a&iam=2'
+
 // Selar checkout link — update with the exact product checkout URL from selar.co
 export const ACADEMY_SELAR_URL = 'https://selar.co'
 

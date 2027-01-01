@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react'
-import { ACADEMY_WHATSAPP_GROUP_URL } from '@/lib/academy-config'
+import { ACADEMY_WHATSAPP_GROUP_URL, ACADEMY_AI_VIDEO_GROUP_URL } from '@/lib/academy-config'
 
 interface Track {
   id: 'web' | 'ai' | 'video' | 'bundle'
@@ -24,6 +24,8 @@ interface Track {
   earlyBird: string
   regular: string
   deviceNote: string
+  groupUrl: string
+  groupLabel: string
   icon: typeof Code2
   outcomes: string[]
 }
@@ -37,6 +39,8 @@ const TRACKS: Track[] = [
     earlyBird: '₦10,000',
     regular: '₦12,000',
     deviceNote: 'Laptop recommended',
+    groupUrl: ACADEMY_WHATSAPP_GROUP_URL,
+    groupLabel: 'Join Free Intro Class Group',
     icon: Code2,
     outcomes: [
       'Build a fast, mobile-first portfolio & client landing page from scratch',
@@ -53,6 +57,8 @@ const TRACKS: Track[] = [
     earlyBird: '₦10,000',
     regular: '₦12,000',
     deviceNote: 'Laptop or strong phone',
+    groupUrl: ACADEMY_WHATSAPP_GROUP_URL,
+    groupLabel: 'Join Free Intro Class Group',
     icon: Cpu,
     outcomes: [
       'Build a custom AI website chatbot trained on real business info',
@@ -66,9 +72,11 @@ const TRACKS: Track[] = [
     badge: 'Track 03 · 2 Weeks',
     title: 'AI Commercial Videos',
     tagline: 'Create scroll-stopping product & brand video ads using modern AI tools.',
-    earlyBird: '₦10,000',
-    regular: '₦12,000',
+    earlyBird: '₦8,000',
+    regular: '₦10,000',
     deviceNote: 'Works on phone or laptop',
+    groupUrl: ACADEMY_AI_VIDEO_GROUP_URL,
+    groupLabel: 'Join Free AI Video Intro Group',
     icon: Video,
     outcomes: [
       'Direct cinematic AI product shots and short-form commercial video clips',
@@ -89,8 +97,8 @@ const FAQS = [
     a: 'Track 03 (AI Commercial Videos) works fully on a smartphone or laptop. Track 02 (AI Automation) works best on a laptop, and Track 01 (Web Development) requires a laptop.',
   },
   {
-    q: 'How does the ₦10,000 Early Bird pricing work?',
-    a: 'Students who lock in their slot within 48 hours of the free live practical session pay ₦10,000 instead of the regular ₦12,000 fee per track. Want all 3 tracks? The All-Access Pass is ₦25,000 (saves ₦11,000).',
+    q: 'How does the Early Bird pricing work?',
+    a: 'Students who lock in their slot within 48 hours of the free live practical session pay ₦10,000 (instead of ₦12,000) for Web Development or AI Automation, and ₦8,000 (instead of ₦10,000) for AI Commercial Videos. Want all 3 tracks? The All-Access Pass is ₦22,000 (saves ₦12,000).',
   },
   {
     q: 'Will classes clash with my school lectures?',
@@ -102,7 +110,7 @@ export function StudentBootcampClient() {
   const [selectedId, setSelectedId] = useState<'web' | 'ai' | 'video' | 'bundle'>('web')
 
   const getWhatsAppEnrollUrl = (trackName: string, priceLabel: string) => {
-    const msg = `Hi Marvellous! I want to lock in the ${priceLabel} Early Bird slot for the 2-Week Student Bootcamp (${trackName}). Please send payment details.`
+    const msg = `Hi Marvellous! I want to register at the ${priceLabel} Early Bird price for the 2-Week ${trackName} Course. Please send payment details.`
     return `https://wa.me/marvel_develops?text=${encodeURIComponent(msg)}`
   }
 
@@ -121,7 +129,7 @@ export function StudentBootcampClient() {
             className="inline-flex items-center gap-1.5 rounded-full bg-royal-blue-soft px-4 py-2 font-sans text-xs font-semibold text-royal-blue transition-colors hover:bg-royal-blue hover:text-white sm:text-sm"
           >
             <Users className="h-3.5 w-3.5" />
-            <span>Free Live Session Group</span>
+            <span>Free Intro Class Group</span>
           </a>
         </div>
       </header>
@@ -132,17 +140,17 @@ export function StudentBootcampClient() {
           <div className="mx-auto max-w-4xl text-center">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-royal-blue/20 bg-royal-blue-soft px-4 py-1.5 font-sans text-xs font-semibold text-royal-blue">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Student Practical Bootcamp · 2 Weeks · Live + Recordings</span>
+              <span>2-Week Practical Courses · Live Classes + Recordings</span>
             </div>
 
             <h1 className="mx-auto mb-5 max-w-3xl font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-deep sm:text-5xl">
-              Don&apos;t just optimize your LinkedIn — build real skills worth paying for.
+              Learn a real tech or AI skill — and build projects worth paying for.
             </h1>
 
             <p className="mx-auto mb-8 max-w-2xl font-sans text-base leading-relaxed text-text-mid sm:text-lg">
-              Pick one practical 2-week track — <strong>Web Development</strong>,{' '}
-              <strong>AI Automation</strong>, or <strong>AI Commercial Videos</strong> — and walk away
-              with live portfolio projects you can show clients immediately.
+              Pick one hands-on 2-week course — <strong>Web Development</strong>,{' '}
+              <strong>AI Automation</strong>, or <strong>AI Video Generation</strong> — and walk away
+              with real portfolio projects you can show clients immediately.
             </p>
 
             {/* Price Pill + Dual CTA */}
@@ -151,7 +159,7 @@ export function StudentBootcampClient() {
                 href="#tracks"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-royal-blue px-7 py-3.5 font-sans text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-royal-blue-dark sm:w-auto sm:text-base"
               >
-                <span>Choose Your Track (₦10,000 Early Bird)</span>
+                <span>Choose Your Course (From ₦8,000 Early Bird)</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
@@ -161,14 +169,14 @@ export function StudentBootcampClient() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 font-sans text-sm font-semibold text-text-dark transition-colors hover:border-royal-blue hover:text-royal-blue sm:w-auto sm:text-base"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-600" />
-                <span>Join Free Live Demo First</span>
+                <span>Join Free Intro Class First</span>
               </a>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-sans text-xs font-medium text-text-mid">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5 text-royal-blue" />
-                Early Bird: ₦10,000 (Regular: ₦12,000)
+                Web &amp; AI Automation: ₦10k Early Bird · AI Videos: ₦8k Early Bird
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-royal-blue" />
@@ -249,15 +257,26 @@ export function StudentBootcampClient() {
                       </ul>
                     </div>
 
-                    <a
-                      href={getWhatsAppEnrollUrl(track.title, track.earlyBird)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-royal-blue px-4 py-3 font-sans text-sm font-semibold text-white transition-colors hover:bg-royal-blue-dark"
-                    >
-                      <span>Lock {track.earlyBird} Slot on WhatsApp</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
+                    <div className="space-y-2.5">
+                      <a
+                        href={getWhatsAppEnrollUrl(track.title, track.earlyBird)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-royal-blue px-4 py-3 font-sans text-sm font-semibold text-white transition-colors hover:bg-royal-blue-dark"
+                      >
+                        <span>Lock {track.earlyBird} Slot on WhatsApp</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </a>
+                      <a
+                        href={track.groupUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-gray-white/60 px-4 py-2.5 font-sans text-xs font-semibold text-text-dark transition-colors hover:border-royal-blue hover:text-royal-blue"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
+                        <span>{track.groupLabel}</span>
+                      </a>
+                    </div>
                   </div>
                 )
               })}
@@ -267,23 +286,23 @@ export function StudentBootcampClient() {
             <div className="mt-8 rounded-2xl border border-royal-blue/30 bg-navy-deep p-6 text-white sm:flex sm:items-center sm:justify-between sm:p-8">
               <div className="mb-5 sm:mb-0 sm:max-w-xl">
                 <span className="mb-2 inline-block rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-amber-300">
-                  ALL-ACCESS STUDENT PASS · SAVE ₦11,000
+                  ALL-ACCESS STUDENT PASS · SAVE ₦12,000
                 </span>
                 <h3 className="mb-1.5 font-display text-xl font-bold sm:text-2xl">
                   Want all 3 tracks (Web Dev + AI Automation + AI Videos)?
                 </h3>
                 <p className="font-sans text-sm text-white/80">
                   Get full access to all 3 practical cohorts, templates, and recordings for{' '}
-                  <strong className="text-white">₦25,000</strong> instead of ₦36,000.
+                  <strong className="text-white">₦22,000</strong> instead of ₦34,000.
                 </p>
               </div>
               <a
-                href={getWhatsAppEnrollUrl('All 3 Tracks Bundle', '₦25,000')}
+                href={getWhatsAppEnrollUrl('All 3 Tracks Bundle', '₦22,000')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-sans text-sm font-bold text-navy-deep transition-transform hover:-translate-y-0.5 sm:w-auto"
               >
-                <span>Grab All 3 for ₦25,000</span>
+                <span>Grab All 3 for ₦22,000</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
