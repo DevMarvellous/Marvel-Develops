@@ -12,56 +12,44 @@ export interface MarvelActionTask {
 
 const DEFAULT_TASKS: MarvelActionTask[] = [
   {
-    id: 'md-email-tester',
-    group: 'Email & Brand Setup',
-    label: 'Test marvel@marveldevelops.com and hello@brandsor.xyz on mail-tester.com',
-    hint: 'Send one plain test email from Hostinger Webmail and confirm a 9/10 or 10/10 score before sending cold emails.',
+    id: 'md-coachli-batch3',
+    group: 'Content & Free Gifts',
+    label: 'Send Coachli Batch 3 (final 35 emails) & host 2 free live intro classes',
+    hint: 'Close Early Bird slots on marveldevelops.com/learn (₦10k Web/AI Automation, ₦8k AI Videos, ₦22k All-3).',
   },
   {
-    id: 'md-portraits-pixel-ai',
+    id: 'md-motion-gif-post',
+    group: 'Content & Free Gifts',
+    label: 'Post 1 coded LinkedIn GIF from /tools/motion-studio on LinkedIn & X',
+    hint: 'Upload via LinkedIn Photo button (not Video) with a keyword CTA like "Comment AI" or "Comment GIF".',
+  },
+  {
+    id: 'md-add-royalhaven-work',
     group: 'Email & Brand Setup',
-    label: 'Send 2 more personal photos and switch AI Chatbot icon to pixelated face',
-    hint: 'Add your 3 portraits to MarvelDevelops and replace the generic star icon in the AI widget with your pixel face.',
+    label: 'Add Royal Haven (royalhaven.com.ng) & Business Desk screenshots to /work',
+    hint: 'Keep your live portfolio fresh across both Marvel Develops and Brandsor.',
+  },
+  {
+    id: 'md-email-tester',
+    group: 'Email & Brand Setup',
+    label: 'Test marvel@marveldevelops.com on mail-tester.com (confirm 9/10 or 10/10)',
+    hint: 'Verify SPF/DKIM/DMARC before scaling cold outreach.',
   },
   {
     id: 'md-payments-crossborder',
     group: 'Email & Brand Setup',
-    label: 'Verify instant Naira and USD/GBP payment links before outreach',
-    hint: 'Test Paystack/Flutterwave USD, Selar USD, Grey/Geegpay, or Wise so clients can pay 50% upfront in 60 seconds.',
-  },
-  {
-    id: 'md-replace-brandsor-thumb',
-    group: 'Email & Brand Setup',
-    label: 'Replace public/work/brandsor.png with new obsidian-and-amber Brandsor screenshot',
-    hint: 'Update the portfolio thumbnail on marveldevelops.com to match the live brandsor.xyz redesign.',
-  },
-  {
-    id: 'md-case-studies-real',
-    group: 'Outreach & Sales',
-    label: 'Polish top 3 real builds into Problem, Built, and Result case studies',
-    hint: 'Feature Harvester UK, Fraogo, and live n8n workflows. No more free full websites.',
+    label: 'Verify instant Naira (OPay/Paystack) and USD/GBP payment links',
+    hint: 'Make sure both local students and international clients can pay in under 60 seconds.',
   },
   {
     id: 'md-outreach-daily',
     group: 'Outreach & Sales',
     label: 'Send 10 personalized LinkedIn or plain-text cold emails per day',
-    hint: 'Log every prospect in your Google Sheet CRM. Zero links or attachments in Email 1.',
-  },
-  {
-    id: 'md-post-wrapped',
-    group: 'Content & Free Gifts',
-    label: 'Post your own LinkedIn Wrapped card and link marveldevelops.com/wrapped',
-    hint: 'Share your 7-day or 365-day stats to drive organic signups and tool leads.',
-  },
-  {
-    id: 'md-post-chatbot-gift',
-    group: 'Content & Free Gifts',
-    label: 'Post DM "CHATBOT" campaign for the free AI Website Chatbot guide',
-    hint: 'Send people to marveldevelops.com/free/ai-website-chatbot-guide to collect emails and X followers.',
+    hint: 'Log every prospect in your Google Sheet CRM. Zero links in Email 1.',
   },
 ]
 
-const STORAGE_CHECKED_KEY = 'md_admin_action_checked_v2'
+const STORAGE_CHECKED_KEY = 'md_admin_action_checked_v3'
 const STORAGE_CUSTOM_KEY = 'md_admin_action_custom_v1'
 
 export function AdminLaunchActionChecklist() {

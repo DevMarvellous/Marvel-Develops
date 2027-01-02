@@ -6,6 +6,7 @@ import { AdminMediaUploader } from '@/components/admin/AdminMediaUploader'
 import { AdminIndexNowCard } from '@/components/admin/AdminIndexNowCard'
 import { AdminSystemHealthCard } from '@/components/admin/AdminSystemHealthCard'
 import { AdminLaunchActionChecklist } from '@/components/admin/AdminLaunchActionChecklist'
+import { AdminDirectoryHub } from '@/components/admin/AdminDirectoryHub'
 import { GEMINI_DEFAULT_MODEL } from '@/lib/server/gemini'
 import { GROQ_DEFAULT_MODEL, isGroqConfigured } from '@/lib/server/groq'
 import { getEmailConfigStatus } from '@/lib/server/email'
@@ -41,10 +42,10 @@ export default async function AdminDashboardPage() {
             Marvel Develops Operations &amp; Content Engine
           </span>
           <h1 className="mt-2 font-display text-3xl font-black tracking-tight text-navy-deep">
-            Content Publishing &amp; Queue Store
+            Marvel Develops Command Center
           </h1>
           <p className="mt-1 font-sans text-sm text-text-muted">
-            Manage your scheduled article stack, instant publish triggers, breaking news, media uploads, and client leads.
+            All your free gifts, live tools, course links, AI/email health, IndexNow, and blog queue in one place.
           </p>
         </div>
 
@@ -60,7 +61,10 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Money-First Execution Checklist (Outreach, 3 Free Tools & DM Lead Magnets) */}
+      {/* All Live Free Gifts, Interactive Tools & Course Links (1-Click Copy & Open) */}
+      <AdminDirectoryHub />
+
+      {/* Current Execution Checklist */}
       <AdminLaunchActionChecklist />
 
       {/* Live AI, Email & Pixel Health Check */}
