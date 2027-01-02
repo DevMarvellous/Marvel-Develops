@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 
 const TOOLS = [
   {
-    badge: 'New · 30 Templates + Logos',
+    badge: 'New · 50 Templates + Logos',
     title: 'Coded LinkedIn GIF & Motion Studio',
     description:
-      'Generate crisp, looping < 5 MB LinkedIn moving images with 42 real official brand logos (Gemini, Antigravity, ChatGPT, Claude, Google, Bing, X, LinkedIn) or convert short videos to GIF.',
+      'Generate crisp, looping < 5 MB LinkedIn moving images with 50 templates, 43 real official brand logos, and 10 opening hook FX — or convert short videos to GIF.',
     href: '/tools/motion-studio',
     cta: 'Open Motion Studio',
     highlight: true,

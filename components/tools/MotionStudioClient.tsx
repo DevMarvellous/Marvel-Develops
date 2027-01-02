@@ -1,7 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Download, Film, Sparkles, CheckCircle2, AlertCircle, Search } from 'lucide-react'
+import {
+  Download,
+  Film,
+  Sparkles,
+  CheckCircle2,
+  AlertCircle,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  Sliders,
+  Type,
+} from 'lucide-react'
 import { MarvelGifEncoder } from '@/lib/gif-encoder'
 import { preloadBrandLogos, SUPPORTED_LOGO_HINT } from '@/lib/motion-brand-icons'
 import {
@@ -11,20 +23,39 @@ import {
   type TemplateCategory,
   type TemplateKey,
 } from '@/lib/motion-templates'
-import { renderMotionFrame, type HookEffect } from '@/lib/motion-renderer'
+import { HOOK_EFFECT_OPTIONS, type HookEffect } from '@/lib/motion-hook-fx'
+import { renderMotionFrame } from '@/lib/motion-renderer'
+
+const QUICK_BRANDS = [
+  'You',
+  'Gemini',
+  'Antigravity',
+  'Google',
+  'ChatGPT',
+  'Claude',
+  'Perplexity',
+  'Bing',
+  'LinkedIn',
+  'X',
+  'Sheets',
+  'n8n',
+]
 
 export function MotionStudioClient() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const exportingRef = useRef(false)
+  const startTsRef = useRef<number>(0)
 
   const [mode, setMode] = useState<'coded' | 'convert'>('coded')
+  const [panelTab, setPanelTab] = useState<'design' | 'text'>('design')
   const [category, setCategory] = useState<TemplateCategory>('all')
   const [search, setSearch] = useState('')
   const [template, setTemplate] = useState<TemplateKey>('seo-aeo')
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [size, setSize] = useState<'800x800' | '800x1000'>('800x800')
-  const [hookEffect, setHookEffect] = useState<HookEffect>('flash')
+  const [hookEnabled, setHookEnabled] = useState(true)
+  const [hookEffect, setHookEffect] = useState<HookEffect>(PRESETS['seo-aeo'].defaultHook)
   const [logosReady, setLogosReady] = useState(false)
 
   const [badge, setBadge] = useState(PRESETS['seo-aeo'].badge)
@@ -41,10 +72,11 @@ export function MotionStudioClient() {
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<{ type: 'idle' | 'ok' | 'err'; msg: string }>({
     type: 'idle',
-    msg: 'Pick any of the 30 templates, edit text, and tap Download LinkedIn GIF.',
+    msg: 'Flip through 50 templates, edit any text, and tap Download LinkedIn GIF.',
   })
 
   const [canvasW, canvasH] = size.split('x').map(Number)
+  const effectiveHook: HookEffect = hookEnabled ? hookEffect : 'none'
 
   const filteredTemplates = TEMPLATES.filter((t) => {
     const matchCat = category === 'all' || t.category === category
@@ -57,15 +89,44 @@ export function MotionStudioClient() {
     return matchCat && matchSearch
   })
 
+  const activeIdxInFiltered = filteredTemplates.findIndex((t) => t.key === template)
+
+  const replayHook = () => {
+    startTsRef.current = performance.now()
+  }
+
   const handleTemplateChange = (next: TemplateKey) => {
     setTemplate(next)
+    setHookEffect(PRESETS[next].defaultHook)
     setBadge(PRESETS[next].badge)
     setTitle(PRESETS[next].title)
     setNodesText(PRESETS[next].nodes)
     setFooterText(PRESETS[next].footer)
+    startTsRef.current = performance.now()
   }
 
-  // Preload all 42 official brand SVG logos on mount
+  const stepTemplate = (delta: number) => {
+    if (filteredTemplates.length === 0) return
+    const current = activeIdxInFiltered === -1 ? 0 : activeIdxInFiltered
+    const nextIdx = (current + delta + filteredTemplates.length) % filteredTemplates.length
+    handleTemplateChange(filteredTemplates[nextIdx].key)
+  }
+
+  const insertBrandChip = (brand: string) => {
+    const parts = nodesText
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+    if (parts.some((p) => p.toLowerCase() === brand.toLowerCase())) return
+    if (parts.length < 4) {
+      setNodesText([...parts, brand].join(', '))
+    } else {
+      parts[3] = brand
+      setNodesText(parts.join(', '))
+    }
+  }
+
+  // Preload all official brand SVG logos + pixel face on mount
   useEffect(() => {
     let active = true
     preloadBrandLogos().then(() => {
@@ -76,32 +137,36 @@ export function MotionStudioClient() {
     }
   }, [])
 
-  // Live preview loop
+  // Live preview loop (supports instant Replay Hook reset via startTsRef)
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d', { willReadFrequently: true })
     if (!ctx) return
 
+    if (startTsRef.current === 0) {
+      startTsRef.current = performance.now()
+    }
+
     let rafId = 0
-    const startTs = performance.now()
     const loop = (now: number) => {
       if (!exportingRef.current) {
-        renderMotionFrame(ctx, canvas.width, canvas.height, ((now - startTs) % 4000) / 4000, {
+        const elapsed = Math.max(0, now - startTsRef.current)
+        renderMotionFrame(ctx, canvas.width, canvas.height, (elapsed % 4000) / 4000, {
           template,
           theme,
           badge,
           title,
           nodesText,
           footerText,
-          hookEffect,
+          hookEffect: effectiveHook,
         })
       }
       rafId = requestAnimationFrame(loop)
     }
     rafId = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(rafId)
-  }, [template, theme, badge, title, nodesText, footerText, hookEffect, canvasW, canvasH, logosReady])
+  }, [template, theme, badge, title, nodesText, footerText, effectiveHook, canvasW, canvasH, logosReady])
 
   const triggerDownload = (bytes: Uint8Array, filename: string) => {
     const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'image/gif' })
@@ -124,7 +189,7 @@ export function MotionStudioClient() {
 
     exportingRef.current = true
     setBusy(true)
-    setStatus({ type: 'idle', msg: 'Ensuring official brand logos are loaded...' })
+    setStatus({ type: 'idle', msg: 'Preparing official brand logos...' })
 
     try {
       await preloadBrandLogos()
@@ -141,7 +206,7 @@ export function MotionStudioClient() {
           title,
           nodesText,
           footerText,
-          hookEffect,
+          hookEffect: effectiveHook,
         })
         const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data
         encoder.addFrame(rgba, delayMs)
@@ -232,23 +297,24 @@ export function MotionStudioClient() {
 
   return (
     <div className="mx-auto max-w-6xl px-5">
-      <div className="mb-8 text-center">
+      <div className="mb-7 text-center">
         <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 font-mono text-xs font-semibold text-amber-300">
           <Sparkles className="h-3.5 w-3.5" />
-          30 CODED TEMPLATES · 43 REAL LOGOS · FREE
+          50 CODED TEMPLATES · 43 REAL LOGOS · FREE
         </span>
         <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Coded LinkedIn GIF &amp; Video Studio
         </h1>
         <p className="mx-auto mt-2 max-w-xl text-sm text-slate-300">
-          Generate crisp looping moving graphics under 5 MB — upload via LinkedIn&apos;s{' '}
+          Export crisp looping GIFs under 5 MB — upload via LinkedIn&apos;s{' '}
           <strong className="text-white">Photo button</strong> so it autoplays with zero play bar.
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[390px_1fr] lg:items-start">
-        {/* Controls */}
-        <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0F233E] p-5 shadow-xl">
+      <div className="grid gap-6 lg:grid-cols-[400px_1fr] lg:items-start lg:gap-8">
+        {/* Controls Panel (below preview on mobile, left column on desktop) */}
+        <div className="order-2 space-y-4 rounded-2xl border border-slate-800 bg-[#0F233E] p-5 shadow-xl lg:order-1">
+          {/* Primary Mode Switch */}
           <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#0B192C] p-1">
             <button
               type="button"
@@ -258,7 +324,7 @@ export function MotionStudioClient() {
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Coded GIFs (30)
+              Coded GIFs (50)
             </button>
             <button
               type="button"
@@ -273,156 +339,244 @@ export function MotionStudioClient() {
           </div>
 
           {mode === 'coded' ? (
-            <div className="space-y-3.5">
-              {/* Category Pills */}
-              <div>
-                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  Category
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {CATEGORIES.map((c) => (
-                    <button
-                      key={c.key}
-                      type="button"
-                      onClick={() => {
-                        setCategory(c.key)
-                        const list =
-                          c.key === 'all'
-                            ? TEMPLATES
-                            : TEMPLATES.filter((t) => t.category === c.key)
-                        if (list.length > 0 && !list.some((t) => t.key === template)) {
-                          handleTemplateChange(list[0].key)
-                        }
-                      }}
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
-                        category === c.key
-                          ? 'bg-amber-400 text-[#0B192C]'
-                          : 'border border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
-                      }`}
+            <div className="space-y-4">
+              {/* Compact Sub-Tabs so sidebar stays short & uncluttered */}
+              <div className="grid grid-cols-2 gap-1.5 border-b border-slate-800 pb-3">
+                <button
+                  type="button"
+                  onClick={() => setPanelTab('design')}
+                  className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition ${
+                    panelTab === 'design'
+                      ? 'bg-slate-800 text-amber-300 ring-1 ring-amber-400/40'
+                      : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  }`}
+                >
+                  <Sliders className="h-3.5 w-3.5" />
+                  Design &amp; Templates
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPanelTab('text')}
+                  className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition ${
+                    panelTab === 'text'
+                      ? 'bg-slate-800 text-amber-300 ring-1 ring-amber-400/40'
+                      : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+                  }`}
+                >
+                  <Type className="h-3.5 w-3.5" />
+                  Edit Text &amp; Logos
+                </button>
+              </div>
+
+              {panelTab === 'design' ? (
+                <div className="space-y-3.5">
+                  {/* Category Pills */}
+                  <div>
+                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      Category
+                    </label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {CATEGORIES.map((c) => (
+                        <button
+                          key={c.key}
+                          type="button"
+                          onClick={() => {
+                            setCategory(c.key)
+                            const list =
+                              c.key === 'all'
+                                ? TEMPLATES
+                                : TEMPLATES.filter((t) => t.category === c.key)
+                            if (list.length > 0 && !list.some((t) => t.key === template)) {
+                              handleTemplateChange(list[0].key)
+                            }
+                          }}
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                            category === c.key
+                              ? 'bg-amber-400 text-[#0B192C]'
+                              : 'border border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          {c.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Search + Template Selector */}
+                  <div className="space-y-2">
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                      <input
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Search templates or logos (e.g. SEO, Claude)"
+                        className="w-full rounded-lg border border-slate-700 bg-slate-900 py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-slate-500"
+                      />
+                    </div>
+                    <select
+                      value={template}
+                      onChange={(e) => handleTemplateChange(e.target.value as TemplateKey)}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
                     >
-                      {c.label}
-                    </button>
-                  ))}
+                      {filteredTemplates.map((t, idx) => (
+                        <option key={t.key} value={t.key}>
+                          {idx + 1}. {t.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Theme + Size */}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                        Theme
+                      </label>
+                      <select
+                        value={theme}
+                        onChange={(e) => setTheme(e.target.value as 'dark' | 'light')}
+                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                      >
+                        <option value="dark">Dark Navy</option>
+                        <option value="light">Clean Light</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                        Size
+                      </label>
+                      <select
+                        value={size}
+                        onChange={(e) => setSize(e.target.value as '800x800' | '800x1000')}
+                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                      >
+                        <option value="800x800">Square 1:1</option>
+                        <option value="800x1000">Portrait 4:5</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Opening Hook FX + ON/OFF Switch + Replay */}
+                  <div className="rounded-xl border border-slate-800 bg-[#0B192C]/80 p-3 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                        Opening Hook FX
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={replayHook}
+                          disabled={!hookEnabled}
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300 disabled:opacity-40"
+                          title="Replay opening hook from frame 0"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          Replay
+                        </button>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={hookEnabled}
+                          onClick={() => {
+                            setHookEnabled((prev) => {
+                              const next = !prev
+                              if (next) startTsRef.current = performance.now()
+                              return next
+                            })
+                          }}
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-wide transition ${
+                            hookEnabled
+                              ? 'bg-emerald-500 text-[#0B192C]'
+                              : 'bg-slate-700 text-slate-300'
+                          }`}
+                        >
+                          {hookEnabled ? 'ON' : 'OFF'}
+                        </button>
+                      </div>
+                    </div>
+
+                    <select
+                      value={hookEffect}
+                      disabled={!hookEnabled}
+                      onChange={(e) => {
+                        setHookEffect(e.target.value as HookEffect)
+                        startTsRef.current = performance.now()
+                      }}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white transition disabled:cursor-not-allowed disabled:opacity-45"
+                    >
+                      {HOOK_EFFECT_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="space-y-3.5">
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      Badge
+                    </label>
+                    <input
+                      value={badge}
+                      onChange={(e) => setBadge(e.target.value)}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                    />
+                  </div>
 
-              {/* Search + Template Selector */}
-              <div className="space-y-2">
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
-                  <input
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Filter templates or logos (e.g. SEO, Claude, GitHub)"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-slate-500"
-                  />
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      Headline
+                    </label>
+                    <input
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      4 Steps / Brands (comma separated)
+                    </label>
+                    <input
+                      value={nodesText}
+                      onChange={(e) => setNodesText(e.target.value)}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                    />
+                    {/* 1-Tap Quick-Insert Brand Chips */}
+                    <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
+                      {QUICK_BRANDS.map((brand) => (
+                        <button
+                          key={brand}
+                          type="button"
+                          onClick={() => insertBrandChip(brand)}
+                          className="shrink-0 rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400 hover:text-amber-300"
+                        >
+                          + {brand}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mt-1 text-[10px] leading-snug text-slate-400">
+                      All auto-logo brands: {SUPPORTED_LOGO_HINT}
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      Footer Callout
+                    </label>
+                    <input
+                      value={footerText}
+                      onChange={(e) => setFooterText(e.target.value)}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                    />
+                  </div>
                 </div>
-                <select
-                  value={template}
-                  onChange={(e) => handleTemplateChange(e.target.value as TemplateKey)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                >
-                  {filteredTemplates.map((t, idx) => (
-                    <option key={t.key} value={t.key}>
-                      {idx + 1}. {t.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              )}
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                    Theme
-                  </label>
-                  <select
-                    value={theme}
-                    onChange={(e) => setTheme(e.target.value as 'dark' | 'light')}
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                  >
-                    <option value="dark">Dark Navy</option>
-                    <option value="light">Clean Light</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                    Size
-                  </label>
-                  <select
-                    value={size}
-                    onChange={(e) => setSize(e.target.value as '800x800' | '800x1000')}
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                  >
-                    <option value="800x800">Square 1:1</option>
-                    <option value="800x1000">Portrait 4:5</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  Opening Hook FX
-                </label>
-                <select
-                  value={hookEffect}
-                  onChange={(e) => setHookEffect(e.target.value as HookEffect)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                >
-                  <option value="flash">Flash Sweep (Hook)</option>
-                  <option value="glitch">Tech Glitch Snap</option>
-                  <option value="shutter">Cinema Shutter Reveal</option>
-                  <option value="shockwave">Electric Shockwave</option>
-                  <option value="none">None (Clean Loop)</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  Badge
-                </label>
-                <input
-                  value={badge}
-                  onChange={(e) => setBadge(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  Headline
-                </label>
-                <input
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  4 Steps / Brands (comma separated)
-                </label>
-                <input
-                  value={nodesText}
-                  onChange={(e) => setNodesText(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                />
-                <p className="mt-1 text-[10px] leading-snug text-slate-400">
-                  Auto-logo brands: {SUPPORTED_LOGO_HINT}
-                </p>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  Footer Callout
-                </label>
-                <input
-                  value={footerText}
-                  onChange={(e) => setFooterText(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
-                />
-              </div>
-
+              {/* Permanently Visible Primary Export CTA */}
               <button
                 type="button"
                 disabled={busy}
@@ -520,16 +674,55 @@ export function MotionStudioClient() {
           </div>
         </div>
 
-        {/* Live Canvas Preview */}
-        <div className="flex flex-col items-center gap-3">
+        {/* Live Canvas Preview (FIRST on mobile, sticky right column on desktop) */}
+        <div className="order-1 flex flex-col items-center gap-3 lg:order-2 lg:sticky lg:top-24">
           <canvas
             ref={canvasRef}
             width={canvasW}
             height={canvasH}
             className="w-full max-w-[580px] rounded-2xl border border-slate-800 shadow-2xl"
           />
+
+          {/* 1-Tap Prev / Next Template Flipper */}
+          {mode === 'coded' && (
+            <div className="flex w-full max-w-[580px] items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0F233E] px-3 py-2">
+              <button
+                type="button"
+                onClick={() => stepTemplate(-1)}
+                disabled={filteredTemplates.length === 0}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300 disabled:opacity-40"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Prev
+              </button>
+
+              <div className="min-w-0 flex-1 text-center">
+                <p className="truncate text-xs font-bold text-white">
+                  {PRESETS[template].label}
+                </p>
+                <p className="font-mono text-[10px] text-slate-400">
+                  {filteredTemplates.length > 0
+                    ? `${activeIdxInFiltered === -1 ? 1 : activeIdxInFiltered + 1} / ${filteredTemplates.length} · Hook: ${hookEnabled ? hookEffect : 'OFF'}`
+                    : 'No matching templates'}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => stepTemplate(1)}
+                disabled={filteredTemplates.length === 0}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300 disabled:opacity-40"
+              >
+                Next
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+
           <p className="font-mono text-[11px] text-slate-400">
-            {logosReady ? 'All 43 official brand logos + pixel avatar loaded ✓' : 'Loading official brand SVG logos...'}
+            {logosReady
+              ? 'All 43 official brand logos + pixel avatar loaded ✓'
+              : 'Loading official brand SVG logos...'}
           </p>
           <video ref={videoRef} className="hidden" muted playsInline crossOrigin="anonymous" />
         </div>

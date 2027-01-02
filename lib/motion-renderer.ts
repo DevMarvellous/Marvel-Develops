@@ -1,13 +1,20 @@
 /**
- * Modular HTML5 Canvas Renderer for all 30 Coded LinkedIn GIF Templates.
+ * Modular HTML5 Canvas Renderer for all 50 Coded LinkedIn GIF Templates.
  * Uses real official brand SVG logos (preloaded via drawBrandIcon) and renders
  * a permanent, sleek marveldevelops.com watermark on every frame.
  */
 
 import { drawBrandIcon, drawHumanAvatar } from '@/lib/motion-brand-icons'
+import {
+  applyPostFrameHook,
+  applyPreFrameHook,
+  type HookEffect,
+} from '@/lib/motion-hook-fx'
+import { EXTRA_RENDERERS_A } from '@/lib/motion-renderers-extra-a'
+import { EXTRA_RENDERERS_B } from '@/lib/motion-renderers-extra-b'
 import type { TemplateKey } from '@/lib/motion-templates'
 
-export type HookEffect = 'flash' | 'glitch' | 'shutter' | 'shockwave' | 'none'
+export type { HookEffect }
 
 export interface RenderOptions {
   template: TemplateKey
@@ -55,15 +62,7 @@ export function renderMotionFrame(
   const green = '#10B981'
 
   ctx.save()
-  if (hookEffect === 'flash' && t < 0.18) {
-    const settle = 1 + (1 - t / 0.18) * 0.03
-    ctx.translate(W / 2, H / 2)
-    ctx.scale(settle, settle)
-    ctx.translate(-W / 2, -H / 2)
-  } else if (hookEffect === 'glitch' && t < 0.14) {
-    const shift = Math.sin(t * 240) * 6
-    ctx.translate(shift, 0)
-  }
+  applyPreFrameHook(ctx, W, H, t, hookEffect)
 
   // Background + subtle dot grid
   ctx.fillStyle = bg
@@ -1599,6 +1598,22 @@ export function renderMotionFrame(
       ctx.fillText(nodes[3], W / 2, 636, cardW - 44)
       break
     }
+
+    default: {
+      const extraFn = EXTRA_RENDERERS_A[template] || EXTRA_RENDERERS_B[template]
+      extraFn?.(ctx, W, H, t, nodes, {
+        dark,
+        bg,
+        cardBg,
+        border,
+        textMain,
+        textSub,
+        blue,
+        gold,
+        green,
+      })
+      break
+    }
   }
 
   // Editable Footer Line
@@ -1615,70 +1630,6 @@ export function renderMotionFrame(
 
   ctx.restore()
 
-  // Opening Hook FX overlay (first ~15-22% of each 4s loop)
-  if (hookEffect === 'flash' && t < 0.18) {
-    const p = t / 0.18
-    const sweepX = -W * 0.4 + p * (W * 1.8)
-    ctx.save()
-    ctx.globalAlpha = (1 - p * 0.45) * 0.42
-    ctx.fillStyle = '#FCD34D'
-    ctx.beginPath()
-    ctx.moveTo(sweepX, 0)
-    ctx.lineTo(sweepX + 120, 0)
-    ctx.lineTo(sweepX - 80, H)
-    ctx.lineTo(sweepX - 200, H)
-    ctx.closePath()
-    ctx.fill()
-    ctx.fillStyle = '#FFFFFF'
-    ctx.beginPath()
-    ctx.moveTo(sweepX + 40, 0)
-    ctx.lineTo(sweepX + 82, 0)
-    ctx.lineTo(sweepX - 118, H)
-    ctx.lineTo(sweepX - 160, H)
-    ctx.closePath()
-    ctx.fill()
-    ctx.restore()
-  } else if (hookEffect === 'glitch' && t < 0.14) {
-    const p = t / 0.14
-    const alpha = (1 - p) * 0.6
-    ctx.save()
-    ctx.globalAlpha = alpha
-    ctx.fillStyle = '#38BDF8'
-    ctx.fillRect(0, H * (0.18 + Math.sin(t * 170) * 0.06), W, 8)
-    ctx.fillRect(W * 0.15, H * (0.62 + Math.cos(t * 190) * 0.05), W * 0.7, 6)
-    ctx.fillStyle = '#F59E0B'
-    ctx.fillRect(0, H * (0.4 + Math.cos(t * 210) * 0.07), W * 0.85, 10)
-    ctx.fillStyle = 'rgba(255,255,255,0.12)'
-    for (let sy = 0; sy < H; sy += 24) {
-      ctx.fillRect(0, sy, W, 2)
-    }
-    ctx.restore()
-  } else if (hookEffect === 'shutter' && t < 0.15) {
-    const p = t / 0.15
-    const barH = (H / 2) * (1 - p * p)
-    ctx.save()
-    ctx.fillStyle = '#0B192C'
-    ctx.fillRect(0, 0, W, barH)
-    ctx.fillRect(0, H - barH, W, barH)
-    ctx.fillStyle = '#F59E0B'
-    ctx.fillRect(0, barH - 4, W, 4)
-    ctx.fillRect(0, H - barH, W, 4)
-    ctx.restore()
-  } else if (hookEffect === 'shockwave' && t < 0.22) {
-    const p = t / 0.22
-    const r = 30 + p * Math.max(W, H) * 0.72
-    ctx.save()
-    ctx.globalAlpha = 1 - p
-    ctx.strokeStyle = '#3B82F6'
-    ctx.lineWidth = Math.max(2, 14 * (1 - p))
-    ctx.beginPath()
-    ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2)
-    ctx.stroke()
-    ctx.strokeStyle = '#F59E0B'
-    ctx.lineWidth = Math.max(1.5, 7 * (1 - p))
-    ctx.beginPath()
-    ctx.arc(W / 2, H / 2, r * 0.78, 0, Math.PI * 2)
-    ctx.stroke()
-    ctx.restore()
-  }
+  // Opening Hook FX overlay (modular, first ~14-22% of each 4s loop)
+  applyPostFrameHook(ctx, W, H, t, hookEffect)
 }
