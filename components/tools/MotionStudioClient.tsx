@@ -3,8 +3,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, Film, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react'
 import { MarvelGifEncoder } from '@/lib/gif-encoder'
+import { drawBrandIcon } from '@/lib/motion-brand-icons'
+
+type TemplateCategory = 'all' | 'ai' | 'seo' | 'social' | 'compare'
 
 type TemplateKey =
+  | 'seo-aeo'
+  | 'antigravity-hub'
+  | 'social-repurpose'
+  | 'tool-matrix'
   | 'workflow'
   | 'stack'
   | 'compare'
@@ -16,71 +23,157 @@ type TemplateKey =
   | 'token-meter'
   | 'stat-flip'
 
-const PRESETS: Record<
-  TemplateKey,
-  { badge: string; title: string; nodes: string; footer: string }
-> = {
-  workflow: {
+interface TemplateMeta {
+  key: TemplateKey
+  label: string
+  category: Exclude<TemplateCategory, 'all'>
+  badge: string
+  title: string
+  nodes: string
+  footer: string
+}
+
+const TEMPLATES: TemplateMeta[] = [
+  {
+    key: 'seo-aeo',
+    label: 'SEO & AI Search Radar (Logos)',
+    category: 'seo',
+    badge: 'SEO + AEO / GEO · 2027',
+    title: 'Rank Across Search & AI',
+    nodes: 'Google, ChatGPT, Perplexity, Bing',
+    footer: "marveldevelops.com  ·  Comment 'SEARCH' for the GEO kit",
+  },
+  {
+    key: 'antigravity-hub',
+    label: 'Antigravity Agent Hub (Logos)',
+    category: 'ai',
+    badge: 'GOOGLE ANTIGRAVITY STACK',
+    title: 'One Agent, Full Creative Stack',
+    nodes: 'Gemini, Google Flow, Nano Banana, VS Code',
+    footer: "marveldevelops.com  ·  Comment 'ANTIGRAVITY' for the PDF",
+  },
+  {
+    key: 'social-repurpose',
+    label: '1 Idea → 4 Platforms (Logos)',
+    category: 'social',
+    badge: 'LOW-FRICTION CONTENT ENGINE',
+    title: '1 Build -> 4 Platforms',
+    nodes: 'LinkedIn, X, Instagram, Substack',
+    footer: 'marveldevelops.com/tools/motion-studio  ·  Coded GIF',
+  },
+  {
+    key: 'tool-matrix',
+    label: '2×2 Brand Logo Spotlight Grid',
+    category: 'ai',
+    badge: 'FREE AI TOOLS · ZERO HYPE',
+    title: '4 AI Models Worth Knowing',
+    nodes: 'Gemini, Claude, ChatGPT, Perplexity',
+    footer: "marveldevelops.com  ·  Comment 'SKILLS' for the starter pack",
+  },
+  {
+    key: 'workflow',
+    label: 'AI Pipeline Flow (Glowing Pulses)',
+    category: 'ai',
     badge: 'MARVEL DEVELOPS · AUTOMATION',
     title: 'How My ₦0 AI System Runs',
-    nodes: 'Form / DM, Gemini + Groq, Google Sheets, Instant Email',
-    footer: "marveldevelops.com  ·  Comment 'AI' for the free guide",
+    nodes: 'WhatsApp, Gemini + Groq, Google Sheets, Gmail',
+    footer: "marveldevelops.com  ·  Comment 'INBOX' for the setup",
   },
-  stack: {
+  {
+    key: 'stack',
+    label: '₦0 AI Stack Hub (Connected)',
+    category: 'ai',
     badge: 'GOOGLE AI ECOSYSTEM · 2027',
     title: 'My ₦0 Daily AI Creator Stack',
-    nodes: 'Gemini Pro, Antigravity, Google Flow, NotebookLM',
+    nodes: 'Gemini, Antigravity, Google Flow, NotebookLM',
     footer: "marveldevelops.com  ·  Comment 'TOOLS' for the full list",
   },
-  compare: {
-    badge: 'BEFORE VS AFTER · REAL SPEED',
-    title: '1 Prompt vs. 1 Real System',
-    nodes: 'Manual Replies, AI Auto-Reply, Static Post, Coded Motion GIF',
-    footer: 'marveldevelops.com/learn  ·  Built in code, ₦0 AI credits',
-  },
-  terminal: {
+  {
+    key: 'terminal',
+    label: 'Live AI Agent Terminal',
+    category: 'ai',
     badge: 'AI AGENT TERMINAL · LIVE LOG',
     title: 'Watching an AI Agent Ship',
     nodes: 'Read codebase & find bug, Patch 2 files cleanly, Run TypeScript check, Zero errors — ready to ship',
     footer: "marveldevelops.com  ·  Comment 'AGENTS' for the free spec",
   },
-  'prompt-upgrade': {
+  {
+    key: 'prompt-upgrade',
+    label: 'Lazy Prompt → Pro Prompt Split',
+    category: 'compare',
     badge: 'PROMPT ENGINEERING · UPGRADE',
     title: 'Stop Writing Lazy Prompts',
     nodes: 'Build me a cool website, Goal + Real Audience, Exact Design Rules, Output Format & Limits',
     footer: "marveldevelops.com  ·  Comment 'UNVIBE' for the 11 rules",
   },
-  'agent-loop': {
+  {
+    key: 'agent-loop',
+    label: 'How an AI Agent Thinks (Orbit Loop)',
+    category: 'ai',
     badge: 'HOW AI AGENTS ACTUALLY THINK',
     title: 'The 4-Step AI Agent Loop',
     nodes: 'Plan, Tool Call, Observe, Verify',
     footer: "marveldevelops.com  ·  Comment 'AGENTS' for the architecture",
   },
-  'model-router': {
+  {
+    key: 'model-router',
+    label: 'Smart AI Model Router / Fallback',
+    category: 'ai',
     badge: 'ZERO-DOWNTIME AI ROUTING',
     title: 'Smart AI Model Fallback',
     nodes: 'Groq (Fast Primary), Gemini (Auto Fallback), Clean Verified Reply, ₦0 / Month API Cost',
     footer: "marveldevelops.com  ·  Comment 'CHATBOT' for the setup",
   },
-  timeline: {
+  {
+    key: 'timeline',
+    label: '60-Second AI Build Timeline',
+    category: 'social',
     badge: '60-SECOND AI BUILD TIMELINE',
     title: 'From Idea to Live Link',
-    nodes: 'Clear 1-Line Spec, Agent Writes Code, Auto-Check & Polish, Live on Vercel URL',
+    nodes: 'Clear 1-Line Spec, Antigravity Codes, Auto-Check & Polish, Live on Vercel',
     footer: "marveldevelops.com  ·  Comment 'ANTIGRAVITY' for the PDF",
   },
-  'token-meter': {
+  {
+    key: 'token-meter',
+    label: 'AI Context Window & Memory Gauge',
+    category: 'ai',
     badge: 'AI MEMORY · CONTEXT ROT FIX',
     title: 'Why Long AI Chats Break',
     nodes: 'System Rules (Locked), Recent 10 Turns, Compacted Summary, Old Noisy Logs (Drop)',
     footer: "marveldevelops.com  ·  Comment 'AGENTS' for compaction rules",
   },
-  'stat-flip': {
+  {
+    key: 'compare',
+    label: 'Before vs. After Impact Bars',
+    category: 'compare',
+    badge: 'BEFORE VS AFTER · REAL SPEED',
+    title: '1 Prompt vs. 1 Real System',
+    nodes: 'Manual Replies, AI Auto-Reply, Static Post, Coded Motion GIF',
+    footer: 'marveldevelops.com/learn  ·  Built in code, ₦0 AI credits',
+  },
+  {
+    key: 'stat-flip',
+    label: '3-Card Viral Hook Cascade',
+    category: 'social',
     badge: '3 RULES · NO AI SLOP',
     title: 'Make AI Output Look Human',
     nodes: 'Cut Vague Buzzwords, Lock Exact Constraints, Show Real Screen Proof, Save this for your next prompt',
     footer: 'marveldevelops.com/tools/motion-studio  ·  Coded GIF',
   },
-}
+]
+
+const PRESETS = Object.fromEntries(TEMPLATES.map((t) => [t.key, t])) as Record<
+  TemplateKey,
+  TemplateMeta
+>
+
+const CATEGORIES: { key: TemplateCategory; label: string }[] = [
+  { key: 'all', label: 'All (14)' },
+  { key: 'ai', label: 'AI & Agents' },
+  { key: 'seo', label: 'SEO & AEO' },
+  { key: 'social', label: 'Social' },
+  { key: 'compare', label: 'Compare' },
+]
 
 function roundRect(
   c: CanvasRenderingContext2D,
@@ -105,14 +198,18 @@ export function MotionStudioClient() {
   const exportingRef = useRef(false)
 
   const [mode, setMode] = useState<'coded' | 'convert'>('coded')
-  const [template, setTemplate] = useState<TemplateKey>('workflow')
+  const [category, setCategory] = useState<TemplateCategory>('all')
+  const [template, setTemplate] = useState<TemplateKey>('seo-aeo')
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [size, setSize] = useState<'800x800' | '800x1000'>('800x800')
 
-  const [badge, setBadge] = useState(PRESETS.workflow.badge)
-  const [title, setTitle] = useState(PRESETS.workflow.title)
-  const [nodesText, setNodesText] = useState(PRESETS.workflow.nodes)
-  const [footerText, setFooterText] = useState(PRESETS.workflow.footer)
+  const [badge, setBadge] = useState(PRESETS['seo-aeo'].badge)
+  const [title, setTitle] = useState(PRESETS['seo-aeo'].title)
+  const [nodesText, setNodesText] = useState(PRESETS['seo-aeo'].nodes)
+  const [footerText, setFooterText] = useState(PRESETS['seo-aeo'].footer)
+
+  const filteredTemplates =
+    category === 'all' ? TEMPLATES : TEMPLATES.filter((t) => t.category === category)
 
   // Video converter controls
   const [videoFile, setVideoFile] = useState<File | null>(null)
@@ -182,7 +279,219 @@ export function MotionStudioClient() {
       .filter(Boolean)
     while (nodes.length < 4) nodes.push(`Step ${nodes.length + 1}`)
 
-    if (template === 'workflow') {
+    if (template === 'seo-aeo') {
+      // SEO & AI Search Radar with animated sonar rings + crisp brand logos
+      const cx = W / 2
+      const cy = H * 0.53
+      const rx = W * 0.3
+      const ry = H * 0.22
+      const targets: [number, number][] = [
+        [cx - rx, cy - ry],
+        [cx + rx, cy - ry],
+        [cx + rx, cy + ry],
+        [cx - rx, cy + ry],
+      ]
+
+      // Expanding radar sonar rings
+      for (let rIdx = 0; rIdx < 3; rIdx++) {
+        const phase = (t + rIdx / 3) % 1
+        const rad = 60 + phase * (Math.min(W, H) * 0.32)
+        ctx.strokeStyle = dark ? `rgba(59,130,246,${(1 - phase) * 0.55})` : `rgba(29,78,216,${(1 - phase) * 0.4})`
+        ctx.lineWidth = 2.5
+        ctx.beginPath()
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+
+      // Connector beams + traveling packets
+      for (let i = 0; i < 4; i++) {
+        const [tx, ty] = targets[i]
+        ctx.strokeStyle = border
+        ctx.lineWidth = 2.5
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke()
+
+        const p = (t * 1.5 + i * 0.25) % 1
+        ctx.fillStyle = gold
+        ctx.beginPath()
+        ctx.arc(cx + (tx - cx) * p, cy + (ty - cy) * p, 7, 0, Math.PI * 2)
+        ctx.fill()
+      }
+
+      // 4 SEO/AEO platform logo cards
+      const activeIdx = Math.floor(t * 4) % 4
+      for (let i = 0; i < 4; i++) {
+        const [tx, ty] = targets[i]
+        const isActive = i === activeIdx
+        roundRect(ctx, tx - 118, ty - 44, 236, 88, 18)
+        ctx.fillStyle = isActive ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = isActive ? gold : border
+        ctx.lineWidth = isActive ? 3 : 2
+        ctx.stroke()
+
+        drawBrandIcon(ctx, nodes[i], tx - 76, ty, 44)
+        ctx.fillStyle = isActive ? '#FFFFFF' : textMain
+        ctx.font = '800 21px system-ui, sans-serif'
+        ctx.textAlign = 'left'
+        ctx.fillText(nodes[i], tx - 42, ty - 2, 148)
+        ctx.fillStyle = isActive ? '#FCD34D' : green
+        ctx.font = '700 12px ui-monospace, monospace'
+        ctx.fillText(isActive ? 'INDEXED ✓' : 'CRAWL OK', tx - 42, ty + 20, 140)
+      }
+
+      // Center Website Hub
+      ctx.fillStyle = '#0B192C'
+      ctx.beginPath(); ctx.arc(cx, cy, 66, 0, Math.PI * 2); ctx.fill()
+      ctx.strokeStyle = gold; ctx.lineWidth = 4; ctx.stroke()
+      drawBrandIcon(ctx, 'Website', cx, cy - 12, 34)
+      ctx.fillStyle = '#FFFFFF'
+      ctx.font = '800 14px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('YOUR SITE', cx, cy + 26, 110)
+    } else if (template === 'antigravity-hub') {
+      // Antigravity Agent Orchestrator Hub with Brand Icons
+      const cx = W / 2
+      const cy = H * 0.52
+      const rx = W * 0.3
+      const ry = H * 0.22
+      const targets: [number, number][] = [
+        [cx - rx, cy - ry],
+        [cx + rx, cy - ry],
+        [cx + rx, cy + ry],
+        [cx - rx, cy + ry],
+      ]
+
+      for (let i = 0; i < 4; i++) {
+        const [tx, ty] = targets[i]
+        ctx.strokeStyle = border
+        ctx.lineWidth = 3
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke()
+
+        // Bidirectional packets
+        const pOut = (t + i * 0.25) % 1
+        ctx.fillStyle = gold
+        ctx.beginPath()
+        ctx.arc(cx + (tx - cx) * pOut, cy + (ty - cy) * pOut, 7, 0, Math.PI * 2)
+        ctx.fill()
+
+        const pIn = (1 - ((t + i * 0.25 + 0.5) % 1))
+        ctx.fillStyle = '#3B82F6'
+        ctx.beginPath()
+        ctx.arc(cx + (tx - cx) * pIn, cy + (ty - cy) * pIn, 6, 0, Math.PI * 2)
+        ctx.fill()
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const [tx, ty] = targets[i]
+        const pulse = Math.floor(t * 4) % 4 === i
+        roundRect(ctx, tx - 118, ty - 42, 236, 84, 18)
+        ctx.fillStyle = pulse ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = pulse ? gold : border
+        ctx.lineWidth = pulse ? 3 : 2
+        ctx.stroke()
+        drawBrandIcon(ctx, nodes[i], tx - 76, ty, 44)
+        ctx.fillStyle = pulse ? '#FFFFFF' : textMain
+        ctx.font = '800 20px system-ui, sans-serif'
+        ctx.textAlign = 'left'
+        ctx.fillText(nodes[i], tx - 42, ty + 6, 150)
+      }
+
+      // Antigravity Center Core
+      const coreR = 72 + Math.sin(t * Math.PI * 4) * 3
+      ctx.fillStyle = '#0B192C'
+      ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill()
+      ctx.strokeStyle = blue; ctx.lineWidth = 4; ctx.stroke()
+      drawBrandIcon(ctx, 'Antigravity', cx, cy - 12, 40)
+      ctx.fillStyle = '#FCD34D'
+      ctx.font = '800 13px ui-monospace, monospace'
+      ctx.textAlign = 'center'
+      ctx.fillText('ANTIGRAVITY', cx, cy + 30, 125)
+    } else if (template === 'social-repurpose') {
+      // 1 Idea (Left) -> 4 Social Platforms (Right) with brand logos
+      const leftX = W * 0.2
+      const rightX = W * 0.68
+      const cy = H * 0.52
+
+      for (let i = 0; i < 4; i++) {
+        const ty = 215 + i * 124
+        ctx.strokeStyle = border
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.moveTo(leftX + 76, cy)
+        ctx.bezierCurveTo(W * 0.42, cy, W * 0.42, ty, rightX - 135, ty)
+        ctx.stroke()
+
+        // Traveling dot along bezier curve
+        const u = (t + i * 0.22) % 1
+        const inv = 1 - u
+        const p0x = leftX + 76, p0y = cy
+        const p1x = W * 0.42, p1y = cy
+        const p2x = W * 0.42, p2y = ty
+        const p3x = rightX - 135, p3y = ty
+        const bx = inv * inv * inv * p0x + 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u * p3x
+        const by = inv * inv * inv * p0y + 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u * p3y
+        ctx.fillStyle = gold
+        ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill()
+
+        const active = Math.floor(t * 4) % 4 === i
+        roundRect(ctx, rightX - 135, ty - 40, 290, 80, 16)
+        ctx.fillStyle = active ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = active ? gold : border
+        ctx.lineWidth = active ? 3 : 2
+        ctx.stroke()
+        drawBrandIcon(ctx, nodes[i], rightX - 96, ty, 44)
+        ctx.fillStyle = active ? '#FFFFFF' : textMain
+        ctx.font = '800 22px system-ui, sans-serif'
+        ctx.textAlign = 'left'
+        ctx.fillText(nodes[i], rightX - 60, ty + 7, 196)
+      }
+
+      // Left Seed Card
+      roundRect(ctx, leftX - 76, cy - 72, 152, 144, 20)
+      ctx.fillStyle = blue
+      ctx.fill()
+      ctx.strokeStyle = gold; ctx.lineWidth = 3; ctx.stroke()
+      ctx.fillStyle = '#FCD34D'
+      ctx.font = '800 42px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('1', leftX, cy - 4, 100)
+      ctx.fillStyle = '#FFFFFF'
+      ctx.font = '800 16px system-ui, sans-serif'
+      ctx.fillText('CORE IDEA', leftX, cy + 32, 128)
+    } else if (template === 'tool-matrix') {
+      // 2x2 Brand Logo Spotlight Grid
+      const activeIdx = Math.floor(t * 4) % 4
+      const cardW = W * 0.39
+      const cardH = H * 0.27
+      const gapX = 28
+      const gapY = 28
+      const startX = (W - (cardW * 2 + gapX)) / 2
+      const startY = 198
+
+      for (let i = 0; i < 4; i++) {
+        const col = i % 2
+        const row = Math.floor(i / 2)
+        const x = startX + col * (cardW + gapX)
+        const y = startY + row * (cardH + gapY)
+        const isActive = i === activeIdx
+
+        roundRect(ctx, x, y, cardW, cardH, 22)
+        ctx.fillStyle = isActive ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = isActive ? gold : border
+        ctx.lineWidth = isActive ? 4 : 2
+        ctx.stroke()
+
+        drawBrandIcon(ctx, nodes[i], x + cardW / 2, y + cardH * 0.38, isActive ? 68 : 60)
+
+        ctx.fillStyle = isActive ? '#FFFFFF' : textMain
+        ctx.font = '800 24px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText(nodes[i], x + cardW / 2, y + cardH * 0.78, cardW - 32)
+      }
+    } else if (template === 'workflow') {
       const startY = 196
       const gap = Math.min(130, (H - 335) / 3.4)
       const boxW = W * 0.68
@@ -213,24 +522,17 @@ export function MotionStudioClient() {
         ctx.lineWidth = isActive ? 3 : 2
         ctx.stroke()
 
-        ctx.fillStyle = isActive ? gold : dark ? '#0B192C' : '#EFF6FF'
-        ctx.beginPath()
-        ctx.arc(boxX + 40, y + boxH / 2, 18, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.fillStyle = isActive ? '#0B192C' : blue
-        ctx.font = '800 16px system-ui, sans-serif'
-        ctx.textAlign = 'center'
-        ctx.fillText(`0${i + 1}`, boxX + 40, y + boxH / 2 + 6)
+        drawBrandIcon(ctx, nodes[i], boxX + 42, y + boxH / 2, 40, `0${i + 1}`)
 
         ctx.fillStyle = isActive ? '#FFFFFF' : textMain
         ctx.font = '700 22px system-ui, sans-serif'
         ctx.textAlign = 'left'
-        ctx.fillText(nodes[i], boxX + 74, y + boxH / 2 + 7, boxW - 185)
+        ctx.fillText(nodes[i], boxX + 76, y + boxH / 2 + 7, boxW - 185)
 
         ctx.fillStyle = isActive ? '#FCD34D' : green
         ctx.font = '700 13px system-ui, sans-serif'
         ctx.textAlign = 'right'
-        ctx.fillText(isActive ? 'RUNNING...' : 'READY', boxX + boxW - 20, y + boxH / 2 + 5)
+        ctx.fillText(isActive ? 'RUNNING...' : 'READY', boxX + boxW - 20, y + boxH / 2 + 5, 100)
       }
     } else if (template === 'stack') {
       const cx = W / 2
@@ -263,16 +565,17 @@ export function MotionStudioClient() {
       for (let i = 0; i < 4; i++) {
         const [nx, ny] = positions[i]
         const pulse = Math.sin(t * Math.PI * 2 - i * 1.5) > 0.4
-        roundRect(ctx, nx - 112, ny - 40, 224, 80, 18)
+        roundRect(ctx, nx - 116, ny - 40, 232, 80, 18)
         ctx.fillStyle = pulse ? blue : cardBg
         ctx.fill()
         ctx.strokeStyle = pulse ? gold : border
         ctx.lineWidth = 2.5
         ctx.stroke()
+        drawBrandIcon(ctx, nodes[i], nx - 78, ny, 40)
         ctx.fillStyle = pulse ? '#FFFFFF' : textMain
-        ctx.font = '800 20px system-ui, sans-serif'
-        ctx.textAlign = 'center'
-        ctx.fillText(nodes[i], nx, ny + 7, 200)
+        ctx.font = '800 19px system-ui, sans-serif'
+        ctx.textAlign = 'left'
+        ctx.fillText(nodes[i], nx - 46, ny + 7, 152)
       }
 
       const hubR = 72 + Math.sin(t * Math.PI * 4) * 4
@@ -956,24 +1259,50 @@ export function MotionStudioClient() {
           {mode === 'coded' ? (
             <div className="space-y-3.5">
               <div>
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                  Category
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {CATEGORIES.map((c) => (
+                    <button
+                      key={c.key}
+                      type="button"
+                      onClick={() => {
+                        setCategory(c.key)
+                        const list =
+                          c.key === 'all'
+                            ? TEMPLATES
+                            : TEMPLATES.filter((t) => t.category === c.key)
+                        if (list.length > 0 && !list.some((t) => t.key === template)) {
+                          handleTemplateChange(list[0].key)
+                        }
+                      }}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                        category === c.key
+                          ? 'bg-amber-400 text-[#0B192C]'
+                          : 'border border-slate-700 bg-slate-900 text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
                 <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  Template
+                  Template ({filteredTemplates.length})
                 </label>
                 <select
                   value={template}
                   onChange={(e) => handleTemplateChange(e.target.value as TemplateKey)}
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
                 >
-                  <option value="workflow">1. AI Pipeline Flow (Glowing Pulses)</option>
-                  <option value="stack">2. ₦0 AI Stack Hub (Connected)</option>
-                  <option value="compare">3. Before vs. After Impact Bars</option>
-                  <option value="terminal">4. Live AI Agent Terminal</option>
-                  <option value="prompt-upgrade">5. Lazy Prompt → Pro Prompt Split</option>
-                  <option value="agent-loop">6. How an AI Agent Thinks (Orbit Loop)</option>
-                  <option value="model-router">7. Smart AI Model Router / Fallback</option>
-                  <option value="timeline">8. 60-Second AI Build Timeline</option>
-                  <option value="token-meter">9. AI Context Window &amp; Memory Gauge</option>
-                  <option value="stat-flip">10. 3-Card Viral Hook Cascade</option>
+                  {filteredTemplates.map((t, idx) => (
+                    <option key={t.key} value={t.key}>
+                      {idx + 1}. {t.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
