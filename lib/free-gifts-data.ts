@@ -86,7 +86,7 @@ export const MARVEL_FREE_GIFTS: FreeGiftItem[] = [
     ctaNote: 'Need a sharp personal brand site or visual system to match? Reach out directly.',
   },
   {
-    slug: 'nextjs-seo-security-starter',
+    slug: 'website-seo-security-starter',
     dmKeyword: 'STARTER',
     badge: 'DM Keyword: STARTER',
     title: 'Website Security, SEO & AI-Search Starter Pack',
@@ -94,12 +94,12 @@ export const MARVEL_FREE_GIFTS: FreeGiftItem[] = [
       'Extracted straight from my live production sites: hardened HTTP security headers, AI-crawler robots.txt, rate limiter, and XSS sanitizer—works on any website or stack.',
     formatLabel: 'Production Starter (.MD)',
     readTime: '3-min setup',
-    downloadUrl: '/free-gifts/nextjs-seo-security-starter.md',
+    downloadUrl: '/free-gifts/website-seo-security-starter.md',
     downloadFilename: 'Marvel-Develops-Website-SEO-Security-Starter.md',
     highlights: [
       'Real HTTP security headers (HSTS, X-Frame-Options, nosniff, Permissions-Policy) for any host or framework',
       'AI-crawler friendly robots.txt config (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot)',
-      'Zero-database sliding-window IP rate limiter + HTML sanitizer (plus Next.js snippet)',
+      'Zero-database sliding-window IP rate limiter + HTML sanitizer (works across modern web stacks)',
     ],
     ctaNote: 'Test your finished site live with my free Website SEO & AI-Search Grader.',
   },
