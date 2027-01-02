@@ -4,7 +4,17 @@ import { useEffect, useRef, useState } from 'react'
 import { Download, Film, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react'
 import { MarvelGifEncoder } from '@/lib/gif-encoder'
 
-type TemplateKey = 'workflow' | 'stack' | 'compare'
+type TemplateKey =
+  | 'workflow'
+  | 'stack'
+  | 'compare'
+  | 'terminal'
+  | 'prompt-upgrade'
+  | 'agent-loop'
+  | 'model-router'
+  | 'timeline'
+  | 'token-meter'
+  | 'stat-flip'
 
 const PRESETS: Record<
   TemplateKey,
@@ -27,6 +37,48 @@ const PRESETS: Record<
     title: '1 Prompt vs. 1 Real System',
     nodes: 'Manual Replies, AI Auto-Reply, Static Post, Coded Motion GIF',
     footer: 'marveldevelops.com/learn  ·  Built in code, ₦0 AI credits',
+  },
+  terminal: {
+    badge: 'AI AGENT TERMINAL · LIVE LOG',
+    title: 'Watching an AI Agent Ship',
+    nodes: 'Read codebase & find bug, Patch 2 files cleanly, Run TypeScript check, Zero errors — ready to ship',
+    footer: "marveldevelops.com  ·  Comment 'AGENTS' for the free spec",
+  },
+  'prompt-upgrade': {
+    badge: 'PROMPT ENGINEERING · UPGRADE',
+    title: 'Stop Writing Lazy Prompts',
+    nodes: 'Build me a cool website, Goal + Real Audience, Exact Design Rules, Output Format & Limits',
+    footer: "marveldevelops.com  ·  Comment 'UNVIBE' for the 11 rules",
+  },
+  'agent-loop': {
+    badge: 'HOW AI AGENTS ACTUALLY THINK',
+    title: 'The 4-Step AI Agent Loop',
+    nodes: 'Plan, Tool Call, Observe, Verify',
+    footer: "marveldevelops.com  ·  Comment 'AGENTS' for the architecture",
+  },
+  'model-router': {
+    badge: 'ZERO-DOWNTIME AI ROUTING',
+    title: 'Smart AI Model Fallback',
+    nodes: 'Groq (Fast Primary), Gemini (Auto Fallback), Clean Verified Reply, ₦0 / Month API Cost',
+    footer: "marveldevelops.com  ·  Comment 'CHATBOT' for the setup",
+  },
+  timeline: {
+    badge: '60-SECOND AI BUILD TIMELINE',
+    title: 'From Idea to Live Link',
+    nodes: 'Clear 1-Line Spec, Agent Writes Code, Auto-Check & Polish, Live on Vercel URL',
+    footer: "marveldevelops.com  ·  Comment 'ANTIGRAVITY' for the PDF",
+  },
+  'token-meter': {
+    badge: 'AI MEMORY · CONTEXT ROT FIX',
+    title: 'Why Long AI Chats Break',
+    nodes: 'System Rules (Locked), Recent 10 Turns, Compacted Summary, Old Noisy Logs (Drop)',
+    footer: "marveldevelops.com  ·  Comment 'AGENTS' for compaction rules",
+  },
+  'stat-flip': {
+    badge: '3 RULES · NO AI SLOP',
+    title: 'Make AI Output Look Human',
+    nodes: 'Cut Vague Buzzwords, Lock Exact Constraints, Show Real Screen Proof, Save this for your next prompt',
+    footer: 'marveldevelops.com/tools/motion-studio  ·  Coded GIF',
   },
 }
 
@@ -238,7 +290,7 @@ export function MotionStudioClient() {
       ctx.fillStyle = '#FCD34D'
       ctx.font = '700 13px system-ui, sans-serif'
       ctx.fillText('₦0 / MONTH', cx, cy + 20)
-    } else {
+    } else if (template === 'compare') {
       const ease = 0.5 - 0.5 * Math.cos(Math.min(1, t * 1.6) * Math.PI)
       const cardW = W * 0.8
       const cardX = (W - cardW) / 2
@@ -265,7 +317,7 @@ export function MotionStudioClient() {
         ctx.fillStyle = bars[i].color
         ctx.font = '800 17px system-ui, sans-serif'
         ctx.textAlign = 'right'
-        ctx.fillText(bars[i].val, cardX + cardW - 22, y + 36)
+        ctx.fillText(bars[i].val, cardX + cardW - 22, y + 36, 140)
 
         const trackW = cardW - 44
         roundRect(ctx, cardX + 22, y + 54, trackW, 20, 10)
@@ -277,6 +329,442 @@ export function MotionStudioClient() {
         ctx.fillStyle = bars[i].color
         ctx.fill()
       }
+    } else if (template === 'terminal') {
+      const boxW = W * 0.84
+      const boxH = H * 0.58
+      const bx = (W - boxW) / 2
+      const by = 185
+
+      roundRect(ctx, bx, by, boxW, boxH, 18)
+      ctx.fillStyle = '#0F172A'
+      ctx.fill()
+      ctx.strokeStyle = '#334155'
+      ctx.lineWidth = 2
+      ctx.stroke()
+
+      // Window top bar
+      roundRect(ctx, bx, by, boxW, 44, 18)
+      ctx.fillStyle = '#1E293B'
+      ctx.fill()
+      ctx.fillRect(bx, by + 26, boxW, 18)
+      const dots = ['#EF4444', '#F59E0B', '#10B981']
+      dots.forEach((col, i) => {
+        ctx.fillStyle = col
+        ctx.beginPath()
+        ctx.arc(bx + 26 + i * 22, by + 22, 6, 0, Math.PI * 2)
+        ctx.fill()
+      })
+      ctx.fillStyle = '#94A3B8'
+      ctx.font = '600 13px ui-monospace, monospace'
+      ctx.textAlign = 'center'
+      ctx.fillText('ai-agent — zsh', W / 2, by + 27, boxW - 140)
+
+      // Typed command
+      const cmd = '$ agent run --verify --ship'
+      const chars = Math.min(cmd.length, Math.floor(Math.min(1, t * 3.2) * (cmd.length + 1)))
+      ctx.fillStyle = '#FCD34D'
+      ctx.font = '700 20px ui-monospace, monospace'
+      ctx.textAlign = 'left'
+      ctx.fillText(cmd.slice(0, chars), bx + 28, by + 92, boxW - 56)
+
+      // Log lines revealed sequentially
+      for (let i = 0; i < 4; i++) {
+        const threshold = 0.25 + i * 0.16
+        if (t >= threshold) {
+          const ly = by + 162 + i * 68
+          roundRect(ctx, bx + 24, ly - 30, boxW - 48, 52, 10)
+          ctx.fillStyle = '#162E50'
+          ctx.fill()
+          ctx.strokeStyle = i === 3 ? gold : '#1E3A8A'
+          ctx.lineWidth = 1.5
+          ctx.stroke()
+
+          ctx.fillStyle = i === 3 ? gold : green
+          ctx.font = '800 18px ui-monospace, monospace'
+          ctx.textAlign = 'left'
+          ctx.fillText('✓', bx + 42, ly + 3, 24)
+
+          ctx.fillStyle = '#F8FAFC'
+          ctx.font = '600 19px ui-monospace, monospace'
+          ctx.fillText(nodes[i], bx + 72, ly + 3, boxW - 110)
+        }
+      }
+
+      // Blinking cursor
+      if (Math.floor(t * 8) % 2 === 0) {
+        const cy = by + 162 + Math.min(3, Math.floor(Math.max(0, t - 0.25) / 0.16)) * 68 + 46
+        if (cy < by + boxH - 18) {
+          ctx.fillStyle = '#3B82F6'
+          ctx.fillRect(bx + 28, cy - 16, 12, 22)
+        }
+      }
+    } else if (template === 'prompt-upgrade') {
+      const colGap = 36
+      const colW = (W - 96 - colGap) / 2
+      const leftX = 48
+      const rightX = leftX + colW + colGap
+      const cardY = 200
+      const cardH = H * 0.56
+      const showPro = t > 0.22
+
+      // Left (Lazy Prompt)
+      roundRect(ctx, leftX, cardY, colW, cardH, 18)
+      ctx.fillStyle = dark ? '#1E1B24' : '#FEF2F2'
+      ctx.fill()
+      ctx.strokeStyle = '#EF4444'
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+
+      ctx.fillStyle = '#EF4444'
+      ctx.font = '800 15px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('LAZY PROMPT', leftX + colW / 2, cardY + 42, colW - 30)
+
+      roundRect(ctx, leftX + 20, cardY + cardH / 2 - 52, colW - 40, 104, 14)
+      ctx.fillStyle = dark ? '#0B192C' : '#FFFFFF'
+      ctx.fill()
+      ctx.fillStyle = textMain
+      ctx.font = '700 22px system-ui, sans-serif'
+      ctx.fillText(`"${nodes[0]}"`, leftX + colW / 2, cardY + cardH / 2 + 8, colW - 60)
+
+      // Strike-through line
+      if (showPro) {
+        const strikeP = Math.min(1, (t - 0.22) * 3.5)
+        ctx.strokeStyle = '#EF4444'
+        ctx.lineWidth = 4
+        ctx.beginPath()
+        ctx.moveTo(leftX + 36, cardY + cardH / 2 + 2)
+        ctx.lineTo(leftX + 36 + (colW - 72) * strikeP, cardY + cardH / 2 + 2)
+        ctx.stroke()
+      }
+
+      // Glowing animated arrow between cards
+      const pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 6)
+      ctx.fillStyle = gold
+      ctx.beginPath()
+      ctx.arc(leftX + colW + colGap / 2, cardY + cardH / 2, 17 + pulse * 3, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#0B192C'
+      ctx.font = '900 20px system-ui, sans-serif'
+      ctx.fillText('→', leftX + colW + colGap / 2, cardY + cardH / 2 + 7, 30)
+
+      // Right (Pro Prompt)
+      roundRect(ctx, rightX, cardY, colW, cardH, 18)
+      ctx.fillStyle = cardBg
+      ctx.fill()
+      ctx.strokeStyle = showPro ? green : border
+      ctx.lineWidth = showPro ? 3 : 2
+      ctx.stroke()
+
+      ctx.fillStyle = green
+      ctx.font = '800 15px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('ENGINEERED PROMPT', rightX + colW / 2, cardY + 42, colW - 30)
+
+      for (let i = 1; i < 4; i++) {
+        const rowY = cardY + 86 + (i - 1) * ((cardH - 120) / 3)
+        const active = t >= 0.22 + (i - 1) * 0.18
+        roundRect(ctx, rightX + 18, rowY, colW - 36, 78, 12)
+        ctx.fillStyle = active ? blue : dark ? '#0B192C' : '#F1F5F9'
+        ctx.fill()
+        ctx.strokeStyle = active ? gold : border
+        ctx.lineWidth = 1.5
+        ctx.stroke()
+
+        ctx.fillStyle = active ? '#FFFFFF' : textSub
+        ctx.font = '700 19px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText(nodes[i], rightX + colW / 2, rowY + 46, colW - 56)
+      }
+    } else if (template === 'agent-loop') {
+      const cx = W / 2
+      const cy = H * 0.52
+      const R = Math.min(W, H) * 0.25
+
+      // Orbit ring
+      ctx.strokeStyle = border
+      ctx.lineWidth = 5
+      ctx.beginPath()
+      ctx.arc(cx, cy, R, 0, Math.PI * 2)
+      ctx.stroke()
+
+      // Active arc trail
+      const angle = t * Math.PI * 2 - Math.PI / 2
+      ctx.strokeStyle = blue
+      ctx.lineWidth = 7
+      ctx.beginPath()
+      ctx.arc(cx, cy, R, angle - 1.1, angle)
+      ctx.stroke()
+
+      // Traveling signal orb
+      const ox = cx + Math.cos(angle) * R
+      const oy = cy + Math.sin(angle) * R
+      ctx.fillStyle = gold
+      ctx.beginPath()
+      ctx.arc(ox, oy, 13, 0, Math.PI * 2)
+      ctx.fill()
+
+      // 4 diamond nodes
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI]
+      const activeIdx = Math.floor(t * 4) % 4
+      for (let i = 0; i < 4; i++) {
+        const nx = cx + Math.cos(angles[i]) * R
+        const ny = cy + Math.sin(angles[i]) * R
+        const isActive = i === activeIdx
+        roundRect(ctx, nx - 92, ny - 36, 184, 72, 16)
+        ctx.fillStyle = isActive ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = isActive ? gold : border
+        ctx.lineWidth = isActive ? 3 : 2
+        ctx.stroke()
+
+        ctx.fillStyle = isActive ? '#FFFFFF' : textMain
+        ctx.font = '800 21px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText(nodes[i], nx, ny + 8, 160)
+      }
+
+      // Center pill
+      ctx.fillStyle = textMain
+      ctx.font = '800 22px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('AI AGENT', cx, cy - 4, 150)
+      ctx.fillStyle = gold
+      ctx.font = '700 13px system-ui, sans-serif'
+      ctx.fillText('AUTO-LOOPING', cx, cy + 20, 150)
+    } else if (template === 'model-router') {
+      const topY = 196
+      const midY = H * 0.45
+      const outY = H * 0.67
+      const botY = H * 0.81
+      const cx = W / 2
+      const leftX = W * 0.28
+      const rightX = W * 0.72
+      const useFallback = t >= 0.5
+
+      // Input pill
+      roundRect(ctx, cx - 125, topY, 250, 56, 28)
+      ctx.fillStyle = cardBg
+      ctx.fill()
+      ctx.strokeStyle = blue
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      ctx.fillStyle = textMain
+      ctx.font = '800 19px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText('User Prompt', cx, topY + 35, 220)
+
+      // Branch connectors
+      ctx.strokeStyle = !useFallback ? gold : border
+      ctx.lineWidth = !useFallback ? 4 : 2.5
+      ctx.beginPath(); ctx.moveTo(cx, topY + 56); ctx.lineTo(leftX, midY); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(leftX, midY + 76); ctx.lineTo(cx, outY); ctx.stroke()
+
+      ctx.strokeStyle = useFallback ? gold : border
+      ctx.lineWidth = useFallback ? 4 : 2.5
+      ctx.beginPath(); ctx.moveTo(cx, topY + 56); ctx.lineTo(rightX, midY); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(rightX, midY + 76); ctx.lineTo(cx, outY); ctx.stroke()
+
+      // Moving dot on active branch
+      const localT = (t * 2) % 1
+      const branchX = useFallback ? rightX : leftX
+      const dotX = localT < 0.5
+        ? cx + (branchX - cx) * (localT * 2)
+        : branchX + (cx - branchX) * ((localT - 0.5) * 2)
+      const dotY = localT < 0.5
+        ? topY + 56 + (midY - (topY + 56)) * (localT * 2)
+        : midY + 76 + (outY - (midY + 76)) * ((localT - 0.5) * 2)
+      ctx.fillStyle = gold
+      ctx.beginPath()
+      ctx.arc(dotX, dotY, 9, 0, Math.PI * 2)
+      ctx.fill()
+
+      // Primary & Fallback model boxes
+      ;[
+        { x: leftX, label: nodes[0], active: !useFallback },
+        { x: rightX, label: nodes[1], active: useFallback },
+      ].forEach((m) => {
+        roundRect(ctx, m.x - 135, midY, 270, 76, 16)
+        ctx.fillStyle = m.active ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = m.active ? gold : border
+        ctx.lineWidth = m.active ? 3 : 2
+        ctx.stroke()
+        ctx.fillStyle = m.active ? '#FFFFFF' : textMain
+        ctx.font = '800 19px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText(m.label, m.x, midY + 34, 240)
+        ctx.fillStyle = m.active ? '#FCD34D' : textSub
+        ctx.font = '700 13px system-ui, sans-serif'
+        ctx.fillText(m.active ? 'ACTIVE ROUTE' : 'STANDBY', m.x, midY + 58, 220)
+      })
+
+      // Output box
+      roundRect(ctx, cx - 190, outY, 380, 68, 16)
+      ctx.fillStyle = green
+      ctx.fill()
+      ctx.fillStyle = '#0B192C'
+      ctx.font = '800 20px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(nodes[2], cx, outY + 41, 340)
+
+      // Cost badge
+      roundRect(ctx, cx - 150, botY, 300, 44, 22)
+      ctx.fillStyle = dark ? '#162E50' : '#EFF6FF'
+      ctx.fill()
+      ctx.strokeStyle = gold
+      ctx.lineWidth = 2
+      ctx.stroke()
+      ctx.fillStyle = dark ? '#FCD34D' : '#0B192C'
+      ctx.font = '800 16px system-ui, sans-serif'
+      ctx.fillText(nodes[3], cx, botY + 28, 270)
+    } else if (template === 'timeline') {
+      const railY = H * 0.5
+      const padX = 86
+      const span = W - padX * 2
+      const times = ['0s', '15s', '45s', '60s']
+
+      // Background rail
+      roundRect(ctx, padX, railY - 5, span, 10, 5)
+      ctx.fillStyle = border
+      ctx.fill()
+
+      // Active sweeping progress fill
+      const fillSpan = span * t
+      roundRect(ctx, padX, railY - 5, Math.max(12, fillSpan), 10, 5)
+      ctx.fillStyle = blue
+      ctx.fill()
+
+      for (let i = 0; i < 4; i++) {
+        const nx = padX + (span / 3) * i
+        const reached = t >= i / 3.4
+        const above = i % 2 === 0
+        const cardY = above ? railY - 170 : railY + 70
+
+        // Connector stem
+        ctx.strokeStyle = reached ? gold : border
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.moveTo(nx, railY)
+        ctx.lineTo(nx, above ? cardY + 96 : cardY)
+        ctx.stroke()
+
+        // Milestone dot
+        ctx.fillStyle = reached ? gold : cardBg
+        ctx.beginPath()
+        ctx.arc(nx, railY, reached ? 16 : 12, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.strokeStyle = blue
+        ctx.lineWidth = 3
+        ctx.stroke()
+
+        // Time label
+        ctx.fillStyle = reached ? gold : textSub
+        ctx.font = '800 15px ui-monospace, monospace'
+        ctx.textAlign = 'center'
+        ctx.fillText(times[i], nx, above ? railY + 34 : railY - 22, 60)
+
+        // Card (clamped horizontally inside canvas)
+        const cw = 186
+        const cxCard = Math.max(24, Math.min(W - cw - 24, nx - cw / 2))
+        roundRect(ctx, cxCard, cardY, cw, 96, 14)
+        ctx.fillStyle = reached ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = reached ? gold : border
+        ctx.lineWidth = reached ? 2.5 : 2
+        ctx.stroke()
+
+        ctx.fillStyle = reached ? '#FFFFFF' : textMain
+        ctx.font = '700 17px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.fillText(nodes[i], cxCard + cw / 2, cardY + 54, cw - 24)
+      }
+    } else if (template === 'token-meter') {
+      const gx = W * 0.28
+      const gy = H * 0.51
+      const gr = 104
+      const pct = 0.2 + t * 0.72
+
+      // Track arc
+      ctx.strokeStyle = border
+      ctx.lineWidth = 22
+      ctx.beginPath()
+      ctx.arc(gx, gy, gr, 0, Math.PI * 2)
+      ctx.stroke()
+
+      // Active arc (green -> gold -> red)
+      const gaugeColor = pct > 0.78 ? '#EF4444' : pct > 0.55 ? gold : green
+      ctx.strokeStyle = gaugeColor
+      ctx.lineWidth = 22
+      ctx.lineCap = 'round'
+      ctx.beginPath()
+      ctx.arc(gx, gy, gr, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2)
+      ctx.stroke()
+      ctx.lineCap = 'butt'
+
+      ctx.fillStyle = textMain
+      ctx.font = '800 36px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(`${Math.round(pct * 100)}%`, gx, gy + 8, 130)
+      ctx.fillStyle = textSub
+      ctx.font = '700 13px system-ui, sans-serif'
+      ctx.fillText('CONTEXT USED', gx, gy + 34, 140)
+
+      // 4 memory layer bars on right
+      const rx = W * 0.48
+      const rw = W * 0.46
+      for (let i = 0; i < 4; i++) {
+        const y = 225 + i * 106
+        const active = pct > i * 0.22
+        const warn = i === 3 && pct > 0.75
+        roundRect(ctx, rx, y, rw, 78, 14)
+        ctx.fillStyle = warn ? '#7F1D1D' : active ? cardBg : dark ? '#0F172A' : '#F1F5F9'
+        ctx.fill()
+        ctx.strokeStyle = warn ? '#EF4444' : active ? blue : border
+        ctx.lineWidth = active ? 2.5 : 1.5
+        ctx.stroke()
+
+        ctx.fillStyle = warn ? '#FCA5A5' : textMain
+        ctx.font = '700 18px system-ui, sans-serif'
+        ctx.textAlign = 'left'
+        ctx.fillText(nodes[i], rx + 18, y + 46, rw - 36)
+      }
+    } else {
+      // stat-flip: 3-card viral hook cascade + bottom callout pill
+      const activeIdx = Math.floor(t * 4) % 4
+      const cardW = W * 0.8
+      const cardX = (W - cardW) / 2
+      for (let i = 0; i < 3; i++) {
+        const y = 198 + i * 136
+        const isActive = activeIdx === i
+        roundRect(ctx, cardX, y, cardW, 110, 20)
+        ctx.fillStyle = isActive ? blue : cardBg
+        ctx.fill()
+        ctx.strokeStyle = isActive ? gold : border
+        ctx.lineWidth = isActive ? 4 : 2
+        ctx.stroke()
+
+        ctx.fillStyle = isActive ? '#FCD34D' : blue
+        ctx.font = '800 15px ui-monospace, monospace'
+        ctx.textAlign = 'left'
+        ctx.fillText(`RULE 0${i + 1}`, cardX + 28, y + 40, 120)
+
+        ctx.fillStyle = isActive ? '#FFFFFF' : textMain
+        ctx.font = '800 28px system-ui, sans-serif'
+        ctx.fillText(nodes[i], cardX + 28, y + 80, cardW - 56)
+      }
+
+      const pillActive = activeIdx === 3
+      roundRect(ctx, cardX, 626, cardW, 74, 37)
+      ctx.fillStyle = pillActive ? gold : dark ? '#162E50' : '#EFF6FF'
+      ctx.fill()
+      ctx.strokeStyle = gold
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      ctx.fillStyle = pillActive ? '#0B192C' : dark ? '#FCD34D' : blue
+      ctx.font = '800 21px system-ui, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(nodes[3], W / 2, 671, cardW - 44)
     }
 
     ctx.fillStyle = textSub
@@ -476,9 +964,16 @@ export function MotionStudioClient() {
                   onChange={(e) => handleTemplateChange(e.target.value as TemplateKey)}
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
                 >
-                  <option value="workflow">1. AI Automation Flow (Glowing Pulses)</option>
-                  <option value="stack">2. ₦0 Google AI Stack (Connected Hub)</option>
+                  <option value="workflow">1. AI Pipeline Flow (Glowing Pulses)</option>
+                  <option value="stack">2. ₦0 AI Stack Hub (Connected)</option>
                   <option value="compare">3. Before vs. After Impact Bars</option>
+                  <option value="terminal">4. Live AI Agent Terminal</option>
+                  <option value="prompt-upgrade">5. Lazy Prompt → Pro Prompt Split</option>
+                  <option value="agent-loop">6. How an AI Agent Thinks (Orbit Loop)</option>
+                  <option value="model-router">7. Smart AI Model Router / Fallback</option>
+                  <option value="timeline">8. 60-Second AI Build Timeline</option>
+                  <option value="token-meter">9. AI Context Window &amp; Memory Gauge</option>
+                  <option value="stat-flip">10. 3-Card Viral Hook Cascade</option>
                 </select>
               </div>
 

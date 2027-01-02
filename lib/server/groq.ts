@@ -87,7 +87,7 @@ export async function testGroqConnection(): Promise<{
     const reply = await callGroqChat({
       messages: [{ role: 'user', content: 'Reply with OK' }],
       temperature: 0,
-      maxTokens: 20,
+      maxTokens: 200,
     })
     return {
       ok: true,

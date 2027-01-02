@@ -19,10 +19,23 @@ export async function generateMetadata({
   const { slug } = await params
   const gift = getFreeGiftBySlug(slug)
   if (!gift) return { title: 'Resource Not Found' }
+  const ogTitle = `${gift.title} — Free Download`
   return {
     title: `${gift.title} (Free Download) — Marvel Develops`,
     description: gift.shortDescription,
     alternates: { canonical: `/free/${gift.slug}` },
+    openGraph: {
+      title: ogTitle,
+      description: gift.shortDescription,
+      url: `https://marveldevelops.com/free/${gift.slug}`,
+      siteName: 'Marvel Develops',
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: ogTitle,
+      description: gift.shortDescription,
+    },
   }
 }
 
