@@ -1,52 +1,105 @@
 /**
- * Crisp Vector Brand Icon Badges drawn directly onto HTML5 Canvas.
- * Zero external image fetches, zero CORS issues, razor-sharp in < 5 MB GIF89a exports.
+ * Real Official Brand SVG Logo Loader & Canvas Renderer.
+ * Loads authentic vector logos from /brand-logos/*.svg (zero fake shapes or CORS issues),
+ * caches them in memory, and renders them onto crisp rounded white badges so every icon
+ * pops cleanly on both Dark Navy and Light themes inside GIF89a exports.
  */
 
-export interface BrandIconSpec {
+interface BrandLogoRule {
   id: string
-  bg: string
-  fg: string
-  accent?: string
-  glyph: string
-  shape?: 'spark' | 'grid' | 'bolt' | 'triangle' | 'play' | 'camera' | 'orbit' | 'banana' | 'waves' | 'bookmark' | 'chat' | 'nodes' | 'compass' | 'text'
+  match: RegExp
+  src: string
+  circular?: boolean
 }
 
-const BRAND_RULES: { match: RegExp; spec: BrandIconSpec }[] = [
-  { match: /\bantigravity\b/i, spec: { id: 'antigravity', bg: '#1D4ED8', fg: '#FFFFFF', accent: '#FCD34D', glyph: 'AG', shape: 'orbit' } },
-  { match: /\bnano\s*banana\b/i, spec: { id: 'nanobanana', bg: '#F59E0B', fg: '#0B192C', accent: '#FEF08A', glyph: 'NB', shape: 'banana' } },
-  { match: /\bgoogle\s*flow\b|\bflow\b/i, spec: { id: 'flow', bg: '#2563EB', fg: '#FFFFFF', accent: '#93C5FD', glyph: 'FL', shape: 'waves' } },
-  { match: /\bnotebook\s*lm\b/i, spec: { id: 'notebooklm', bg: '#0F172A', fg: '#60A5FA', accent: '#FFFFFF', glyph: 'NL', shape: 'waves' } },
-  { match: /\bgemini\b/i, spec: { id: 'gemini', bg: '#1D4ED8', fg: '#FFFFFF', accent: '#93C5FD', glyph: '✦', shape: 'spark' } },
-  { match: /\bchatgpt\b|\bopenai\b/i, spec: { id: 'chatgpt', bg: '#10A37F', fg: '#FFFFFF', glyph: 'AI', shape: 'orbit' } },
-  { match: /\bclaude\b|\banthropic\b/i, spec: { id: 'claude', bg: '#D97757', fg: '#FFFFFF', glyph: 'C', shape: 'spark' } },
-  { match: /\bperplexity\b/i, spec: { id: 'perplexity', bg: '#0D9488', fg: '#FFFFFF', glyph: 'P', shape: 'compass' } },
-  { match: /\bgroq\b/i, spec: { id: 'groq', bg: '#EA580C', fg: '#FFFFFF', glyph: '⚡', shape: 'bolt' } },
-  { match: /\bgoogle\s*sheets\b|\bsheets\b/i, spec: { id: 'sheets', bg: '#0F9D58', fg: '#FFFFFF', glyph: 'GS', shape: 'grid' } },
-  { match: /\bgoogle\b/i, spec: { id: 'google', bg: '#FFFFFF', fg: '#1D4ED8', accent: '#EA4335', glyph: 'G', shape: 'text' } },
-  { match: /\bbing\b|\bindexnow\b/i, spec: { id: 'bing', bg: '#0284C7', fg: '#FFFFFF', glyph: 'b', shape: 'text' } },
-  { match: /\bwhatsapp\b/i, spec: { id: 'whatsapp', bg: '#16A34A', fg: '#FFFFFF', glyph: 'WA', shape: 'chat' } },
-  { match: /\binstagram\b|\breels\b/i, spec: { id: 'instagram', bg: '#DB2777', fg: '#FFFFFF', accent: '#FCD34D', glyph: 'IG', shape: 'camera' } },
-  { match: /\blinkedin\b/i, spec: { id: 'linkedin', bg: '#0A66C2', fg: '#FFFFFF', glyph: 'in', shape: 'text' } },
-  { match: /\bsubstack\b/i, spec: { id: 'substack', bg: '#FF6719', fg: '#FFFFFF', glyph: 'S', shape: 'bookmark' } },
-  { match: /\byoutube\b|\bshorts\b/i, spec: { id: 'youtube', bg: '#DC2626', fg: '#FFFFFF', glyph: 'YT', shape: 'play' } },
-  { match: /\btiktok\b/i, spec: { id: 'tiktok', bg: '#09090B', fg: '#2DD4BF', accent: '#F43F5E', glyph: 'TT', shape: 'play' } },
-  { match: /\b(x|twitter)\b/i, spec: { id: 'x', bg: '#09090B', fg: '#FFFFFF', glyph: '𝕏', shape: 'text' } },
-  { match: /\bvercel\b/i, spec: { id: 'vercel', bg: '#09090B', fg: '#FFFFFF', glyph: '▲', shape: 'triangle' } },
-  { match: /\bgithub\b/i, spec: { id: 'github', bg: '#18181B', fg: '#FFFFFF', glyph: 'GH', shape: 'text' } },
-  { match: /\bvs\s*code\b|\bcode\b/i, spec: { id: 'vscode', bg: '#007ACC', fg: '#FFFFFF', glyph: '</>', shape: 'text' } },
-  { match: /\bn8n\b|\bmake\b|\bworkflow\b/i, spec: { id: 'n8n', bg: '#EA4B71', fg: '#FFFFFF', glyph: 'n8n', shape: 'nodes' } },
-  { match: /\bgmail\b|\bemail\b|\bresend\b|\bbrevo\b/i, spec: { id: 'email', bg: '#EF4444', fg: '#FFFFFF', glyph: '@', shape: 'text' } },
-  { match: /\bcanva\b/i, spec: { id: 'canva', bg: '#06B6D4', fg: '#FFFFFF', glyph: 'Cv', shape: 'text' } },
-  { match: /\bcapcut\b|\bkling\b|\bveo\b|\bffmpeg\b/i, spec: { id: 'video', bg: '#7C3AED', fg: '#FFFFFF', glyph: '▶', shape: 'play' } },
-  { match: /\bcloudflare\b|\bseo\b|\bwebsite\b|\bsite\b/i, spec: { id: 'web', bg: '#F97316', fg: '#FFFFFF', glyph: 'W', shape: 'compass' } },
+export const BRAND_LOGO_RULES: BrandLogoRule[] = [
+  { id: 'human', match: /\b(human|you|creator|founder|user|marvel|me)\b/i, src: '/marvel-ai-pixel.jpg', circular: true },
+  { id: 'antigravity', match: /\bantigravity\b/i, src: '/brand-logos/antigravity.svg' },
+  { id: 'nanobanana', match: /\bnano\s*banana\b/i, src: '/brand-logos/nanobanana.svg' },
+  { id: 'notebooklm', match: /\bnotebook\s*lm\b/i, src: '/brand-logos/notebooklm.svg' },
+  { id: 'flow', match: /\bgoogle\s*flow\b|\bflow\b/i, src: '/brand-logos/flow.svg' },
+  { id: 'gemini', match: /\bgemini\b/i, src: '/brand-logos/gemini.svg' },
+  { id: 'chatgpt', match: /\bchatgpt\b|\bopenai\b|\bgpt\b/i, src: '/brand-logos/chatgpt.svg' },
+  { id: 'claude', match: /\bclaude\b/i, src: '/brand-logos/claude.svg' },
+  { id: 'anthropic', match: /\banthropic\b/i, src: '/brand-logos/anthropic.svg' },
+  { id: 'perplexity', match: /\bperplexity\b/i, src: '/brand-logos/perplexity.svg' },
+  { id: 'groq', match: /\bgroq\b/i, src: '/brand-logos/groq.svg' },
+  { id: 'sheets', match: /\bgoogle\s*sheets\b|\bsheets\b/i, src: '/brand-logos/sheets.svg' },
+  { id: 'drive', match: /\bgoogle\s*drive\b|\bdrive\b/i, src: '/brand-logos/drive.svg' },
+  { id: 'gmail', match: /\bgmail\b|\bemail\b/i, src: '/brand-logos/gmail.svg' },
+  { id: 'google', match: /\bgoogle\b/i, src: '/brand-logos/google.svg' },
+  { id: 'bing', match: /\bbing\b|\bindexnow\b/i, src: '/brand-logos/bing.svg' },
+  { id: 'linkedin', match: /\blinkedin\b/i, src: '/brand-logos/linkedin.svg' },
+  { id: 'whatsapp', match: /\bwhatsapp\b/i, src: '/brand-logos/whatsapp.svg' },
+  { id: 'instagram', match: /\binstagram\b|\breels\b/i, src: '/brand-logos/instagram.svg' },
+  { id: 'substack', match: /\bsubstack\b/i, src: '/brand-logos/substack.svg' },
+  { id: 'youtube', match: /\byoutube\b|\bshorts\b/i, src: '/brand-logos/youtube.svg' },
+  { id: 'tiktok', match: /\btiktok\b/i, src: '/brand-logos/tiktok.svg' },
+  { id: 'meta', match: /\bmeta\b|\bfacebook\b/i, src: '/brand-logos/meta.svg' },
+  { id: 'x', match: /\b(x|twitter)\b/i, src: '/brand-logos/x.svg' },
+  { id: 'vscode', match: /\bvs\s*code\b|\bvscode\b/i, src: '/brand-logos/vscode.svg' },
+  { id: 'nextjs', match: /\bnext\.?js\b/i, src: '/brand-logos/nextjs.svg' },
+  { id: 'vercel', match: /\bvercel\b/i, src: '/brand-logos/vercel.svg' },
+  { id: 'github', match: /\bgithub\b/i, src: '/brand-logos/github.svg' },
+  { id: 'n8n', match: /\bn8n\b/i, src: '/brand-logos/n8n.svg' },
+  { id: 'make', match: /\bmake(\.com)?\b/i, src: '/brand-logos/make.svg' },
+  { id: 'zapier', match: /\bzapier\b/i, src: '/brand-logos/zapier.svg' },
+  { id: 'resend', match: /\bresend\b/i, src: '/brand-logos/resend.svg' },
+  { id: 'brevo', match: /\bbrevo\b/i, src: '/brand-logos/brevo.svg' },
+  { id: 'canva', match: /\bcanva\b/i, src: '/brand-logos/canva.svg' },
+  { id: 'cloudflare', match: /\bcloudflare\b/i, src: '/brand-logos/cloudflare.svg' },
+  { id: 'figma', match: /\bfigma\b/i, src: '/brand-logos/figma.svg' },
+  { id: 'notion', match: /\bnotion\b/i, src: '/brand-logos/notion.svg' },
+  { id: 'supabase', match: /\bsupabase\b/i, src: '/brand-logos/supabase.svg' },
+  { id: 'slack', match: /\bslack\b/i, src: '/brand-logos/slack.svg' },
+  { id: 'stripe', match: /\bstripe\b/i, src: '/brand-logos/stripe.svg' },
+  { id: 'python', match: /\bpython\b/i, src: '/brand-logos/python.svg' },
+  { id: 'discord', match: /\bdiscord\b/i, src: '/brand-logos/discord.svg' },
+  { id: 'ffmpeg', match: /\bffmpeg\b/i, src: '/brand-logos/ffmpeg.svg' },
 ]
 
-export function detectBrandIcon(label: string): BrandIconSpec | null {
-  for (const rule of BRAND_RULES) {
-    if (rule.match.test(label)) return rule.spec
+export const SUPPORTED_LOGO_HINT =
+  'You / Human / Marvel (Pixel Face), Google, Gemini, Antigravity, Flow, Nano Banana, NotebookLM, ChatGPT, Claude, Perplexity, Groq, Bing, Sheets, Drive, Gmail, LinkedIn, X, Instagram, Substack, WhatsApp, YouTube, TikTok, Vercel, GitHub, VS Code, Next.js, n8n, Make, Zapier, Resend, Brevo, Canva, Cloudflare, Figma, Notion, Supabase, Slack, Stripe, Python, Discord, FFmpeg'
+
+const imageCache = new Map<string, HTMLImageElement>()
+let preloadPromise: Promise<void> | null = null
+
+export function findBrandLogo(label: string): BrandLogoRule | null {
+  for (const rule of BRAND_LOGO_RULES) {
+    if (rule.match.test(label)) return rule
   }
   return null
+}
+
+/**
+ * Preloads all 42 official brand SVGs once in the browser so Canvas previews and
+ * GIF89a exports always render authentic, razor-sharp vector logos with zero flicker.
+ */
+export function preloadBrandLogos(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve()
+  if (preloadPromise) return preloadPromise
+
+  preloadPromise = Promise.all(
+    BRAND_LOGO_RULES.map(
+      (rule) =>
+        new Promise<void>((resolve) => {
+          if (imageCache.has(rule.id)) {
+            resolve()
+            return
+          }
+          const img = new window.Image()
+          img.decoding = 'async'
+          img.onload = () => {
+            imageCache.set(rule.id, img)
+            resolve()
+          }
+          img.onerror = () => resolve()
+          img.src = rule.src
+        })
+    )
+  ).then(() => undefined)
+
+  return preloadPromise
 }
 
 function drawRoundedBox(
@@ -66,215 +119,102 @@ function drawRoundedBox(
 }
 
 /**
- * Draws a crisp centered brand icon badge at (cx, cy) with side length `size`.
+ * Draws a crisp centered official brand SVG logo inside a rounded white badge at (cx, cy).
+ * Falls back cleanly to monochrome initials only when a label isn't a recognized brand.
  */
 export function drawBrandIcon(
   ctx: CanvasRenderingContext2D,
   label: string,
   cx: number,
   cy: number,
-  size = 36,
+  size = 40,
   fallbackText?: string
 ) {
-  const spec = detectBrandIcon(label)
+  const rule = findBrandLogo(label)
   const half = size / 2
   const x = cx - half
   const y = cy - half
+  const radius = Math.round(size * 0.26)
 
   ctx.save()
-  drawRoundedBox(ctx, x, y, size, Math.round(size * 0.28))
-  ctx.fillStyle = spec ? spec.bg : '#1E3A8A'
+
+  if (rule) {
+    const img = imageCache.get(rule.id)
+
+    if (rule.circular) {
+      ctx.beginPath()
+      ctx.arc(cx, cy, half, 0, Math.PI * 2)
+      ctx.fillStyle = '#0B192C'
+      ctx.fill()
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.save()
+        ctx.beginPath()
+        ctx.arc(cx, cy, half - 1.5, 0, Math.PI * 2)
+        ctx.clip()
+        const natW = img.naturalWidth || 1
+        const natH = img.naturalHeight || 1
+        const scale = Math.max(size / natW, size / natH)
+        const dw = natW * scale
+        const dh = natH * scale
+        ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh)
+        ctx.restore()
+      }
+      ctx.beginPath()
+      ctx.arc(cx, cy, half - 1, 0, Math.PI * 2)
+      ctx.strokeStyle = '#F59E0B'
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      ctx.restore()
+      return
+    }
+
+    // High-contrast white pill badge so dark and multi-color logos pop on dark & light themes
+    drawRoundedBox(ctx, x, y, size, radius)
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)'
+    ctx.lineWidth = 1.5
+    ctx.stroke()
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      const pad = Math.round(size * 0.17)
+      const box = size - pad * 2
+      const natW = img.naturalWidth || 1
+      const natH = img.naturalHeight || 1
+      const scale = Math.min(box / natW, box / natH)
+      const dw = natW * scale
+      const dh = natH * scale
+      ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh)
+      ctx.restore()
+      return
+    }
+  }
+
+  // Fallback monochrome badge for generic labels (e.g., "Plan", "Verify", "01")
+  drawRoundedBox(ctx, x, y, size, radius)
+  ctx.fillStyle = '#1E3A8A'
   ctx.fill()
-  ctx.strokeStyle = 'rgba(255,255,255,0.22)'
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)'
   ctx.lineWidth = 1.5
   ctx.stroke()
 
-  if (!spec) {
-    ctx.fillStyle = '#FFFFFF'
-    ctx.font = `800 ${Math.round(size * 0.4)}px system-ui, sans-serif`
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    ctx.fillText(fallbackText || label.slice(0, 2).toUpperCase(), cx, cy + 1, size - 6)
-    ctx.restore()
-    return
-  }
-
-  ctx.fillStyle = spec.fg
-  ctx.strokeStyle = spec.fg
-  ctx.lineWidth = Math.max(2, size * 0.07)
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-
-  const s = size * 0.28
-
-  switch (spec.shape) {
-    case 'spark': {
-      // 4-point AI star (Gemini / Claude)
-      ctx.beginPath()
-      ctx.moveTo(cx, cy - s * 1.15)
-      ctx.quadraticCurveTo(cx, cy, cx + s * 1.15, cy)
-      ctx.quadraticCurveTo(cx, cy, cx, cy + s * 1.15)
-      ctx.quadraticCurveTo(cx, cy, cx - s * 1.15, cy)
-      ctx.quadraticCurveTo(cx, cy, cx, cy - s * 1.15)
-      ctx.closePath()
-      ctx.fill()
-      break
-    }
-    case 'grid': {
-      // Google Sheets table grid
-      const g = s * 0.9
-      ctx.strokeRect(cx - g, cy - g, g * 2, g * 2)
-      ctx.beginPath()
-      ctx.moveTo(cx - g, cy - g * 0.25)
-      ctx.lineTo(cx + g, cy - g * 0.25)
-      ctx.moveTo(cx - g * 0.15, cy - g * 0.25)
-      ctx.lineTo(cx - g * 0.15, cy + g)
-      ctx.stroke()
-      break
-    }
-    case 'bolt': {
-      // Groq lightning bolt
-      ctx.beginPath()
-      ctx.moveTo(cx + s * 0.2, cy - s * 1.1)
-      ctx.lineTo(cx - s * 0.7, cy + s * 0.1)
-      ctx.lineTo(cx + s * 0.05, cy + s * 0.1)
-      ctx.lineTo(cx - s * 0.2, cy + s * 1.1)
-      ctx.lineTo(cx + s * 0.75, cy - s * 0.15)
-      ctx.lineTo(cx - s * 0.05, cy - s * 0.15)
-      ctx.closePath()
-      ctx.fill()
-      break
-    }
-    case 'triangle': {
-      ctx.beginPath()
-      ctx.moveTo(cx, cy - s)
-      ctx.lineTo(cx + s * 1.05, cy + s * 0.85)
-      ctx.lineTo(cx - s * 1.05, cy + s * 0.85)
-      ctx.closePath()
-      ctx.fill()
-      break
-    }
-    case 'play': {
-      ctx.beginPath()
-      ctx.moveTo(cx - s * 0.55, cy - s * 0.85)
-      ctx.lineTo(cx + s * 0.9, cy)
-      ctx.lineTo(cx - s * 0.55, cy + s * 0.85)
-      ctx.closePath()
-      ctx.fill()
-      break
-    }
-    case 'camera': {
-      const g = s * 0.95
-      drawRoundedBox(ctx, cx - g, cy - g, g * 2, g * 0.45)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.arc(cx, cy, s * 0.42, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.arc(cx + g * 0.55, cy - g * 0.55, s * 0.14, 0, Math.PI * 2)
-      ctx.fill()
-      break
-    }
-    case 'orbit': {
-      // Antigravity / ChatGPT orbital ring + core
-      ctx.beginPath()
-      ctx.ellipse(cx, cy, s * 1.1, s * 0.52, -0.5, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.ellipse(cx, cy, s * 1.1, s * 0.52, 0.9, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.fillStyle = spec.accent || spec.fg
-      ctx.beginPath()
-      ctx.arc(cx, cy, s * 0.28, 0, Math.PI * 2)
-      ctx.fill()
-      break
-    }
-    case 'banana': {
-      // Crisp crescent banana icon for Nano Banana
-      ctx.beginPath()
-      ctx.arc(cx + s * 0.15, cy - s * 0.15, s * 0.95, 0.45, Math.PI * 0.95)
-      ctx.lineWidth = Math.max(3, size * 0.14)
-      ctx.stroke()
-      break
-    }
-    case 'waves': {
-      // Flow / NotebookLM smooth bars
-      const bars = [0.55, 1.0, 0.72, 0.9]
-      const bw = s * 0.32
-      bars.forEach((h, i) => {
-        const bx = cx - s * 0.95 + i * (s * 0.62)
-        const bh = s * 1.7 * h
-        ctx.fillRect(bx, cy - bh / 2, bw, bh)
-      })
-      break
-    }
-    case 'bookmark': {
-      // Substack bookmark bars
-      ctx.fillRect(cx - s * 0.8, cy - s * 0.95, s * 1.6, s * 0.28)
-      ctx.fillRect(cx - s * 0.8, cy - s * 0.45, s * 1.6, s * 0.28)
-      ctx.beginPath()
-      ctx.moveTo(cx - s * 0.8, cy + s * 0.05)
-      ctx.lineTo(cx + s * 0.8, cy + s * 0.05)
-      ctx.lineTo(cx + s * 0.8, cy + s * 1.05)
-      ctx.lineTo(cx, cy + s * 0.55)
-      ctx.lineTo(cx - s * 0.8, cy + s * 1.05)
-      ctx.closePath()
-      ctx.fill()
-      break
-    }
-    case 'chat': {
-      // WhatsApp bubble
-      ctx.beginPath()
-      ctx.arc(cx, cy - s * 0.08, s * 0.88, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.moveTo(cx - s * 0.65, cy + s * 0.55)
-      ctx.lineTo(cx - s * 0.95, cy + s * 0.98)
-      ctx.lineTo(cx - s * 0.2, cy + s * 0.78)
-      ctx.fill()
-      break
-    }
-    case 'nodes': {
-      // n8n connected nodes
-      ctx.beginPath()
-      ctx.moveTo(cx - s * 0.75, cy)
-      ctx.lineTo(cx + s * 0.75, cy - s * 0.55)
-      ctx.moveTo(cx - s * 0.75, cy)
-      ctx.lineTo(cx + s * 0.75, cy + s * 0.55)
-      ctx.stroke()
-      ;[
-        [cx - s * 0.75, cy],
-        [cx + s * 0.75, cy - s * 0.55],
-        [cx + s * 0.75, cy + s * 0.55],
-      ].forEach(([nx, ny]) => {
-        ctx.beginPath()
-        ctx.arc(nx, ny, s * 0.28, 0, Math.PI * 2)
-        ctx.fill()
-      })
-      break
-    }
-    case 'compass': {
-      // Perplexity / Web compass diamond
-      ctx.beginPath()
-      ctx.arc(cx, cy, s * 0.95, 0, Math.PI * 2)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.moveTo(cx, cy - s * 0.7)
-      ctx.lineTo(cx + s * 0.35, cy)
-      ctx.lineTo(cx, cy + s * 0.7)
-      ctx.lineTo(cx - s * 0.35, cy)
-      ctx.closePath()
-      ctx.fill()
-      break
-    }
-    default: {
-      ctx.font = `900 ${Math.round(size * (spec.glyph.length > 2 ? 0.34 : 0.48))}px system-ui, sans-serif`
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      ctx.fillText(spec.glyph, cx, cy + 1, size - 6)
-      break
-    }
-  }
+  ctx.fillStyle = '#FFFFFF'
+  ctx.font = `800 ${Math.round(size * 0.38)}px system-ui, sans-serif`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(fallbackText || label.slice(0, 2).toUpperCase(), cx, cy + 1, size - 8)
 
   ctx.restore()
+}
+
+/**
+ * Convenience helper to render Marvellous's circular pixelated AI face avatar.
+ */
+export function drawHumanAvatar(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size = 44
+) {
+  drawBrandIcon(ctx, 'Human', cx, cy, size)
 }

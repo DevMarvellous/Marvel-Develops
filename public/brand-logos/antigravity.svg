@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ag-grad" x1="12" y1="54" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34A853"/>
+      <stop offset="35%" stop-color="#4285F4"/>
+      <stop offset="70%" stop-color="#FBBC05"/>
+      <stop offset="100%" stop-color="#EA4335"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 7C29.5 7 27.6 8.4 26.5 11L9.4 51.2C8.3 53.7 10.6 56.3 13.3 55.4L26.5 50.8C29.8 49.6 34.2 49.6 37.5 50.8L50.7 55.4C53.4 56.3 55.7 53.7 54.6 51.2L37.5 11C36.4 8.4 34.5 7 32 7Z" fill="url(#ag-grad)"/>
+  <path d="M32 19L42.8 44.5C38.9 43.1 35.4 42.4 32 42.4C28.6 42.4 25.1 43.1 21.2 44.5L32 19Z" fill="#FFFFFF"/>
+</svg>

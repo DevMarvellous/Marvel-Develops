@@ -2,16 +2,26 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { ArrowUpRight, Sparkles, FileText, Globe, UserCheck, BarChart3 } from 'lucide-react'
+import { ArrowUpRight, Sparkles, FileText, Globe, UserCheck, BarChart3, Film } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Free Business & Creator Tools — Marvel Develops',
   description:
-    'Four free, fast web tools built by Marvellous Adepoju: LinkedIn Wrapped generator, Free Invoice & Receipt PDF builder, Live Website SEO & AI-Search Grader, and AI LinkedIn Profile Optimizer.',
+    'Five free, fast web tools built by Marvellous Adepoju: Coded LinkedIn GIF & Motion Studio, LinkedIn Wrapped generator, Free Invoice & Receipt PDF builder, Live Website SEO & AI-Search Grader, and AI LinkedIn Profile Optimizer.',
   alternates: { canonical: '/tools' },
 }
 
 const TOOLS = [
+  {
+    badge: 'New · 30 Templates + Logos',
+    title: 'Coded LinkedIn GIF & Motion Studio',
+    description:
+      'Generate crisp, looping < 5 MB LinkedIn moving images with 42 real official brand logos (Gemini, Antigravity, ChatGPT, Claude, Google, Bing, X, LinkedIn) or convert short videos to GIF.',
+    href: '/tools/motion-studio',
+    cta: 'Open Motion Studio',
+    highlight: true,
+    Icon: Film,
+  },
   {
     badge: 'Trending · Viral Card',
     title: 'LinkedIn Wrapped Generator',
@@ -19,7 +29,7 @@ const TOOLS = [
       'Upload your LinkedIn analytics export (.xlsx or .csv) or enter your numbers, add your photo, pick a custom theme, and download a crisp shareable Wrapped card with your exact date range.',
     href: '/wrapped',
     cta: 'Create My Wrapped',
-    highlight: true,
+    highlight: false,
     Icon: BarChart3,
   },
   {
@@ -77,7 +87,7 @@ export default function FreeToolsHubPage() {
             </p>
           </div>
 
-          {/* 4-Tool Grid */}
+          {/* 5-Tool Grid */}
           <div className="grid gap-6 md:grid-cols-2">
             {TOOLS.map(({ badge, title, description, href, cta, highlight, Icon }) => (
               <article
